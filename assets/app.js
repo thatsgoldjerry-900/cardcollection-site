@@ -2722,6 +2722,7 @@
     const old = document.getElementById("rb-glow"); if (old) old.remove();
     const el = document.createElement("div"); el.id = "rb-glow"; el.setAttribute("aria-hidden", "true");
     document.body.appendChild(el); setTimeout(() => el.remove(), 6200);
+    addEventListener("hashchange", () => el.remove(), { once: true });
   }
   function rainbow(id) {
     if (!TW) { $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>'; return void tcdbWants().then(() => HASH().startsWith("#/rainbow/") && rainbow(id)); }
