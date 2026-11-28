@@ -1479,10 +1479,11 @@ button.c-logo:hover,button.c-logo:focus-visible{transform:translateY(-2px);box-s
 .rb-win{align-self:flex-start;border:0;border-radius:99px;padding:8px 16px;font:700 14px var(--f-b);color:#fff;cursor:pointer;background:linear-gradient(90deg,rgba(255,84,104,.55),rgba(255,196,70,.55),rgba(80,200,120,.55),rgba(90,150,255,.55),rgba(170,110,255,.55));box-shadow:0 0 22px rgba(255,196,70,.35)}
 .rb-win span{font-weight:500;opacity:.8;font-size:12px;margin-left:6px}
 .rb-done .rb-grid .cd .ph{box-shadow:0 0 0 1px rgba(255,196,70,.5),0 0 18px rgba(255,196,70,.22)}
-#rb-glow{position:fixed;left:50%;top:60%;width:min(125vw,1250px);aspect-ratio:1;z-index:-1;pointer-events:none;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.82);
+#rb-glow{position:fixed;left:50%;top:112%;width:150vw;aspect-ratio:1;z-index:-1;pointer-events:none;border-radius:50%;opacity:.95;transform:translate(-50%,-50%);
   background:radial-gradient(circle,transparent 55%,#ff3b5c 56%,#ff8a1f 58.5%,#ffd23f 61%,#3fe07a 63.5%,#3fa8ff 66%,#6a5cff 68.5%,#b04dff 71%,transparent 72.5%);
-  clip-path:inset(-10% -10% 50% -10%);filter:blur(7px) saturate(1.35) drop-shadow(0 0 28px rgba(255,255,255,.45));animation:rb-glow 6s ease-in-out forwards}
-@keyframes rb-glow{0%{opacity:0;transform:translate(-50%,-50%) scale(.82)}22%{opacity:.95;transform:translate(-50%,-50%) scale(1)}78%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.03)}}
+  clip-path:inset(-10% -10% 50% -10%);filter:blur(7px) saturate(1.35) drop-shadow(0 0 28px rgba(255,255,255,.45));animation:rb-draw 2.6s cubic-bezier(.45,.05,.35,1) both,rb-out 1s ease-in 5s forwards}
+@keyframes rb-draw{from{clip-path:inset(-10% 110% 50% -10%)}to{clip-path:inset(-10% -10% 50% -10%)}}
+@keyframes rb-out{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){.prog.done .bar i{animation:none}}
 
 /* Homepage tiles: two full-screen doors. Each sticks to the top; the next slides up over it. */
