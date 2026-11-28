@@ -1037,6 +1037,9 @@
   },
   "playerAliases": {
     "_help": "Other names a player goes by, so the Find a player boxes find him (list name: [other names]).",
+    "Larry Wacholtz": [
+      "Larry Wachholtz"
+    ],
     "JoJo Domann": [
       "Johansen Domann"
     ],
