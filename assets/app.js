@@ -1895,8 +1895,25 @@
           <tbody>${yrs.map((y) => `<tr><td>${y}</td>${cols.map((k) => `<td>${esc(college[y][key][k] ?? "–")}</td>`).join("")}</tr>`).join("")}${yrs.length > 1 ? careerRow(key, cols, yrs.map((y) => college[y][key])) : ""}</tbody></table></div>`;
       }).join("") : "";
       const isData = (r) => /^(\d{4}|career|total)/i.test((r[0] || [""])[0]);
+      // Wikipedia tables with no career/total line get one: counts are added up, long is the best season's, rates and records are left blank.
+      const SUMCOL = /^(g|gp|gs|solo|ast|tot|tkl|tfl|int|pd|ff|fr|td|att|cmp|comp|rec|car|yds|sacks|sck|xpm|xpa|fgm|fga|pts|no|ints|fum|fumbles|tackles|punts|ret|kr|pr)$/i;
+      const totalRow = (head, body) => {
+        const rows = body.filter((r) => /^\d{4}/.test((r[0] || [""])[0])); if (rows.length < 2 || body.some((r) => /^(career|total)/i.test((r[0] || [""])[0]))) return null;
+        const labels = []; let k = 0;
+        head[0].forEach(([v, n]) => { if (n === 1 || head.length < 2) labels.push(v); else for (let i = 0; i < n; i++) labels.push(head[1][k++]?.[0] || ""); });
+        const w = rows[0].length; if (labels.length !== w || rows.some((r) => r.length !== w)) return null;
+        const cells = labels.map((lb, j) => {
+          if (j === 0) return "Career";
+          const vals = rows.map((r) => r[j][0].replace(/,/g, "")); if (!vals.every((x) => /^-?\d+(\.\d+)?$/.test(x))) return "";
+          const nums = vals.map(Number), isLong = /^(long|lng)$/i.test(lb);
+          if (!isLong && !SUMCOL.test(lb.trim())) return "";
+          const t = isLong ? Math.max(...nums) : nums.reduce((x, y) => x + y, 0); return String(Math.round(t * 10) / 10);
+        });
+        return cells.map((v) => [v, 1]);
+      };
       const wtables = ((p && p.collegeTables) || []).map((t) => {
         const first = t.rows.findIndex(isData), head = first > 0 ? t.rows.slice(0, first) : t.rows.slice(0, 1), body = t.rows.slice(first > 0 ? first : 1);
+        const tot = totalRow(head, body); if (tot) body.push(tot);
         const cell = (tag, rs) => ([v, n]) => `<${tag}${n > 1 ? ` colspan="${n}"` : ""}${rs && n === 1 ? ` rowspan="${rs}"` : ""}>${esc(v)}</${tag}>`;
         // With two heading rows, single-column headings in the first row (Season, Team) span both rows.
         return `<div class="ct-wrap"><table class="ct"><thead>${head.map((r, i) => `<tr>${r.map(cell("th", head.length === 2 && i === 0 ? 2 : 0)).join("")}</tr>`).join("")}</thead><tbody>${body.map((r) => `<tr class="${/^(career|total)/i.test(r[0][0]) ? "tot" : ""}">${r.map(cell("td")).join("")}</tr>`).join("")}</tbody></table></div>`;
