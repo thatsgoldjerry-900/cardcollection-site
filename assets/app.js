@@ -3375,7 +3375,9 @@
     DIRT ||= new Set([...CARDS.filter((x) => SECTIONS[x.si]?.groups[x.gi]?.slug === "dirt").map((x) => x.name), ...(DATA.site.dirtRelics || [])]);
     return DIRT.has(c.name) || /\bdirt\b|\(dirty\b/i.test(c.name);
   };
-  const auraTier = (c) => !c || c.photo ? "" : c.one ? "one" : c.serial && c.serial <= 25 ? "low" : isDirt(c) ? "dirt" : /cracked ice/i.test(c.name) ? "ice" : c.tags.has("auto") ? "auto" : HOLO.test(c.name.replace(/\b(topps|bowman|stadium club)\s+chrome\b/gi, "")) ? "holo" : "";
+  // Cracked Ice look: named Cracked Ice, or Crystal Atomic / Topps Chrome Atomic (not Score Atomic).
+  const ICE = /cracked ice|crystal atomic|topps chrome\b.*\batomic/i;
+  const auraTier = (c) => !c || c.photo ? "" : c.one ? "one" : c.serial && c.serial <= 25 ? "low" : isDirt(c) ? "dirt" : ICE.test(c.name) ? "ice" : c.tags.has("auto") ? "auto" : HOLO.test(c.name.replace(/\b(topps|bowman|stadium club)\s+chrome\b/gi, "")) ? "holo" : "";
   function placeAura() {
     const a = $("#v-aura"), im = $("#v-img"), st = $("#v-stage");
     if (!a.className.match(/\bt-|has-ice/) || st.classList.contains("zoom") || !im.offsetWidth) { a.hidden = true; return; }
@@ -3492,7 +3494,7 @@
   }
   function aura(c) {
     const a = $("#v-aura"), front = !(V.back && !isPair(c));
-    a.className = "v-aura" + (front && auraTier(c) ? " t-" + auraTier(c) : "") + (front && c && /cracked ice/i.test(c.name) ? " has-ice" : "");
+    a.className = "v-aura" + (front && auraTier(c) ? " t-" + auraTier(c) : "") + (front && c && ICE.test(c.name) ? " has-ice" : "");
     a.dataset.seed = c ? c.id : "";
     requestAnimationFrame(placeAura);
   }
