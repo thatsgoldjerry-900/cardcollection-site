@@ -2811,9 +2811,10 @@
   const chaseData = () => CHLOAD || (CHLOAD = fetch("data/chases.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => (CHASES = d.chases || {})));
   // Same card whatever the tags: year, set and insert, card number, player's first two words, plus a photo variation
   // written Ian's way (", VAR - Ball in one hand"), so a variation and the main design count as two cards.
+  // TCDb's "National Sports Collectors Convention (Wrapper Redemption)" is Ian's "National Convention" (same cards).
   const chaseKey = (name) => { const v = name.match(/,?\s+VAR\s+-\s+(.+)$/), base = v ? name.slice(0, v.index) : name;
     const m = base.replace(/\s+VAR(?:VAR)?:.*$/, "").match(/^(\d{4})(?:-\d{2})?\s+(.*?)\s+#(\S+)\s+(.*)$/); if (!m) return name.toLowerCase();
-    return [m[1], norm(m[2]), m[3].toLowerCase().replace(/[^a-z0-9]/g, ""), norm(m[4].replace(/\([^)]*\)/g, " ")).split(" ").slice(0, 2).join(" "), v ? norm(v[1]) : ""].join("|"); };
+    return [m[1], norm(m[2]).replace(/national sports collectors convention( wrapper redemption)?/, "national convention"), m[3].toLowerCase().replace(/[^a-z0-9]/g, ""), norm(m[4].replace(/\([^)]*\)/g, " ")).split(" ").slice(0, 2).join(" "), v ? norm(v[1]) : ""].join("|"); };
   function chasePage(slug) {
     const ch = (DATA.site.chases || []).find((x) => x.slug === slug); if (!ch) return notFound();
     if (!CHASES) { $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>'; return void chaseData().then(() => HASH().startsWith("#/chase/") && chasePage(slug)); }
