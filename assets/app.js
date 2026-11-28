@@ -3377,6 +3377,9 @@
   };
   // Cracked Ice look: named Cracked Ice, or Crystal Atomic / Topps Chrome Atomic (not Score Atomic).
   const ICE = /cracked ice|crystal atomic|topps chrome\b.*\batomic/i;
+  // Colored refractors: the halo takes the parallel's color ("Orange Refractor" glows orange); plain ones keep the rainbow.
+  const HC = "gold|silver|black|red|blue|green|orange|purple|pink|platinum|bronze|copper|emerald|ruby|sapphire|white|yellow|aqua|teal|magenta", HW = "refractors?|prizms?|foil|x-?fractors?|diffractors?|mojo|shimmer|wave|chrome";
+  const holoColor = (n) => { const m = n.match(new RegExp("\\b(" + HC + ")\\b[\\s\\-–]*(?:(?:" + HC + "|wave)[\\s\\-–]*)*(?:" + HW + ")\\b|\\b(?:" + HW + ")\\b[\\s\\-–]*(" + HC + ")\\b", "i")); return m ? (m[1] || m[2]).toLowerCase() : ""; };
   const auraTier = (c) => !c || c.photo ? "" : c.one ? "one" : c.serial && c.serial <= 25 ? "low" : isDirt(c) ? "dirt" : ICE.test(c.name) ? "ice" : c.tags.has("auto") ? "auto" : HOLO.test(c.name.replace(/\b(topps|bowman|stadium club)\s+chrome\b/gi, "")) ? "holo" : "";
   function placeAura() {
     const a = $("#v-aura"), im = $("#v-img"), st = $("#v-stage");
@@ -3494,7 +3497,7 @@
   }
   function aura(c) {
     const a = $("#v-aura"), front = !(V.back && !isPair(c));
-    a.className = "v-aura" + (front && auraTier(c) ? " t-" + auraTier(c) : "") + (front && c && ICE.test(c.name) ? " has-ice" : "");
+    a.className = "v-aura" + (front && auraTier(c) ? " t-" + auraTier(c) + (auraTier(c) === "holo" && holoColor(c.name.replace(/\b(topps|bowman|stadium club)\s+chrome\b/gi, "")) ? " hc-" + holoColor(c.name.replace(/\b(topps|bowman|stadium club)\s+chrome\b/gi, "")) : "") : "") + (front && c && ICE.test(c.name) ? " has-ice" : "");
     a.dataset.seed = c ? c.id : "";
     requestAnimationFrame(placeAura);
   }

@@ -1594,3 +1594,45 @@ button.c-logo:hover,button.c-logo:focus-visible{transform:translateY(-2px);box-s
 .tk-sc-num{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}.tk-sc-num b{font:700 72px/1 var(--f-d,inherit);color:var(--acc)}.tk-sc-num span{font-size:20px;color:var(--mu)}.tk-sc-num em{flex-basis:100%;font-style:normal;font-size:13px;color:var(--mu);margin-top:4px}
 .tk-sc-graph{flex:1 1 260px;min-width:0;color:var(--acc)}.tk-sc-svg{display:block;width:100%;height:110px}
 .tk-sc-axis{display:flex;justify-content:space-between;font:600 11px var(--f-m);color:var(--mu);margin-top:4px}.tk-sc-note{margin:0}
+
+/* Colored refractors: halo in the parallel's color */
+.v-aura.hc-gold::before{background:conic-gradient(from var(--ang,0deg),#ffc94d,#ffe28a,#e0a020,#ffe28a,#ffc94d)}
+.v-aura.hc-gold .v-gap{background:linear-gradient(90deg,#ffc94d59,#ffe28a59,#e0a02059,#ffe28a59,#ffc94d59)}
+.v-aura.hc-silver::before{background:conic-gradient(from var(--ang,0deg),#e6ecf2,#aeb8c4,#f8fbff,#aeb8c4,#e6ecf2)}
+.v-aura.hc-silver .v-gap{background:linear-gradient(90deg,#e6ecf259,#aeb8c459,#f8fbff59,#aeb8c459,#e6ecf259)}
+.v-aura.hc-black::before{background:conic-gradient(from var(--ang,0deg),#5a5a66,#1c1c24,#8a8a98,#1c1c24,#5a5a66)}
+.v-aura.hc-black .v-gap{background:linear-gradient(90deg,#5a5a6659,#1c1c2459,#8a8a9859,#1c1c2459,#5a5a6659)}
+.v-aura.hc-red::before{background:conic-gradient(from var(--ang,0deg),#ff3b3b,#ff8a6a,#c01020,#ff8a6a,#ff3b3b)}
+.v-aura.hc-red .v-gap{background:linear-gradient(90deg,#ff3b3b59,#ff8a6a59,#c0102059,#ff8a6a59,#ff3b3b59)}
+.v-aura.hc-blue::before{background:conic-gradient(from var(--ang,0deg),#3d8bff,#7fc0ff,#1a4fc0,#7fc0ff,#3d8bff)}
+.v-aura.hc-blue .v-gap{background:linear-gradient(90deg,#3d8bff59,#7fc0ff59,#1a4fc059,#7fc0ff59,#3d8bff59)}
+.v-aura.hc-green::before{background:conic-gradient(from var(--ang,0deg),#2fd36a,#8affb0,#12944a,#8affb0,#2fd36a)}
+.v-aura.hc-green .v-gap{background:linear-gradient(90deg,#2fd36a59,#8affb059,#12944a59,#8affb059,#2fd36a59)}
+.v-aura.hc-orange::before{background:conic-gradient(from var(--ang,0deg),#ff8a1f,#ffc070,#e05a00,#ffc070,#ff8a1f)}
+.v-aura.hc-orange .v-gap{background:linear-gradient(90deg,#ff8a1f59,#ffc07059,#e05a0059,#ffc07059,#ff8a1f59)}
+.v-aura.hc-purple::before{background:conic-gradient(from var(--ang,0deg),#a64dff,#d3a0ff,#6a1fc0,#d3a0ff,#a64dff)}
+.v-aura.hc-purple .v-gap{background:linear-gradient(90deg,#a64dff59,#d3a0ff59,#6a1fc059,#d3a0ff59,#a64dff59)}
+.v-aura.hc-pink::before{background:conic-gradient(from var(--ang,0deg),#ff5fa8,#ffb0d4,#d02a7a,#ffb0d4,#ff5fa8)}
+.v-aura.hc-pink .v-gap{background:linear-gradient(90deg,#ff5fa859,#ffb0d459,#d02a7a59,#ffb0d459,#ff5fa859)}
+.v-aura.hc-platinum::before{background:conic-gradient(from var(--ang,0deg),#dfe6ee,#b4c0d0,#f4f8fc,#b4c0d0,#dfe6ee)}
+.v-aura.hc-platinum .v-gap{background:linear-gradient(90deg,#dfe6ee59,#b4c0d059,#f4f8fc59,#b4c0d059,#dfe6ee59)}
+.v-aura.hc-bronze::before{background:conic-gradient(from var(--ang,0deg),#cd7f32,#e8a96a,#8a5220,#e8a96a,#cd7f32)}
+.v-aura.hc-bronze .v-gap{background:linear-gradient(90deg,#cd7f3259,#e8a96a59,#8a522059,#e8a96a59,#cd7f3259)}
+.v-aura.hc-copper::before{background:conic-gradient(from var(--ang,0deg),#d2763a,#f0a070,#9a4a20,#f0a070,#d2763a)}
+.v-aura.hc-copper .v-gap{background:linear-gradient(90deg,#d2763a59,#f0a07059,#9a4a2059,#f0a07059,#d2763a59)}
+.v-aura.hc-emerald::before{background:conic-gradient(from var(--ang,0deg),#18c070,#6cf0b0,#0a8048,#6cf0b0,#18c070)}
+.v-aura.hc-emerald .v-gap{background:linear-gradient(90deg,#18c07059,#6cf0b059,#0a804859,#6cf0b059,#18c07059)}
+.v-aura.hc-ruby::before{background:conic-gradient(from var(--ang,0deg),#e0103a,#ff6a8a,#a00828,#ff6a8a,#e0103a)}
+.v-aura.hc-ruby .v-gap{background:linear-gradient(90deg,#e0103a59,#ff6a8a59,#a0082859,#ff6a8a59,#e0103a59)}
+.v-aura.hc-sapphire::before{background:conic-gradient(from var(--ang,0deg),#1f5fe0,#6a9aff,#1038a0,#6a9aff,#1f5fe0)}
+.v-aura.hc-sapphire .v-gap{background:linear-gradient(90deg,#1f5fe059,#6a9aff59,#1038a059,#6a9aff59,#1f5fe059)}
+.v-aura.hc-white::before{background:conic-gradient(from var(--ang,0deg),#ffffff,#d8e4f0,#f4f8ff,#d8e4f0,#ffffff)}
+.v-aura.hc-white .v-gap{background:linear-gradient(90deg,#ffffff59,#d8e4f059,#f4f8ff59,#d8e4f059,#ffffff59)}
+.v-aura.hc-yellow::before{background:conic-gradient(from var(--ang,0deg),#ffe94d,#fff59a,#e0c010,#fff59a,#ffe94d)}
+.v-aura.hc-yellow .v-gap{background:linear-gradient(90deg,#ffe94d59,#fff59a59,#e0c01059,#fff59a59,#ffe94d59)}
+.v-aura.hc-aqua::before{background:conic-gradient(from var(--ang,0deg),#2fe0e0,#9afaf5,#12a0a8,#9afaf5,#2fe0e0)}
+.v-aura.hc-aqua .v-gap{background:linear-gradient(90deg,#2fe0e059,#9afaf559,#12a0a859,#9afaf559,#2fe0e059)}
+.v-aura.hc-teal::before{background:conic-gradient(from var(--ang,0deg),#12b0a0,#6ae0d0,#0a7a70,#6ae0d0,#12b0a0)}
+.v-aura.hc-teal .v-gap{background:linear-gradient(90deg,#12b0a059,#6ae0d059,#0a7a7059,#6ae0d059,#12b0a059)}
+.v-aura.hc-magenta::before{background:conic-gradient(from var(--ang,0deg),#ff2fd0,#ff9aea,#b010a0,#ff9aea,#ff2fd0)}
+.v-aura.hc-magenta .v-gap{background:linear-gradient(90deg,#ff2fd059,#ff9aea59,#b010a059,#ff9aea59,#ff2fd059)}
