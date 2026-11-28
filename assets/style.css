@@ -1642,3 +1642,7 @@ button.c-logo:hover,button.c-logo:focus-visible{transform:translateY(-2px);box-s
 .v-aura.hc-magenta .v-gap{background:linear-gradient(90deg,#ff2fd059,#ff9aea59,#b010a059,#ff9aea59,#ff2fd059)}
 /* Cracked Ice wallpaper: full strength only out in the side margins; dimmed behind the text and cards so they stay readable */
 body.ice-bg .page-bg .pb-ice{-webkit-mask-image:linear-gradient(90deg,#000 calc(50% - 760px),rgba(0,0,0,.16) calc(50% - 650px),rgba(0,0,0,.16) calc(50% + 650px),#000 calc(50% + 760px));mask-image:linear-gradient(90deg,#000 calc(50% - 760px),rgba(0,0,0,.16) calc(50% - 650px),rgba(0,0,0,.16) calc(50% + 650px),#000 calc(50% + 760px))}
+/* Rainbow pages: a card plus its caption always fits the window height; cards size by count, never taller than the screen */
+.rb-grid{justify-content:center}
+.rb-grid .cd{width:100%;justify-self:center;max-width:calc((100vh - 150px) / 1.4)}
+@supports (height:100dvh){.rb-grid .cd{max-width:calc((100dvh - 150px) / 1.4)}}
