@@ -2751,7 +2751,7 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const old = document.getElementById("rb-glow"); if (old) old.remove();
     const el = document.createElement("div"); el.id = "rb-glow"; el.setAttribute("aria-hidden", "true");
-    document.body.appendChild(el); setTimeout(() => el.remove(), 6200);
+    document.body.appendChild(el); setTimeout(() => el.remove(), 9400);
     addEventListener("hashchange", () => el.remove(), { once: true });
   }
   function rainbow(id) {
