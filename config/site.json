@@ -227,6 +227,10 @@
         }
       ],
       "driveFolderName": "Kansas City Royals",
+      "alsoShow": [
+        {"section": "alex-gordon", "team": "Royals"},
+        {"player": "Ken Harvey"}
+      ],
       "freshUploadDate": "2025-01-01",
       "_help": "Read from the Drive folder named 'Kansas City Royals' (one folder; a same-named subfolder inside another collection, e.g. Jermaine Dye, is skipped). freshUploadDate: renamed re-uploads the robot can't match aren't shown as NEW (remove once the re-upload is done)."
     },

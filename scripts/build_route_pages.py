@@ -36,7 +36,13 @@ cards = cat["cards"]
 # Collections
 # A section with a teamTag (Detroit Lions) shows its own folder plus every card tagged with that team (card field 8) elsewhere.
 _want = {k for k, x in enumerate(cat["sections"]) if x.get("kind") == "want"}
-in_section = lambda x, i, s: x[3] == i or (s.get("teamTag") and x[8] == s["teamTag"] and x[3] not in _want)
+def _also(x, s):   # config "alsoShow" (Royals): Alex Gordon's Royals-tagged cards and Ken Harvey's cards also show here
+    for r in s.get("alsoShow") or []:
+        if r.get("section") and (cat["sections"][x[3]]["slug"] != r["section"] or x[8] != r.get("team", x[8])): continue
+        if r.get("player") and not re.search(r"\b" + re.escape(r["player"]) + r"\b", x[2]): continue
+        return True
+    return False
+in_section = lambda x, i, s: x[3] == i or (s.get("teamTag") and x[8] == s["teamTag"] and x[3] not in _want) or (x[3] not in _want and _also(x, s))
 for i, s in enumerate(cat["sections"]):
     n = sum(1 for x in cards if in_section(x, i, s))
     if not n: continue

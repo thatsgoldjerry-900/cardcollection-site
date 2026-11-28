@@ -364,8 +364,10 @@
   }
   // A section with a teamTag (Detroit Lions) shows its own Drive folder plus every card tagged with that team elsewhere
   // (e.g. the "Detroit Lions" subfolder in Nebraska Football Cards & Autos); each card is still filed once, in its home collection.
-  function sectionCards(si) { const t = SECTIONS[si] && SECTIONS[si].teamTag;
-    return CARDS.filter((c) => c.si === si || (t && c.team === t && SECTIONS[c.si].kind !== "want")); }
+  // "alsoShow" (Royals): Alex Gordon's Royals-tagged cards and Ken Harvey's cards also show there (Ian, 2026-11-28).
+  function sectionCards(si) { const t = SECTIONS[si] && SECTIONS[si].teamTag, also = (SECTIONS[si] && SECTIONS[si].alsoShow) || [];
+    return CARDS.filter((c) => c.si === si || (SECTIONS[c.si].kind !== "want" && ((t && c.team === t) || also.some((r) =>
+      (!r.section || (SECTIONS[c.si].slug === r.section && (!r.team || c.team === r.team))) && (!r.player || new RegExp("\\b" + r.player + "\\b").test(c.name)))))); }
   // A section with no scans yet (e.g. a new folder still being filled) stays out of menus and tiles.
   // A hidden section (config "hidden": true, e.g. Customs - Non-Sport) shows only through the Customs page.
   function shown(s) { return !s.hidden && sectionCards(SECTIONS.indexOf(s)).length > 0; }
