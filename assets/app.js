@@ -3375,7 +3375,7 @@
     DIRT ||= new Set([...CARDS.filter((x) => SECTIONS[x.si]?.groups[x.gi]?.slug === "dirt").map((x) => x.name), ...(DATA.site.dirtRelics || [])]);
     return DIRT.has(c.name) || /\bdirt\b|\(dirty\b/i.test(c.name);
   };
-  const auraTier = (c) => !c || c.photo ? "" : c.one ? "one" : c.serial && c.serial <= 25 ? "low" : isDirt(c) ? "dirt" : /cracked ice/i.test(c.name) ? "ice" : c.tags.has("auto") ? "auto" : HOLO.test(c.name) ? "holo" : "";
+  const auraTier = (c) => !c || c.photo ? "" : c.one ? "one" : c.serial && c.serial <= 25 ? "low" : isDirt(c) ? "dirt" : /cracked ice/i.test(c.name) ? "ice" : c.tags.has("auto") ? "auto" : HOLO.test(c.name.replace(/\b(topps|bowman|stadium club)\s+chrome\b/gi, "")) ? "holo" : "";
   function placeAura() {
     const a = $("#v-aura"), im = $("#v-img"), st = $("#v-stage");
     if (!a.className.match(/\bt-|has-ice/) || st.classList.contains("zoom") || !im.offsetWidth) { a.hidden = true; return; }
