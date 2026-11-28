@@ -1875,11 +1875,24 @@
         ["puntReturns", "Punt returns", ["NO", "YDS", "AVG", "LONG", "TD"]], ["kicking", "Kicking", ["FGM", "FGA", "PCT", "LONG", "XPM", "XPA", "PTS"]],
         ["punting", "Punting", ["NO", "YDS", "YPP", "LONG", "IN 20", "TB"]], ["scoring", "Scoring", ["TD", "XP1", "XP2", "FG", "TP"]]];
       const LABEL = { COMPLETIONS: "CMP", "QB HUR": "QBH", XP1: "XP", XP2: "2PT", TP: "PTS" };
+      // Career row: CollegeFootballData gives season lines only, so counts are added up, LONG is the best season's, and rates are worked out from the totals.
+      const careerRow = (key, cols, rows) => {
+        const n = (r, k) => parseFloat(String(r[k] ?? "").replace(/,/g, "")) || 0, sum = (k) => rows.reduce((a, r) => a + n(r, k), 0);
+        const t = {}; cols.forEach((k) => { t[k] = k === "LONG" ? Math.max(...rows.map((r) => n(r, k))) : sum(k); });
+        const div = (a, b, d) => (b ? (a / b).toFixed(d) : (0).toFixed(d));
+        if (t.PCT !== undefined) t.PCT = key === "passing" ? div(t.COMPLETIONS, t.ATT, 3) : div(t.FGM, t.FGA, 3);
+        if (t.YPA !== undefined) t.YPA = div(t.YDS, t.ATT, 1);
+        if (t.YPC !== undefined) t.YPC = div(t.YDS, t.CAR, 1);
+        if (t.YPR !== undefined) t.YPR = div(t.YDS, t.REC, 1);
+        if (t.YPP !== undefined) t.YPP = div(t.YDS, t.NO, 1);
+        if (t.AVG !== undefined) t.AVG = div(t.YDS, key === "interceptions" ? t.INT : t.NO, 1);
+        return `<tr class="tot"><td>Career</td>${cols.map((k) => `<td>${esc(Number.isInteger(t[k]) || typeof t[k] === "string" ? t[k] : Math.round(t[k] * 10) / 10)}</td>`).join("")}</tr>`;
+      };
       const collegeHTML = college ? CATS.map(([key, title, order]) => {
         const yrs = Object.keys(college).filter((y) => college[y][key]); if (!yrs.length) return "";
         const cols = order.filter((k) => yrs.some((y) => college[y][key][k] !== undefined));
         return `<div class="ct-wrap"><table class="ct"><thead><tr><th rowspan="2">Season</th><th colspan="${cols.length}">${title}</th></tr><tr>${cols.map((k) => `<th>${esc(LABEL[k] || k)}</th>`).join("")}</tr></thead>
-          <tbody>${yrs.map((y) => `<tr><td>${y}</td>${cols.map((k) => `<td>${esc(college[y][key][k] ?? "–")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+          <tbody>${yrs.map((y) => `<tr><td>${y}</td>${cols.map((k) => `<td>${esc(college[y][key][k] ?? "–")}</td>`).join("")}</tr>`).join("")}${yrs.length > 1 ? careerRow(key, cols, yrs.map((y) => college[y][key])) : ""}</tbody></table></div>`;
       }).join("") : "";
       const isData = (r) => /^(\d{4}|career|total)/i.test((r[0] || [""])[0]);
       const wtables = ((p && p.collegeTables) || []).map((t) => {
