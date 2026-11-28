@@ -3041,6 +3041,8 @@
     if (q) history.replaceState(null, "", toURL("#/search/" + encodeURIComponent(q))), (state.q = q), (state.pq = ""), collection("search");
     else go("#/");
   }
+  // Pressing on the panel must not pull focus off the search box (that closes the panel before the click lands).
+  $("#scope").addEventListener("mousedown", (e) => e.preventDefault());
   $("#scope").addEventListener("change", () => {
     const q = $("#q").value.trim();
     state.pq = scopeVal() === "page" ? q : "";
