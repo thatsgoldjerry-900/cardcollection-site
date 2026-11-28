@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@600;700;800&display=swap">
 <link rel="preload" href="data/catalog.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=20261128p76">
+<link rel="stylesheet" href="assets/style.css?v=20261128p77">
 </head>
 <body>
 <div class="page-bg" aria-hidden="true"><i class="pb-lit"></i></div>
@@ -42,6 +42,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Search 9,000+ cards… try “Triple Threads”" autocomplete="off">
       <kbd>/</kbd>
+      <div class="scope" id="scope" role="radiogroup" aria-label="Search scope" hidden>
+        <label><input type="radio" name="scope" value="page" checked><span>This page</span></label>
+        <label><input type="radio" name="scope" value="site"><span>Whole site</span></label>
+      </div>
     </form>
     <a class="picks-link" id="picks-link" href="#/picks" hidden title="My picks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg><b>0</b></a>
     <button type="button" class="dice" id="dice" aria-label="Show me a random card" title="Random card">
@@ -99,6 +103,6 @@
   <section class="v-text" id="v-text" hidden aria-label="Card back text"></section>
   <div class="v-meta" id="v-meta"></div>
 </div>
-<script src="assets/app.js?v=20261128w121"></script>
+<script src="assets/app.js?v=20261128w122"></script>
 </body>
 </html>

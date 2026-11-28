@@ -531,8 +531,12 @@
   function placeSearch() {
     if (phoneBar.matches) $("#mbar").insertBefore(searchForm, $("#mb-dice"));
     else headDice.parentNode.insertBefore(searchForm, $("#picks-link"));
-    $("#q").placeholder = phoneBar.matches ? "Search cards" : typeof CARDS !== "undefined" && CARDS && CARDS.length ? `Search ${fmt(ownedCount())} scans… try “Triple Threads”` : "Search 9,000+ cards… try “Triple Threads”";
+    scopeUI();
   }
+  function sitePlaceholder() {
+    return phoneBar.matches ? "Search cards" : typeof CARDS !== "undefined" && CARDS && CARDS.length ? `Search ${fmt(ownedCount())} scans… try “Triple Threads”` : "Search 9,000+ cards… try “Triple Threads”";
+  }
+  let pageApply = null;   // set by a collection page: re-runs its grid with the box's text
   phoneBar.addEventListener("change", placeSearch); placeSearch();
   $("#mb-dice").addEventListener("click", () => $("#dice").click());
   if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { $("#mbar").classList.toggle("on", !en.isIntersecting); closeDD(); }).observe($(".top"));
@@ -809,13 +813,15 @@
       </div></div>`;
     const apply = () => {
       let list = search(base, q);
+      if (state.pq) list = search(list, state.pq);   // the search box set to "This page"
+      state.hq = state.pq || q;
       if (!matchMedia("(max-width:860px)").matches) state.filters.forEach((f) => (list = list.filter((c) => c.tags.has(f))));   // phones have no filter chips
       if (state.decade && (!$("#yr") || $("#yr").value !== state.decade)) state.decade = "";   // a decade this page doesn't have
       if (state.decade) list = list.filter((c) => Math.floor(c.year / 10) * 10 === +state.decade);   // the Years menu
       if (state.team && (!$("#tm") || $("#tm").value !== state.team)) state.team = "";
       if (state.team) list = list.filter((c) => c.team === state.team);   // the Team menu (team subfolders in Drive)
       state.list = sortList(list, state.sort); state.shown = 0;
-      $("#grid").innerHTML = state.list.length ? "" : `<p class="empty">${slug === "customs" && state.filters.has("nonsport") ? "Non-sport customs, like my Sonic the Hedgehog cards, are coming soon." : state.filters.size ? "No cards match. Try removing a filter or a search word." : `No cards match “${esc(state.q)}”. Try a player (Alex Gordon), a set (Triple Threads) or a year (2013).`}</p>`;
+      $("#grid").innerHTML = state.list.length ? "" : `<p class="empty">${state.pq ? `No cards on this page match “${esc(state.pq)}”. <button type="button" class="linkbtn" data-site-search>Search the whole site</button>` : slug === "customs" && state.filters.has("nonsport") ? "Non-sport customs, like my Sonic the Hedgehog cards, are coming soon." : state.filters.size ? "No cards match. Try removing a filter or a search word." : `No cards match “${esc(state.q)}”. Try a player (Alex Gordon), a set (Triple Threads) or a year (2013).`}</p>`;
       $("#count").textContent = `${fmt(state.list.length)} ${sec && sec.kind === "want" ? "item" : "scan"}${state.list.length === 1 ? "" : "s"}`;
       more();
     };
@@ -834,6 +840,7 @@
     $("#yr")?.addEventListener("change", (e) => { state.decade = e.target.value; apply(); syncURL(); });
     $("#tm")?.addEventListener("change", (e) => { state.team = e.target.value; apply(); syncURL(); pageBg(""); drawLogos(slug); });
     drawLogos(slug);
+    pageApply = slug === "search" ? null : apply; scopeUI();   // the search box can now filter this page
     apply();
     if (state.filters.size || state.sort !== defaultSort(state.where)) syncURL();
     io.observe($("#sentinel"));
@@ -2926,6 +2933,7 @@
     if (qs || key !== state.where) { state.filters = new Set(fs); state.sort = so || defaultSort(key); state.decade = /^\d{4}$/.test(prm.get("y") || "") ? prm.get("y") : ""; state.team = prm.get("t") || ""; }
     state.where = key;
     if (a !== "search") { state.q = ""; $("#q").value = ""; }
+    state.pq = ""; pageApply = null; setScope("page"); scopeUI();   // each page starts with the box on "This page"
     NAV_NOW = null;   // each page sets its own (the background below goes by it)
     if (!a) home();
     else if (a === "cards") cardsHome();
@@ -3021,11 +3029,34 @@
   window.addEventListener("hashchange", route);
 
   /* ---------- Search box ---------- */
+  // On a collection page the box can search just that page ("This page") or every card ("Whole site").
+  const scopeVal = () => (document.querySelector('#scope input:checked') || {}).value || "page";
+  function setScope(v) { const r = document.querySelector(`#scope input[value="${v}"]`); if (r) r.checked = true; }
+  function scopeUI() {
+    const on = !!pageApply;
+    $("#scope").hidden = !on; searchForm.classList.toggle("scoped", on);
+    $("#q").placeholder = on && scopeVal() === "page" ? "Search this page…" : sitePlaceholder();
+  }
+  function siteSearch(q) {
+    if (q) history.replaceState(null, "", toURL("#/search/" + encodeURIComponent(q))), (state.q = q), (state.pq = ""), collection("search");
+    else go("#/");
+  }
+  $("#scope").addEventListener("change", () => {
+    const q = $("#q").value.trim();
+    state.pq = scopeVal() === "page" ? q : "";
+    scopeUI();
+    if (scopeVal() === "page") pageApply && pageApply(); else if (q) siteSearch(q); else pageApply && pageApply();
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("[data-site-search]")) return;
+    setScope("site"); const q = $("#q").value.trim(); state.pq = ""; siteSearch(q);
+  });
   let t;
   $("#q").addEventListener("input", (e) => {
     clearTimeout(t);
     t = setTimeout(() => {
       const q = e.target.value.trim();
+      if (pageApply && scopeVal() === "page") { state.pq = q; pageApply(); return; }
       if (q) history.replaceState(null, "", toURL("#/search/" + encodeURIComponent(q))), (state.q = q), collection("search");
       else go("#/");
     }, 160);
