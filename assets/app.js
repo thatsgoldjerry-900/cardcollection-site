@@ -2715,21 +2715,13 @@
     const mine = new Set([...all, ...have].map(haveKey));
     return rainbowOf(c, true).filter((x) => isWant(x) && !x.one && !mine.has(haveKey(x)));
   }
-  /* Confetti burst for a finished rainbow (display only; skipped for reduced motion). */
+  /* A glowing rainbow arcs up behind the cards for a finished rainbow (display only; skipped for reduced motion). */
   const RB_CELEB = new Set();
   function celebrate() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const old = document.getElementById("rb-confetti"); if (old) old.remove();
-    const cv = document.createElement("canvas"); cv.id = "rb-confetti"; cv.setAttribute("aria-hidden", "true");
-    const W = cv.width = innerWidth, H = cv.height = innerHeight; document.body.appendChild(cv);
-    const g = cv.getContext("2d"), cols = ["#ff5468", "#ffc446", "#50c878", "#5a96ff", "#aa6eff", "#fff"];
-    const ps = Array.from({ length: 170 }, (_, i) => ({ x: W * (i % 2 ? 0.1 : 0.9), y: H * 0.85, vx: (i % 2 ? 1 : -1) * (2 + Math.random() * 9), vy: -(8 + Math.random() * 13), w: 6 + Math.random() * 7, h: 4 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: cols[i % cols.length] }));
-    const t0 = performance.now();
-    (function tick(t) {
-      const el = t - t0; g.clearRect(0, 0, W, H);
-      ps.forEach((p) => { p.vy += 0.32; p.vx *= 0.992; p.x += p.vx; p.y += p.vy; p.r += p.vr; g.save(); g.globalAlpha = Math.max(0, 1 - el / 4200); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore(); });
-      if (el < 4200 && cv.isConnected) requestAnimationFrame(tick); else cv.remove();
-    })(t0);
+    const old = document.getElementById("rb-glow"); if (old) old.remove();
+    const el = document.createElement("div"); el.id = "rb-glow"; el.setAttribute("aria-hidden", "true");
+    document.body.appendChild(el); setTimeout(() => el.remove(), 6200);
   }
   function rainbow(id) {
     if (!TW) { $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>'; return void tcdbWants().then(() => HASH().startsWith("#/rainbow/") && rainbow(id)); }
