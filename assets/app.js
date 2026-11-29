@@ -1931,7 +1931,7 @@
       // Baseball stat tables read from the backs of my cards (scripts/build_baseball_stats.py): minors, MLB, and any college table.
       const BB_LEVEL = { College: "College", Minors: "Minor league", Independent: "Independent league", Majors: "Major league", NFL: "NFL", NBA: "NBA", WNBA: "WNBA" };
       const bbStats = football || !p || !p.baseballStats ? "" : p.baseballStats.tables.map((t) => {
-        const isTot = (r) => /^(career|total)/i.test(r[0] || "") || /^(career|total)/i.test(r[1] || "");
+        const isTot = (r) => /^(career|total)/i.test(r[0] || "") || /^(career|total)/i.test(r[1] || "") || /\btotals?\b/i.test(r[0] || "");
         // Professional tables (Majors) mark each column's best value (career high) in bold red; minors and college never do.
         const pro = /^(Majors|NFL|NBA|WNBA)$/.test(t.level);
         const num = (v) => (/^-?\.?\d/.test(String(v).trim()) ? parseFloat(String(v).replace(/,/g, "")) : NaN);
