@@ -320,6 +320,9 @@
   // A star sits inside the card button, so it handles the tap itself (and keeps the card from opening).
   const onStar = (e) => { const s = e.target.closest("[data-pick]"); if (!s) return false; e.preventDefault(); e.stopPropagation(); togglePick(cardAt(+s.dataset.pick)); return true; };
   document.addEventListener("click", onStar, true);
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".stab-btn"); if (!b) return; const box = b.closest(".stab");
+    box.querySelectorAll(".stab-btn").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    box.querySelectorAll(".stab-pane").forEach((x) => { x.hidden = x.dataset.spane !== b.dataset.stab; }); });
   document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-pick]")) onStar(e); }, true);
   function picksPage(shared) {
     const ids = shared ? shared.split(".").filter(Boolean).slice(0, PICK_MAX) : PICKS;
@@ -1930,7 +1933,7 @@
       }).join("");
       // Baseball stat tables read from the backs of my cards (scripts/build_baseball_stats.py): minors, MLB, and any college table.
       const BB_LEVEL = { College: "College", Minors: "Minor league", Independent: "Independent league", Majors: "Major league", NFL: "NFL", NBA: "NBA", WNBA: "WNBA" };
-      const bbStats = football || !p || !p.baseballStats ? "" : p.baseballStats.tables.map((t) => {
+      const bbList = football || !p || !p.baseballStats ? [] : p.baseballStats.tables.map((t) => {
         const isTot = (r) => /^(career|total)/i.test(r[0] || "") || /^(career|total)/i.test(r[1] || "") || /\btotals?\b/i.test(r[0] || "");
         // Professional tables (Majors) mark each column's best value (career high) in bold red; minors and college never do.
         const pro = /^(Majors|NFL|NBA|WNBA)$/.test(t.level);
@@ -1966,9 +1969,22 @@
           const tot = isTot(r), alt = !tot && t.rows.length > 3 && di++ % 2 ? " alt" : "";
           return `<tr class="${tot ? "tot" : ""}${alt}">${r.map((v, j) => `<td${pro && !tot && best[j] !== undefined && num(v) === best[j] ? ' class="best"' : ""}>${esc(v)}</td>`).join("")}</tr>`;
         }).join("");
-        return `<section class="wide-sec"><h2>${esc(BB_LEVEL[t.level] || t.level)} stats</h2><div class="ct-wrap"><table class="ct"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="note">${esc(t.title || "")}. From the back of my card: ${esc(p.baseballStats.source)}.</p></section>`;
-      }).join("");
+        return { g: BB_GROUP[t.level] || "minor", h: `<section class="wide-sec"><h2>${esc(BB_LEVEL[t.level] || t.level)} stats</h2><div class="ct-wrap"><table class="ct"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="note">${esc(t.title || "")}. From the back of my card: ${esc(p.baseballStats.source)}.</p></section>` };
+      });
       // Reference images (e.g. a photo compilation) in a column on the right of the profile; tap to open larger.
+      // Stats are one view with buttons: College, Minor league and Pro. Opens on College if there is any, else Pro, else Minor league.
+      const BB_GROUP = { College: "college", Minors: "minor", Independent: "minor", Majors: "pro", NFL: "pro", NBA: "pro", WNBA: "pro" };
+      const collegeSec = (!football || (info.card && !collegeHTML)) && !wtables ? "" : `<section class="wide-sec"><h2>College stats</h2>${wtables ? `${wtables}<p class="note">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0.</p>` : collegeHTML ? `${collegeHTML}<p class="note">${p.collegeSource === "recordbook"
+              ? `Seasons he led Nebraska in a category, from the <a href="https://huskers.com/football-history-and-records" target="_blank" rel="noopener">Nebraska Football Record Book</a> (huskers.com). Full stats for this era aren't in my data source yet.`
+              : p.collegeSource === "games" ? "From CollegeFootballData.com (season totals added up from game box scores)." : "From CollegeFootballData.com."}</p>`
+            : `<p class="muted">Not available yet.</p>`}</section>`;
+      const pbSec = pbId ? `<section class="pb-sec"><h2>Pro stats</h2><div class="pb-wrap"><div class="proballers-widget-player-player-unit" data-proballers-player-id="${esc(String(pbId))}" data-proballers-locale="en" data-proballers-base-url="https://widgets.proballers.com"><a href="https://www.proballers.com/" target="_blank" rel="noopener">See stats on Proballers</a></div></div><p class="note">Stats widget from <a href="https://www.proballers.com/" target="_blank" rel="noopener">ProBallers</a>.</p><img alt="" width="1" height="1" class="pb-go" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="loadProballers()"></section>` : "";
+      const sGroups = { college: [collegeSec, ...bbList.filter((x) => x.g === "college").map((x) => x.h)],
+        minor: bbList.filter((x) => x.g === "minor").map((x) => x.h), pro: [...bbList.filter((x) => x.g === "pro").map((x) => x.h), pbSec] };
+      const STAB_LBL = { college: "College", minor: "Minor league", pro: "Pro" };
+      const sKeys = ["college", "minor", "pro"].filter((k) => sGroups[k].some(Boolean));
+      const sDef = sKeys[0];
+      const statTabs = !sDef ? "" : `<section class="wide-sec stab">${sKeys.length > 1 ? `<div class="stab-bar" role="group" aria-label="Stats view">${sKeys.map((k) => `<button type="button" class="stab-btn" data-stab="${k}" aria-pressed="${k === sDef}">${STAB_LBL[k]}</button>`).join("")}</div>` : ""}${sKeys.map((k) => `<div class="stab-pane" data-spane="${k}"${k === sDef ? "" : " hidden"}>${sGroups[k].filter(Boolean).join("")}</div>`).join("")}</section>`;
       const refs = refsFor(info.name);
       // Hall of Fame honors sit in the right-hand column (with any reference images), not as wide cards in the middle.
       const honorsHTML = `${pro ? `<a class="hof pro hof-link" href="https://www.profootballhof.com/players/${encodeURIComponent((PROHOFURL[slug] || slug))}" target="_blank" rel="noopener" aria-label="${esc(info.name)} at the Pro Football Hall of Fame"><div class="hof-ic">${HOF_ICON}</div><div><div class="hof-k">Pro Football Hall of Fame</div>
@@ -2022,12 +2038,7 @@
               ? `<table class="kv"><tbody>${h.map((k, n) => (n === 0 && h.length > 2 ? "" : `<tr><th>${esc(k)}</th><td>${esc(rows[0][n] ?? "")}</td></tr>`)).join("")}</tbody></table>`
               : `<div class="vt-tbl"><table><thead><tr>${h.map((k) => `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
             return `<section><h2>${esc(st.title || "Stats")} <span class="star" title="From my custom card">★</span></h2>${body}<p class="note">From my custom card.</p></section>`; }).join("")}
-          ${bbStats}
-          ${(!football || (info.card && !collegeHTML)) && !wtables ? "" : `<section class="wide-sec"><h2>College stats</h2>${wtables ? `${wtables}<p class="note">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0.</p>` : collegeHTML ? `${collegeHTML}<p class="note">${p.collegeSource === "recordbook"
-              ? `Seasons he led Nebraska in a category, from the <a href="https://huskers.com/football-history-and-records" target="_blank" rel="noopener">Nebraska Football Record Book</a> (huskers.com). Full stats for this era aren't in my data source yet.`
-              : p.collegeSource === "games" ? "From CollegeFootballData.com (season totals added up from game box scores)." : "From CollegeFootballData.com."}</p>`
-            : `<p class="muted">Not available yet.</p>`}</section>`}
-          ${pbId ? `<section class="pb-sec"><h2>Pro stats</h2><div class="pb-wrap"><div class="proballers-widget-player-player-unit" data-proballers-player-id="${esc(String(pbId))}" data-proballers-locale="en" data-proballers-base-url="https://widgets.proballers.com"><a href="https://www.proballers.com/" target="_blank" rel="noopener">See stats on Proballers</a></div></div><p class="note">Stats widget from <a href="https://www.proballers.com/" target="_blank" rel="noopener">ProBallers</a>.</p><img alt="" width="1" height="1" class="pb-go" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="loadProballers()"></section>` : ""}
+          ${statTabs}
           ${coaching ? `<section><h2>Coaching career</h2><ul class="plain">${coaching}</ul></section>` : ""}
           ${teams ? `<section><h2>Pro teams</h2><ul class="plain">${teams}</ul></section>` : ""}
           ${awards ? `<section><h2>Awards and highlights</h2><ul class="plain">${awards}</ul></section>` : ""}
