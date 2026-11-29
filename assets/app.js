@@ -1929,15 +1929,17 @@
         return `<div class="ct-wrap"><table class="ct"><thead>${head.map((r, i) => `<tr>${r.map(cell("th", head.length === 2 && i === 0 ? 2 : 0)).join("")}</tr>`).join("")}</thead><tbody>${body.map((r, i) => `<tr class="${/^(career|total)/i.test(r[0][0]) ? "tot" : body.length > 3 && i % 2 ? "alt" : ""}">${r.map(cell("td")).join("")}</tr>`).join("")}</tbody></table></div>`;
       }).join("");
       // Baseball stat tables read from the backs of my cards (scripts/build_baseball_stats.py): minors, MLB, and any college table.
-      const BB_LEVEL = { College: "College", Minors: "Minor league", Independent: "Independent league", Majors: "Major league" };
+      const BB_LEVEL = { College: "College", Minors: "Minor league", Independent: "Independent league", Majors: "Major league", NFL: "NFL", NBA: "NBA", WNBA: "WNBA" };
       const bbStats = football || !p || !p.baseballStats ? "" : p.baseballStats.tables.map((t) => {
         const isTot = (r) => /^(career|total)/i.test(r[0] || "") || /^(career|total)/i.test(r[1] || "");
         // Professional tables (Majors) mark each column's best value (career high) in bold red; minors and college never do.
-        const pro = t.level === "Majors";
+        const pro = /^(Majors|NFL|NBA|WNBA)$/.test(t.level);
+        // Negative results (caught stealing, strikeouts, walks, errors, losses...) never get the red career-high mark.
+        const NEG = /^(cs|so|k|bb|gidp|e|l|era|hbp|int|fum|pb|wp|sf|tov|pf|ta)$/i;
         const num = (v) => (/^-?\.?\d/.test(String(v).trim()) ? parseFloat(String(v).replace(/,/g, "")) : NaN);
         const best = {};
         if (pro) t.head.forEach((_, j) => {
-          if (j < 2) return;
+          if (j < 2 || NEG.test(String(t.head[j]).trim())) return;
           const vals = t.rows.filter((r) => !isTot(r)).map((r) => num(r[j])).filter((x) => !isNaN(x));
           if (vals.length) best[j] = Math.max(...vals);
         });
