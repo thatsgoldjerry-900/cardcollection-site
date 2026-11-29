@@ -1947,7 +1947,7 @@
    ]
   },
   "alex-gordon": {
-   "source": "2005 Nebraska Cornhuskers #NNO, 2006 Topps #297, 2007 Topps Chrome #345, 2007 Topps Rookie 1952 #15, 2024 Topps Archives #95FF-AG",
+   "source": "2005 Nebraska Cornhuskers #NNO, 2006 Topps #297, 2007 Topps Rookie 1952 #15, 2007 Topps Chrome #345, 2024 Topps Archives #95FF-AG",
    "tables": [
     {
      "level": "College",
@@ -2032,7 +2032,7 @@
     },
     {
      "level": "Minors",
-     "title": "Minor league batting (Chrome card: 2006 New Orleans; totals as printed)",
+     "title": "Minor league batting (Wichita Wranglers; 2007 Topps Rookie 1952 back, the only card giving this line)",
      "head": [
       "Year",
       "Club",
@@ -2054,39 +2054,21 @@
      "rows": [
       [
        "2006",
-       "New Orleans",
-       "123",
-       "444",
-       "60",
-       "128",
-       "25",
-       "2",
-       "15",
-       "78",
-       "5",
-       "45",
-       "116",
-       ".455",
-       ".808",
-       ".288"
-      ],
-      [
-       "Total 5 yrs",
+       "Wichita",
+       "130",
+       "486",
+       "111",
+       "158",
        "",
-       "500",
-       "1771",
-       "257",
-       "503",
-       "105",
-       "7",
-       "74",
-       "282",
-       "12",
-       "230",
-       "418",
-       ".477",
-       ".842",
-       ".284"
+       "",
+       "29",
+       "101",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ".325"
       ]
      ]
     },
