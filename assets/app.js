@@ -1833,7 +1833,9 @@
       const wikiLast = Math.max(0, ...(wikiNeb.match(/(?:19|20)\d{2}/g) || []).map(Number)), useWiki = wikiLast && (!myFinal || +myFinal === wikiLast);
       // rosterYears: CollegeFootballData roster seasons (scripts/build_roster_years.py), used only for players with no Wikipedia range or letter years.
       // One Nebraska range per page: the stat box, the Hall of Fame card and the career timeline all read this value.
-      const nebStr = (info.collegeNote && info.collegeNote.nebraska) || nebYears(useWiki ? wikiNeb : "", ((info.letters || {})[sport]) || info.rosterYears || []);
+      // Card-back college years (baseball) widen the Nebraska range too.
+      const cardCollegeYrs = !football && p && p.baseballStats ? p.baseballStats.tables.filter((t) => t.level === "College").flatMap((t) => t.rows.map((r) => +r[0]).filter((y) => y > 1900)) : [];
+      const nebStr = (info.collegeNote && info.collegeNote.nebraska) || nebYears(useWiki ? wikiNeb : "", [...(((info.letters || {})[sport]) || info.rosterYears || []), ...cardCollegeYrs]);
       // The final season is the Nebraska range's last year (Ian, 2026-11-26), so the box shows only when there is no range. The spreadsheet's Last Year can be a pro year.
       const nebLast = Math.max(0, ...(nebStr.match(/(?:19|20)\d{2}/g) || []).map(Number));
       // Hand-written "also" line (data/college-notes.json): its schools join the timeline, and a school with an alsoLinks URL is linked.
@@ -1985,6 +1987,25 @@
       const sKeys = ["college", "minor", "pro"].filter((k) => sGroups[k].some(Boolean));
       const sDef = sKeys[0];
       const statTabs = !sDef ? "" : `<section class="wide-sec stab">${sKeys.length > 1 ? `<div class="stab-bar" role="group" aria-label="Stats view">${sKeys.map((k) => `<button type="button" class="stab-btn" data-stab="${k}" aria-pressed="${k === sDef}">${STAB_LBL[k]}</button>`).join("")}</div>` : ""}${sKeys.map((k) => `<div class="stab-pane" data-spane="${k}"${k === sDef ? "" : " hidden"}>${sGroups[k].filter(Boolean).join("")}</div>`).join("")}</section>`;
+      // Baseball: the MLB club on each card-back season (abbreviation or nickname) is merged into the Wikipedia team lines,
+      // so a team's years run from the earliest to the latest season either source gives; a club the lines lack is added.
+      const BB_CLUB = { ATH: "Oakland Athletics", Athletics: "Oakland Athletics", Braves: "Atlanta Braves", HOU: "Houston Astros", NYY: "New York Yankees",
+        Orioles: "Baltimore Orioles", PHI: "Philadelphia Phillies", Royals: "Kansas City Royals", TB: "Tampa Bay Rays", TEX: "Texas Rangers", "White Sox": "Chicago White Sox" };
+      const clubYears = {};
+      if (!football && p && p.baseballStats) p.baseballStats.tables.filter((t) => t.level === "Majors").forEach((t) => t.rows.forEach((r) => {
+        const y = +r[0], n = BB_CLUB[String(r[1]).trim()]; if (y > 1900 && n) (clubYears[n] = clubYears[n] || []).push(y);
+      }));
+      const mergeClubs = (lines) => {
+        const out = lines.map((e) => ({ e, nm: e.replace(/\s*\(.*$/, "").replace(/\*$/, "").trim() }));
+        Object.keys(clubYears).forEach((n) => {
+          const ys = clubYears[n], i = out.findIndex((o) => o.nm === n);
+          const cur = i >= 0 ? (String(out[i].e).match(/(?:19|20)\d{2}|present/g) || []).map((y) => (y === "present" ? new Date().getFullYear() : +y)) : [];
+          const all = [...cur, ...ys], soft = i >= 0 && /\*\s*$/.test(out[i].e) ? "*" : "";
+          const line = `${n} (${Math.min(...all)}–${Math.max(...all)})${soft}`;
+          if (i >= 0) out[i].e = line; else out.push({ e: line, nm: n });
+        });
+        return out.map((o) => o.e);
+      };
       const refs = refsFor(info.name);
       // Hall of Fame honors sit in the right-hand column (with any reference images), not as wide cards in the middle.
       const honorsHTML = `${pro ? `<a class="hof pro hof-link" href="https://www.profootballhof.com/players/${encodeURIComponent((PROHOFURL[slug] || slug))}" target="_blank" rel="noopener" aria-label="${esc(info.name)} at the Pro Football Hall of Fame"><div class="hof-ic">${HOF_ICON}</div><div><div class="hof-k">Pro Football Hall of Fame</div>
@@ -2020,7 +2041,7 @@
           ${refHTML}
         </div>
         ${(football || sport === "basketball") && !info.card ? careerTimeline({ pfaCareer: football && !!TEAMCAREERS[slug], info: { ...info, playingCollege: useWiki || !myFinal ? (sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && /nebraska/i.test(r[1])) : [] },
-          schools: schools.filter(([n]) => useWiki || !/nebraska/i.test(n)).concat(alsoSchools.filter(([n]) => !schools.some(([m]) => m === n))), careerLines: [...sec["Career history"] || [], ...sec["Playing"] || [], ...(football ? [] : sec["Teams"] || [])].filter((r) => r.length === 1 || (football && r.length === 2 && /^\d{4}/.test(r[0]) && !/nebraska/i.test(r[1]))).map((r) => (r.length === 1 ? r[0] : `${r[1].replace(/\s*\n[\s\S]*/, "").trim()} (${r[0]})`))
+          schools: schools.filter(([n]) => useWiki || !/nebraska/i.test(n)).concat(alsoSchools.filter(([n]) => !schools.some(([m]) => m === n))), careerLines: mergeClubs([...sec["Career history"] || [], ...sec["Playing"] || [], ...(football ? [] : sec["Teams"] || [])]).filter((r) => r.length === 1 || (football && r.length === 2 && /^\d{4}/.test(r[0]) && !/nebraska/i.test(r[1]))).map((r) => (r.length === 1 ? r[0] : `${r[1].replace(/\s*\n[\s\S]*/, "").trim()} (${r[0]})`))
             .concat((sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && !/nebraska/i.test(r[1])).map(([y, t]) => `${t.trim()} (${y})`))
             // Older pages list a plain "Football" table of [years, team]: playing stops come first, coaching rows follow (marked "(line)", "(assistant)" or after one).
             .concat(football && !(sec["Playing career"] || []).length && !(sec["Career history"] || []).length && !(sec["Football"] || []).some((r) => r.length === 2 && /\d{4}/.test(r[0])) ? TEAMCAREERS[slug] || [] : [])
