@@ -2054,7 +2054,7 @@
           neb: nebStr, draft: (pick(football ? "NFL draft" : "NBA draft") || [])[1], draftLabel: football ? "NFL draft" : "NBA draft", note: (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug); return l && (l.notes || {})[row.name]; })(), hof: football ? hof : null, pro: football ? pro : null }) : ""}
         <div class="pl-grid">
 
-          ${statKey ? `<section><h2>${esc(statKey.replace(/\s*\n.*$/s, "").replace(/\s+as of.*$/i, ""))}</h2><table class="kv">${sec[statKey].filter((r) => r.length === 2).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table></section>` : ""}
+          ${statKey && !(p && p.baseballStats && p.baseballStats.tables.some((t) => /^(Majors|NFL|NBA|WNBA)$/.test(t.level))) ? `<section><h2>${esc(statKey.replace(/\s*\n.*$/s, "").replace(/\s+as of.*$/i, ""))}</h2><table class="kv">${sec[statKey].filter((r) => r.length === 2).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table></section>` : ""}
           ${cardStats.map((st) => { const [h, ...rows] = st.rows;
             // One row (career totals): a simple list; first column is just the row's label. Several rows (seasons): a table.
             const body = rows.length === 1
