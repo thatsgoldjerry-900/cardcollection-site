@@ -44,13 +44,35 @@ def api(params):
 
 LOGOISH = re.compile(r"logo|wordmark|emblem|crest|helmet", re.I)
 FOOTBALL = re.compile(r"\bfootball\b|\bnfl\b|\bcfl\b|\busfl\b|\bxfl\b|arena football|\baaf\b|\bufl\b")
+# Exact Wikipedia article titles for teams the automatic guesses missed (hand-matched). Each is still checked: it must be
+# a football article with a logo, else the name stays "tried". Names not listed here use the automatic guesses.
+TITLES = {"Akron Pros": "Akron Pros", "Barcelona Dragons": "Barcelona Dragons", "Birmingham Stallions": "Birmingham Stallions",
+  "Boston Redskins": "Boston Redskins", "Brooklyn Dodgers": "Brooklyn Dodgers (NFL)", "Buffalo Bisons": "Buffalo Bisons (NFL)",
+  "California Redwoods": "California Redwoods", "Canton Bulldogs": "Canton Bulldogs", "Chicago Blitz": "Chicago Blitz",
+  "Chicago Rockets": "Chicago Rockets", "Cincinnati Reds": "Cincinnati Reds (NFL)", "Cleveland Bulldogs": "Cleveland Bulldogs",
+  "Cleveland Panthers": "Cleveland Panthers (football)", "Cologne Centurions": "Cologne Centurions", "Columbus Bullies": "Columbus Bullies",
+  "Denver Gold": "Denver Gold", "Detroit Panthers": "Detroit Panthers (football)", "Frankford Yellow Jackets": "Frankford Yellow Jackets",
+  "Frankfurt Galaxy": "Frankfurt Galaxy (football)", "Hamburg Sea Devils": "Hamburg Sea Devils", "Houma Bayou Bucks": "Houma Bayou Bucks",
+  "Houston Gamblers": "Houston Gamblers", "Houston Roughnecks": "Houston Roughnecks (football)", "Ironton Tanks": "Ironton Tanks",
+  "Kansas City Blues": "Kansas City Blues (football)", "Kansas City Cowboys": "Kansas City Cowboys", "Las Vegas Outlaws": "Las Vegas Outlaws (USFL)",
+  "Los Angeles Raiders": "Los Angeles Raiders", "Los Angeles Wildcats": "Los Angeles Wildcats (football)", "Milwaukee Badgers": "Milwaukee Badgers",
+  "Milwaukee Chiefs": "Milwaukee Chiefs (football)", "New Jersey Generals": "New Jersey Generals", "New Orleans Breakers": "New Orleans Breakers",
+  "New York Titans": "New York Titans (AFL)", "Omaha Mustangs": "Omaha Mustangs", "Philadelphia Stars": "Philadelphia Stars (USFL)",
+  "Pittsburgh Maulers": "Pittsburgh Maulers", "Porvoo Butchers": "Porvoo Butchers", "Rhein Fire": "Rhein Fire", "Rock Island Independents": "Rock Island Independents",
+  "Sacramento Surge": "Sacramento Surge", "San Antonio Gunslingers": "San Antonio Gunslingers", "Shreveport Steamers": "Shreveport Steamers",
+  "Tennessee Oilers": "Tennessee Oilers", "Toronto Rifles": "Toronto Rifles", "Wasa Royals": "Wasa Royals"}
+# Names that were tried and failed before a title was set here get one more look.
+cache["tried"] = [n for n in cache["tried"] if n not in TITLES]
+
 def logo_for(name):
     """The team's logo from its Wikipedia article (Wikipedia's main API; one or two requests per article tried).
     Team logos are usually non-free files, shown in the infobox: the article's non-free page image, or a free page
     image named like a logo. Only football-team articles count."""
     # Football-specific articles first, so "St. Louis Cardinals" finds the NFL team, not the baseball team.
-    base = re.sub(r"\s*\(NFL\)$", "", name)
-    tries = ([f"{base} (NFL)", f"History of the {base}"] if name in nfl_names else []) + [f"{base} (American football)", f"{base} (Canadian football)", f"{base} (football)", base]
+    if name in TITLES: tries = [TITLES[name]]
+    else:
+      base = re.sub(r"\s*\(NFL\)$", "", name)
+      tries = ([f"{base} (NFL)", f"History of the {base}"] if name in nfl_names else []) + [f"{base} (American football)", f"{base} (Canadian football)", f"{base} (football)", base]
     for t in tries:
         d = api({"action": "query", "titles": t, "redirects": 1, "prop": "pageprops|description|extracts", "exintro": 1, "explaintext": 1, "exchars": 600}); time.sleep(1.2)
         pg = (d.get("query", {}).get("pages") or [{}])[0]
