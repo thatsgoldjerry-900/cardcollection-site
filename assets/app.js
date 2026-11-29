@@ -1934,6 +1934,7 @@
         return `<div class="ct-wrap"><table class="ct"><thead>${head.map((r, i) => `<tr>${r.map(cell("th", head.length === 2 && i === 0 ? 2 : 0)).join("")}</tr>`).join("")}</thead><tbody>${body.map((r, i) => `<tr class="${/^(career|total)/i.test(r[0][0]) ? "tot" : body.length > 3 && i % 2 ? "alt" : ""}">${r.map(cell("td")).join("")}</tr>`).join("")}</tbody></table></div>`;
       }).join("");
       // Baseball stat tables read from the backs of my cards (scripts/build_baseball_stats.py): minors, MLB, and any college table.
+      const BB_GROUP = { College: "college", Minors: "minor", Independent: "minor", Majors: "pro", NFL: "pro", NBA: "pro", WNBA: "pro" };
       const BB_LEVEL = { College: "College", Minors: "Minor league", Independent: "Independent league", Majors: "Major league", NFL: "NFL", NBA: "NBA", WNBA: "WNBA" };
       const bbList = football || !p || !p.baseballStats ? [] : p.baseballStats.tables.map((t) => {
         const isTot = (r) => /^(career|total)/i.test(r[0] || "") || /^(career|total)/i.test(r[1] || "") || /\btotals?\b/i.test(r[0] || "");
@@ -1975,7 +1976,6 @@
       });
       // Reference images (e.g. a photo compilation) in a column on the right of the profile; tap to open larger.
       // Stats are one view with buttons: College, Minor league and Pro. Opens on College if there is any, else Pro, else Minor league.
-      const BB_GROUP = { College: "college", Minors: "minor", Independent: "minor", Majors: "pro", NFL: "pro", NBA: "pro", WNBA: "pro" };
       const collegeSec = (!football || (info.card && !collegeHTML)) && !wtables ? "" : `<section class="wide-sec"><h2>College stats</h2>${wtables ? `${wtables}<p class="note">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0.</p>` : collegeHTML ? `${collegeHTML}<p class="note">${p.collegeSource === "recordbook"
               ? `Seasons he led Nebraska in a category, from the <a href="https://huskers.com/football-history-and-records" target="_blank" rel="noopener">Nebraska Football Record Book</a> (huskers.com). Full stats for this era aren't in my data source yet.`
               : p.collegeSource === "games" ? "From CollegeFootballData.com (season totals added up from game box scores)." : "From CollegeFootballData.com."}</p>`
@@ -1996,12 +1996,14 @@
         const y = +r[0], n = BB_CLUB[String(r[1]).trim()]; if (y > 1900 && n) (clubYears[n] = clubYears[n] || []).push(y);
       }));
       const mergeClubs = (lines) => {
-        const out = lines.map((e) => ({ e, nm: e.replace(/\s*\(.*$/, "").replace(/\*$/, "").trim() }));
+        if (!Object.keys(clubYears).length) return lines;
+        const txt = (e) => String(Array.isArray(e) ? e[0] : e);
+        const out = lines.map((e) => ({ e, nm: txt(e).replace(/\s*\(.*$/, "").replace(/\*$/, "").trim() }));
         Object.keys(clubYears).forEach((n) => {
-          const ys = clubYears[n], i = out.findIndex((o) => o.nm === n);
-          const cur = i >= 0 ? (String(out[i].e).match(/(?:19|20)\d{2}|present/g) || []).map((y) => (y === "present" ? new Date().getFullYear() : +y)) : [];
-          const all = [...cur, ...ys], soft = i >= 0 && /\*\s*$/.test(out[i].e) ? "*" : "";
-          const line = `${n} (${Math.min(...all)}–${Math.max(...all)})${soft}`;
+          const ys = clubYears[n], i = out.findIndex((o) => o.nm === n && (!Array.isArray(o.e) || o.e.length === 1));
+          const cur = i >= 0 ? (txt(out[i].e).match(/(?:19|20)\d{2}|present/g) || []).map((y) => (y === "present" ? new Date().getFullYear() : +y)) : [];
+          const all = [...cur, ...ys], soft = i >= 0 && /\*\s*$/.test(txt(out[i].e)) ? "*" : "";
+          const line = [`${n} (${Math.min(...all)}–${Math.max(...all)})${soft}`];
           if (i >= 0) out[i].e = line; else out.push({ e: line, nm: n });
         });
         return out.map((o) => o.e);
@@ -2040,7 +2042,7 @@
           </div>
           ${refHTML}
         </div>
-        ${(football || sport === "basketball") && !info.card ? careerTimeline({ pfaCareer: football && !!TEAMCAREERS[slug], info: { ...info, playingCollege: useWiki || !myFinal ? (sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && /nebraska/i.test(r[1])) : [] },
+        ${(football || sport === "basketball" || sport === "baseball") && !info.card ? careerTimeline({ pfaCareer: football && !!TEAMCAREERS[slug], info: { ...info, playingCollege: useWiki || !myFinal ? (sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && /nebraska/i.test(r[1])) : [] },
           schools: schools.filter(([n]) => useWiki || !/nebraska/i.test(n)).concat(alsoSchools.filter(([n]) => !schools.some(([m]) => m === n))), careerLines: mergeClubs([...sec["Career history"] || [], ...sec["Playing"] || [], ...(football ? [] : sec["Teams"] || [])]).filter((r) => r.length === 1 || (football && r.length === 2 && /^\d{4}/.test(r[0]) && !/nebraska/i.test(r[1]))).map((r) => (r.length === 1 ? r[0] : `${r[1].replace(/\s*\n[\s\S]*/, "").trim()} (${r[0]})`))
             .concat((sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && !/nebraska/i.test(r[1])).map(([y, t]) => `${t.trim()} (${y})`))
             // Older pages list a plain "Football" table of [years, team]: playing stops come first, coaching rows follow (marked "(line)", "(assistant)" or after one).
