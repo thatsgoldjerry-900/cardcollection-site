@@ -879,7 +879,7 @@
         if (f) hits = find(f);
       }
       if (!hits.length) return;
-      box.innerHTML = `<div class="pmatch"><h4>Husker Bios</h4><div class="pm-list">${hits.map((p) => {
+      box.innerHTML = `<div class="pmatch"><h4>Bios</h4><div class="pm-list">${hits.map((p) => {
         const sc = p.have ? bestScan(p.name, p.sport) : null;
         return `<a class="pm" href="#/player/${p.slug}">${pmPh(sc, p.slug)}
           <span class="pm-t"><b>${hl(p.name, q)}${hofMarks(p)}</b><small>${p.tagline ? esc(p.tagline) : `${p.league} Husker`}${p.year ? ` · ${/^\d/.test(p.year) ? "Nebraska through " + esc(p.year) : "On the Nebraska roster"}` : ""}</small></span><span class="pm-go">→</span></a>`;
