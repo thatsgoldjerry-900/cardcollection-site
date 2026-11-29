@@ -1934,14 +1934,32 @@
         const isTot = (r) => /^(career|total)/i.test(r[0] || "") || /^(career|total)/i.test(r[1] || "");
         // Professional tables (Majors) mark each column's best value (career high) in bold red; minors and college never do.
         const pro = /^(Majors|NFL|NBA|WNBA)$/.test(t.level);
-        // Negative results (caught stealing, strikeouts, walks, errors, losses...) never get the red career-high mark.
-        const NEG = /^(cs|so|k|bb|gidp|e|l|era|hbp|int|fum|pb|wp|sf|tov|pf|ta)$/i;
         const num = (v) => (/^-?\.?\d/.test(String(v).trim()) ? parseFloat(String(v).replace(/,/g, "")) : NaN);
+        // Which way is "best" for each column: "max" (highest), "min" (lowest, ERA) or null (not marked).
+        // Pitching tables have ERA or IP; for them walks and losses are ignored and strikeouts count as good. For hitters, strikeouts
+        // are ignored and walks count as good. Interceptions count only for defensive players.
+        const pitcher = t.head.some((h) => /^(era|ip)$/i.test(String(h).trim()));
+        const defensive = /defensive|linebacker|cornerback|safety|end\b|tackle/i.test(p.position || "");
+        const modeFor = (h) => {
+          const H = String(h).trim().toUpperCase();
+          if (H === "ERA") return pitcher ? "min" : null;
+          if (H === "INT") return defensive ? "max" : null;
+          if (pitcher) {
+            if (/^(BB|L|HBP|WP|BK|H|R|ER|HR)$/.test(H)) return null;
+            if (H === "SO" || H === "K" || H === "W") return "max";
+          } else {
+            if (H === "BB") return "max";
+            if (H === "SO" || H === "K") return null;
+          }
+          if (/^(CS|GIDP|E|L|HBP|FUM|PB|WP|SF|TOV|PF|TA|ERA|BK|LOSS)$/.test(H)) return null;
+          return pro ? "max" : null;
+        };
         const best = {};
-        if (pro) t.head.forEach((_, j) => {
-          if (j < 2 || NEG.test(String(t.head[j]).trim())) return;
+        if (pro) t.head.forEach((h, j) => {
+          const mode = j < 2 ? null : modeFor(h);
+          if (!mode) return;
           const vals = t.rows.filter((r) => !isTot(r)).map((r) => num(r[j])).filter((x) => !isNaN(x));
-          if (vals.length) best[j] = Math.max(...vals);
+          if (vals.length) best[j] = mode === "min" ? Math.min(...vals) : Math.max(...vals);
         });
         let di = 0;
         const body = t.rows.map((r) => {
