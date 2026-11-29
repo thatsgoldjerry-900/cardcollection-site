@@ -283,9 +283,20 @@ _rest = []   # saved entries not processed yet in this run, so every save writes
 _card = []   # bios for the people in config/site.json "cardPlayers" (custom-card pages), kept apart from the lists
 
 
+def add_awards(players):
+    """Awards Wikipedia's list leaves out, from config/site.json "awardsAdd" (slug -> lines), added to the highlights section."""
+    extra = json.load(open(os.path.join(ROOT, "config", "site.json"))).get("awardsAdd", {})
+    for p in players:
+        lines = extra.get(p["slug"])
+        if not lines or not p.get("wiki"): continue
+        sec = p["wiki"].setdefault("sections", {}).setdefault("Career highlights and awards", [])
+        have = {r[0] for r in sec if r}
+        sec.extend([x] for x in lines if x not in have)
+
 def save(players):
     done = {p["slug"] for p in players}
     players = players + [p for p in _rest if p["slug"] not in done]
+    add_awards(players)
     out = {"source": {"wikipedia": "Text and facts from Wikipedia, CC BY-SA 4.0",
                       "cfbd": "College stats from CollegeFootballData.com"},
            "players": players, "cardPlayers": _card}

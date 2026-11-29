@@ -4191,5 +4191,6 @@
     "2019 Panini Father's Day - Football Prospects Cracked Ice #FB12 Stanley Morgan Jr.",
     "2019 Panini Father's Day - Football Prospects Cracked Ice #FB15 Devine Ozigbo"
   ],
-  "_chaseCollegeHelp": "Chase pages' College / Pro filter: a card whose set name matches this is College (Contenders Draft Picks, Metal Universe Champions, SAGE...); every other card is Pro. \"chaseCollegeCards\" lists college cards by name (any tags) in sets that are mostly pro, e.g. Father's Day. A chase's \"skip\" leaves cards off that page by name (e.g. Johnny Rodgers' David Lee custom, not one of Ian's commissions)."
+  "_chaseCollegeHelp": "Chase pages' College / Pro filter: a card whose set name matches this is College (Contenders Draft Picks, Metal Universe Champions, SAGE...); every other card is Pro. \"chaseCollegeCards\" lists college cards by name (any tags) in sets that are mostly pro, e.g. Father's Day. A chase's \"skip\" leaves cards off that page by name (e.g. Johnny Rodgers' David Lee custom, not one of Ian's commissions).",
+  "awardsAdd": {"alex-gordon": ["2× Platinum Glove Award"]}
 }
