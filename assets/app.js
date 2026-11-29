@@ -1902,7 +1902,7 @@
         const yrs = Object.keys(college).filter((y) => college[y][key]); if (!yrs.length) return "";
         const cols = order.filter((k) => yrs.some((y) => college[y][key][k] !== undefined));
         return `<div class="ct-wrap"><table class="ct"><thead><tr><th rowspan="2">Season</th><th colspan="${cols.length}">${title}</th></tr><tr>${cols.map((k) => `<th>${esc(LABEL[k] || k)}</th>`).join("")}</tr></thead>
-          <tbody>${yrs.map((y) => `<tr><td>${y}</td>${cols.map((k) => `<td>${esc(college[y][key][k] ?? "–")}</td>`).join("")}</tr>`).join("")}${yrs.length > 1 ? careerRow(key, cols, yrs.map((y) => college[y][key])) : ""}</tbody></table></div>`;
+          <tbody>${yrs.map((y, i) => `<tr class="${yrs.length > 3 && i % 2 ? "alt" : ""}"><td>${y}</td>${cols.map((k) => `<td>${esc(college[y][key][k] ?? "–")}</td>`).join("")}</tr>`).join("")}${yrs.length > 1 ? careerRow(key, cols, yrs.map((y) => college[y][key])) : ""}</tbody></table></div>`;
       }).join("") : "";
       const isData = (r) => /^(\d{4}|career|total)/i.test((r[0] || [""])[0]);
       // Wikipedia tables with no career/total line get one: counts are added up, long is the best season's, rates and records are left blank.
@@ -1926,13 +1926,27 @@
         const tot = totalRow(head, body); if (tot) body.push(tot);
         const cell = (tag, rs) => ([v, n]) => `<${tag}${n > 1 ? ` colspan="${n}"` : ""}${rs && n === 1 ? ` rowspan="${rs}"` : ""}>${esc(v)}</${tag}>`;
         // With two heading rows, single-column headings in the first row (Season, Team) span both rows.
-        return `<div class="ct-wrap"><table class="ct"><thead>${head.map((r, i) => `<tr>${r.map(cell("th", head.length === 2 && i === 0 ? 2 : 0)).join("")}</tr>`).join("")}</thead><tbody>${body.map((r) => `<tr class="${/^(career|total)/i.test(r[0][0]) ? "tot" : ""}">${r.map(cell("td")).join("")}</tr>`).join("")}</tbody></table></div>`;
+        return `<div class="ct-wrap"><table class="ct"><thead>${head.map((r, i) => `<tr>${r.map(cell("th", head.length === 2 && i === 0 ? 2 : 0)).join("")}</tr>`).join("")}</thead><tbody>${body.map((r, i) => `<tr class="${/^(career|total)/i.test(r[0][0]) ? "tot" : body.length > 3 && i % 2 ? "alt" : ""}">${r.map(cell("td")).join("")}</tr>`).join("")}</tbody></table></div>`;
       }).join("");
       // Baseball stat tables read from the backs of my cards (scripts/build_baseball_stats.py): minors, MLB, and any college table.
       const BB_LEVEL = { College: "College", Minors: "Minor league", Independent: "Independent league", Majors: "Major league" };
       const bbStats = football || !p || !p.baseballStats ? "" : p.baseballStats.tables.map((t) => {
         const isTot = (r) => /^(career|total)/i.test(r[0] || "") || /^(career|total)/i.test(r[1] || "");
-        return `<section class="wide-sec"><h2>${esc(BB_LEVEL[t.level] || t.level)} stats</h2><div class="ct-wrap"><table class="ct"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr class="${isTot(r) ? "tot" : ""}">${r.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">${esc(t.title || "")}. From the back of my card: ${esc(p.baseballStats.source)}.</p></section>`;
+        // Professional tables (Majors) mark each column's best value (career high) in bold red; minors and college never do.
+        const pro = t.level === "Majors";
+        const num = (v) => (/^-?\.?\d/.test(String(v).trim()) ? parseFloat(String(v).replace(/,/g, "")) : NaN);
+        const best = {};
+        if (pro) t.head.forEach((_, j) => {
+          if (j < 2) return;
+          const vals = t.rows.filter((r) => !isTot(r)).map((r) => num(r[j])).filter((x) => !isNaN(x));
+          if (vals.length) best[j] = Math.max(...vals);
+        });
+        let di = 0;
+        const body = t.rows.map((r) => {
+          const tot = isTot(r), alt = !tot && t.rows.length > 3 && di++ % 2 ? " alt" : "";
+          return `<tr class="${tot ? "tot" : ""}${alt}">${r.map((v, j) => `<td${pro && !tot && best[j] !== undefined && num(v) === best[j] ? ' class="best"' : ""}>${esc(v)}</td>`).join("")}</tr>`;
+        }).join("");
+        return `<section class="wide-sec"><h2>${esc(BB_LEVEL[t.level] || t.level)} stats</h2><div class="ct-wrap"><table class="ct"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="note">${esc(t.title || "")}. From the back of my card: ${esc(p.baseballStats.source)}.</p></section>`;
       }).join("");
       // Reference images (e.g. a photo compilation) in a column on the right of the profile; tap to open larger.
       const refs = refsFor(info.name);
