@@ -11,7 +11,8 @@
   let SAVER = (() => { try { const v = localStorage.getItem("dataSaver"); if (v !== null) return v === "1"; } catch (e) {} return !!(navigator.connection && navigator.connection.saveData); })();
   const img = (id, rk, w) => imgSrc(id, rk, SAVER ? Math.round(w * 0.6) : w);
 
-  let DATA, CARDS, SECTIONS, NEW_CUTOFF;
+  let DATA, SECTIONS, NEW_CUTOFF, CARDS = [];
+  let CARDS_READY = false, CARDS_LOAD = null;
   let PHOTOS = [], INV = {}, REFS = [];
 
   /* ---------- File-name parsing ---------- */
@@ -174,6 +175,32 @@
   const cardAt = (i) => (i >= DUP0 ? DUPES[i - DUP0] : CARDS[i]);
   function load(json) {
     DATA = json; SECTIONS = json.sections;
+    if (json.cards) setCards(json);   // a full catalog (window.CATALOG) already has the cards
+    // Photos of athletes with my custom cards. The file name is the caption; the part before the first
+    // " - " or sentence break is the short label on the strip ("Jr." and similar don't count as a break).
+    const caps = (json.site.customsPhotos || {}).captions || {};
+    // Player reference images (Drive "Nebraska Player Reference Images"): open in the viewer like photos, caption = file name.
+    REFS = (json.refs || []).map(([id, rk, name, added]) => ({ photo: true, ref: true, id, rk, name, added, caption: name, short: name }));
+    PHOTOS = (json.photos || []).map(([id, rk, name, added]) => {
+      const caption = (caps[name] || name).trim();
+      const short = caption.split(/\s+[-–—]\s+|(?<!\b(?:Jr|Sr|St|Dr|Mr|Mrs|No|vs|Jan|Feb|Aug|Sept|Oct|Nov|Dec))[.!?]\s+/)[0].replace(/[.!?]$/, "");
+      // "Jerald Foster with his custom card" → "Jerald Foster" on the strip; the full caption shows when opened.
+      return { photo: true, id, rk, name, added, caption, short: short.replace(/\s+with (?:his|her|their)\b.*$/i, "") || short };
+    });
+    // A collection's progress comes from its live "Have %" when the robot has published one.
+    SECTIONS.forEach((sec) => {
+      const have = (INV[sec.slug] || []).find((r) => /^have\s*%$/i.test(r[0]));
+      const n = have && parseFloat(String(have[1]).replace(/[^\d.]/g, ""));
+      if (n >= 0 && n <= 100) { sec.progress = n; sec.progressText = String(have[1]).trim(); }
+    });
+    $("#q").placeholder = phoneBar.matches ? "Search cards" : `Search ${fmt(scansCount())} scans… try “Triple Threads”`;
+    renderNav(); renderFoot(); route();
+  }
+
+  /* The full card list (data/catalog.json). Pages that show cards wait for it; the home page doesn't need it. */
+  function scansCount() { return CARDS_READY ? ownedCount() : (DATA && DATA.scans) || 0; }
+  function setCards(json) {
+    if (CARDS_READY) return;
     // Not on the site: sold cards and second/third copies. Customs always stay (numbered customs are separate commissions). scripts/build_catalog.py leaves them out too.
     json.cards = json.cards.filter((c) => !/\bsold\b|\bgifted to\b/i.test(c[2]) && !(/\s\(?(?:2nd|3rd|\d+th)\)?(?:\s+back)?\s*(?:\([^)]*\))?\s*$/i.test(c[2]) && !/\bcustom\b/i.test(c[2])));
     const mk = (c, i) => {
@@ -208,29 +235,18 @@
     // Extra copies (names ending "2nd", "3rd", "4th"...): only on the Duplicates page, never in collections, search or counts.
     // Numbered from DUP0 so a card's number still finds it (cardAt).
     DUPES = (json.dupes || []).filter((c) => SECTIONS[c[3]]).map((c, k) => ({ ...mk(c, DUP0 + k), dup: true }));
-    // Photos of athletes with my custom cards. The file name is the caption; the part before the first
-    // " - " or sentence break is the short label on the strip ("Jr." and similar don't count as a break).
-    const caps = (json.site.customsPhotos || {}).captions || {};
-    // Player reference images (Drive "Nebraska Player Reference Images"): open in the viewer like photos, caption = file name.
-    REFS = (json.refs || []).map(([id, rk, name, added]) => ({ photo: true, ref: true, id, rk, name, added, caption: name, short: name }));
-    PHOTOS = (json.photos || []).map(([id, rk, name, added]) => {
-      const caption = (caps[name] || name).trim();
-      const short = caption.split(/\s+[-–—]\s+|(?<!\b(?:Jr|Sr|St|Dr|Mr|Mrs|No|vs|Jan|Feb|Aug|Sept|Oct|Nov|Dec))[.!?]\s+/)[0].replace(/[.!?]$/, "");
-      // "Jerald Foster with his custom card" → "Jerald Foster" on the strip; the full caption shows when opened.
-      return { photo: true, id, rk, name, added, caption, short: short.replace(/\s+with (?:his|her|their)\b.*$/i, "") || short };
-    });
-    // A collection's progress comes from its live "Have %" when the robot has published one.
-    SECTIONS.forEach((sec) => {
-      const have = (INV[sec.slug] || []).find((r) => /^have\s*%$/i.test(r[0]));
-      const n = have && parseFloat(String(have[1]).replace(/[^\d.]/g, ""));
-      if (n >= 0 && n <= 100) { sec.progress = n; sec.progressText = String(have[1]).trim(); }
-    });
     const dates = [...new Set(CARDS.map((c) => c.added))].sort().reverse();
     NEW_CUTOFF = dates[Math.min(dates.length - 1, 1)] || ""; // cards from the two most recent "drops" count as new
     const d30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
     if (NEW_CUTOFF < d30) NEW_CUTOFF = dates[0];
+    CARDS_READY = true;
+    renderNav();
     $("#q").placeholder = phoneBar.matches ? "Search cards" : `Search ${fmt(ownedCount())} scans… try “Triple Threads”`;
-    renderNav(); renderFoot(); route();
+  }
+  function loadCards() {
+    if (CARDS_READY) return Promise.resolve();
+    return CARDS_LOAD || (CARDS_LOAD = fetch("data/catalog.json").then((r) => { if (!r.ok) throw new Error("catalog"); return r.json(); })
+      .then((j) => setCards(j)).catch((err) => { CARDS_LOAD = null; throw err; }));
   }
 
   /* ---------- Shared bits ---------- */
@@ -375,7 +391,8 @@
       (!r.section || (SECTIONS[c.si].slug === r.section && (!r.team || c.team === r.team))) && (!r.player || new RegExp("\\b" + r.player + "\\b").test(c.name)))))); }
   // A section with no scans yet (e.g. a new folder still being filled) stays out of menus and tiles.
   // A hidden section (config "hidden": true, e.g. Customs - Non-Sport) shows only through the Customs page.
-  function shown(s) { return !s.hidden && sectionCards(SECTIONS.indexOf(s)).length > 0; }
+  // Until the card list loads, every visible collection shows in the menu; once it's in, empty ones drop out.
+  function shown(s) { return !s.hidden && (!CARDS_READY || sectionCards(SECTIONS.indexOf(s)).length > 0); }
   /* Fuzzy search: when a word matches nothing, swap in the closest known word (one typo, or two in long words). */
   let VOCAB = null;
   function cardVocab() {
@@ -539,7 +556,7 @@
     scopeUI();
   }
   function sitePlaceholder() {
-    return phoneBar.matches ? "Search cards" : typeof CARDS !== "undefined" && CARDS && CARDS.length ? `Search ${fmt(ownedCount())} scans… try “Triple Threads”` : "Search 9,000+ cards… try “Triple Threads”";
+    return phoneBar.matches ? "Search cards" : `Search ${fmt(scansCount())} scans… try “Triple Threads”`;
   }
   let pageApply = null;   // set by a collection page: re-runs its grid with the box's text
   phoneBar.addEventListener("change", placeSearch); placeSearch();
@@ -554,6 +571,7 @@
   }
   saverBtns.forEach((b) => b.addEventListener("click", () => setSaver(!SAVER)));
   applySaver();
+  $("#q").addEventListener("focus", () => { if (!CARDS_READY) loadCards().catch(() => {}); });
   if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { $("#mbar").classList.toggle("on", !en.isIntersecting); closeDD(); }).observe($(".top"));
 
   /* ---------- Contact: my address is only put together when someone clicks, so scrapers can't read it ---------- */
@@ -3059,6 +3077,10 @@
     const [path, qs = ""] = HASH().replace(/^#\/?/, "").split("?");
     const h = decodeURIComponent(path).split("/");
     const [a, b, c] = h;
+    if (a && !CARDS_READY) {   // every page except the home page shows cards: the full list loads first
+      $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>';
+      return void loadCards().then(route, () => { $("#app").innerHTML = '<p class="empty">The card list didn\'t load. Refresh the page to try again.</p>'; });
+    }
     const key = a === "c" ? "c/" + b : a;
     // Filters and sort come from the address (?f=auto,relic&sort=old), so a filtered view can be shared or reloaded.
     // Moving between groups of the same collection keeps them.
@@ -3719,7 +3741,7 @@
   let vSwap = false;
   // The dice sits in the site bar, which stays above the card viewer, so it never moves. With a card open it deals another.
   $("#dice").addEventListener("click", () => {
-    if (!CARDS || !CARDS.length) return;
+    if (!CARDS_READY) return void loadCards().then(() => $("#dice").click());
     const c = randomCard(); if (!c) return;
     roll($("#mb-dice")); roll($("#dice"));
     if (!$("#viewer").hidden) {
@@ -3742,6 +3764,6 @@
   // The live Gordon and Dye numbers from the Inventory Stats master (published by the robot) load alongside the cards.
   const statsReady = fetch("data/lists/inventory-stats.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => (INV = (d && d.tables) || {}));
   if (window.CATALOG) statsReady.then(() => load(window.CATALOG));
-  else Promise.all([fetch("data/catalog.json").then((r) => r.json()), statsReady]).then(([cat]) => load(cat))
-    .catch(() => ($("#app").innerHTML = `<p class="empty">The card list didn't load. Refresh the page to try again.</p>`));
+  else Promise.all([fetch("data/site.json").then((r) => r.json()), statsReady]).then(([site]) => load(site))
+    .catch((err) => { console.error(err); $("#app").innerHTML = `<p class="empty">The card list didn't load. Refresh the page to try again.</p>`; });
 })();
