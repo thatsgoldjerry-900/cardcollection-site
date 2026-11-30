@@ -153,6 +153,8 @@ def main():
             p["collegeSource"] = "games"
     json.dump(data, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
     print(f"{changed} players updated, {filled} of them had no college stats before.")
+    from build_college_fills import snapshot   # keep the fills, so a weekly refresh can't drop them
+    snapshot()
 
 
 if __name__ == "__main__":

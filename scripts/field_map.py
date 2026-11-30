@@ -132,6 +132,7 @@ def main():
         for f in io[s][0]: files.setdefault(f, {"writtenBy": [], "readByScripts": [], "readByAppJs": []})["readByScripts"].append(s)
         for f in io[s][1]: files.setdefault(f, {"writtenBy": [], "readByScripts": [], "readByAppJs": []})["writtenBy"].append(s)
     for i, ln in enumerate(app, 1):
+        if "fetch(" not in ln: continue   # only real loads, not comments that name a file
         for f in re.findall(r"data/[\w/.${}-]+\.json", ln):
             files.setdefault(f, {"writtenBy": [], "readByScripts": [], "readByAppJs": []})["readByAppJs"].append(i)
     for wf in sorted(glob.glob(".github/workflows/*.yml")):

@@ -143,6 +143,8 @@ def main():
     for n, c in added: print(n, json.dumps(c))
     if "--dry-run" not in sys.argv:
         json.dump(data, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+        from build_college_fills import snapshot   # keep the fills, so a weekly refresh can't drop them
+        snapshot(data)
     print(f"{len(rows)} leader rows read; {len(added)} players filled.")
 
 

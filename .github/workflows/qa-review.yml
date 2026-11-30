@@ -6,7 +6,7 @@ name: QA review
 on:
   push:
     branches: [main]
-    paths: ["assets/**", "index.html", "sw.js", "data/**", "scripts/privacy_check.py", "scripts/site_check.js", ".github/workflows/qa-review.yml"]
+    paths: ["assets/**", "index.html", "sw.js", "data/**", "scripts/privacy_check.py", "scripts/site_check.js", "scripts/data_drift_check.py", ".github/workflows/qa-review.yml"]
   pull_request:
     paths: ["assets/**", "index.html", "sw.js", "data/**", "scripts/privacy_check.py", "scripts/site_check.js"]
   workflow_dispatch: {}
@@ -23,6 +23,8 @@ jobs:
         with: { python-version: "3.12" }
       - name: Privacy check
         run: python3 scripts/privacy_check.py
+      - name: Data drift check (merged copies in players.json match their source files)
+        run: python3 scripts/data_drift_check.py
       - name: Install the browser for the smoke test
         run: |
           npm i -g --silent playwright@1.47.2

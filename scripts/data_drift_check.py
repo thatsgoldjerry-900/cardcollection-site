@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Drift check: each copy merged into data/players.json must still match its source file.
+
+  python3 scripts/data_drift_check.py          # exit 1 on any mismatch; prints counts and slugs only
+
+Checks letters (data/letter-years.json), rosterYears (data/roster-years.json), collegeNote (data/college-notes.json),
+baseballStats (data/baseball-stats.json, held entries stay out) and college fills (data/college-fills.json).
+Read-only: it never changes a file. Run after any merge, and in the QA workflow.
+"""
+import json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+load = lambda *p: json.load(open(os.path.join(ROOT, *p), encoding="utf-8"))
+players = load("data", "players.json")["players"]
+by_name = {}
+for p in players: by_name.setdefault(p["name"], []).append(p)
+problems, notes = [], []
+
+
+def bad(kind, slug_or_name): problems.append((kind, slug_or_name))
+
+
+# letters: the merge rule of build_letter_years.py (own sport, multiSport, football years after the final season dropped)
+L = load("data", "letter-years.json")["players"]
+MULTI = load("data", "letter-aliases.json").get("multiSport", {})
+for n in L:
+    if n not in by_name: bad("letters: source name has no player record", n)
+for p in players:
+    sports = {p.get("sport") or "football", *MULTI.get(p["name"], [])}
+    exp = {s: v for s, v in L.get(p["name"], {}).items() if s in sports}
+    mine, fy = p.get("sport") or "football", p.get("finalYear")
+    if fy and mine == "football" and mine in exp:
+        exp[mine] = [y for y in exp[mine] if int(y) <= int(fy)]
+        if not exp[mine]: exp.pop(mine)
+    if exp != (p.get("letters") or {}): bad("letters differ", p["slug"])
+
+# rosterYears
+R = load("data", "roster-years.json")["players"]
+for n, yrs in R.items():
+    recs = [p for p in by_name.get(n, []) if p.get("rosterYears")]
+    if not recs: notes.append(f"rosterYears: {n} in source, not merged (has another range, or no football record)")
+    elif any(p["rosterYears"] != yrs for p in recs): bad("rosterYears differ", recs[0]["slug"])
+for p in players:
+    if p.get("rosterYears") and p["rosterYears"] != R.get(p["name"]): bad("rosterYears not in source", p["slug"])
+
+# collegeNote
+N = load("data", "college-notes.json")["players"]
+for p in players:
+    if (p.get("collegeNote") or None) != N.get(p["name"]): bad("collegeNote differs", p["slug"])
+
+# baseballStats
+B = load("data", "baseball-stats.json")["players"]
+slugs = {p["slug"]: p for p in players}
+for s, e in B.items():
+    p = slugs.get(s)
+    if not p: notes.append(f"baseballStats: {s} has a source entry but no player record, so it is never merged"); continue
+    if e.get("hold"):
+        if p.get("baseballStats"): bad("baseballStats: held entry is on the site", s)
+    elif p.get("baseballStats") != {"source": e["source"], "tables": e["tables"]}: bad("baseballStats differ", s)
+for p in players:
+    if p.get("baseballStats") and p["slug"] not in B: bad("baseballStats not in source", p["slug"])
+
+# college fills: every saved season/category is still in players.json, and collegeSource is kept
+F = load("data", "college-fills.json").get("players", {}) if os.path.exists(os.path.join(ROOT, "data", "college-fills.json")) else {}
+for s, f in F.items():
+    p = slugs.get(s)
+    if not p: bad("college fills: no player record", s); continue
+    col = p.get("college") or {}
+    if any(c not in col.get(y, {}) for y, cats in f["college"].items() for c in cats) or p.get("collegeSource") != f["collegeSource"]:
+        bad("college fills missing from players.json", s)
+for p in players:
+    if p.get("collegeSource") in ("games", "recordbook") and p["slug"] not in F: bad("college fills: not saved", p["slug"])
+
+print(f"checked {len(players)} players: letters {sum(1 for p in players if p.get('letters'))}, rosterYears {len(R)}, "
+      f"collegeNote {len(N)}, baseballStats {len(B)}, college fills {len(F)}")
+for n in notes: print("note:", n)
+for k, v in problems: print("DRIFT", k, v)
+print("ok" if not problems else f"FAIL {len(problems)} mismatches")
+sys.exit(1 if problems else 0)

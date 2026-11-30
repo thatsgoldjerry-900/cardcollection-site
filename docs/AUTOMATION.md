@@ -39,8 +39,8 @@ workflows, or start a run by hand. Read this before changing any workflow or scr
 
 ## Scripts behind the workflows
 
-- Data builds: `build_catalog.py`, `split_catalog.py`, `build_lists.py`, `build_players.py`, `build_baseball_stats.py`, `build_static_pages.py`, `build_route_pages.py`, `build_rainbow_wants.py`, `build_chases.py`, `build_tracker.py`.
-- Checks: `privacy_check.py`, `site_check.js`, `players_gate.py`, `catalog_gate.py`, `check_links.py`, `launch_checks.py`, `perf_budget.py`.
+- Data builds: `build_catalog.py`, `split_catalog.py`, `build_lists.py`, `build_players.py`, `build_baseball_stats.py`, `build_college_fills.py`, `build_static_pages.py`, `build_route_pages.py`, `build_rainbow_wants.py`, `build_chases.py`, `build_tracker.py`.
+- Checks: `privacy_check.py`, `site_check.js`, `players_gate.py`, `data_drift_check.py`, `catalog_gate.py`, `check_links.py`, `launch_checks.py`, `perf_budget.py`.
 - Minified files: `minify_assets.sh` (terser and clean-css, tools kept in `.tools/`).
 
 ## What a player's bio page is built from
@@ -52,6 +52,7 @@ from College Football Data, and everything else from Ian's own lists and the sou
 |---|---|---|---|
 | Name, position, bio facts, Wikipedia link and text (sports content only) | Wikipedia | `build_players.py` | `data/players.json` |
 | Football college stats by season | College Football Data (season totals) | `build_players.py`, then `college_from_games.py` (box scores fill gaps) | `data/players.json` |
+| Football college stats filled from box scores or the record book | College Football Data game data, Nebraska record book PDF (manual runs) | `college_from_games.py`, `college_from_recordbook.py`; saved by `build_college_fills.py` | `data/college-fills.json`, merged into `data/players.json` (`college`, `collegeSource`) |
 | Nebraska years (one range per player) | Wikipedia range, letter years from the University's lists, roster years from College Football Data, or Ian's hand-written line | `build_letter_years.py`, `build_roster_years.py` | `data/letter-years.json`, `data/roster-years.json`, merged into `data/players.json` |
 | Final season, games, what's signed | Ian's Nebraska and pro checklist | `build_players.py` (reads `data/lists/husker-pros.json`) | `data/players.json` |
 | Minor league, independent, college and MLB tables | `data/baseball-stats.json` (hand-checked entries marked `hold` stay out) | `build_baseball_stats.py --merge` | `data/players.json` as `baseballStats` |
@@ -60,13 +61,13 @@ from College Football Data, and everything else from Ian's own lists and the sou
 | Team logos on career timelines | Wikipedia (cached) | `build_team_logos.py` (in the catalog pipeline) | `data/team-logos.json` |
 | Cards and photos on the page | Google Drive scans | `build_catalog.py` (catalog pipeline) | `data/catalog.json` |
 
-Order matters: `build_players.py` rewrites `data/players.json` from scratch, so every merge runs after it. The weekly
-batch runs `build_letter_years.py` and `build_baseball_stats.py --merge` right after it. A push to `main` then rebuilds
+Order matters: `build_players.py` rewrites `data/players.json` from scratch, so every merge runs after it. The weekly batch runs `build_letter_years.py`, `build_college_fills.py --merge` and `build_baseball_stats.py --merge` right after it, then `data_drift_check.py` (the QA workflow runs it too). `build_players.py` also re-runs the letter, roster and college-fill merges itself. A push to `main` then rebuilds
 the player pages (`build_static_pages.py`) in the catalog pipeline.
 
 Known gaps:
-- Roster years (`build_roster_years.py`) and college totals from box scores (`college_from_games.py`) are not in the
-  weekly batch. They need a separate full run, and the gate would need to allow it.
+- Roster years (`build_roster_years.py`) need a separate full run, and the gate would need to allow it. The box-score and
+  record-book college fills (`college_from_games.py`, `college_from_recordbook.py`) are manual too, but their results are saved in
+  `data/college-fills.json` and put back after each refresh.
 - NFL team years from Pro Football Archives don't refresh weekly yet.
 - Hall of Fame entries come from a committed file, so updating them is manual.
 - The gate catches lost players and lost fields. It doesn't check other kinds of wrong data.
