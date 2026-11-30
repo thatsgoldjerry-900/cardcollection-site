@@ -4,7 +4,8 @@ career tables in data/players.json), and each club's logo from its Wikipedia art
 
 Writes data/sports-team-logos.json:
   {"teams": {"Houston Astros": {"logo": "<image url>", "page": "<article url>"}},
-   "players": {"Brice Matthews": ["Houston Astros"], ...}}
+   "players": {"Brice Matthews": ["Houston Astros"], ...},
+   "alias": {"California Angels": "California Angels", "Los Angeles Angels of Anaheim": "Los Angeles Angels", ...}}
 
 Only major-league clubs count (minor-league affiliates, Japanese, Korean, Taiwanese and other leagues' teams are
 left out). Cached: a club already looked up is not looked up again. Wikipedia's logo is the infobox image (non-free
@@ -131,6 +132,8 @@ def main():
             print(t, "->", "logo" if got[art][0] else "no logo")
     # Keep only clubs still used by a player.
     cache["teams"] = {k: v for k, v in cache["teams"].items() if k in names}
+    # Club names as the career tables and timelines write them -> the club's key above (a renamed or relocated club).
+    cache["alias"] = {raw: art for raw, art in ALL.items() if raw != art}
     json.dump(cache, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(cache["players"]), "players,", len(names), "clubs")
 

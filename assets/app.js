@@ -1391,6 +1391,9 @@
   let NFLTEAMS = null, TEAMIDX = null, NFLTEAMS_LIST = null;
   // Team years from Pro Football Archives, for teams my notes name without a year (data/team-years.json).
   let TEAMYEARS = {}, TEAMCAREERS = {}, TEAMLOGOS = {};   // TEAMLOGOS: logos by team name of the time (data/team-logos.json)
+  // MLB club logos for the player timelines (data/sports-team-logos.json: teams, alias = career-table name → club key).
+  let SPORTLOGOS = {};
+  const sportLogosData = () => fetch("data/sports-team-logos.json").then((r) => (r.ok ? r.json() : {})).then((d) => (SPORTLOGOS = d || {})).catch(() => {});
   const nflTeamData = () => NFLTEAMS || (NFLTEAMS = Promise.all([
     fetch("data/nfl-teams.json").then((r) => (r.ok ? r.json() : { teams: [] })).then((d) => d.teams || []).catch(() => []),
     fetch("data/team-years.json").then((r) => (r.ok ? r.json() : {})).then((d) => { TEAMYEARS = d.players || {}; TEAMCAREERS = d.careers || {}; }).catch(() => {}),
@@ -1649,7 +1652,7 @@
   const EVENT_WORDS = [[/\bsigned\b/i, "Signed"], [/\bdrafted\b/i, "Drafted"], [/\b(released|cut)\b/i, "Released"], [/\bwaived\b/i, "Waived"], [/\bclaimed\b/i, "Claimed"],
     [/\btraded\b/i, "Traded"], [/practice squad/i, "Practice squad"], [/active roster/i, "Active roster"], [/injured reserve|\bIR\b/, "Injured reserve"], [/preseason/i, "Preseason"], [/\bretired\b/i, "Retired"]];
   const titlePos = (t) => String(t || "").replace(/(^|[\s/(-])([a-z])/g, (m, a, b) => a + b.toUpperCase());   // "Left fielder" → "Left Fielder"
-  function careerTimeline({ pfaCareer, info, schools, careerLines, draft, draftLabel = "NFL draft", note, hof, pro, neb, noteTeams = [] }) {
+  function careerTimeline({ pfaCareer, info, schools, careerLines, draft, draftLabel = "NFL draft", note, hof, pro, neb, noteTeams = [], mlb = false }) {
     const NOW = new Date().getFullYear(), spans = [], marks = [], undated = [];
     // NFL team for a career-history name ("St. Louis Rams" → the Rams), for its logo.
     const teamOf = (name) => (NFLTEAMS_LIST || []).find((t) => t.names.some((n) => name.toLowerCase().startsWith(n.toLowerCase())));
@@ -1671,7 +1674,10 @@
     });
     spans.forEach((x) => { if (x.lane !== "p") return; x.team = teamOf(x.label);
       // The logo of the time: "St. Louis Rams" gets the St. Louis Rams logo, a CFL team its own logo.
-      const nm = x.label.replace(/\*$/, "").trim(); if (TEAMLOGOS[nm]) x.eraLogo = { logo: TEAMLOGOS[nm] }; });
+      // MLB clubs use their club logo (sports-team-logos.json), matched by the career-table name; other teams use the NFL era logo.
+      const nm = x.label.replace(/\*$/, "").trim();
+      if (mlb) { const L = ((SPORTLOGOS.teams || {})[(SPORTLOGOS.alias || {})[nm] || nm] || {}); if (L.logo) x.eraLogo = { logo: L.logo }; }
+      else if (TEAMLOGOS[nm]) x.eraLogo = { logo: TEAMLOGOS[nm] }; });
     // Teams from my research notes (as on Huskers by NFL Team): a bar when the note gives a year, otherwise listed below.
     noteTeams.forEach(({ t, yrs: ys, pfa }) => {
       if (spans.some((x) => x.lane === "p" && x.team === t)) return;
@@ -1836,7 +1842,7 @@
   }
   function player(slug) {
     setNav("nfl-huskers");
-    loadHub(() => Promise.all([backText(), nflTeamData().then((t) => (NFLTEAMS_LIST = t))]).then(([CB]) => {
+    loadHub(() => Promise.all([backText(), nflTeamData().then((t) => (NFLTEAMS_LIST = t)), sportLogosData()]).then(([CB]) => {
       const p = (PLAYERS.players || []).find((x) => x.slug === slug);
       const row = allPlayers().find((x) => x.slug === slug);
       if (!p && !row) return notFound();
@@ -2088,7 +2094,7 @@
             // Basketball: Wikipedia's career history rows are [years, team]; "→" marks a G League assignment (drawn as a lighter bar).
             .concat(football ? [] : [...(sec["Career history"] || []), ...(sec["Playing"] || [])].filter((r) => r.length === 2 && /\d{4}/.test(r[0])).map(([y, t]) => `${t.replace(/^→/, "").trim()} (${y.replace(/\s*[;\n]\s*/g, ", ")})${/^→/.test(t) ? "*" : ""}`)),
           noteTeams: NFLTEAMS_LIST && football ? (() => { const idx = teamIndex(NFLTEAMS_LIST); return NFLTEAMS_LIST.flatMap((t) => (idx[t.slug] || []).filter((e) => e.x.slug === slug).map((e) => ({ t, yrs: e.yrs, pfa: e.pfa }))); })() : [],
-          neb: nebStr, draft: (pick(football ? "NFL draft" : "NBA draft") || [])[1], draftLabel: football ? "NFL draft" : "NBA draft", note: (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug); return l && (l.notes || {})[row.name]; })(), hof: football ? hof : null, pro: football ? pro : null }) : ""}
+          neb: nebStr, mlb: sport === "baseball", draft: (pick(football ? "NFL draft" : "NBA draft") || [])[1], draftLabel: football ? "NFL draft" : "NBA draft", note: (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug); return l && (l.notes || {})[row.name]; })(), hof: football ? hof : null, pro: football ? pro : null }) : ""}
         <div class="pl-grid">
 
           ${statKey && !pbId && !(p && p.baseballStats && p.baseballStats.tables.some((t) => /^(Majors|NFL|NBA|WNBA)$/.test(t.level))) ? `<section><h2>${esc(statKey.replace(/\s*\n.*$/s, "").replace(/\s+as of.*$/i, ""))}</h2><table class="kv">${sec[statKey].filter((r) => r.length === 2).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table></section>` : ""}
