@@ -6,7 +6,10 @@
   const NUMFMT = new Intl.NumberFormat("en-US"), fmt = (n) => NUMFMT.format(n);   // one formatter, reused (toLocaleString rebuilds it every call)
 
   // Image URLs straight from Google Drive. A page can override this (used by the offline preview).
-  const img = window.IMG_SRC || ((id, rk, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}${rk ? `?resourcekey=${rk}` : ""}`);
+  const imgSrc = window.IMG_SRC || ((id, rk, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}${rk ? `?resourcekey=${rk}` : ""}`);
+  // Data saver (remembered on this device): card images are requested at 60% of their normal size.
+  let SAVER = (() => { try { const v = localStorage.getItem("dataSaver"); if (v !== null) return v === "1"; } catch (e) {} return !!(navigator.connection && navigator.connection.saveData); })();
+  const img = (id, rk, w) => imgSrc(id, rk, SAVER ? Math.round(w * 0.6) : w);
 
   let DATA, CARDS, SECTIONS, NEW_CUTOFF;
   let PHOTOS = [], INV = {}, REFS = [];
@@ -202,7 +205,6 @@
       return { i, id, rk, name, si, gi, added, backId, backRk, team, fb: !!fromBase, ...p, hay: (name + " " + SECTIONS[si].title + " " + SECTIONS[si].groups[gi].label).toLowerCase() + (name.includes(".") ? " " + name.replace(/\./g, "").toLowerCase() : "") };
     };
     CARDS = json.cards.map(mk);
-    setTimeout(tcdbWants, 1500);   // TCDb want list cards for rainbow pages, after the first screen is up
     // Extra copies (names ending "2nd", "3rd", "4th"...): only on the Duplicates page, never in collections, search or counts.
     // Numbered from DUP0 so a card's number still finds it (cardAt).
     DUPES = (json.dupes || []).filter((c) => SECTIONS[c[3]]).map((c, k) => ({ ...mk(c, DUP0 + k), dup: true }));
@@ -542,6 +544,16 @@
   let pageApply = null;   // set by a collection page: re-runs its grid with the box's text
   phoneBar.addEventListener("change", placeSearch); placeSearch();
   $("#mb-dice").addEventListener("click", () => $("#dice").click());
+  // Data saver: the header button (desktop) and the slim bar's button (phones) both switch it. Green = on, grey = off.
+  const saverBtns = [...document.querySelectorAll("[data-saver]")];
+  function applySaver() { saverBtns.forEach((b) => { b.setAttribute("aria-pressed", String(SAVER)); b.title = SAVER ? "Data saver on: smaller images" : "Data saver off: full-size images"; }); }
+  function setSaver(on) {
+    SAVER = on; try { localStorage.setItem("dataSaver", on ? "1" : "0"); } catch (e) {}
+    applySaver();
+    if ($("#viewer").hidden) route(); else showCard();   // redraw with the new image sizes
+  }
+  saverBtns.forEach((b) => b.addEventListener("click", () => setSaver(!SAVER)));
+  applySaver();
   if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { $("#mbar").classList.toggle("on", !en.isIntersecting); closeDD(); }).observe($(".top"));
 
   /* ---------- Contact: my address is only put together when someone clicks, so scrapers can't read it ---------- */
@@ -3408,6 +3420,8 @@
       + (byPlayer.length && byPlayer.length < CARDS.length ? `<button type="button" class="btn" data-more="player">More of ${esc(plainTitle(c))} (${fmt(byPlayer.length)} scan${byPlayer.length === 1 ? "" : "s"})</button>` : "");
     // More of this player: oldest to newest (Ian), with this card in its place; the viewer moves on to the next one.
     V.more = { set: [c, ...bySet], player: sortList([c, ...byPlayer], "old") }; V.moreFrom = c;
+    // The TCDb want list loads only when a card has a rainbow (it's about 1 MB); the viewer redraws once it arrives.
+    if (!TW && rainbowKey(c)) tcdbWants().then(() => { if (V.list[V.k] === c) showCard(); });
     const rb = rainbowOf(c);
     const lt = lettersOf(c);
     if (lt && lt.count >= 1 && (lt.word || lt.count > 1)) $("#v-more").insertAdjacentHTML("afterbegin", `<a class="btn rb-btn" href="#/letters/${encodeURIComponent(cid(c))}">🔤 View letters (${lt.count} of ${lt.slots.length})</a>`);

@@ -549,6 +549,12 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:24px 0 60px}
 @media (max-width:800px){.sk-featw{width:min(230px,70%)}}
 .nav:empty{min-height:33px}
+/* Data saver: green when on, grey when off (remembered on this device). Header button on wide screens, slim bar on phones. */
+.top [data-saver]{flex:none;height:40px;display:inline-flex;align-items:center;gap:7px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--mu);font:600 13px var(--f-b);cursor:pointer;white-space:nowrap}
+.top [data-saver] svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.top [data-saver]:hover,.top [data-saver]:focus-visible{border-color:var(--acc);color:var(--fg)}
+.top [data-saver][aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#06210f}
+.top .saver span{display:inline}
 /* Random card dice */
 .dice{flex:none;width:40px;height:40px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--fg);cursor:pointer;padding:0}
 .dice:hover,.dice:focus-visible{border-color:var(--acc);color:var(--acc)}
@@ -558,6 +564,7 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 @keyframes roll{0%{transform:rotate(0) scale(1)}30%{transform:rotate(-28deg) scale(1.12)}60%{transform:rotate(18deg) scale(1.05)}85%{transform:rotate(-6deg)}100%{transform:rotate(0) scale(1)}}
 .v-stage{transition:opacity .15s ease}.v-stage.swap{opacity:0}
 @media (max-width:900px){.search{flex:1 1 calc(100% - 60px);min-width:0}.dice{order:2}}
+@media (max-width:860px){.top .saver{display:none}}
 @media (prefers-reduced-motion:reduce){.dice.roll svg,.btn.roll}
 .hero{align-items:start}
 /* Viewer: the watermarked copy is shown as is (Ian, 2026-11-25: the IANBADEER.COM mark shows at all times). */
@@ -1131,6 +1138,9 @@ body.ice-bg .page-bg .pb-ice{display:block}
   .mb-b:active,.mb-b:focus-visible{background:var(--panel)}
   .mb-b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .mb-dice svg{stroke-width:1.8}.mb-dice circle{fill:currentColor;stroke:none}
+  .mbar .mb-saver{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:var(--fg)}
+  .mbar .mb-saver svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .mbar .mb-saver[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#06210f}
   .mb-cat{flex:0 1 auto;max-width:34%;min-width:0;display:block;padding:0 4px;font-family:var(--f-d);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.02em;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
   .mb-cat[hidden]{display:block;visibility:hidden}
   .mb-cat.dd::after{content:" \25BE";font-size:12px;color:var(--mu)}
