@@ -650,6 +650,39 @@
   }
 
   // Homepage: two full-screen doors. Each section sticks to the top and the next one slides up over it.
+  // Scans over time: cards added per week (bars) and the running total of scans (line), from each card's added date.
+  function scanChart() {
+    const DAY = 864e5, dated = CARDS.map((c) => c.added).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x || ""));
+    if (!dated.length) return "";
+    const monday = (t) => t - ((new Date(t).getUTCDay() + 6) % 7) * DAY;
+    const perWeek = new Map();
+    dated.forEach((x) => { const [y, m, d] = x.split("-").map(Number), k = monday(Date.UTC(y, m - 1, d)); perWeek.set(k, (perWeek.get(k) || 0) + 1); });
+    const keys = [...perWeek.keys()], first = Math.min(...keys), last = Math.max(...keys);
+    const series = []; let cum = 0;
+    for (let t = first; t <= last; t += 7 * DAY) { const n = perWeek.get(t) || 0; cum += n; series.push({ t, n, cum }); }
+    const total = cum, maxN = Math.max(1, ...series.map((s) => s.n)), peak = series.reduce((a, b) => (b.n > a.n ? b : a));
+    const latest = series[series.length - 1];
+    const W = 640, H = 240, pl = 40, pr = 44, pt = 14, pb = 26, pw = W - pl - pr, ph = H - pt - pb, step = pw / series.length, bw = Math.max(2, step * 0.8);
+    const yBar = (n) => pt + ph * (1 - n / maxN), yCum = (c) => pt + ph * (1 - c / total);
+    const bars = series.map((s, i) => `<rect class="sc-bar" x="${(pl + i * step + (step - bw) / 2).toFixed(1)}" y="${yBar(s.n).toFixed(1)}" width="${bw.toFixed(1)}" height="${(pt + ph - yBar(s.n)).toFixed(1)}"/>`).join("");
+    const pts = series.map((s, i) => `${(pl + i * step + step / 2).toFixed(1)},${yCum(s.cum).toFixed(1)}`);
+    const years = series.map((s, i) => { const e = new Date(s.t + 6 * DAY); return e.getUTCMonth() === 0 && e.getUTCDate() <= 7 ? `<text class="sc-ax" x="${(pl + i * step).toFixed(1)}" y="${H - 8}">${e.getUTCFullYear()}</text>` : ""; }).join("");
+    const fmt = (t) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    return `<section class="scan-chart" aria-label="Scans over time">
+      <p class="sc-sum"><b>${total.toLocaleString("en-US")}</b> scans · most added in one week: <b>${peak.n.toLocaleString("en-US")}</b> (week of ${fmt(peak.t)}) · latest week: <b>${latest.n.toLocaleString("en-US")}</b></p>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cards added per week and total scans over time, ${total} scans so far">
+        <line class="sc-base" x1="${pl}" x2="${W - pr}" y1="${pt + ph}" y2="${pt + ph}"/>
+        <text class="sc-ax" x="${pl - 6}" y="${pt + 4}" text-anchor="end">${maxN}</text>
+        <text class="sc-ax" x="${pl - 6}" y="${pt + ph}" text-anchor="end">0</text>
+        <text class="sc-ax" x="${W - pr + 6}" y="${pt + 4}">${total.toLocaleString("en-US")}</text>
+        ${bars}
+        <polyline class="sc-line" points="${pts.join(" ")}"/>
+        ${years}
+      </svg>
+      <div class="sc-key"><span><i class="sw sw-bar"></i>Added that week (left)</span><span><i class="sw sw-line"></i>Total scans (right)</span></div>
+    </section>`;
+  }
+
   function home() {
     setNav(null); setTitle("");
     $("#app").innerHTML = `<div class="wrap-tiles">
@@ -726,6 +759,7 @@
         <a class="stat link" href="#/rarest"><b>💎</b><span>Rarest Cards →</span></a>
         <a class="stat link" href="#/letters"><b><img class="stat-ic" alt="" src="assets/letterman-icon.webp" width="76" height="36"></b><span>Letterman Sets →</span></a>
       </section>
+      ${scanChart()}
       <div class="sec-h"><h2>New here?</h2></div>
       ${startHere()}
       <section class="hero cl-about">
