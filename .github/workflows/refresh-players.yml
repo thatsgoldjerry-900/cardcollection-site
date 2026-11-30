@@ -47,6 +47,8 @@ jobs:
         run: python3 scripts/build_players.py --slugs="$(cat "$RUNNER_TEMP/batch.txt")"
       - name: Re-add the letter years and baseball stats (build_players rewrites its file)
         run: python3 scripts/build_letter_years.py && python3 scripts/build_baseball_stats.py --merge
+      - name: Set each baseball and basketball player's last pro season (for the active pool)
+        run: python3 scripts/pro_seasons.py
       - name: Safety check (no players or researched fields lost)
         run: python3 scripts/players_gate.py "$RUNNER_TEMP/players-before.json" data/players.json >> "$GITHUB_STEP_SUMMARY"
       - name: Privacy check
