@@ -1,0 +1,34 @@
+# Weekly dead-link check for the outside links the site shows (Wikipedia, Hall of Fame pages, huskers.com, TCDb,
+# Pro Football Archives). Uses scripts/check_links.py. Only 404/410 and dead addresses count as broken; sites that
+# block robots are "unchecked", not broken. The run fails when a link is broken, and the summary lists them.
+name: Dead links
+on:
+  schedule:
+    - cron: "41 10 * * 2"     # Tuesdays, 10:41 UTC
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Check the outside links
+        run: python3 scripts/check_links.py
+      - name: Report
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("data/link-check.json"))
+          print(f"## Dead-link check ({d['checked']})\n")
+          print(f"- Links: {d['total']}, working: {d['ok']}, unchecked (site blocked the check or didn't answer): {d['unchecked']}, broken: {len(d['broken'])}\n")
+          if d["broken"]:
+              print("| Link | Used on | Status |\n|---|---|---|")
+              for b in d["broken"]:
+                  print(f"| {b.get('url', '')} | {b.get('where', '')} | {b.get('status', '')} |")
+          PY
+      - name: Fail if a link is broken
+        run: python3 -c "import json,sys; d=json.load(open('data/link-check.json')); sys.exit(1 if d['broken'] else 0)"
