@@ -1,0 +1,34 @@
+# QA review for the site: runs the privacy check and a browser smoke test on every change to the site.
+# scripts/privacy_check.py: no emails, private-note phrases, or sold/gifted cards in the published data.
+# scripts/site_check.js: the main pages and the card "View set" / "View rainbow" buttons open with no JavaScript errors,
+# at phone and desktop widths. Prints page names and results only; no spreadsheet data is printed.
+name: QA review
+on:
+  push:
+    branches: [main]
+    paths: ["assets/**", "index.html", "sw.js", "data/**", "scripts/privacy_check.py", "scripts/site_check.js", ".github/workflows/qa-review.yml"]
+  pull_request:
+    paths: ["assets/**", "index.html", "sw.js", "data/**", "scripts/privacy_check.py", "scripts/site_check.js"]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Privacy check
+        run: python3 scripts/privacy_check.py
+      - name: Install the browser for the smoke test
+        run: |
+          mkdir -p .qa && cd .qa && npm init -y >/dev/null && npm i --silent playwright@1.47.2
+          npx playwright install --with-deps chromium
+      - name: Start the site
+        run: (python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/site.log 2>&1 &) && sleep 2
+      - name: Smoke test in the browser
+        env: { NODE_PATH: "${{ github.workspace }}/.qa/node_modules" }
+        run: node scripts/site_check.js http://127.0.0.1:8123/

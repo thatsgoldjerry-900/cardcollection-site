@@ -1,0 +1,73 @@
+// Smoke test for the live-site pages, run by .github/workflows/qa-review.yml.
+// Serves nothing itself: start a static server first (python3 -m http.server 8123), then:
+//   node scripts/site_check.js http://127.0.0.1:8123/
+// Fails on JavaScript errors, "page not found" on pages that should exist, and sideways scrolling on a phone.
+// Needs the playwright package (npm i playwright) and its Chromium (npx playwright install chromium).
+const { chromium } = require("playwright");
+
+const BASE = (process.argv[2] || "http://127.0.0.1:8123/").replace(/\/?$/, "/");
+const PAGES = [
+  ["home", "#/"],
+  ["customs", "#/customs"],
+  ["tracker", "#/tracker"],
+  ["letters", "#/letters"],
+  ["husker-other collection", "#/c/husker-other"],
+  ["husker-football collection", "#/c/husker-football"],
+];
+const WIDTHS = [390, 1280];
+
+const failures = [];
+const fail = (msg) => { failures.push(msg); console.log("FAIL " + msg); };
+const ok = (msg) => console.log("ok   " + msg);
+
+(async () => {
+  const browser = await chromium.launch();
+  for (const width of WIDTHS) {
+    for (const [name, hash] of PAGES) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(String(e.message || e)));
+      await page.goto(BASE + hash, { waitUntil: "domcontentloaded" });
+      await page.waitForTimeout(1500);
+      const text = await page.evaluate(() => document.getElementById("app")?.innerText || "");
+      const label = `${name} @${width}px`;
+      if (errors.length) fail(`${label}: ${errors.length} JavaScript error(s), first: ${errors[0].slice(0, 160)}`);
+      else ok(`${label}: no JavaScript errors`);
+      if (/isn't here/.test(text)) fail(`${label}: shows "page not found"`);
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      if (wide && width < 500) fail(`${label}: sideways scrolling on a phone`);
+      await page.close();
+    }
+  }
+
+  // A card's "View set" / "View rainbow" button must open its page, not close the card.
+  const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e.message || e)));
+  await page.goto(BASE + "#/c/husker-other", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("button.cd", { timeout: 30000 });
+  let tested = 0;
+  for (let i = 0; i < 80 && tested < 3; i++) {
+    await page.evaluate((k) => document.querySelectorAll("button.cd")[k]?.click(), i);
+    await page.waitForTimeout(150);
+    const btn = await page.$("#v-more a.rb-btn");
+    if (!btn) { await page.evaluate(() => document.getElementById("v-close").click()); continue; }
+    const label = (await btn.textContent()).trim();
+    await btn.click();
+    await page.waitForTimeout(700);
+    const viewerOpen = await page.evaluate(() => !document.getElementById("viewer").hidden);
+    const shown = await page.evaluate(() => document.getElementById("app").innerText.slice(0, 200));
+    if (/isn't here/.test(shown)) fail(`card button "${label}": opened a page that isn't here`);
+    else ok(`card button "${label}": opens its page`);
+    tested++;
+    await page.goto(BASE + "#/c/husker-other", { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("button.cd", { timeout: 30000 });
+  }
+  if (!tested) fail("no card with a set or rainbow button found to test");
+  if (errors.length) fail(`card buttons: JavaScript error(s), first: ${errors[0].slice(0, 160)}`);
+  await page.close();
+  await browser.close();
+
+  if (failures.length) { console.log(`\n${failures.length} check(s) failed.`); process.exit(1); }
+  console.log("\nAll site checks passed.");
+})().catch((e) => { console.error(e); process.exit(1); });
