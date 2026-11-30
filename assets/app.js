@@ -2744,7 +2744,7 @@
     const sec = SECTIONS[c.si], players = new Set(all.map((x) => norm(x.title))).size;
     const title = c.sub.replace(/\s+#\S+$/, "") + (c.par ? ` - ${c.par.replace(PARALLEL_WORDS, "")}` : "");
     setNav(sec.slug); setTitle(title);
-    $("#app").innerHTML = `<div class="wrap coll rb-page${complete ? " rb-done" : ""} c-${sec.color || "royal"}">${sideBox}<div style="min-width:0">
+    $("#app").innerHTML = `<div class="wrap coll rb-page c-${sec.color || "royal"}"><div style="min-width:0">
       <a class="back" href="#/c/${sec.slug}">← ${esc(sec.title)}</a>
       <div class="c-head"><div class="kick">Set rainbow</div><h1>${esc(title)}</h1><p>${fmt(players)} players, ${fmt(all.length)} scans, in card-number order.</p></div><div class="b-row">${binderBtn()}</div>
       <div class="grid" id="grid">${all.map((x) => cardHTML(x)).join("")}</div></div></div>`;
@@ -2871,7 +2871,7 @@
     const sec = SECTIONS[c.si], title = letterSetTitle(c);
     setNav(sec.slug); setTitle(`${c.title} letters`);
     const shown = [], rows = letterRows(L, shown);
-    $("#app").innerHTML = `<div class="wrap coll rb-page${complete ? " rb-done" : ""} c-${sec.color || "royal"}">${sideBox}<div style="min-width:0">
+    $("#app").innerHTML = `<div class="wrap coll rb-page c-${sec.color || "royal"}"><div style="min-width:0">
       <a class="back" href="#/c/${sec.slug}">← ${esc(sec.title)}</a>
       <div class="c-head"><div class="kick">Letterman set</div><h1>${esc(L.shown || L.slots.map((x) => x.letter || "·").join(""))}</h1>
       <p>${esc(L.who)} · ${esc(title)}${letterRun(L) ? ` (${esc(letterRun(L))})` : ""}: ${fmt(L.count)} of ${fmt(L.slots.length)} letters scanned${L.word ? "" : " (the full word isn't known, so missing letters past the last one I have aren't shown)"}.</p></div>
