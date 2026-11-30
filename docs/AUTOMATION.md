@@ -28,9 +28,10 @@ workflows, or start a run by hand. Read this before changing any workflow or scr
 - Nothing is committed when a gate fails, so the site keeps its last good version.
 - Each weekly batch refreshes 25 players, so the full list of about 1,200 takes roughly a year of Mondays. Each
   player's `checked` date is updated when refreshed, so the rotation keeps going. A full re-fetch is a separate, manual run.
-- The weekly batch also sets `proLast` (last pro season) for baseball and basketball players, from the Wikipedia team
-  history (`scripts/pro_seasons.py`). The active pool is players with `proLast` of 2024 or later. Football has no pro
-  seasons yet, so it's not in the pool.
+- The weekly batch also sets `proLast` (last pro season) for pro players, using `scripts/pro_seasons.py`. Baseball and
+  basketball use the Wikipedia team history. NFL players use the same sources as the site's career timelines: Wikipedia
+  team history, years in Ian's notes that name an NFL team, and Pro Football Archives years. The active pool is players
+  with `proLast` of 2024 or later. Players with no pro years stored are left out until their years are added.
 - No workflow sends email. The weekly report is read from the run's artifact. An email route (a Claude scheduled task
   or a mail-service key in GitHub) was considered and dropped for now, since the work must not depend on a paid Claude
   subscription.
