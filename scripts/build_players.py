@@ -319,6 +319,7 @@ def main():
     ov = cfg.get("overrides", {})
     only = next((a.split("=")[1] for a in sys.argv if a.startswith("--sport=")), None)
     max_new = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--max-new=")), None)
+    only_slugs = next((set(a.split("=", 1)[1].split(",")) for a in sys.argv if a.startswith("--slugs=")), None)
     _rest[:] = list(old.values())
     players, used, fetched = [], set(), 0
     for sport in SPORTS:
@@ -341,6 +342,8 @@ def main():
                 override = ov.get(f"{key}:{name}") or (ov.get(name) if sport["list"] == "nfl-tier-1-huskers" else None)
                 prev = old.get(slug)
                 skip = (only and only not in (sport["sport"], key)) or (prev and (prev.get("wiki") or prev.get("checked")) and "--refresh" not in sys.argv)
+                if only_slugs is not None:   # --slugs=a,b: refresh just these players; every other player keeps what it has
+                    skip = slug not in only_slugs
                 if skip and prev:
                     p.update({k: prev[k] for k in ("wiki", "college", "collegeSource", "position", "collegeTables", "checked") if k in prev})
                     clean_wiki(p)                         # re-filter saved bios when the filter list grows
