@@ -657,13 +657,15 @@
     const monday = (t) => t - ((new Date(t).getUTCDay() + 6) % 7) * DAY;
     const perWeek = new Map();
     dated.forEach((x) => { const [y, m, d] = x.split("-").map(Number), k = monday(Date.UTC(y, m - 1, d)); perWeek.set(k, (perWeek.get(k) || 0) + 1); });
-    const keys = [...perWeek.keys()], first = Math.min(...keys), last = Math.max(...keys);
-    const series = []; let cum = 0;
+    // The chart starts at the week of 1 October 2026; the running total still counts every scan before it.
+    const keys = [...perWeek.keys()], first = monday(Date.UTC(2026, 9, 1)), last = Math.max(...keys);
+    let cum = 0; keys.forEach((k) => { if (k < first) cum += perWeek.get(k); });
+    const base = cum, series = [];
     for (let t = first; t <= last; t += 7 * DAY) { const n = perWeek.get(t) || 0; cum += n; series.push({ t, n, cum }); }
     const total = cum, maxN = Math.max(1, ...series.map((s) => s.n)), peak = series.reduce((a, b) => (b.n > a.n ? b : a));
     const latest = series[series.length - 1];
     const W = 640, H = 240, pl = 40, pr = 44, pt = 14, pb = 26, pw = W - pl - pr, ph = H - pt - pb, step = pw / series.length, bw = Math.max(2, step * 0.8);
-    const yBar = (n) => pt + ph * (1 - n / maxN), yCum = (c) => pt + ph * (1 - c / total);
+    const yBar = (n) => pt + ph * (1 - n / maxN), yCum = (c) => pt + ph * (1 - (c - base) / Math.max(1, total - base));
     const bars = series.map((s, i) => `<rect class="sc-bar" x="${(pl + i * step + (step - bw) / 2).toFixed(1)}" y="${yBar(s.n).toFixed(1)}" width="${bw.toFixed(1)}" height="${(pt + ph - yBar(s.n)).toFixed(1)}"/>`).join("");
     const pts = series.map((s, i) => `${(pl + i * step + step / 2).toFixed(1)},${yCum(s.cum).toFixed(1)}`);
     const years = series.map((s, i) => { const e = new Date(s.t + 6 * DAY); return e.getUTCMonth() === 0 && e.getUTCDate() <= 7 ? `<text class="sc-ax" x="${(pl + i * step).toFixed(1)}" y="${H - 8}">${e.getUTCFullYear()}</text>` : ""; }).join("");
@@ -675,6 +677,7 @@
         <text class="sc-ax" x="${pl - 6}" y="${pt + 4}" text-anchor="end">${maxN}</text>
         <text class="sc-ax" x="${pl - 6}" y="${pt + ph}" text-anchor="end">0</text>
         <text class="sc-ax" x="${W - pr + 6}" y="${pt + 4}">${total.toLocaleString("en-US")}</text>
+        <text class="sc-ax" x="${W - pr + 6}" y="${pt + ph}">${base.toLocaleString("en-US")}</text>
         ${bars}
         <polyline class="sc-line" points="${pts.join(" ")}"/>
         ${years}
