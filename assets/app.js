@@ -1982,7 +1982,7 @@
             : `<p class="muted">Not available yet.</p>`}</section>`;
       const pbSec = pbId ? `<section class="pb-sec"><h2>Pro stats</h2><div class="pb-wrap"><div class="proballers-widget-player-player-unit" data-proballers-player-id="${esc(String(pbId))}" data-proballers-locale="en" data-proballers-base-url="https://widgets.proballers.com"><a href="https://www.proballers.com/" target="_blank" rel="noopener">See stats on Proballers</a></div></div><p class="note">Stats widget from <a href="https://www.proballers.com/" target="_blank" rel="noopener">ProBallers</a>.</p><img alt="" width="1" height="1" class="pb-go" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="loadProballers()"></section>` : "";
       const sGroups = { college: [collegeSec, ...bbList.filter((x) => x.g === "college").map((x) => x.h)],
-        minor: bbList.filter((x) => x.g === "minor").map((x) => x.h), pro: [...bbList.filter((x) => x.g === "pro").map((x) => x.h), pbSec] };
+        minor: bbList.filter((x) => x.g === "minor").map((x) => x.h), pro: bbList.filter((x) => x.g === "pro").map((x) => x.h) };
       const STAB_LBL = { college: "College", minor: "Minor League", pro: "Pro" };
       const sKeys = ["college", "minor", "pro"].filter((k) => sGroups[k].some(Boolean));
       const sDef = sKeys[0];
@@ -2062,6 +2062,7 @@
               : `<div class="vt-tbl"><table><thead><tr>${h.map((k) => `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
             return `<section><h2>${esc(st.title || "Stats")} <span class="star" title="From my custom card">★</span></h2>${body}<p class="note">From my custom card.</p></section>`; }).join("")}
           ${statTabs}
+          ${pbSec}
           ${coaching ? `<section><h2>Coaching career</h2><ul class="plain">${coaching}</ul></section>` : ""}
           ${teams ? `<section><h2>Pro teams</h2><ul class="plain">${teams}</ul></section>` : ""}
           ${awards ? `<section><h2>Awards and highlights</h2><ul class="plain">${awards}</ul></section>` : ""}
