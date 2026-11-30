@@ -1,0 +1,2265 @@
+{
+ "generatedBy": "scripts/field_map.py",
+ "note": "Static scan: field names, counts and line numbers only. No values.",
+ "recordCounts": {
+  "players": 1158,
+  "cardPlayers": 18
+ },
+ "scriptsThatWritePlayersJson": [
+  "scripts/build_baseball_stats.py",
+  "scripts/build_letter_years.py",
+  "scripts/build_players.py",
+  "scripts/build_roster_years.py",
+  "scripts/college_from_games.py",
+  "scripts/college_from_recordbook.py",
+  "scripts/pro_seasons.py"
+ ],
+ "workflowScripts": {
+  "dead-links.yml": [
+   "check_links.py"
+  ],
+  "perf-budget.yml": [
+   "minify_assets.sh",
+   "perf_budget.py"
+  ],
+  "qa-review.yml": [
+   "privacy_check.py",
+   "site_check.js"
+  ],
+  "refresh-players.yml": [
+   "build_baseball_stats.py",
+   "build_letter_years.py",
+   "build_lists.py",
+   "build_players.py",
+   "players_diff.py",
+   "players_gate.py",
+   "privacy_check.py",
+   "pro_seasons.py"
+  ],
+  "update-catalog.yml": [
+   "build_catalog.py",
+   "build_chases.py",
+   "build_lists.py",
+   "build_rainbow_wants.py",
+   "build_route_pages.py",
+   "build_static_pages.py",
+   "build_team_logos.py",
+   "build_tracker.py",
+   "catalog_gate.py",
+   "check_links.py",
+   "launch_checks.py",
+   "scrape_tracker.js",
+   "split_catalog.py"
+  ]
+ },
+ "fields": {
+  "baseballStats": {
+   "records_with_value": 17,
+   "of": 1176,
+   "origin": "Ian's reading of card backs (data/baseball-stats.json)",
+   "satelliteFileCopiedFrom": [
+    "data/baseball-stats.json"
+   ],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_baseball_stats.py",
+     "touches": [
+      {
+       "line": 2,
+       "how": "mentions"
+      },
+      {
+       "line": 22,
+       "how": "removes"
+      },
+      {
+       "line": 23,
+       "how": "assigns"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [],
+   "appJsLines": [
+    1910,
+    2012,
+    2048,
+    2068,
+    2130
+   ],
+   "appJsAmbiguous": false,
+   "ownedBy": "(Ian chooses)"
+  },
+  "card": {
+   "records_with_value": 18,
+   "of": 1176,
+   "origin": "marks a custom-card page (config/site.json cardPlayers)",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 401,
+       "how": "builds"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_static_pages.py",
+     "lines": [
+      298
+     ]
+    }
+   ],
+   "appJsLines": [
+    654,
+    1397,
+    1956,
+    2052,
+    2114,
+    2118,
+    2215,
+    3120,
+    3394
+   ],
+   "appJsAmbiguous": true,
+   "ownedBy": "(Ian chooses)"
+  },
+  "checked": {
+   "records_with_value": 872,
+   "of": 1176,
+   "origin": "date of the last refresh (build_players.py)",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 344,
+       "how": "reads"
+      },
+      {
+       "line": 348,
+       "how": "carries over from the previous file"
+      },
+      {
+       "line": 356,
+       "how": "assigns"
+      },
+      {
+       "line": 374,
+       "how": "mentions"
+      },
+      {
+       "line": 398,
+       "how": "reads"
+      },
+      {
+       "line": 401,
+       "how": "builds"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [],
+   "appJsLines": [
+    900,
+    2114,
+    2607,
+    3190
+   ],
+   "appJsAmbiguous": true,
+   "ownedBy": "(Ian chooses)"
+  },
+  "college": {
+   "records_with_value": 349,
+   "of": 1176,
+   "origin": "CollegeFootballData season totals; gaps filled from box scores or the Nebraska record book PDF",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 110,
+       "how": "mentions"
+      },
+      {
+       "line": 242,
+       "how": "mentions"
+      },
+      {
+       "line": 348,
+       "how": "carries over from the previous file"
+      },
+      {
+       "line": 371,
+       "how": "assigns"
+      },
+      {
+       "line": 374,
+       "how": "mentions"
+      },
+      {
+       "line": 415,
+       "how": "assigns"
+      }
+     ]
+    },
+    {
+     "script": "scripts/college_from_games.py",
+     "touches": [
+      {
+       "line": 134,
+       "how": "reads"
+      },
+      {
+       "line": 150,
+       "how": "reads"
+      },
+      {
+       "line": 152,
+       "how": "assigns"
+      }
+     ]
+    },
+    {
+     "script": "scripts/college_from_recordbook.py",
+     "touches": [
+      {
+       "line": 130,
+       "how": "reads"
+      },
+      {
+       "line": 142,
+       "how": "assigns"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_static_pages.py",
+     "lines": [
+      180
+     ]
+    },
+    {
+     "script": "scripts/build_tracker.py",
+     "lines": [
+      51
+     ]
+    },
+    {
+     "script": "scripts/check_links.py",
+     "lines": [
+      23
+     ]
+    }
+   ],
+   "appJsLines": [
+    1280,
+    1361,
+    1554,
+    1562,
+    1958,
+    2010,
+    2057,
+    2060,
+    2541,
+    2987,
+    2997
+   ],
+   "appJsAmbiguous": true,
+   "ownedBy": "(Ian chooses)"
+  },
+  "collegeNote": {
+   "records_with_value": 44,
+   "of": 1176,
+   "origin": "Ian's hand-written lines (data/college-notes.json)",
+   "satelliteFileCopiedFrom": [
+    "data/college-notes.json"
+   ],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_letter_years.py",
+     "touches": [
+      {
+       "line": 181,
+       "how": "assigns"
+      }
+     ]
+    },
+    {
+     "script": "scripts/build_roster_years.py",
+     "touches": [
+      {
+       "line": 45,
+       "how": "reads"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [],
+   "appJsLines": [
+    1911,
+    1915,
+    1924
+   ],
+   "appJsAmbiguous": false,
+   "ownedBy": "(Ian chooses)"
+  },
+  "collegeSource": {
+   "records_with_value": 223,
+   "of": 1176,
+   "origin": "set by college_from_games.py / college_from_recordbook.py",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 348,
+       "how": "carries over from the previous file"
+      }
+     ]
+    },
+    {
+     "script": "scripts/college_from_games.py",
+     "touches": [
+      {
+       "line": 153,
+       "how": "assigns"
+      }
+     ]
+    },
+    {
+     "script": "scripts/college_from_recordbook.py",
+     "touches": [
+      {
+       "line": 130,
+       "how": "reads"
+      },
+      {
+       "line": 142,
+       "how": "assigns"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_static_pages.py",
+     "lines": [
+      191
+     ]
+    }
+   ],
+   "appJsLines": [
+    2052,
+    2054
+   ],
+   "appJsAmbiguous": false,
+   "ownedBy": "(Ian chooses)"
+  },
+  "collegeTables": {
+   "records_with_value": 65,
+   "of": 1176,
+   "origin": "Wikipedia college stats tables",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 348,
+       "how": "carries over from the previous file"
+      },
+      {
+       "line": 351,
+       "how": "carries over from the previous file"
+      },
+      {
+       "line": 365,
+       "how": "assigns"
+      },
+      {
+       "line": 374,
+       "how": "mentions"
+      },
+      {
+       "line": 410,
+       "how": "assigns"
+      }
+     ]
+    },
+    {
+     "script": "scripts/college_from_recordbook.py",
+     "touches": [
+      {
+       "line": 129,
+       "how": "reads"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_static_pages.py",
+     "lines": [
+      193
+     ]
+    }
+   ],
+   "appJsLines": [
+    2002
+   ],
+   "appJsAmbiguous": false,
+   "ownedBy": "(Ian chooses)"
+  },
+  "finalYear": {
+   "records_with_value": 1068,
+   "of": 1176,
+   "origin": "Ian's checklist, 'Last Year' column",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_letter_years.py",
+     "touches": [
+      {
+       "line": 166,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 338,
+       "how": "builds"
+      },
+      {
+       "line": 371,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/build_roster_years.py",
+     "touches": [
+      {
+       "line": 53,
+       "how": "reads"
+      },
+      {
+       "line": 87,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/college_from_games.py",
+     "touches": [
+      {
+       "line": 132,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/college_from_recordbook.py",
+     "touches": [
+      {
+       "line": 131,
+       "how": "reads"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_tracker.py",
+     "lines": [
+      55
+     ]
+    }
+   ],
+   "appJsLines": [
+    1263,
+    1699,
+    1905
+   ],
+   "appJsAmbiguous": false,
+   "ownedBy": "(Ian chooses)"
+  },
+  "have": {
+   "records_with_value": 1158,
+   "of": 1176,
+   "origin": "Ian's checklist, 'Autograph' column",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 339,
+       "how": "builds"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_tracker.py",
+     "lines": [
+      104
+     ]
+    }
+   ],
+   "appJsLines": [
+    813,
+    953,
+    1005,
+    1119,
+    1171,
+    1196,
+    1208,
+    1529,
+    1530,
+    1556,
+    1576,
+    1595,
+    1597,
+    1600,
+    1602,
+    1628,
+    1665,
+    1890,
+    2102,
+    2106,
+    2543,
+    2694,
+    2811,
+    2813,
+    2905,
+    2922,
+    2943,
+    2981,
+    2983
+   ],
+   "appJsAmbiguous": true,
+   "ownedBy": "(Ian chooses)"
+  },
+  "letters": {
+   "records_with_value": 786,
+   "of": 1176,
+   "origin": "University of Nebraska letter winners lists (via data/letter-years.json)",
+   "satelliteFileCopiedFrom": [
+    "data/letter-years.json"
+   ],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_letter_years.py",
+     "touches": [
+      {
+       "line": 174,
+       "how": "assigns"
+      },
+      {
+       "line": 176,
+       "how": "removes"
+      }
+     ]
+    },
+    {
+     "script": "scripts/build_roster_years.py",
+     "touches": [
+      {
+       "line": 45,
+       "how": "reads"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_tracker.py",
+     "lines": [
+      72
+     ]
+    },
+    {
+     "script": "scripts/launch_checks.py",
+     "lines": [
+      37
+     ]
+    }
+   ],
+   "appJsLines": [
+    1340,
+    1911,
+    1923,
+    3113
+   ],
+   "appJsAmbiguous": false,
+   "ownedBy": "(Ian chooses)"
+  },
+  "list": {
+   "records_with_value": 1158,
+   "of": 1176,
+   "origin": "which checklist list the player is on",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 99,
+       "how": "builds"
+      },
+      {
+       "line": 101,
+       "how": "builds"
+      },
+      {
+       "line": 103,
+       "how": "builds"
+      },
+      {
+       "line": 105,
+       "how": "builds"
+      },
+      {
+       "line": 107,
+       "how": "builds"
+      },
+      {
+       "line": 110,
+       "how": "builds"
+      },
+      {
+       "line": 149,
+       "how": "builds"
+      },
+      {
+       "line": 326,
+       "how": "reads"
+      },
+      {
+       "line": 338,
+       "how": "builds"
+      },
+      {
+       "line": 342,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/college_from_games.py",
+     "touches": [
+      {
+       "line": 131,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/college_from_recordbook.py",
+     "touches": [
+      {
+       "line": 129,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/pro_seasons.py",
+     "touches": [
+      {
+       "line": 59,
+       "how": "reads"
+      },
+      {
+       "line": 61,
+       "how": "reads"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_static_pages.py",
+     "lines": [
+      254,
+      257,
+      259,
+      261,
+      269,
+      352,
+      388
+     ]
+    },
+    {
+     "script": "scripts/build_tracker.py",
+     "lines": [
+      60,
+      100,
+      128
+     ]
+    },
+    {
+     "script": "scripts/launch_checks.py",
+     "lines": [
+      31
+     ]
+    }
+   ],
+   "appJsLines": [
+    360,
+    751,
+    808,
+    893,
+    894,
+    895,
+    995,
+    999,
+    1081,
+    1082,
+    1084,
+    1090,
+    1121,
+    1134,
+    1164,
+    1217,
+    1535,
+    1678,
+    2147,
+    2152,
+    2235,
+    2302,
+    2415,
+    2448,
+    2522,
+    2533,
+    2594,
+    2751,
+    2865,
+    2879,
+    2954,
+    3013,
+    3125,
+    3126,
+    3243,
+    3257,
+    3261,
+    3269,
+    3369,
+    3384,
+    3389,
+    3402,
+    3412,
+    3446,
+    3457,
+    3486,
+    3494,
+    3499,
+    3500,
+    3502,
+    3506,
+    3511,
+    3517,
+    3525,
+    3530,
+    3534,
+    3731,
+    3739,
+    3755
+   ],
+   "appJsAmbiguous": true,
+   "ownedBy": "(Ian chooses)"
+  },
+  "name": {
+   "records_with_value": 1176,
+   "of": 1176,
+   "origin": "Ian's checklist (data/lists/husker-pros.json, built from his private spreadsheet)",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_letter_years.py",
+     "touches": [
+      {
+       "line": 131,
+       "how": "reads"
+      },
+      {
+       "line": 132,
+       "how": "reads"
+      },
+      {
+       "line": 133,
+       "how": "reads"
+      },
+      {
+       "line": 134,
+       "how": "reads"
+      },
+      {
+       "line": 136,
+       "how": "reads"
+      },
+      {
+       "line": 140,
+       "how": "reads"
+      },
+      {
+       "line": 141,
+       "how": "reads"
+      },
+      {
+       "line": 143,
+       "how": "reads"
+      },
+      {
+       "line": 148,
+       "how": "reads"
+      },
+      {
+       "line": 162,
+       "how": "reads"
+      },
+      {
+       "line": 163,
+       "how": "reads"
+      },
+      {
+       "line": 170,
+       "how": "reads"
+      },
+      {
+       "line": 181,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 215,
+       "how": "mentions"
+      },
+      {
+       "line": 217,
+       "how": "mentions"
+      },
+      {
+       "line": 338,
+       "how": "builds"
+      },
+      {
+       "line": 393,
+       "how": "reads"
+      },
+      {
+       "line": 401,
+       "how": "builds"
+      }
+     ]
+    },
+    {
+     "script": "scripts/build_roster_years.py",
+     "touches": [
+      {
+       "line": 69,
+       "how": "reads"
+      },
+      {
+       "line": 70,
+       "how": "reads"
+      },
+      {
+       "line": 91,
+       "how": "reads"
+      },
+      {
+       "line": 93,
+       "how": "reads"
+      },
+      {
+       "line": 98,
+       "how": "reads"
+      },
+      {
+       "line": 104,
+       "how": "reads"
+      },
+      {
+       "line": 105,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/college_from_games.py",
+     "touches": [
+      {
+       "line": 50,
+       "how": "reads"
+      },
+      {
+       "line": 52,
+       "how": "reads"
+      },
+      {
+       "line": 54,
+       "how": "reads"
+      },
+      {
+       "line": 141,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/college_from_recordbook.py",
+     "touches": [
+      {
+       "line": 82,
+       "how": "builds"
+      },
+      {
+       "line": 96,
+       "how": "builds"
+      },
+      {
+       "line": 117,
+       "how": "builds"
+      },
+      {
+       "line": 133,
+       "how": "reads"
+      },
+      {
+       "line": 134,
+       "how": "reads"
+      },
+      {
+       "line": 140,
+       "how": "reads"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_chases.py",
+     "lines": [
+      40,
+      41
+     ]
+    },
+    {
+     "script": "scripts/build_route_pages.py",
+     "lines": [
+      29,
+      80,
+      83,
+      84
+     ]
+    },
+    {
+     "script": "scripts/build_sports_team_logos.py",
+     "lines": [
+      121
+     ]
+    },
+    {
+     "script": "scripts/build_static_pages.py",
+     "lines": [
+      248,
+      352,
+      358,
+      388,
+      389
+     ]
+    },
+    {
+     "script": "scripts/check_links.py",
+     "lines": [
+      21,
+      22,
+      23
+     ]
+    },
+    {
+     "script": "scripts/launch_checks.py",
+     "lines": [
+      32,
+      33
+     ]
+    }
+   ],
+   "appJsLines": [
+    269,
+    277,
+    351,
+    371,
+    391,
+    582,
+    600,
+    616,
+    622,
+    636,
+    653,
+    672,
+    678,
+    943,
+    946,
+    953,
+    955,
+    984,
+    985,
+    1005,
+    1017,
+    1051,
+    1111,
+    1156,
+    1199,
+    1204,
+    1233,
+    1261,
+    1262,
+    1264,
+    1294,
+    1295,
+    1300,
+    1319,
+    1320,
+    1321,
+    1345,
+    1346,
+    1347,
+    1348,
+    1380,
+    1383,
+    1390,
+    1391,
+    1392,
+    1393,
+    1396,
+    1399,
+    1468,
+    1505,
+    1506,
+    1507,
+    1508,
+    1512,
+    1517,
+    1522,
+    1527,
+    1528,
+    1529,
+    1531,
+    1538,
+    1539,
+    1542,
+    1543,
+    1572,
+    1574,
+    1576,
+    1580,
+    1595,
+    1596,
+    1598,
+    1599,
+    1628,
+    1630,
+    1631,
+    1635,
+    1639,
+    1661,
+    1662,
+    1670,
+    1671,
+    1674,
+    1675,
+    1715,
+    1748,
+    1787,
+    1798,
+    1882,
+    1886,
+    1888,
+    1890,
+    1919,
+    2084,
+    2086,
+    2088,
+    2093,
+    2094,
+    2096,
+    2097,
+    2101,
+    2102,
+    2105,
+    2110,
+    2127,
+    2144,
+    2145,
+    2150,
+    2196,
+    2198,
+    2206,
+    2208,
+    2245,
+    2286,
+    2359,
+    2361,
+    2424,
+    2434,
+    2523,
+    2539,
+    2565,
+    2570,
+    2588,
+    2589,
+    2591,
+    2714,
+    2739,
+    2757,
+    2763,
+    2764,
+    2778,
+    2895,
+    2924,
+    2927,
+    2977,
+    2978,
+    2980,
+    2983,
+    2987,
+    2989,
+    3394,
+    3423,
+    3425,
+    3435,
+    3436,
+    3457,
+    3505,
+    3508,
+    3591,
+    3592,
+    3599,
+    3716
+   ],
+   "appJsAmbiguous": true,
+   "ownedBy": "(Ian chooses)"
+  },
+  "nflGames": {
+   "records_with_value": 554,
+   "of": 1176,
+   "origin": "Ian's checklist, 'NFL Games Played' column",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 341,
+       "how": "builds"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_tracker.py",
+     "lines": [
+      49
+     ]
+    }
+   ],
+   "appJsLines": [
+    1927
+   ],
+   "appJsAmbiguous": false,
+   "ownedBy": "(Ian chooses)"
+  },
+  "notes": {
+   "records_with_value": 886,
+   "of": 1176,
+   "origin": "Ian's checklist, 'Career Notes' column (private; the site filters what it shows)",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 341,
+       "how": "builds"
+      }
+     ]
+    },
+    {
+     "script": "scripts/pro_seasons.py",
+     "touches": [
+      {
+       "line": 30,
+       "how": "reads"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_static_pages.py",
+     "lines": [
+      249,
+      318
+     ]
+    }
+   ],
+   "appJsLines": [
+    1196,
+    1197,
+    1217,
+    1468,
+    1601,
+    2110,
+    2127
+   ],
+   "appJsAmbiguous": true,
+   "ownedBy": "(Ian chooses)"
+  },
+  "position": {
+   "records_with_value": 461,
+   "of": 1176,
+   "origin": "Wikipedia infobox",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 348,
+       "how": "carries over from the previous file"
+      },
+      {
+       "line": 370,
+       "how": "assigns"
+      },
+      {
+       "line": 374,
+       "how": "mentions"
+      },
+      {
+       "line": 415,
+       "how": "reads"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_route_pages.py",
+     "lines": [
+      81
+     ]
+    },
+    {
+     "script": "scripts/build_static_pages.py",
+     "lines": [
+      252
+     ]
+    },
+    {
+     "script": "scripts/build_tracker.py",
+     "lines": [
+      17
+     ]
+    }
+   ],
+   "appJsLines": [
+    1383,
+    1601,
+    1618,
+    1624,
+    1920,
+    2021,
+    2104
+   ],
+   "appJsAmbiguous": true,
+   "ownedBy": "(Ian chooses)"
+  },
+  "proLast": {
+   "records_with_value": 485,
+   "of": 1176,
+   "origin": "computed from Wikipedia team history, Ian's notes and data/team-years.json (scripts/pro_seasons.py)",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/pro_seasons.py",
+     "touches": [
+      {
+       "line": 63,
+       "how": "reads"
+      },
+      {
+       "line": 64,
+       "how": "assigns"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [],
+   "appJsLines": [],
+   "appJsAmbiguous": false,
+   "ownedBy": "(Ian chooses)"
+  },
+  "rosterYears": {
+   "records_with_value": 262,
+   "of": 1176,
+   "origin": "CollegeFootballData /roster (via data/roster-years.json)",
+   "satelliteFileCopiedFrom": [
+    "data/roster-years.json"
+   ],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_roster_years.py",
+     "touches": [
+      {
+       "line": 9,
+       "how": "mentions"
+      },
+      {
+       "line": 70,
+       "how": "assigns"
+      },
+      {
+       "line": 71,
+       "how": "removes"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [],
+   "appJsLines": [
+    1911
+   ],
+   "appJsAmbiguous": false,
+   "ownedBy": "(Ian chooses)"
+  },
+  "signed": {
+   "records_with_value": 807,
+   "of": 1176,
+   "origin": "Ian's checklist, 'Signed' column",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 341,
+       "how": "builds"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [],
+   "appJsLines": [
+    1005,
+    1121,
+    1178,
+    1204,
+    1600,
+    1665,
+    2102,
+    2106
+   ],
+   "appJsAmbiguous": true,
+   "ownedBy": "(Ian chooses)"
+  },
+  "slug": {
+   "records_with_value": 1176,
+   "of": 1176,
+   "origin": "derived from name by build_players.py",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_baseball_stats.py",
+     "touches": [
+      {
+       "line": 20,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 290,
+       "how": "reads"
+      },
+      {
+       "line": 297,
+       "how": "reads"
+      },
+      {
+       "line": 298,
+       "how": "reads"
+      },
+      {
+       "line": 310,
+       "how": "reads"
+      },
+      {
+       "line": 315,
+       "how": "reads"
+      },
+      {
+       "line": 316,
+       "how": "reads"
+      },
+      {
+       "line": 338,
+       "how": "builds"
+      },
+      {
+       "line": 401,
+       "how": "builds"
+      }
+     ]
+    },
+    {
+     "script": "scripts/pro_seasons.py",
+     "touches": [
+      {
+       "line": 33,
+       "how": "reads"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_chases.py",
+     "lines": [
+      33,
+      36,
+      51,
+      52
+     ]
+    },
+    {
+     "script": "scripts/build_route_pages.py",
+     "lines": [
+      41,
+      49,
+      59,
+      84
+     ]
+    },
+    {
+     "script": "scripts/build_static_pages.py",
+     "lines": [
+      133,
+      137,
+      244,
+      277,
+      283,
+      300,
+      350,
+      352,
+      389,
+      390
+     ]
+    },
+    {
+     "script": "scripts/build_tracker.py",
+     "lines": [
+      48
+     ]
+    },
+    {
+     "script": "scripts/launch_checks.py",
+     "lines": [
+      31
+     ]
+    }
+   ],
+   "appJsLines": [
+    192,
+    214,
+    391,
+    474,
+    475,
+    478,
+    482,
+    483,
+    485,
+    493,
+    494,
+    650,
+    652,
+    754,
+    790,
+    819,
+    829,
+    859,
+    860,
+    869,
+    954,
+    1015,
+    1019,
+    1081,
+    1084,
+    1097,
+    1113,
+    1114,
+    1115,
+    1126,
+    1165,
+    1186,
+    1194,
+    1195,
+    1196,
+    1197,
+    1199,
+    1200,
+    1275,
+    1367,
+    1381,
+    1382,
+    1395,
+    1399,
+    1401,
+    1403,
+    1452,
+    1455,
+    1465,
+    1468,
+    1471,
+    1473,
+    1476,
+    1517,
+    1522,
+    1526,
+    1530,
+    1543,
+    1553,
+    1555,
+    1596,
+    1599,
+    1617,
+    1618,
+    1625,
+    1629,
+    1637,
+    1639,
+    1651,
+    1668,
+    1748,
+    1876,
+    1877,
+    1919,
+    2110,
+    2126,
+    2127,
+    2143,
+    2192,
+    2223,
+    2227,
+    2233,
+    2523,
+    2540,
+    2544,
+    2570,
+    2588,
+    2589,
+    2591,
+    2662,
+    2746,
+    2748,
+    2786,
+    2840,
+    2872,
+    2875,
+    2946,
+    2948,
+    2969,
+    2976,
+    2977,
+    3122,
+    3508,
+    3591
+   ],
+   "appJsAmbiguous": true,
+   "ownedBy": "(Ian chooses)"
+  },
+  "sport": {
+   "records_with_value": 1158,
+   "of": 1176,
+   "origin": "which checklist list the player is on",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_baseball_stats.py",
+     "touches": [
+      {
+       "line": 21,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/build_letter_years.py",
+     "touches": [
+      {
+       "line": 131,
+       "how": "reads"
+      },
+      {
+       "line": 161,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 99,
+       "how": "builds"
+      },
+      {
+       "line": 101,
+       "how": "builds"
+      },
+      {
+       "line": 103,
+       "how": "builds"
+      },
+      {
+       "line": 105,
+       "how": "builds"
+      },
+      {
+       "line": 107,
+       "how": "builds"
+      },
+      {
+       "line": 110,
+       "how": "builds"
+      },
+      {
+       "line": 334,
+       "how": "reads"
+      },
+      {
+       "line": 338,
+       "how": "builds"
+      },
+      {
+       "line": 340,
+       "how": "reads"
+      },
+      {
+       "line": 344,
+       "how": "reads"
+      },
+      {
+       "line": 367,
+       "how": "reads"
+      },
+      {
+       "line": 371,
+       "how": "reads"
+      },
+      {
+       "line": 377,
+       "how": "reads"
+      },
+      {
+       "line": 391,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/build_roster_years.py",
+     "touches": [
+      {
+       "line": 69,
+       "how": "reads"
+      },
+      {
+       "line": 86,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/college_from_games.py",
+     "touches": [
+      {
+       "line": 131,
+       "how": "reads"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_chases.py",
+     "lines": [
+      41
+     ]
+    },
+    {
+     "script": "scripts/build_route_pages.py",
+     "lines": [
+      82
+     ]
+    },
+    {
+     "script": "scripts/build_sports_team_logos.py",
+     "lines": [
+      120
+     ]
+    },
+    {
+     "script": "scripts/build_static_pages.py",
+     "lines": [
+      243
+     ]
+    },
+    {
+     "script": "scripts/build_team_logos.py",
+     "lines": [
+      26
+     ]
+    },
+    {
+     "script": "scripts/build_tracker.py",
+     "lines": [
+      59,
+      60,
+      72,
+      73,
+      133
+     ]
+    }
+   ],
+   "appJsLines": [
+    953,
+    1232,
+    1246,
+    1397,
+    1576,
+    1595,
+    1598,
+    1628,
+    1881,
+    1885,
+    2104,
+    2537,
+    2584,
+    2996,
+    3005
+   ],
+   "appJsAmbiguous": true,
+   "ownedBy": "(Ian chooses)"
+  },
+  "wiki": {
+   "records_with_value": 531,
+   "of": 1176,
+   "origin": "Wikipedia (CC BY-SA), off-field sentences filtered",
+   "satelliteFileCopiedFrom": [],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_players.py",
+     "touches": [
+      {
+       "line": 75,
+       "how": "reads"
+      },
+      {
+       "line": 291,
+       "how": "reads"
+      },
+      {
+       "line": 292,
+       "how": "reads"
+      },
+      {
+       "line": 344,
+       "how": "reads"
+      },
+      {
+       "line": 348,
+       "how": "carries over from the previous file"
+      },
+      {
+       "line": 351,
+       "how": "carries over from the previous file"
+      },
+      {
+       "line": 361,
+       "how": "assigns"
+      },
+      {
+       "line": 363,
+       "how": "reads"
+      },
+      {
+       "line": 368,
+       "how": "reads"
+      },
+      {
+       "line": 374,
+       "how": "mentions"
+      },
+      {
+       "line": 377,
+       "how": "reads"
+      },
+      {
+       "line": 406,
+       "how": "assigns"
+      },
+      {
+       "line": 408,
+       "how": "reads"
+      },
+      {
+       "line": 420,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/build_roster_years.py",
+     "touches": [
+      {
+       "line": 47,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/pro_seasons.py",
+     "touches": [
+      {
+       "line": 39,
+       "how": "reads"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_sports_team_logos.py",
+     "lines": [
+      64
+     ]
+    },
+    {
+     "script": "scripts/build_static_pages.py",
+     "lines": [
+      201,
+      251
+     ]
+    },
+    {
+     "script": "scripts/build_team_logos.py",
+     "lines": [
+      27
+     ]
+    },
+    {
+     "script": "scripts/build_tracker.py",
+     "lines": [
+      14,
+      63,
+      73
+     ]
+    },
+    {
+     "script": "scripts/check_links.py",
+     "lines": [
+      20
+     ]
+    }
+   ],
+   "appJsLines": [
+    1052,
+    1403,
+    1459,
+    1553,
+    1879
+   ],
+   "appJsAmbiguous": true,
+   "ownedBy": "(Ian chooses)"
+  }
+ },
+ "wikiSubfields": {
+  "facts": {
+   "records_with_value": 41
+  },
+  "intro": {
+   "records_with_value": 531
+  },
+  "pfr": {
+   "records_with_value": 386
+  },
+  "sections": {
+   "records_with_value": 528
+  },
+  "statsLink": {
+   "records_with_value": 93
+  },
+  "title": {
+   "records_with_value": 531
+  },
+  "url": {
+   "records_with_value": 531
+  }
+ },
+ "dataFiles": {
+  "data/baseball-stats.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_baseball_stats.py"
+   ],
+   "readByAppJs": []
+  },
+  "data/players.json": {
+   "writtenBy": [
+    "scripts/build_baseball_stats.py",
+    "scripts/build_letter_years.py",
+    "scripts/build_players.py",
+    "scripts/build_roster_years.py",
+    "scripts/college_from_games.py",
+    "scripts/college_from_recordbook.py",
+    "scripts/pro_seasons.py"
+   ],
+   "readByScripts": [
+    "scripts/build_chases.py",
+    "scripts/build_route_pages.py",
+    "scripts/build_sports_team_logos.py",
+    "scripts/build_static_pages.py",
+    "scripts/build_team_logos.py",
+    "scripts/build_tracker.py",
+    "scripts/check_links.py",
+    "scripts/launch_checks.py",
+    "scripts/perf_budget.py"
+   ],
+   "readByAppJs": [
+    1073,
+    1281
+   ]
+  },
+  "data/catalog.json": {
+   "writtenBy": [
+    "scripts/build_catalog.py"
+   ],
+   "readByScripts": [
+    "scripts/build_chases.py",
+    "scripts/build_rainbow_wants.py",
+    "scripts/build_route_pages.py",
+    "scripts/build_static_pages.py",
+    "scripts/launch_checks.py",
+    "scripts/make_preview_images.py",
+    "scripts/perf_budget.py",
+    "scripts/privacy_check.py",
+    "scripts/split_catalog.py"
+   ],
+   "readByAppJs": [
+    1,
+    200,
+    248
+   ]
+  },
+  "data/rainbow-wants.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_chases.py",
+    "scripts/build_rainbow_wants.py",
+    "scripts/perf_budget.py"
+   ],
+   "readByAppJs": [
+    2686,
+    2690
+   ]
+  },
+  "data/tcdb": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_chases.py",
+    "scripts/build_rainbow_wants.py",
+    "scripts/tcdb_import.py"
+   ],
+   "readByAppJs": []
+  },
+  "data/chases.json": {
+   "writtenBy": [
+    "scripts/build_chases.py"
+   ],
+   "readByScripts": [],
+   "readByAppJs": [
+    2959,
+    2961,
+    2975
+   ]
+  },
+  "data/college-notes.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_letter_years.py"
+   ],
+   "readByAppJs": [
+    1914
+   ]
+  },
+  "data/letter-aliases.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_letter_years.py"
+   ],
+   "readByAppJs": [
+    1922
+   ]
+  },
+  "data/letter-years.json": {
+   "writtenBy": [
+    "scripts/build_letter_years.py"
+   ],
+   "readByScripts": [],
+   "readByAppJs": []
+  },
+  "data/lists": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_lists.py"
+   ],
+   "readByAppJs": []
+  },
+  "data/lists-structure.json": {
+   "writtenBy": [
+    "scripts/build_lists.py"
+   ],
+   "readByScripts": [],
+   "readByAppJs": []
+  },
+  "data/lists/husker-pros.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_players.py",
+    "scripts/build_static_pages.py",
+    "scripts/pfa_team_years.py"
+   ],
+   "readByAppJs": [
+    498,
+    1076,
+    1279,
+    1288
+   ]
+  },
+  "data/roster-years.json": {
+   "writtenBy": [
+    "scripts/build_roster_years.py"
+   ],
+   "readByScripts": [],
+   "readByAppJs": []
+  },
+  "data/sports-team-logos.json": {
+   "writtenBy": [
+    "scripts/build_sports_team_logos.py"
+   ],
+   "readByScripts": [],
+   "readByAppJs": [
+    1083,
+    1085,
+    1424,
+    1426
+   ]
+  },
+  "data/card-text.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_static_pages.py"
+   ],
+   "readByAppJs": [
+    1932,
+    3460,
+    3463
+   ]
+  },
+  "data/nfl-teams.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_team_logos.py",
+    "scripts/build_tracker.py",
+    "scripts/pfa_team_years.py",
+    "scripts/pro_seasons.py"
+   ],
+   "readByAppJs": [
+    1428
+   ]
+  },
+  "data/team-logos.json": {
+   "writtenBy": [
+    "scripts/build_team_logos.py"
+   ],
+   "readByScripts": [],
+   "readByAppJs": [
+    1423,
+    1430
+   ]
+  },
+  "data/launch-checks.json": {
+   "writtenBy": [
+    "scripts/launch_checks.py"
+   ],
+   "readByScripts": [
+    "scripts/build_tracker.py"
+   ],
+   "readByAppJs": []
+  },
+  "data/tracker-pages.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_tracker.py"
+   ],
+   "readByAppJs": []
+  },
+  "data/link-check.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_tracker.py",
+    "scripts/check_links.py"
+   ],
+   "readByAppJs": []
+  },
+  "data/tracker-history.json": {
+   "writtenBy": [
+    "scripts/build_tracker.py"
+   ],
+   "readByScripts": [],
+   "readByAppJs": []
+  },
+  "data/tracker.json": {
+   "writtenBy": [
+    "scripts/build_tracker.py"
+   ],
+   "readByScripts": [
+    "scripts/perf_budget.py"
+   ],
+   "readByAppJs": [
+    2513,
+    2519
+   ]
+  },
+  "data/hall-of-fame.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/check_links.py"
+   ],
+   "readByAppJs": [
+    1254,
+    1280,
+    2541
+   ]
+  },
+  "data/site.json": {
+   "writtenBy": [
+    "scripts/split_catalog.py"
+   ],
+   "readByScripts": [
+    "scripts/perf_budget.py"
+   ],
+   "readByAppJs": [
+    3767
+   ]
+  },
+  "data/team-years.json": {
+   "writtenBy": [
+    "scripts/pfa_team_years.py"
+   ],
+   "readByScripts": [
+    "scripts/pro_seasons.py"
+   ],
+   "readByAppJs": [
+    1422,
+    1429
+   ]
+  },
+  "data/site-team-logos.json": {
+   "writtenBy": [],
+   "readByScripts": [],
+   "readByAppJs": [
+    1485,
+    1491
+   ]
+  },
+  "data/tcdb/${f}-collection.json": {
+   "writtenBy": [],
+   "readByScripts": [],
+   "readByAppJs": [
+    2507
+   ]
+  },
+  "data/lists/inventory-stats.json": {
+   "writtenBy": [],
+   "readByScripts": [],
+   "readByAppJs": [
+    3765
+   ]
+  }
+ },
+ "overlaps": [
+  {
+   "field": "letters",
+   "copy": "data/players.json letters",
+   "source": "data/letter-years.json",
+   "merge": "scripts/build_letter_years.py"
+  },
+  {
+   "field": "rosterYears",
+   "copy": "data/players.json rosterYears",
+   "source": "data/roster-years.json",
+   "merge": "scripts/build_roster_years.py --merge"
+  },
+  {
+   "field": "baseballStats",
+   "copy": "data/players.json baseballStats",
+   "source": "data/baseball-stats.json",
+   "merge": "scripts/build_baseball_stats.py --merge"
+  },
+  {
+   "field": "collegeNote",
+   "copy": "data/players.json collegeNote",
+   "source": "data/college-notes.json",
+   "merge": "scripts/build_letter_years.py"
+  },
+  {
+   "field": "pro team years",
+   "copy": "data/players.json wiki sections (Teams / Career history)",
+   "source": "data/team-years.json",
+   "merge": "none: app.js reads both"
+  },
+  {
+   "field": "team logos",
+   "copy": "data/team-logos.json, data/sports-team-logos.json, data/site-team-logos.json",
+   "source": "three separate caches",
+   "merge": "none"
+  }
+ ],
+ "appJsNote": "index.html loads assets/app.min.js, built from assets/app.js by scripts/minify_assets.sh; line numbers are for app.js."
+}
