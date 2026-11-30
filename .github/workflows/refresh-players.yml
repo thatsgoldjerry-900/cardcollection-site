@@ -1,0 +1,52 @@
+# Weekly bio and stats refresh: Wikipedia bios, College Football Data stats and the baseball stats file.
+# Only players without data are fetched (unless the run is manual with "refresh" on), so most weeks change little.
+# Commits to main only when the safety gate and the privacy check pass. The QA review workflow then runs on that commit.
+name: Refresh player bios and stats
+on:
+  schedule:
+    - cron: "23 9 * * 1"      # Mondays, 09:23 UTC
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Re-fetch every player, not only the new ones"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install tools
+        run: pip install --quiet openpyxl google-auth requests beautifulsoup4
+      - name: Read the Nebraska player lists from Drive (the same lists the site publishes)
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: python3 scripts/build_lists.py && test -s data/lists/husker-pros.json
+      - name: Keep the current file for the safety check
+        run: cp data/players.json "$RUNNER_TEMP/players-before.json"
+      - name: Fetch bios and football stats (Wikipedia, College Football Data)
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          REFRESH: ${{ inputs.refresh && '--refresh' || '' }}
+        run: python3 scripts/build_players.py $REFRESH
+      - name: Add the baseball stats
+        run: python3 scripts/build_baseball_stats.py --merge
+      - name: Safety check (no players lost)
+        run: python3 scripts/players_gate.py "$RUNNER_TEMP/players-before.json" data/players.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Privacy check
+        run: python3 scripts/privacy_check.py
+      - name: Save the refreshed files
+        run: |
+          if git diff --quiet -- data/players.json data/baseball-stats.json data/team-years.json; then
+            echo "No changes this week." >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          git config user.name "catalog-bot"
+          git config user.email "noreply@anthropic.com"
+          git add data/players.json data/baseball-stats.json data/team-years.json
+          git commit -m "Refresh player bios and stats"
+          git pull --rebase -q origin main && git push -q origin HEAD:main
