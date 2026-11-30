@@ -6,6 +6,9 @@ LAUNCH-CHECKLIST.md (open launch items and "Ian's to-dos") is a resource for whe
 remind him of it at session start.
 Read docs/CHECKLIST-DETAILS.md only when working on a feature it covers.
 
+Automation (the GitHub workflows, their gates and secrets) is documented in docs/AUTOMATION.md. Read it before
+changing any workflow or the scripts they run.
+
 ## Ian's standing rules (don't undo these)
 - **Private spreadsheets:** the robot account is read-only. Publish only the approved lists and ranges
   (`config/private-lists.json`). Never print spreadsheet data in public logs, never commit .xlsx files or
