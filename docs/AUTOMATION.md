@@ -8,7 +8,7 @@ workflows, or start a run by hand. Read this before changing any workflow or scr
 | Workflow file | When it runs | What it does | Gate (stops before publishing or committing) |
 |---|---|---|---|
 | `update-catalog.yml` ("Update cards and publish") | Every 6 hours, on pushes to `main`, and by hand | Rebuilds the card list from Google Drive, the private lists, the rainbow and tracker data, and publishes the site to GitHub Pages | `catalog_gate.py`: stops if the card count drops more than 3% or the list is empty. Manual runs can set `allow_card_drop` for a deliberate removal. |
-| `refresh-players.yml` ("Refresh player bios and stats") | Mondays 09:23 UTC, and by hand (`refresh` = re-fetch everyone) | Reads the Nebraska player lists, fetches Wikipedia bios and College Football Data stats (`build_players.py`), and merges the letter, roster, college and baseball data into `data/players.json` | `players_gate.py`: stops if players disappear, the file is empty, or any field that had a value loses it. Then `privacy_check.py`. **Never commits.** The results are saved as a run artifact (`refreshed-player-data`) for a person to review and commit by hand. |
+| `refresh-players.yml` ("Refresh player bios and stats (weekly batch)") | Mondays 09:23 UTC, and by hand (input `batch_size`, default 25) | Picks the batch: the players whose `checked` date is oldest (never-checked first). Refreshes only those with Wikipedia and College Football Data (`build_players.py --slugs=...`), then re-adds the letter years and baseball stats. Everyone else's data is left as it is. | `players_gate.py`: stops if players disappear, the file is empty, or any field that had a value loses it. Then `privacy_check.py`. **Never commits.** `players_diff.py` writes a before/after report (`report.md`, `report.json`) and the run saves it with the refreshed file as the artifact `refreshed-player-data` (kept 60 days) for a person to review and commit by hand. No email is sent. |
 | `qa-review.yml` ("QA review") | Every push or pull request that touches site files, data or scripts | `privacy_check.py` (no email addresses, private-note phrases or sold/gifted cards in public data) and `site_check.js` (main pages and card set/rainbow buttons at phone and desktop widths, no JavaScript errors) | Fails the run if either check fails |
 | `dead-links.yml` ("Dead links") | Tuesdays 10:41 UTC, and by hand | `check_links.py` checks the outside links, writes `data/link-check.json`, and lists broken links in the run summary | Fails the run if any link is broken. Does not commit. |
 | `perf-budget.yml` ("Performance budget") | Pushes and pull requests that touch assets, data or scripts | Rebuilds the minified files, fails if they're out of date, and checks file sizes against `scripts/perf_budget.py` | Fails if a file is over budget |
@@ -26,6 +26,11 @@ workflows, or start a run by hand. Read this before changing any workflow or scr
 - Commit and push straight to `main`. Never a `claude/*` branch.
 - Never print spreadsheet data, private notes or emails in logs or summaries. Checks print counts and file names only. The dead-link summary prints public URLs and the page they appear on.
 - Nothing is committed when a gate fails, so the site keeps its last good version.
+- Each weekly batch refreshes 25 players, so the full list of about 1,200 takes roughly a year of Mondays. Each
+  player's `checked` date is updated when refreshed, so the rotation keeps going. A full re-fetch is a separate, manual run.
+- No workflow sends email. The weekly report is read from the run's artifact. An email route (a Claude scheduled task
+  or a mail-service key in GitHub) was considered and dropped for now, since the work must not depend on a paid Claude
+  subscription.
 - `data/lists/` is never committed. It's rebuilt in each run and is in `.gitignore`.
 
 ## Scripts behind the workflows
@@ -51,12 +56,16 @@ from College Football Data, and everything else from Ian's own lists and the sou
 | Team logos on career timelines | Wikipedia (cached) | `build_team_logos.py` (in the catalog pipeline) | `data/team-logos.json` |
 | Cards and photos on the page | Google Drive scans | `build_catalog.py` (catalog pipeline) | `data/catalog.json` |
 
-Order matters: `build_players.py` rewrites `data/players.json` from scratch, so every merge runs after it. The refresh
-workflow runs them in that order. A push to `main` then rebuilds the player pages (`build_static_pages.py`) in the
-catalog pipeline.
+Order matters: `build_players.py` rewrites `data/players.json` from scratch, so every merge runs after it. The weekly
+batch runs `build_letter_years.py` and `build_baseball_stats.py --merge` right after it. A push to `main` then rebuilds
+the player pages (`build_static_pages.py`) in the catalog pipeline.
 
-Known gaps: NFL team years from Pro Football Archives don't refresh weekly yet, and Hall of Fame entries come from a
-committed file, so updating them is manual.
+Known gaps:
+- Roster years (`build_roster_years.py`) and college totals from box scores (`college_from_games.py`) are not in the
+  weekly batch. They need a separate full run, and the gate would need to allow it.
+- NFL team years from Pro Football Archives don't refresh weekly yet.
+- Hall of Fame entries come from a committed file, so updating them is manual.
+- The gate catches lost players and lost fields. It doesn't check other kinds of wrong data.
 
 ## Changing an agent
 
