@@ -1,6 +1,7 @@
 # Weekly bio and stats refresh: Wikipedia bios, College Football Data stats and the baseball stats file.
 # Only players without data are fetched (unless the run is manual with "refresh" on), so most weeks change little.
-# Commits to main only when the safety gate and the privacy check pass. The QA review workflow then runs on that commit.
+# Nothing is committed automatically. The safety gate (no players or researched fields lost) and the privacy check must
+# pass; the results are saved as a run artifact for a person to review and commit by hand.
 name: Refresh player bios and stats
 on:
   schedule:
@@ -52,13 +53,21 @@ jobs:
         run: python3 scripts/players_gate.py "$RUNNER_TEMP/players-before.json" data/players.json >> "$GITHUB_STEP_SUMMARY"
       - name: Privacy check
         run: python3 scripts/privacy_check.py
-      - name: Save the refreshed files
+      - name: Save the refreshed files for review (nothing is committed automatically)
         run: |
-          if git diff --quiet -- data/players.json data/baseball-stats.json data/team-years.json data/roster-years.json data/letter-years.json; then
-            echo "No changes this week." >> "$GITHUB_STEP_SUMMARY"; exit 0
-          fi
-          git config user.name "catalog-bot"
-          git config user.email "noreply@anthropic.com"
-          git add data/players.json data/baseball-stats.json data/team-years.json data/roster-years.json data/letter-years.json
-          git commit -m "Refresh player bios and stats"
-          git pull --rebase -q origin main && git push -q origin HEAD:main
+          mkdir -p "$RUNNER_TEMP/refresh-out"
+          cp data/players.json data/baseball-stats.json data/team-years.json data/roster-years.json data/letter-years.json "$RUNNER_TEMP/refresh-out/"
+          python3 - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import subprocess
+          files = ["data/players.json", "data/baseball-stats.json", "data/team-years.json", "data/roster-years.json", "data/letter-years.json"]
+          changed = [f for f in files if subprocess.run(["git", "diff", "--quiet", "--", f]).returncode]
+          print("## Bio and stats refresh\n")
+          print("Passed the safety checks. Nothing was committed: review the files in the run's artifact, then commit by hand.\n" if changed else "Passed the safety checks. No changes this week.\n")
+          for f in changed: print(f"- changed: {f}")
+          PY
+      - name: Upload the refreshed files
+        uses: actions/upload-artifact@v4
+        with:
+          name: refreshed-player-data
+          path: ${{ runner.temp }}/refresh-out/
+          retention-days: 30

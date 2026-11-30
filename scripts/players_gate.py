@@ -28,6 +28,18 @@ if na == 0:
 dropped = [k for k in before if k not in after]
 if nb and len(dropped) / nb > MAX_DROP:
     print(f"FAIL {len(dropped)} players disappeared ({len(dropped) / nb:.1%}); limit is {MAX_DROP:.0%}"); sys.exit(1)
+# Field-level check: a field that had a value before must still have one. Losing a researched line is what this catches.
+lost = {}
+for k, old in before.items():
+    new = after.get(k)
+    if new is None:
+        continue
+    for field, value in old.items():
+        if value not in (None, "", [], {}) and new.get(field) in (None, "", [], {}):
+            lost[field] = lost.get(field, 0) + 1
+if lost:
+    detail = ", ".join(f"{f} ({n})" for f, n in sorted(lost.items(), key=lambda x: -x[1]))
+    print(f"FAIL fields lost on existing players: {detail}"); sys.exit(1)
 gained = [k for k in after if k not in before]
 changed = [k for k in after if k in before and after[k] != before[k]]
 print(f"added {len(gained)}, changed {len(changed)}, removed {len(dropped)}")

@@ -8,7 +8,7 @@ workflows, or start a run by hand. Read this before changing any workflow or scr
 | Workflow file | When it runs | What it does | Gate (stops before publishing or committing) |
 |---|---|---|---|
 | `update-catalog.yml` ("Update cards and publish") | Every 6 hours, on pushes to `main`, and by hand | Rebuilds the card list from Google Drive, the private lists, the rainbow and tracker data, and publishes the site to GitHub Pages | `catalog_gate.py`: stops if the card count drops more than 3% or the list is empty. Manual runs can set `allow_card_drop` for a deliberate removal. |
-| `refresh-players.yml` ("Refresh player bios and stats") | Mondays 09:23 UTC, and by hand (`refresh` = re-fetch everyone) | Reads the Nebraska player lists, fetches Wikipedia bios and College Football Data stats (`build_players.py`), merges the baseball stats, and commits `data/players.json`, `data/baseball-stats.json` and `data/team-years.json` | `players_gate.py`: stops if more than 2% of players disappear or the file is empty. Then `privacy_check.py`. Commits only if something changed. |
+| `refresh-players.yml` ("Refresh player bios and stats") | Mondays 09:23 UTC, and by hand (`refresh` = re-fetch everyone) | Reads the Nebraska player lists, fetches Wikipedia bios and College Football Data stats (`build_players.py`), and merges the letter, roster, college and baseball data into `data/players.json` | `players_gate.py`: stops if players disappear, the file is empty, or any field that had a value loses it. Then `privacy_check.py`. **Never commits.** The results are saved as a run artifact (`refreshed-player-data`) for a person to review and commit by hand. |
 | `qa-review.yml` ("QA review") | Every push or pull request that touches site files, data or scripts | `privacy_check.py` (no email addresses, private-note phrases or sold/gifted cards in public data) and `site_check.js` (main pages and card set/rainbow buttons at phone and desktop widths, no JavaScript errors) | Fails the run if either check fails |
 | `dead-links.yml` ("Dead links") | Tuesdays 10:41 UTC, and by hand | `check_links.py` checks the outside links, writes `data/link-check.json`, and lists broken links in the run summary | Fails the run if any link is broken. Does not commit. |
 | `perf-budget.yml` ("Performance budget") | Pushes and pull requests that touch assets, data or scripts | Rebuilds the minified files, fails if they're out of date, and checks file sizes against `scripts/perf_budget.py` | Fails if a file is over budget |
@@ -19,6 +19,9 @@ workflows, or start a run by hand. Read this before changing any workflow or scr
 - `CFBD_API_KEY`: College Football Data, used by `refresh-players.yml`. Without it, football stats are missing.
 
 ## Rules these workflows follow (Ian's rules, see CLAUDE.md)
+
+- **Researched data is never rewritten automatically.** `data/players.json` is built from scratch by `build_players.py`,
+  so the refresh only saves its result as an artifact. A person reviews it and commits by hand.
 
 - Commit and push straight to `main`. Never a `claude/*` branch.
 - Never print spreadsheet data, private notes or emails in logs or summaries. Checks print counts and file names only. The dead-link summary prints public URLs and the page they appear on.
