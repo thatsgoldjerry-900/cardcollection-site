@@ -657,8 +657,8 @@
     const monday = (t) => t - ((new Date(t).getUTCDay() + 6) % 7) * DAY;
     const perWeek = new Map();
     dated.forEach((x) => { const [y, m, d] = x.split("-").map(Number), k = monday(Date.UTC(y, m - 1, d)); perWeek.set(k, (perWeek.get(k) || 0) + 1); });
-    // The chart starts at the week of 1 October 2026; the running total still counts every scan before it.
-    const keys = [...perWeek.keys()], first = monday(Date.UTC(2026, 9, 1)), last = Math.max(...keys);
+    // The chart starts at the week of 1 November 2026; the running total still counts every scan before it.
+    const keys = [...perWeek.keys()], first = monday(Date.UTC(2026, 10, 1)), last = Math.max(...keys);
     let cum = 0; keys.forEach((k) => { if (k < first) cum += perWeek.get(k); });
     const base = cum, series = [];
     for (let t = first; t <= last; t += 7 * DAY) { const n = perWeek.get(t) || 0; cum += n; series.push({ t, n, cum }); }
