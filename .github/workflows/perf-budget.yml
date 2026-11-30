@@ -1,0 +1,32 @@
+# Keeps the site fast for phones: rebuilds the minified files and checks the size of everything a visitor downloads.
+# Fails if a minified file is out of date, or a file is over its budget (scripts/perf_budget.py).
+name: Performance budget
+on:
+  push:
+    branches: [main]
+    paths: ["assets/**", "index.html", "data/**", "scripts/minify_assets.sh", "scripts/perf_budget.py", ".github/workflows/perf-budget.yml"]
+  pull_request:
+    paths: ["assets/**", "index.html", "data/**", "scripts/minify_assets.sh", "scripts/perf_budget.py"]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  budget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Rebuild the minified files
+        run: scripts/minify_assets.sh
+      - name: The minified files match their sources
+        run: |
+          if ! git diff --quiet -- assets/app.min.js assets/style.min.css; then
+            echo "assets/app.min.js or assets/style.min.css is out of date. Run scripts/minify_assets.sh and commit the result."
+            git diff --stat -- assets/app.min.js assets/style.min.css
+            exit 1
+          fi
+      - name: Size budget
+        run: python3 scripts/perf_budget.py

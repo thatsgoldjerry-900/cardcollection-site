@@ -565,7 +565,7 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .v-stage{transition:opacity .15s ease}.v-stage.swap{opacity:0}
 @media (max-width:900px){.search{flex:1 1 calc(100% - 60px);min-width:0}.dice{order:2}}
 @media (max-width:860px){.top .saver{display:none}}
-@media (prefers-reduced-motion:reduce){.dice.roll svg,.btn.roll}
+@media (prefers-reduced-motion:reduce){.dice.roll svg,.btn.roll{animation:none}}
 .hero{align-items:start}
 /* Viewer: the watermarked copy is shown as is (Ian, 2026-11-25: the IANBADEER.COM mark shows at all times). */
 .ck-plain{margin:-4px 0 14px;font-size:13.5px}.ck-plain a{color:var(--mu)}.ck-plain a:hover{color:var(--acc)}

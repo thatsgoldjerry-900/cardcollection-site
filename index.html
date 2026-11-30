@@ -24,13 +24,10 @@
 <meta property="og:image:alt" content="IanBadeer.com card collection">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0c12">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@600;700;800&display=swap"></noscript>
 <link rel="preload" href="data/catalog.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=20261130s4">
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="stylesheet" href="assets/style.min.css?v=20261130s5">
 </head>
 <body>
 <div class="page-bg" aria-hidden="true"><i class="pb-lit"></i></div>
@@ -108,6 +105,7 @@
   <section class="v-text" id="v-text" hidden aria-label="Card back text"></section>
   <div class="v-meta" id="v-meta"></div>
 </div>
-<script src="assets/app.js?v=20261130s11" defer></script>
+<script src="assets/app.min.js?v=20261130s11" defer></script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
 </html>
