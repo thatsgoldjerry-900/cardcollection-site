@@ -25,10 +25,9 @@ jobs:
         run: python3 scripts/privacy_check.py
       - name: Install the browser for the smoke test
         run: |
-          mkdir -p .qa && cd .qa && npm init -y >/dev/null && npm i --silent playwright@1.47.2
+          npm i -g --silent playwright@1.47.2
           npx playwright install --with-deps chromium
       - name: Start the site
         run: (python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/site.log 2>&1 &) && sleep 2
       - name: Smoke test in the browser
-        env: { NODE_PATH: "${{ github.workspace }}/.qa/node_modules" }
-        run: node scripts/site_check.js http://127.0.0.1:8123/
+        run: NODE_PATH="$(npm root -g)" node scripts/site_check.js http://127.0.0.1:8123/
