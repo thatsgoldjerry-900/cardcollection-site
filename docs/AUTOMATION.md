@@ -31,6 +31,30 @@ workflows, or start a run by hand. Read this before changing any workflow or scr
 - Checks: `privacy_check.py`, `site_check.js`, `players_gate.py`, `catalog_gate.py`, `check_links.py`, `launch_checks.py`, `perf_budget.py`.
 - Minified files: `minify_assets.sh` (terser and clean-css, tools kept in `.tools/`).
 
+## What a player's bio page is built from
+
+The weekly refresh gathers these parts. It never writes the text itself: bios come from Wikipedia (credited), stats
+from College Football Data, and everything else from Ian's own lists and the sources below.
+
+| Part of the page | Where it comes from | Built by | Stored in |
+|---|---|---|---|
+| Name, position, bio facts, Wikipedia link and text (sports content only) | Wikipedia | `build_players.py` | `data/players.json` |
+| Football college stats by season | College Football Data (season totals) | `build_players.py`, then `college_from_games.py` (box scores fill gaps) | `data/players.json` |
+| Nebraska years (one range per player) | Wikipedia range, letter years from the University's lists, roster years from College Football Data, or Ian's hand-written line | `build_letter_years.py`, `build_roster_years.py` | `data/letter-years.json`, `data/roster-years.json`, merged into `data/players.json` |
+| Final season, games, what's signed | Ian's Nebraska and pro checklist | `build_players.py` (reads `data/lists/husker-pros.json`) | `data/players.json` |
+| Minor league, independent, college and MLB tables | `data/baseball-stats.json` (hand-checked entries marked `hold` stay out) | `build_baseball_stats.py --merge` | `data/players.json` as `baseballStats` |
+| NFL team years, where Ian's notes give none | Pro Football Archives | `pfa_team_years.py` (manual: it needs a list of players still missing years, which no script produces yet) | `data/team-years.json` |
+| Hall of Fame entries | Nebraska Football Hall of Fame (huskers.com), Pro Football Hall of Fame links | committed file | `data/hall-of-fame.json` |
+| Team logos on career timelines | Wikipedia (cached) | `build_team_logos.py` (in the catalog pipeline) | `data/team-logos.json` |
+| Cards and photos on the page | Google Drive scans | `build_catalog.py` (catalog pipeline) | `data/catalog.json` |
+
+Order matters: `build_players.py` rewrites `data/players.json` from scratch, so every merge runs after it. The refresh
+workflow runs them in that order. A push to `main` then rebuilds the player pages (`build_static_pages.py`) in the
+catalog pipeline.
+
+Known gaps: NFL team years from Pro Football Archives don't refresh weekly yet, and Hall of Fame entries come from a
+committed file, so updating them is manual.
+
 ## Changing an agent
 
 1. Edit the workflow or script in a branch-free commit to `main`, as usual.
@@ -40,5 +64,5 @@ workflows, or start a run by hand. Read this before changing any workflow or scr
 
 ## Not built (decided against)
 
-- A bio-writing agent. Ian's rules require sourced text, so bios come from Wikipedia through the script, not written by an agent.
+- A bio-writing agent. Ian's rules require sourced text, so bios come from Wikipedia through the script. The agent gathers the parts (above), it doesn't write any text.
 - Separate tracker and link agents. These run inside the existing workflows.
