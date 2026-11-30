@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Logos for the teams on career timelines, from Wikipedia: the logo of the time for past NFL team names
 ("St. Louis Rams", "Oakland Raiders", "Houston Oilers") and logos for other leagues' teams (CFL, USFL, XFL, arena,
-NFL Europe, early pro teams). Writes data/team-logos.json: {"byName": {"St. Louis Rams": "<image url>"}, "tried": [...]}.
+NFL Europe, early pro teams). Writes the "era" part of data/logos.json (scripts/logos_file.py): {"byName": {"St. Louis Rams": "<image url>"}, "tried": [...]}.
 
 Cached: names already found or already tried are skipped, so a run only looks up new names (the GitHub Action runs
 this every update; Wikipedia rate-limits busy addresses, so it goes slowly and stops early when told to wait).
@@ -10,12 +10,14 @@ the page-summary service leaves out non-free images, which most team logos are).
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import logos_file
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "data", "team-logos.json")
 UA = {"User-Agent": "IanBadeerCardSite/1.0 (https://thatsgoldjerry-900.github.io/cardcollection-site/; team logos, cached) python-urllib", "Api-User-Agent": "IanBadeerCardSite/1.0 (https://thatsgoldjerry-900.github.io/cardcollection-site/)"}
 teams = json.load(open(os.path.join(ROOT, "data", "nfl-teams.json")))["teams"]
 players = json.load(open(os.path.join(ROOT, "data", "players.json")))["players"]
-cache = json.load(open(OUT)) if os.path.exists(OUT) else {"byName": {}, "tried": []}
+cache = logos_file.load_part("era", {"byName": {}, "tried": []})
 cache.setdefault("byName", {}); cache.setdefault("tried", [])
 
 # Names to look up: every past NFL team name, and every non-NFL team in players' Wikipedia career histories.
@@ -106,5 +108,5 @@ for n in todo:
     else: cache["tried"].append(n)
 cache["_help"] = ("Team logos for career timelines, from Wikipedia (scripts/build_team_logos.py): past NFL team names get the logo "
                   "of that era, other leagues' teams their logo. 'tried' = names with no logo found (not looked up again).")
-json.dump(cache, open(OUT, "w"), indent=1, ensure_ascii=False, sort_keys=True)
+logos_file.save_part("era", cache, sort_keys=True)
 print(f"found {found} new logos; {len(cache['byName'])} total", file=sys.stderr)

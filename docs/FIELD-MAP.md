@@ -8,27 +8,27 @@ Scripts that write players.json: `scripts/build_baseball_stats.py`, `scripts/bui
 
 | Field | Records | Origin | Copied from file | Written by (script:line how) | Read by other scripts | app.js lines |
 |---|---|---|---|---|---|---|
-| `baseballStats` | 17 | Ian's reading of card backs (data/baseball-stats.json) | `data/baseball-stats.json` | `build_baseball_stats.py`:2 mentions,22 removes,23 assigns | `data_drift_check.py`:58,59,61 | 1910,2012,2048,2068,2130 |
-| `card` | 18 | marks a custom-card page (config/site.json cardPlayers) |  | `build_players.py`:401 builds | `build_static_pages.py`:298 | 654,1397,1956,2052,2114,2118,2215,3120,3394 (ambiguous word) |
-| `checked` | 872 | date of the last refresh (build_players.py) |  | `build_players.py`:344 reads,348 carries over from the previous file,356 assigns,374 mentions |  | 900,2114,2607,3190 (ambiguous word) |
-| `college` | 349 | CollegeFootballData season totals; gaps filled from box scores or the Nebraska record book PDF |  | `build_college_fills.py`:5 mentions,40 reads,42 reads,43 builds; `build_players.py`:110 mentions,242 mentions,348 carries over from the previous file,371 assigns; `college_from_games.py`:134 reads,150 reads,152 assigns; `college_from_recordbook.py`:130 reads,142 assigns | `build_static_pages.py`:180; `build_tracker.py`:51; `check_links.py`:23; `data_drift_check.py`:68,69 | 1280,1361,1554,1562,1958,2010,2057,2060,2541,2987,2997 (ambiguous word) |
-| `collegeNote` | 44 | Ian's hand-written lines (data/college-notes.json) | `data/college-notes.json` | `build_letter_years.py`:181 assigns; `build_roster_years.py`:45 reads | `data_drift_check.py`:49 | 1911,1915,1924 |
-| `collegeSource` | 223 | set by college_from_games.py / college_from_recordbook.py |  | `build_college_fills.py`:5 mentions,40 reads,43 builds,65 assigns; `build_players.py`:348 carries over from the previous file; `college_from_games.py`:153 assigns; `college_from_recordbook.py`:130 reads,142 assigns | `build_static_pages.py`:191; `data_drift_check.py`:69,72 | 2052,2054 |
-| `collegeTables` | 65 | Wikipedia college stats tables |  | `build_players.py`:348 carries over from the previous file,351 carries over from the previous file,365 assigns,374 mentions; `college_from_recordbook.py`:129 reads | `build_static_pages.py`:193 | 2002 |
-| `finalYear` | 1068 | Ian's checklist, 'Last Year' column |  | `build_letter_years.py`:166 reads; `build_players.py`:338 builds,371 reads; `build_roster_years.py`:53 reads,87 reads; `college_from_games.py`:132 reads; `college_from_recordbook.py`:131 reads | `build_tracker.py`:55; `data_drift_check.py`:31 | 1263,1699,1905 |
-| `have` | 1158 | Ian's checklist, 'Autograph' column |  | `build_players.py`:339 builds | `build_tracker.py`:104 | 813,953,1005,1119,1171,1196,1208,1529,1530,1556,1576,1595 (+17 more) (ambiguous word) |
-| `letters` | 788 | University of Nebraska letter winners lists (via data/letter-years.json) | `data/letter-years.json` | `build_letter_years.py`:174 assigns,176 removes; `build_roster_years.py`:45 reads | `build_tracker.py`:72; `data_drift_check.py`:35,74; `launch_checks.py`:37 | 1340,1911,1923,3113 |
-| `list` | 1158 | which checklist list the player is on |  | `build_players.py`:99 builds,101 builds,103 builds,105 builds; `college_from_games.py`:131 reads; `college_from_recordbook.py`:129 reads; `pro_seasons.py`:59 reads,61 reads | `build_static_pages.py`:254,257,259,261; `build_tracker.py`:60,100,128; `launch_checks.py`:31 | 360,751,808,893,894,895,995,999,1081,1082,1084,1090 (+47 more) (ambiguous word) |
-| `name` | 1176 | Ian's checklist (data/lists/husker-pros.json, built from his private spreadsheet) |  | `build_letter_years.py`:131 reads,132 reads,133 reads,134 reads; `build_players.py`:215 mentions,217 mentions,338 builds,393 reads; `build_roster_years.py`:69 reads,70 reads,91 reads,93 reads; `college_from_games.py`:50 reads,52 reads,54 reads,141 reads; `college_from_recordbook.py`:82 builds,96 builds,117 builds,133 reads | `build_chases.py`:40,41; `build_route_pages.py`:29,80,83,84; `build_sports_team_logos.py`:121; `build_static_pages.py`:248,352,358,388; `check_links.py`:21,22,23; `data_drift_check.py`:16,29,30,44; `launch_checks.py`:32,33 | 269,277,351,371,391,582,600,616,622,636,653,672 (+139 more) (ambiguous word) |
-| `nflGames` | 554 | Ian's checklist, 'NFL Games Played' column |  | `build_players.py`:341 builds | `build_tracker.py`:49 | 1927 |
-| `notes` | 886 | Ian's checklist, 'Career Notes' column (private; the site filters what it shows) |  | `build_players.py`:341 builds; `pro_seasons.py`:30 reads | `build_static_pages.py`:249,318 | 1196,1197,1217,1468,1601,2110,2127 (ambiguous word) |
-| `position` | 461 | Wikipedia infobox |  | `build_players.py`:348 carries over from the previous file,370 assigns,374 mentions,415 reads | `build_route_pages.py`:81; `build_static_pages.py`:252; `build_tracker.py`:17 | 1383,1601,1618,1624,1920,2021,2104 (ambiguous word) |
+| `baseballStats` | 17 | Ian's reading of card backs (data/baseball-stats.json) | `data/baseball-stats.json` | `build_baseball_stats.py`:2 mentions,22 removes,23 assigns | `data_drift_check.py`:58,59,61 | 1914,2016,2052,2072,2134 |
+| `card` | 18 | marks a custom-card page (config/site.json cardPlayers) |  | `build_players.py`:401 builds | `build_static_pages.py`:298 | 654,1400,1960,2056,2118,2122,2219,3124,3398 (ambiguous word) |
+| `checked` | 872 | date of the last refresh (build_players.py) |  | `build_players.py`:344 reads,348 carries over from the previous file,356 assigns,374 mentions |  | 900,2118,2611,3194 (ambiguous word) |
+| `college` | 349 | CollegeFootballData season totals; gaps filled from box scores or the Nebraska record book PDF |  | `build_college_fills.py`:5 mentions,40 reads,42 reads,43 builds; `build_players.py`:110 mentions,242 mentions,348 carries over from the previous file,371 assigns; `college_from_games.py`:134 reads,150 reads,152 assigns; `college_from_recordbook.py`:130 reads,142 assigns | `build_static_pages.py`:180; `build_tracker.py`:51; `check_links.py`:23; `data_drift_check.py`:68,69 | 1283,1364,1558,1566,1962,2014,2061,2064,2545,2991,3001 (ambiguous word) |
+| `collegeNote` | 44 | Ian's hand-written lines (data/college-notes.json) | `data/college-notes.json` | `build_letter_years.py`:181 assigns; `build_roster_years.py`:45 reads | `data_drift_check.py`:49 | 1915,1919,1928 |
+| `collegeSource` | 223 | set by college_from_games.py / college_from_recordbook.py |  | `build_college_fills.py`:5 mentions,40 reads,43 builds,65 assigns; `build_players.py`:348 carries over from the previous file; `college_from_games.py`:153 assigns; `college_from_recordbook.py`:130 reads,142 assigns | `build_static_pages.py`:191; `data_drift_check.py`:69,72 | 2056,2058 |
+| `collegeTables` | 65 | Wikipedia college stats tables |  | `build_players.py`:348 carries over from the previous file,351 carries over from the previous file,365 assigns,374 mentions; `college_from_recordbook.py`:129 reads | `build_static_pages.py`:193 | 2006 |
+| `finalYear` | 1068 | Ian's checklist, 'Last Year' column |  | `build_letter_years.py`:166 reads; `build_players.py`:338 builds,371 reads; `build_roster_years.py`:53 reads,87 reads; `college_from_games.py`:132 reads; `college_from_recordbook.py`:131 reads | `build_tracker.py`:55; `data_drift_check.py`:31 | 1266,1703,1909 |
+| `have` | 1158 | Ian's checklist, 'Autograph' column |  | `build_players.py`:339 builds | `build_tracker.py`:104 | 813,953,1005,1122,1174,1199,1211,1533,1534,1560,1580,1599 (+17 more) (ambiguous word) |
+| `letters` | 788 | University of Nebraska letter winners lists (via data/letter-years.json) | `data/letter-years.json` | `build_letter_years.py`:174 assigns,176 removes; `build_roster_years.py`:45 reads | `build_tracker.py`:72; `data_drift_check.py`:35,74; `launch_checks.py`:37 | 1343,1915,1927,3117 |
+| `list` | 1158 | which checklist list the player is on |  | `build_players.py`:99 builds,101 builds,103 builds,105 builds; `college_from_games.py`:131 reads; `college_from_recordbook.py`:129 reads; `pro_seasons.py`:59 reads,61 reads | `build_static_pages.py`:254,257,259,261; `build_tracker.py`:60,100,128; `launch_checks.py`:31 | 360,751,808,893,894,895,995,999,1084,1085,1087,1093 (+47 more) (ambiguous word) |
+| `name` | 1176 | Ian's checklist (data/lists/husker-pros.json, built from his private spreadsheet) |  | `build_letter_years.py`:131 reads,132 reads,133 reads,134 reads; `build_players.py`:215 mentions,217 mentions,338 builds,393 reads; `build_roster_years.py`:69 reads,70 reads,91 reads,93 reads; `college_from_games.py`:50 reads,52 reads,54 reads,141 reads; `college_from_recordbook.py`:82 builds,96 builds,117 builds,133 reads | `build_chases.py`:40,41; `build_route_pages.py`:29,80,83,84; `build_sports_team_logos.py`:123; `build_static_pages.py`:248,352,358,388; `check_links.py`:21,22,23; `data_drift_check.py`:16,29,30,44; `launch_checks.py`:32,33 | 269,277,351,371,391,582,600,616,622,636,653,672 (+139 more) (ambiguous word) |
+| `nflGames` | 554 | Ian's checklist, 'NFL Games Played' column |  | `build_players.py`:341 builds | `build_tracker.py`:49 | 1931 |
+| `notes` | 886 | Ian's checklist, 'Career Notes' column (private; the site filters what it shows) |  | `build_players.py`:341 builds; `pro_seasons.py`:30 reads | `build_static_pages.py`:249,318 | 1199,1200,1220,1471,1605,2114,2131 (ambiguous word) |
+| `position` | 461 | Wikipedia infobox |  | `build_players.py`:348 carries over from the previous file,370 assigns,374 mentions,415 reads | `build_route_pages.py`:81; `build_static_pages.py`:252; `build_tracker.py`:17 | 1386,1605,1622,1628,1924,2025,2108 (ambiguous word) |
 | `proLast` | 485 | computed from Wikipedia team history, Ian's notes and data/team-years.json (scripts/pro_seasons.py) |  | `pro_seasons.py`:63 reads,64 assigns |  | none |
-| `rosterYears` | 262 | CollegeFootballData /roster (via data/roster-years.json) | `data/roster-years.json` | `build_roster_years.py`:9 mentions,70 assigns,71 removes | `data_drift_check.py`:40,42,44 | 1911 |
-| `signed` | 807 | Ian's checklist, 'Signed' column |  | `build_players.py`:341 builds |  | 1005,1121,1178,1204,1600,1665,2102,2106 (ambiguous word) |
+| `rosterYears` | 262 | CollegeFootballData /roster (via data/roster-years.json) | `data/roster-years.json` | `build_roster_years.py`:9 mentions,70 assigns,71 removes | `data_drift_check.py`:40,42,44 | 1915 |
+| `signed` | 807 | Ian's checklist, 'Signed' column |  | `build_players.py`:341 builds |  | 1005,1124,1181,1207,1604,1669,2106,2110 (ambiguous word) |
 | `slug` | 1176 | derived from name by build_players.py |  | `build_baseball_stats.py`:20 reads; `build_college_fills.py`:41 reads,45 reads,56 reads; `build_players.py`:290 reads,297 reads,298 reads,310 reads; `pro_seasons.py`:33 reads | `build_chases.py`:33,36,51,52; `build_route_pages.py`:41,49,59,84; `build_static_pages.py`:133,137,244,277; `build_tracker.py`:48; `data_drift_check.py`:35,42,44,49; `launch_checks.py`:31 | 192,214,391,474,475,478,482,483,485,493,494,650 (+92 more) (ambiguous word) |
-| `sport` | 1158 | which checklist list the player is on |  | `build_baseball_stats.py`:21 reads; `build_letter_years.py`:131 reads,161 reads; `build_players.py`:99 builds,101 builds,103 builds,105 builds; `build_roster_years.py`:69 reads,86 reads; `college_from_games.py`:131 reads | `build_chases.py`:41; `build_route_pages.py`:82; `build_sports_team_logos.py`:120; `build_static_pages.py`:243; `build_team_logos.py`:26; `build_tracker.py`:59,60,72,73; `data_drift_check.py`:29,31 | 953,1232,1246,1397,1576,1595,1598,1628,1881,1885,2104,2537 (+3 more) (ambiguous word) |
-| `wiki` | 531 | Wikipedia (CC BY-SA), off-field sentences filtered |  | `build_players.py`:75 reads,291 reads,292 reads,344 reads; `build_roster_years.py`:47 reads; `pro_seasons.py`:39 reads | `build_sports_team_logos.py`:64; `build_static_pages.py`:201,251; `build_team_logos.py`:27; `build_tracker.py`:14,63,73; `check_links.py`:20 | 1052,1403,1459,1553,1879 (ambiguous word) |
+| `sport` | 1158 | which checklist list the player is on |  | `build_baseball_stats.py`:21 reads; `build_letter_years.py`:131 reads,161 reads; `build_players.py`:99 builds,101 builds,103 builds,105 builds; `build_roster_years.py`:69 reads,86 reads; `college_from_games.py`:131 reads | `build_chases.py`:41; `build_route_pages.py`:82; `build_sports_team_logos.py`:122; `build_static_pages.py`:243; `build_team_logos.py`:28; `build_tracker.py`:59,60,72,73; `data_drift_check.py`:29,31 | 953,1235,1249,1400,1580,1599,1602,1632,1885,1889,2108,2541 (+3 more) (ambiguous word) |
+| `wiki` | 531 | Wikipedia (CC BY-SA), off-field sentences filtered |  | `build_players.py`:75 reads,291 reads,292 reads,344 reads; `build_roster_years.py`:47 reads; `pro_seasons.py`:39 reads | `build_sports_team_logos.py`:66; `build_static_pages.py`:201,251; `build_team_logos.py`:29; `build_tracker.py`:14,63,73; `check_links.py`:20 | 1052,1406,1462,1557,1883 (ambiguous word) |
 
 ## Wikipedia sub-fields (under `wiki`)
 
@@ -51,41 +51,42 @@ Scripts that write players.json: `scripts/build_baseball_stats.py`, `scripts/bui
 | baseballStats | data/players.json baseballStats | data/baseball-stats.json | scripts/build_baseball_stats.py --merge |
 | collegeNote | data/players.json collegeNote | data/college-notes.json | scripts/build_letter_years.py |
 | pro team years | data/players.json wiki sections (Teams / Career history) | data/team-years.json | none: app.js reads both |
-| team logos | data/team-logos.json, data/sports-team-logos.json, data/site-team-logos.json | three separate caches | none |
+| team logos | data/logos.json (era / clubs / site parts) | was three files; merged 2026-11-30 | scripts/logos_file.py (each builder writes its own part) |
 
 ## Data files: written by, read by
 
 | File | Written by | Read by scripts | app.js lines |
 |---|---|---|---|
 | `data/baseball-stats.json` | (committed by hand or not found) | `build_baseball_stats.py`, `data_drift_check.py` |  |
-| `data/card-text.json` | (committed by hand or not found) | `build_static_pages.py` | 3463 |
+| `data/card-text.json` | (committed by hand or not found) | `build_static_pages.py` | 3467 |
 | `data/catalog.json` | `build_catalog.py` | `build_chases.py`, `build_rainbow_wants.py`, `build_route_pages.py`, `build_static_pages.py`, `launch_checks.py`, `make_preview_images.py`, `perf_budget.py`, `privacy_check.py`, `split_catalog.py` | 248 |
-| `data/chases.json` | `build_chases.py` |  | 2961 |
+| `data/chases.json` | `build_chases.py` |  | 2965 |
 | `data/college-fills.json` | `build_college_fills.py` | `data_drift_check.py` |  |
 | `data/college-notes.json` | (committed by hand or not found) | `build_letter_years.py`, `data_drift_check.py` |  |
-| `data/hall-of-fame.json` | (committed by hand or not found) | `check_links.py` | 1280,2541 |
+| `data/hall-of-fame.json` | (committed by hand or not found) | `check_links.py` | 1283,2545 |
 | `data/launch-checks.json` | `launch_checks.py` | `build_tracker.py` |  |
 | `data/letter-aliases.json` | (committed by hand or not found) | `build_letter_years.py`, `data_drift_check.py` |  |
 | `data/letter-years.json` | `build_letter_years.py` | `data_drift_check.py` |  |
 | `data/link-check.json` | (committed by hand or not found) | `build_tracker.py`, `check_links.py` |  |
 | `data/lists` | (committed by hand or not found) | `build_lists.py` |  |
 | `data/lists-structure.json` | `build_lists.py` |  |  |
-| `data/lists/husker-pros.json` | (committed by hand or not found) | `build_players.py`, `build_static_pages.py`, `pfa_team_years.py` | 498,1076,1279,1288 |
-| `data/lists/inventory-stats.json` | (committed by hand or not found) |  | 3765 |
-| `data/nfl-teams.json` | (committed by hand or not found) | `build_team_logos.py`, `build_tracker.py`, `pfa_team_years.py`, `pro_seasons.py` | 1428 |
-| `data/players.json` | `build_baseball_stats.py`, `build_college_fills.py`, `build_letter_years.py`, `build_players.py`, `build_roster_years.py`, `college_from_games.py`, `college_from_recordbook.py`, `pro_seasons.py` | `build_chases.py`, `build_route_pages.py`, `build_sports_team_logos.py`, `build_static_pages.py`, `build_team_logos.py`, `build_tracker.py`, `check_links.py`, `data_drift_check.py`, `launch_checks.py`, `perf_budget.py` | 1073,1281 |
-| `data/rainbow-wants.json` | (committed by hand or not found) | `build_chases.py`, `build_rainbow_wants.py`, `perf_budget.py` | 2690 |
+| `data/lists/husker-pros.json` | (committed by hand or not found) | `build_players.py`, `build_static_pages.py`, `pfa_team_years.py` | 498,1079,1282,1291 |
+| `data/lists/inventory-stats.json` | (committed by hand or not found) |  | 3769 |
+| `data/logos.json` | (committed by hand or not found) | `build_sports_team_logos.py`, `build_team_logos.py`, `logos_file.py` | 1071 |
+| `data/nfl-teams.json` | (committed by hand or not found) | `build_team_logos.py`, `build_tracker.py`, `pfa_team_years.py`, `pro_seasons.py` | 1431 |
+| `data/players.json` | `build_baseball_stats.py`, `build_college_fills.py`, `build_letter_years.py`, `build_players.py`, `build_roster_years.py`, `college_from_games.py`, `college_from_recordbook.py`, `pro_seasons.py` | `build_chases.py`, `build_route_pages.py`, `build_sports_team_logos.py`, `build_static_pages.py`, `build_team_logos.py`, `build_tracker.py`, `check_links.py`, `data_drift_check.py`, `launch_checks.py`, `perf_budget.py` | 1076,1284 |
+| `data/rainbow-wants.json` | (committed by hand or not found) | `build_chases.py`, `build_rainbow_wants.py`, `perf_budget.py` | 2694 |
 | `data/roster-years.json` | `build_roster_years.py` | `data_drift_check.py` |  |
-| `data/site-team-logos.json` | (committed by hand or not found) |  | 1491 |
-| `data/site.json` | `split_catalog.py` | `perf_budget.py` | 3767 |
-| `data/sports-team-logos.json` | `build_sports_team_logos.py` |  | 1085,1426 |
+| `data/site-team-logos.json` | (committed by hand or not found) | `logos_file.py` |  |
+| `data/site.json` | `split_catalog.py` | `perf_budget.py` | 3771 |
+| `data/sports-team-logos.json` | (committed by hand or not found) | `logos_file.py` |  |
 | `data/tcdb` | (committed by hand or not found) | `build_chases.py`, `build_rainbow_wants.py`, `tcdb_import.py` |  |
-| `data/tcdb/${f}-collection.json` | (committed by hand or not found) |  | 2507 |
-| `data/team-logos.json` | `build_team_logos.py` |  | 1430 |
-| `data/team-years.json` | `pfa_team_years.py` | `pro_seasons.py` | 1429 |
+| `data/tcdb/${f}-collection.json` | (committed by hand or not found) |  | 2511 |
+| `data/team-logos.json` | (committed by hand or not found) | `logos_file.py` |  |
+| `data/team-years.json` | `pfa_team_years.py` | `pro_seasons.py` | 1432 |
 | `data/tracker-history.json` | `build_tracker.py` |  |  |
 | `data/tracker-pages.json` | (committed by hand or not found) | `build_tracker.py` |  |
-| `data/tracker.json` | `build_tracker.py` | `perf_budget.py` | 2519 |
+| `data/tracker.json` | `build_tracker.py` | `perf_budget.py` | 2523 |
 
 ## Workflow script calls
 

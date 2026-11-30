@@ -26,12 +26,11 @@ workflows, or start a run by hand. Read this before changing any workflow or scr
 - Commit and push straight to `main`. Never a `claude/*` branch.
 - Never print spreadsheet data, private notes or emails in logs or summaries. Checks print counts and file names only. The dead-link summary prints public URLs and the page they appear on.
 - Nothing is committed when a gate fails, so the site keeps its last good version.
-- Each weekly batch refreshes 25 players, so the full list of about 1,200 takes roughly a year of Mondays. Each
+- Each weekly batch refreshes 25 players: 15 go to active pros (`proLast` within the last two seasons, oldest check first), 10 to the oldest checks overall, so the full list of about 1,200 still takes roughly a year and active players come round about every five weeks. Each
   player's `checked` date is updated when refreshed, so the rotation keeps going. A full re-fetch is a separate, manual run.
 - The weekly batch also sets `proLast` (last pro season) for pro players, using `scripts/pro_seasons.py`. Baseball and
   basketball use the Wikipedia team history. NFL players use the same sources as the site's career timelines: Wikipedia
-  team history, years in Ian's notes that name an NFL team, and Pro Football Archives years. The active pool is players
-  with `proLast` of 2024 or later. Players with no pro years stored are left out until their years are added.
+  team history, years in Ian's notes that name an NFL team, and Pro Football Archives years. The active pool is players with `proLast` within the last two seasons; the weekly batch uses it (see above). Players with no pro years stored are left out until their years are added.
 - No workflow sends email. The weekly report is read from the run's artifact. An email route (a Claude scheduled task
   or a mail-service key in GitHub) was considered and dropped for now, since the work must not depend on a paid Claude
   subscription.
@@ -39,7 +38,7 @@ workflows, or start a run by hand. Read this before changing any workflow or scr
 
 ## Scripts behind the workflows
 
-- Data builds: `build_catalog.py`, `split_catalog.py`, `build_lists.py`, `build_players.py`, `build_baseball_stats.py`, `build_college_fills.py`, `build_static_pages.py`, `build_route_pages.py`, `build_rainbow_wants.py`, `build_chases.py`, `build_tracker.py`.
+- Data builds: `build_catalog.py`, `split_catalog.py`, `build_lists.py`, `build_players.py`, `build_baseball_stats.py`, `build_college_fills.py`, `build_team_logos.py`, `build_sports_team_logos.py`, `build_static_pages.py`, `build_route_pages.py`, `build_rainbow_wants.py`, `build_chases.py`, `build_tracker.py`.
 - Checks: `privacy_check.py`, `site_check.js`, `players_gate.py`, `data_drift_check.py`, `catalog_gate.py`, `check_links.py`, `launch_checks.py`, `perf_budget.py`.
 - Minified files: `minify_assets.sh` (terser and clean-css, tools kept in `.tools/`).
 
@@ -58,7 +57,7 @@ from College Football Data, and everything else from Ian's own lists and the sou
 | Minor league, independent, college and MLB tables | `data/baseball-stats.json` (hand-checked entries marked `hold` stay out) | `build_baseball_stats.py --merge` | `data/players.json` as `baseballStats` |
 | NFL team years, where Ian's notes give none | Pro Football Archives | `pfa_team_years.py` (manual: it needs a list of players still missing years, which no script produces yet) | `data/team-years.json` |
 | Hall of Fame entries | Nebraska Football Hall of Fame (huskers.com), Pro Football Hall of Fame links | committed file | `data/hall-of-fame.json` |
-| Team logos on career timelines | Wikipedia (cached) | `build_team_logos.py` (in the catalog pipeline) | `data/team-logos.json` |
+| Team logos on career timelines | Wikipedia (cached) | `build_team_logos.py` (in the catalog pipeline) | `data/logos.json` ("era" part; "clubs" is built by `build_sports_team_logos.py`, "site" is edited by hand) |
 | Cards and photos on the page | Google Drive scans | `build_catalog.py` (catalog pipeline) | `data/catalog.json` |
 
 Order matters: `build_players.py` rewrites `data/players.json` from scratch, so every merge runs after it. The weekly batch runs `build_letter_years.py`, `build_college_fills.py --merge` and `build_baseball_stats.py --merge` right after it, then `data_drift_check.py` (the QA workflow runs it too). `build_players.py` also re-runs the letter, roster and college-fill merges itself. A push to `main` then rebuilds

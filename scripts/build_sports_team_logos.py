@@ -2,7 +2,7 @@
 """Teams for the MLB and NBA autograph lists: which major-league clubs each Husker played for (from the Wikipedia
 career tables in data/players.json), and each club's logo from its Wikipedia article.
 
-Writes data/sports-team-logos.json:
+Writes the "clubs" part of data/logos.json (scripts/logos_file.py):
   {"teams": {"Houston Astros": {"logo": "<image url>", "page": "<article url>"}},
    "players": {"Brice Matthews": ["Houston Astros"], ...},
    "alias": {"California Angels": "California Angels", "Los Angeles Angels of Anaheim": "Los Angeles Angels", ...}}
@@ -11,10 +11,12 @@ Only major-league clubs count (minor-league affiliates, Japanese, Korean, Taiwan
 left out). Cached: a club already looked up is not looked up again. Wikipedia's logo is the infobox image (non-free
 logos are only shown there).
 """
-import json, os, re, time, urllib.error, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import logos_file
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "data", "sports-team-logos.json")
 PLAYERS = os.path.join(ROOT, "data", "players.json")
 UA = {"User-Agent": "IanBadeerCardSite/1.0 (https://thatsgoldjerry-900.github.io/cardcollection-site/; team logos, cached) python-urllib",
       "Api-User-Agent": "IanBadeerCardSite/1.0 (https://thatsgoldjerry-900.github.io/cardcollection-site/)"}
@@ -114,7 +116,7 @@ def logos_for(articles):
 
 def main():
     players = json.load(open(PLAYERS, encoding="utf-8"))["players"]
-    cache = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {"teams": {}, "players": {}}
+    cache = logos_file.load_part("clubs", {"teams": {}, "players": {}})
     cache.setdefault("teams", {}); cache.setdefault("players", {})
     for p in players.values() if isinstance(players, dict) else players:
         if p.get("sport") not in ("baseball", "basketball"): continue
@@ -134,7 +136,7 @@ def main():
     cache["teams"] = {k: v for k, v in cache["teams"].items() if k in names}
     # Club names as the career tables and timelines write them -> the club's key above (a renamed or relocated club).
     cache["alias"] = {raw: art for raw, art in ALL.items() if raw != art}
-    json.dump(cache, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    logos_file.save_part("clubs", cache)
     print(len(cache["players"]), "players,", len(names), "clubs")
 
 if __name__ == "__main__":

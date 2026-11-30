@@ -73,7 +73,7 @@ Claude: bring this list up when Ian says he is ready to publish or switch the do
   Found: Osborne, Devaney, Pete Elliott (override "card:Pete Elliot"), Dana X. Bible, Biff Jones, Pelini, Mike Riley, Brewer Hicklen
   (override; he didn't play at Nebraska). No Wikipedia article: Larry Frost, Whaley, Bomberger, Reeves, Hubka, Omar Manning,
   Maurice Washington, Stoltenberg, Foltz, Ron Brown (coach). College stats (CFBD) added for Whaley, Washington, Stoltenberg, Foltz.
-- [ ] **Team logos: hand-match the ~49 teams still without one** (USFL 1980s, NFL Europe, early NFL; data/team-logos.json "tried").
+- [ ] **Team logos: hand-match the ~49 teams still without one** (USFL 1980s, NFL Europe, early NFL; data/logos.json era part, "tried").
   Give exact Wikipedia article names per team; ~9 "tried" entries aren't teams ("Los Angeles", "Oklahoma State"…). Runs in the Action.
 - [ ] **Card picks (stars) and the Duplicates page are live** (2026-11-22/23). Picks: up to 50, saved on the visitor's device,
   shared as /picks/<ids>/ (ids = last 8 characters of the scan's Drive ID). Duplicates: 2nd/3rd… copies plus "SN23 of 50" copies

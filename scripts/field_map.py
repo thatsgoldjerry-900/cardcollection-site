@@ -183,7 +183,7 @@ def main():
         {"field": "baseballStats", "copy": "data/players.json baseballStats", "source": "data/baseball-stats.json", "merge": "scripts/build_baseball_stats.py --merge"},
         {"field": "collegeNote", "copy": "data/players.json collegeNote", "source": "data/college-notes.json", "merge": "scripts/build_letter_years.py"},
         {"field": "pro team years", "copy": "data/players.json wiki sections (Teams / Career history)", "source": "data/team-years.json", "merge": "none: app.js reads both"},
-        {"field": "team logos", "copy": "data/team-logos.json, data/sports-team-logos.json, data/site-team-logos.json", "source": "three separate caches", "merge": "none"},
+        {"field": "team logos", "copy": "data/logos.json (era / clubs / site parts)", "source": "was three files; merged 2026-11-30", "merge": "scripts/logos_file.py (each builder writes its own part)"},
     ]
 
     out = {"generatedBy": "scripts/field_map.py", "note": "Static scan: field names, counts and line numbers only. No values.",

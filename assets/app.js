@@ -1066,6 +1066,9 @@
     const f = fixQuery(q.toLowerCase(), vocab, (w) => vocab.has(w), 3);
     return f && ok(f) ? f : null;
   }
+  // Every team logo lives in data/logos.json (era / clubs / site parts, scripts/logos_file.py); one fetch, made when a page first needs a logo.
+  let LOGOS_P = null;
+  const logosFile = () => LOGOS_P || (LOGOS_P = fetch("data/logos.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
   let SPORTTEAMS = null;   // { teams: { club: { logo } }, players: { name: [club, ...] } }
   function checklist(which) {
     const page = CK_PAGES.find((x) => x.path === (which ? "/" + which : "")) || CK_PAGES[0];
@@ -1080,9 +1083,9 @@
     }
     CK.list = CHECK.lists.findIndex((x) => x.slug === page.slug);
     if (CK.list < 0) return ($("#app").innerHTML = `<p class="empty">This list isn't available yet.</p>`);
-    // MLB and NBA lists: which clubs each player played for, and their logos (data/sports-team-logos.json).
+    // MLB and NBA lists: which clubs each player played for, and their logos (data/logos.json, "clubs").
     if (["baseball", "basketball"].includes(SPORT_OF_LIST[CHECK.lists[CK.list].slug]) && !SPORTTEAMS) {
-      fetch("data/sports-team-logos.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+      logosFile().then((d) => d.clubs || {})
         .then((d) => { SPORTTEAMS = d; checklist(which); });
       return;
     }
@@ -1420,14 +1423,14 @@
   // Rams; "*" marks an offseason or practice-squad stint) and from the teams named in my research notes.
   let NFLTEAMS = null, TEAMIDX = null, NFLTEAMS_LIST = null;
   // Team years from Pro Football Archives, for teams my notes name without a year (data/team-years.json).
-  let TEAMYEARS = {}, TEAMCAREERS = {}, TEAMLOGOS = {};   // TEAMLOGOS: logos by team name of the time (data/team-logos.json)
-  // MLB club logos for the player timelines (data/sports-team-logos.json: teams, alias = career-table name → club key).
+  let TEAMYEARS = {}, TEAMCAREERS = {}, TEAMLOGOS = {};   // TEAMLOGOS: logos by team name of the time (data/logos.json, "era")
+  // MLB club logos for the player timelines (data/logos.json "clubs": teams, alias = career-table name → club key).
   let SPORTLOGOS = {};
-  const sportLogosData = () => fetch("data/sports-team-logos.json").then((r) => (r.ok ? r.json() : {})).then((d) => (SPORTLOGOS = d || {})).catch(() => {});
+  const sportLogosData = () => logosFile().then((d) => (SPORTLOGOS = d.clubs || {}));
   const nflTeamData = () => NFLTEAMS || (NFLTEAMS = Promise.all([
     fetch("data/nfl-teams.json").then((r) => (r.ok ? r.json() : { teams: [] })).then((d) => d.teams || []).catch(() => []),
     fetch("data/team-years.json").then((r) => (r.ok ? r.json() : {})).then((d) => { TEAMYEARS = d.players || {}; TEAMCAREERS = d.careers || {}; }).catch(() => {}),
-    fetch("data/team-logos.json").then((r) => (r.ok ? r.json() : {})).then((d) => (TEAMLOGOS = d.byName || {})).catch(() => {})]).then(([t]) => t));
+    logosFile().then((d) => (TEAMLOGOS = (d.era || {}).byName || {}))]).then(([t]) => t));
   // The year a research note gives for a team: the nearest date after the team's name in that sentence
   // ("Released by the Broncos on 8/24/94", "the Raiders in '92"), else the nearest one before it
   // ("Released 8/17/88 after the Bears"), stopping at another team's name. A line can also start with the year
@@ -1482,13 +1485,14 @@
   const lum = (h) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
   const teamVars = (t) => { const [a, b] = t.colors || ["#3b6fd8", "#9aa4b2"]; const acc = [a, b].filter((x) => lum(x) > 0.08 && lum(x) < 0.9).sort((x, y) => lum(y) - lum(x))[0] || "#c9d1db";
     return `--tc1:${a};--tc2:${b};--tca:${acc}`; };
-  /* Team logos on the team collection pages (Wikipedia, data/site-team-logos.json). Jermaine Dye's page shows his four teams' logos;
+  /* Team logos on the team collection pages (Wikipedia, data/logos.json "site"). Jermaine Dye's page shows his four teams' logos;
      picking one in his Team menu (or tapping its logo) leaves just that logo, and the page takes that team's colors (style.css team-*). */
   const SECTION_LOGO = { "husker-football": "nebraska", "husker-baseball": "nebraska", "husker-basketball": "nebraska", "husker-other": "nebraska", royals: "royals", lions: "lions" };
   const SLUG_TEAMS = { "alex-gordon": [["nebraska", /nebraska|husker/i], ["usa", /usa/i], ["minor", /minor/i], ["royals", /royals/i]], "jermaine-dye": [["braves", /braves/i], ["royals", /royals/i], ["athletics", /athletics|a's/i], ["white-sox", /white sox/i]] };
   const teamKey = (slug, t) => { const m = (SLUG_TEAMS[slug] || []).find(([, re]) => re.test(t || "")); return m ? m[0] : ""; };
   const DYE_TEAMS = { "Atlanta Braves": "braves", "Kansas City Royals": "royals", "Oakland Athletics": "athletics", "Chicago White Sox": "white-sox" };
-  const SITELOGOS = fetch("data/site-team-logos.json").then((r) => (r.ok ? r.json() : {})).then((d) => d.teams || {}).catch(() => ({}));
+  let SITELOGOS_P = null;   // fetched when a page first draws logos, not at load (data/logos.json is bigger than the old site-team-logos.json)
+  const SITELOGOS = { then: (f) => (SITELOGOS_P || (SITELOGOS_P = logosFile().then((d) => (d.site || {}).teams || {}))).then(f) };
   function drawLogos(slug) {
     const el = $("#c-logos"); if (!el) return;
     SITELOGOS.then((T) => {
@@ -1704,7 +1708,7 @@
     });
     spans.forEach((x) => { if (x.lane !== "p") return; x.team = teamOf(x.label);
       // The logo of the time: "St. Louis Rams" gets the St. Louis Rams logo, a CFL team its own logo.
-      // MLB clubs use their club logo (sports-team-logos.json), matched by the career-table name; other teams use the NFL era logo.
+      // MLB clubs use their club logo (data/logos.json "clubs"), matched by the career-table name; other teams use the NFL era logo.
       const nm = x.label.replace(/\*$/, "").trim();
       if (mlb) { const L = ((SPORTLOGOS.teams || {})[(SPORTLOGOS.alias || {})[nm] || nm] || {}); if (L.logo) x.eraLogo = { logo: L.logo }; }
       else if (TEAMLOGOS[nm]) x.eraLogo = { logo: TEAMLOGOS[nm] }; });

@@ -34,11 +34,18 @@ jobs:
           BATCH: ${{ inputs.batch_size || 25 }}
         run: |
           python3 - <<'PY' > "$RUNNER_TEMP/batch.txt"
-          import json, os
+          import json, os, time
+          n = int(os.environ["BATCH"])
           d = json.load(open("data/players.json"))
           rows = [p for p in d.get("players", []) if p.get("slug")]
           rows.sort(key=lambda p: (p.get("checked") or "0000-00-00", p["slug"]))
-          print(",".join(p["slug"] for p in rows[: int(os.environ["BATCH"])]))
+          # Active pros (last pro season within two years, scripts/pro_seasons.py) get three of every five places, oldest check
+          # first; the rest of the batch is the oldest check overall, so nobody is starved.
+          since = int(time.strftime("%Y")) - 2
+          pick = [p for p in rows if (p.get("proLast") or 0) >= since][: (n * 3 + 4) // 5]
+          have = {p["slug"] for p in pick}
+          pick += [p for p in rows if p["slug"] not in have][: n - len(pick)]
+          print(",".join(p["slug"] for p in pick))
           PY
           echo "Batch: $(tr ',' '\n' < "$RUNNER_TEMP/batch.txt" | wc -l) players" >> "$GITHUB_STEP_SUMMARY"
       - name: Refresh the batch (Wikipedia, College Football Data)
