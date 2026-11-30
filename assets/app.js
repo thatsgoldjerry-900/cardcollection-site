@@ -651,8 +651,8 @@
 
   // Homepage: two full-screen doors. Each section sticks to the top and the next one slides up over it.
   // Scans over time: cards added per week (bars) and the running total of scans (line), from each card's added date.
-  function scanChart() {
-    const DAY = 864e5, dated = CARDS.map((c) => c.added).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x || ""));
+  function scanChart(list = CARDS) {
+    const DAY = 864e5, dated = list.map((c) => c.added).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x || ""));
     if (!dated.length) return "";
     const monday = (t) => t - ((new Date(t).getUTCDay() + 6) % 7) * DAY;
     const perWeek = new Map();
@@ -2618,6 +2618,7 @@
       <div class="st-tiles"><a href="#/all"><b>${fmt(N)}</b><span>scans →</span></a><a href="#/search/1/1"><b>${fmt(has("one"))}</b><span>one-of-ones →</span></a>
         <a href="#/search/autos"><b>${fmt(has("auto"))}</b><span>autographs (${pct(has("auto")).toFixed(0)}%) →</span></a><a href="#/stats/players"><b>${fmt(players.size)}</b><span>players →</span></a>
         <a href="#/all?sort=old"><b>${years.length ? years[0] : "–"}</b><span>oldest card year →</span></a></div>
+      ${scanChart(cards)}
       <section class="st-box"><h2>Scans by card year</h2><div class="st-years">${yearCols}</div></section>
       <div class="st-two">
         <section class="st-box"><h2>What kind of card</h2><ul class="st-bars">${kinds.map(([l, n, h]) => bar(l, n, kmax, h)).join("")}</ul></section>
