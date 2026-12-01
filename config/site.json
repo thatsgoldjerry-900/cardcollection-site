@@ -321,6 +321,10 @@
       ]
     ],
     "captions": {},
+    "focus": {
+      "_help": "Where the strip crops each photo, as CSS object-position (\"50% 0%\" = top centre). Key = file name without extension.",
+      "JoJo Domann with his custom cards": "50% 0%"
+    },
     "videos": [
       {
         "id": "scDrT6hoARA",

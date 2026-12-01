@@ -189,7 +189,9 @@
       const caption = (caps[name] || name).trim();
       const short = caption.split(/\s+[-–—]\s+|(?<!\b(?:Jr|Sr|St|Dr|Mr|Mrs|No|vs|Jan|Feb|Aug|Sept|Oct|Nov|Dec))[.!?]\s+/)[0].replace(/[.!?]$/, "");
       // "Jerald Foster with his custom card" → "Jerald Foster" on the strip; the full caption shows when opened.
-      return { photo: true, id, rk, name, added, caption, short: short.replace(/\s+with (?:his|her|their)\b.*$/i, "") || short };
+      // config customsPhotos.focus: where the strip crops the photo (CSS object-position), e.g. "50% 0%" keeps a head in frame.
+      const pos = ((json.site.customsPhotos || {}).focus || {})[name] || "";
+      return { photo: true, id, rk, name, added, caption, pos, short: short.replace(/\s+with (?:his|her|their)\b.*$/i, "") || short };
     });
     // A collection's progress comes from its live "Have %" when the robot has published one.
     SECTIONS.forEach((sec) => {
@@ -970,7 +972,7 @@
   // Customs page: a slowly rotating strip of photos with the players, then the videos.
   function withPlayers() {
     const tile = (p, k) => `<button type="button" class="ph-tile" data-photo="${k}" aria-label="${esc(p.caption)}">
-      <img decoding="async" alt="" src="${img(p.id, p.rk, 500)}" onload="this.classList.add('ok')"><span><em>${esc(p.short)}</em></span></button>`;
+      <img decoding="async" alt="" src="${img(p.id, p.rk, 500)}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ""} onload="this.classList.add('ok')"><span><em>${esc(p.short)}</em></span></button>`;
     // A still row of photos; one at a time fades out and another fades in (startPhotoRow).
     const strip = PHOTOS.length ? `<h2 class="sub-h">With the players</h2><section class="ph-row" id="ph-row" aria-label="Photos with the players"></section>` : "";
     return strip ? `<div class="players">${strip}<h2 class="sub-h">The cards</h2></div>` : "";
@@ -3051,7 +3053,7 @@
   function startPhotoRow() {
     const row = $("#ph-row"); clearInterval(PHOTO_TIMER); if (!row || !PHOTOS.length) return;
     const order = PHOTOS.map((_, k) => k).sort(() => Math.random() - 0.5);
-    const tile = (k) => { const p = PHOTOS[k]; return `<button type="button" class="ph-tile" data-photo="${k}" aria-label="${esc(p.caption)}"><img decoding="async" alt="" src="${img(p.id, p.rk, 500)}" onload="this.classList.add('ok')"><span><em>${esc(p.short)}</em></span></button>`; };
+    const tile = (k) => { const p = PHOTOS[k]; return `<button type="button" class="ph-tile" data-photo="${k}" aria-label="${esc(p.caption)}"><img decoding="async" alt="" src="${img(p.id, p.rk, 500)}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ""} onload="this.classList.add('ok')"><span><em>${esc(p.short)}</em></span></button>`; };
     const n = Math.min(order.length, Math.max(2, Math.floor(row.clientWidth / 250)));
     row.style.setProperty("--n", n);
     row.innerHTML = order.slice(0, n).map((k) => `<div class="ph-slot">${tile(k)}</div>`).join("");
