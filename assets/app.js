@@ -3385,7 +3385,15 @@
     const gate = (fn) => { if (open) return fn(); const first = !pend; pend = fn; if (first) group.add(() => { open = true; if (live()) pend(); }); };
     const showBig = (u) => gate(() => { big = true; el.style.setProperty("--plain", `url("${u.plain}")`); el.classList.add("wm"); el.src = u.marked; tell(); });
     if (READY.has(id)) { showBig(READY.get(id)); return; }
-    // The quick small preview is already marked, so the mark is on the card the moment the card shows (no later swap).
+    // Site rule (Ian): the small copy shows only when the browser asks for data saving. Otherwise the large marked copy
+    // waits and shows as one step, with its watermark.
+    const saver = !!(navigator.connection && navigator.connection.saveData);
+    if (!saver) {
+      ready(id, rk).then((u) => { if (live()) requestAnimationFrame(() => { if (live()) showBig(u); }); })
+        .catch(() => { if (live()) gate(() => { el.src = img(id, rk, 1600); tell(); }); });
+      return;
+    }
+    // Data saver on: the quick small preview, already marked, so the mark is on the card the moment the card shows.
     const t = new Image(); t.crossOrigin = "anonymous"; t.src = img(id, rk, 400);
     t.decode().catch(() => {}).then(() => {
       if (!live() || big) return;
