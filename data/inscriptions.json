@@ -1,0 +1,11 @@
+{
+  "_help": "Bible verse inscriptions on cards: key = the card's Drive file ID (stays the same when a file is renamed). ref = the passage as written on the card; text = the verse from the Berean Standard Bible (BSB, public domain), fetched from bible.helloao.org. Cards listed here get the 'Bible verses' filter and show the verse in the card viewer. Custom cards whose name says 'Bible Verse' are tagged from the name alone (assets/app.js parse).",
+  "cards": {
+    "13Ss-WkxS2kBLvSYWYxsBRLOP8zhgZgZy": {
+      "name": "2012 Topps Triple Threads #162 Danny Duffy AU, MEM, SN99",
+      "ref": "Colossians 3:23",
+      "translation": "BSB",
+      "text": "Whatever you do, work at it with your whole being, as for the Lord and not for men,"
+    }
+  }
+}

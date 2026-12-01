@@ -13,6 +13,7 @@
 
   let DATA, SECTIONS, NEW_CUTOFF, CARDS = [];
   let CARDS_READY = false, CARDS_LOAD = null;
+  let INS = {};   // Bible verse inscriptions by Drive file ID (data/inscriptions.json)
   let PHOTOS = [], INV = {}, REFS = [];
 
   /* ---------- File-name parsing ---------- */
@@ -209,6 +210,7 @@
     const mk = (c, i) => {
       const [id, rk, name, si, gi, added, backId, backRk, team = "", fromBase = 0] = c;
       const p = parse(name);
+      if (INS[id]) p.tags.add("bible");   // a verse inscription listed in data/inscriptions.json
       if (backId) p.tags.add("back");
       // Customs page filters: which kind of custom it is, from the collection it lives in (or "non-sport" in the name).
       // A customs-only Drive folder (config "customs": true, e.g. "Customs - Non-Sport"): every scan in it is a custom.
@@ -248,8 +250,10 @@
   }
   function loadCards() {
     if (CARDS_READY) return Promise.resolve();
-    return CARDS_LOAD || (CARDS_LOAD = fetch("data/catalog.json").then((r) => { if (!r.ok) throw new Error("catalog"); return r.json(); })
-      .then((j) => setCards(j)).catch((err) => { CARDS_LOAD = null; throw err; }));
+    return CARDS_LOAD || (CARDS_LOAD = Promise.all([
+      fetch("data/catalog.json").then((r) => { if (!r.ok) throw new Error("catalog"); return r.json(); }),
+      fetch("data/inscriptions.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))])
+      .then(([j, d]) => { INS = (d && d.cards) || {}; setCards(j); }).catch((err) => { CARDS_LOAD = null; throw err; }));
   }
 
   /* ---------- Shared bits ---------- */
@@ -3460,6 +3464,7 @@
     // Owned = scanned + TCDb collection; "(5 of 8)" when TCDb want list cards are still needed.
     const rbHave = !isWant(c) && rb.length ? rainbowHave(c, rb) : [], rbNeed = !isWant(c) && rb.length ? rainbowNeeds(c, rb, rbHave).length : 0;
     const rbOwn = rb.length + rbHave.length;
+    if (INS[c.id]) { const v = INS[c.id]; $("#v-more").insertAdjacentHTML("afterbegin", `<blockquote class="ins-verse"><b>Inscribed: ${esc(v.ref)}</b> ${esc(v.text)} <small>${esc(v.translation || "BSB")}, public domain</small></blockquote>`); }
     if (rbOwn > 1 || (rb.length && rbNeed)) $("#v-more").insertAdjacentHTML("afterbegin", `<a class="btn rb-btn" href="#/rainbow/${encodeURIComponent(cid(c))}">🌈 View rainbow (${rbNeed ? `${rbOwn} of ${rbOwn + rbNeed}` : rbOwn})</a>`);
     $("#v-meta").innerHTML = `${badges(c)}<span>${esc(sec.title)} · ${esc(sec.groups[c.gi].label)}</span><span>·</span><span>${V.random ? "Random card" : `${V.k + 1} of ${fmt(V.list.length)}`}</span><span>·</span><span style="font-family:var(--f-m)">${esc(c.name)}</span>`;
     navState();

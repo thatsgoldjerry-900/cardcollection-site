@@ -1689,3 +1689,6 @@ body.ice-bg .page-bg .pb-ice{-webkit-mask-image:linear-gradient(90deg,#000 calc(
 .sw{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .sw-bar{background:var(--royal)}
 .sw-line{background:var(--gold)}
+/* Card viewer: a Bible verse inscription (data/inscriptions.json): the reference and the verse text */
+.ins-verse{margin:10px 0;padding:8px 12px;border-left:3px solid var(--acc);color:#d5dbe5;font-size:14px;line-height:1.5}
+.ins-verse small{color:var(--mu)}
