@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <link rel="preload" href="data/site.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
-<link rel="stylesheet" href="assets/style.min.css?v=20261201s4">
+<link rel="stylesheet" href="assets/style.min.css?v=20261201s5">
 </head>
 <body>
 <div class="page-bg" aria-hidden="true"><i class="pb-lit"></i></div>
@@ -62,12 +62,12 @@
   <button type="button" class="mb-b mb-saver" data-saver aria-pressed="false" aria-label="Data saver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V14M9 19V10M14 19V6M19 19V12"/></svg></button>
 </nav>
 <main id="app" tabindex="-1">
-<div class="wrap sk" id="sk" aria-busy="true" aria-label="Loading the collection">
+<div class="wrap sk" id="sk" role="status" aria-busy="true" aria-label="Loading the collection">
   <section class="hero">
     <div>
       <h1>Alex Gordon &amp; Jermaine Dye <em>super collector</em></h1>
     </div>
-    <figure class="hero-ph"><img alt="Alex Gordon (left) and Ian Badeer (right) in Nebraska gear" src="assets/hero.webp" srcset="assets/hero-560.webp 560w, assets/hero.webp 1024w" sizes="(max-width: 800px) 320px, 560px"></figure>
+    <figure class="hero-ph"><img alt="Alex Gordon (left) and Ian Badeer (right) in Nebraska gear" width="1024" height="1024" src="assets/hero.webp" srcset="assets/hero-560.webp 560w, assets/hero.webp 1024w" sizes="(max-width: 800px) 320px, 560px"></figure>
   </section>
   <section class="stats"><div class="stat"><span class="sk-b sk-num"></span><span class="sk-b sk-lbl"></span></div><div class="stat"><span class="sk-b sk-num"></span><span class="sk-b sk-lbl"></span></div><div class="stat"><span class="sk-b sk-num"></span><span class="sk-b sk-lbl"></span></div><div class="stat"><span class="sk-b sk-num"></span><span class="sk-b sk-lbl"></span></div><div class="stat"><span class="sk-b sk-num"></span><span class="sk-b sk-lbl"></span></div></section>
   <div class="band"><div class="sec-h"><h2>Newest additions</h2></div><div class="sk-row"><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span></div></div>
@@ -105,7 +105,7 @@
   <section class="v-text" id="v-text" hidden aria-label="Card back text"></section>
   <div class="v-meta" id="v-meta"></div>
 </div>
-<script src="assets/app.min.js?v=20261201s12" defer></script>
+<script src="assets/app.min.js?v=20261201s13" defer></script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
 </html>

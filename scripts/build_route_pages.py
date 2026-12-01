@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real page addresses: a copy of index.html at each main address of the site, with that page's own title,
 description and link-preview picture (search engines and link previews read these; the site then draws the page).
-  c/<slug>/  customs/  duplicates/  rarest/  stats/  media/  letters/  about/  nfl-teams/  player-pages/
+  c/<slug>/  customs/  duplicates/  rarest/  stats/  cards/  picks/  media/  letters/  about/  nfl-teams/  player-pages/
   checklist/ (+ tier-2/ tier-3/ mlb/ nba/)  player/<slug>/ for every player page
 Any other address (a search, a card…) reaches 404.html, which hands it to the site. Built by the GitHub Action;
 these folders are not kept in the repo. Adds the addresses to sitemap.xml."""
@@ -53,6 +53,8 @@ write("customs/", "Custom Cards", f"Custom cards are a labor of love, made by ha
 write("duplicates/", "Duplicates", "Cards/Items that I have more than one copy of. A duplicate doesn't guarantee that it's available for trade, but it doesn't hurt to ask.")
 write("rarest/", "Rarest Cards", "Every numbered card I've scanned, rarest first: one-of-ones, then /2, /3 and up.")
 write("stats/", "Scanned Collection Stats", "The collection by the numbers: years, kinds of cards, print runs and players.")
+write("cards/", "Cards", "Browse every card collection on the site.")
+write("picks/", "My picks", "Cards starred on this device, ready to share as a link.")
 write("media/", "Media", "Interviews, podcasts and videos about the collection.")
 write("letters/", "All letterman sets", "Every letterman set in the collection, by the word it spells, with the letters still needed.")
 for ch in site.get("chases", []):   # chase pages (config "chases"), e.g. Nebraska Cracked Ice
