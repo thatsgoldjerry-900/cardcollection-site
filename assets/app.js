@@ -3387,7 +3387,7 @@
     if (READY.has(id)) { showBig(READY.get(id)); return; }
     // Site rule (Ian): the small copy shows only when the browser asks for data saving. Otherwise the large marked copy
     // waits and shows as one step, with its watermark.
-    const saver = !!(navigator.connection && navigator.connection.saveData);
+    const saver = SAVER;
     if (!saver) {
       ready(id, rk).then((u) => { if (live()) requestAnimationFrame(() => { if (live()) showBig(u); }); })
         .catch(() => { if (live()) gate(() => { el.src = img(id, rk, 1600); tell(); }); });
