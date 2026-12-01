@@ -3413,6 +3413,8 @@
   const isPair = (c) => wide.matches && !!c.backId && !V.zoom;
   function showCard() {
     const c = V.list[V.k]; if (!c) return;
+    // The address shows the open card (its card link), so a refresh reopens it instead of closing the viewer.
+    if (!c.photo && !$("#viewer").hidden && CARDS.includes(c)) { const u = toURL("#/card/" + cid(c)); if (new URL(u, location.href).pathname !== location.pathname) history.replaceState(history.state, "", u); }
     if (typeof pzReset === "function" && PZ) pzReset();
     $("#v-copy").hidden = !!c.photo;
     { const vp = $("#v-pick"), on = isPicked(c); vp.hidden = !canPick(c); vp.classList.toggle("on", on); vp.setAttribute("aria-pressed", on); vp.setAttribute("aria-label", on ? "Remove from my picks" : "Add to my picks"); vp.dataset.tip = on ? "In my picks" : "Add to my picks"; }
