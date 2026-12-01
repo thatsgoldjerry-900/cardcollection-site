@@ -3308,6 +3308,27 @@
      centered, like COMC, while visitors see the clean card. The viewer's <img> holds the marked copy (so
      right-click / long-press "Save image" gets it) but hides it, and shows the clean copy as its background. */
   const MARKED = new Map();   // file id -> {plain, marked} object URLs (kept for this visit)
+  // The mark itself, drawn on any size of card (also the quick small preview, so it shows with the card).
+  function wmDraw(g, w, h) {
+    // Centered, about 69% of the way down the card (Ian, 2026-11-25: moved up from 80% and about 2 pt smaller),
+    // spanning ~56% of its width; see-through gray letters with a light edge so it reads on light and dark cards.
+    const word = "IANBADEER.COM";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = `800 100px "Barlow Condensed", "Arial Narrow", Arial, sans-serif`;
+    const per = g.measureText(word).width / 100;
+    const size = Math.max(14, Math.min((w * 0.565) / per, h * 0.08));
+    g.font = `800 ${size}px "Barlow Condensed", "Arial Narrow", Arial, sans-serif`;
+    const x = w / 2, y = h * 0.69;
+    g.lineJoin = "round"; g.lineWidth = Math.max(1.5, size * 0.05);
+    g.strokeStyle = "rgba(255,255,255,.42)"; g.strokeText(word, x, y);
+    g.fillStyle = "rgba(60,60,60,.40)"; g.fillText(word, x, y);
+  }
+  // A marked copy of an already-loaded small image (the viewer's quick preview).
+  function quickStamp(im) {
+    const cv = document.createElement("canvas"); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+    const g = cv.getContext("2d"); g.drawImage(im, 0, 0); wmDraw(g, cv.width, cv.height);
+    return new Promise((r, no) => cv.toBlob((b) => (b ? r(URL.createObjectURL(b)) : no(new Error("no image"))), "image/jpeg", 0.9));
+  }
   function marked(id, rk) {
     if (MARKED.has(id)) return MARKED.get(id);
     const p = new Promise((ok, no) => {
@@ -3318,19 +3339,7 @@
           const g = cv.getContext("2d"); g.drawImage(im, 0, 0);
           // Small blob URLs (not huge data: URLs): phones redraw them without a blink.
           const plainP = new Promise((r) => cv.toBlob((b) => r(b && URL.createObjectURL(b)), "image/jpeg", 0.92));
-          // Centered, about 69% of the way down the card (Ian, 2026-11-25: moved up from 80% and about 2 pt smaller),
-          // spanning ~56% of its width;
-          // see-through gray letters with a light edge so it reads on light and dark cards.
-          const word = "IANBADEER.COM";
-          g.textAlign = "center"; g.textBaseline = "middle";
-          g.font = `800 100px "Barlow Condensed", "Arial Narrow", Arial, sans-serif`;
-          const per = g.measureText(word).width / 100;
-          const size = Math.max(14, Math.min((cv.width * 0.565) / per, cv.height * 0.08));
-          g.font = `800 ${size}px "Barlow Condensed", "Arial Narrow", Arial, sans-serif`;
-          const x = cv.width / 2, y = cv.height * 0.69;
-          g.lineJoin = "round"; g.lineWidth = Math.max(1.5, size * 0.05);
-          g.strokeStyle = "rgba(255,255,255,.42)"; g.strokeText(word, x, y);
-          g.fillStyle = "rgba(60,60,60,.40)"; g.fillText(word, x, y);
+          wmDraw(g, cv.width, cv.height);
           plainP.then((plain) => cv.toBlob((b) => (b && plain ? ok({ plain, marked: URL.createObjectURL(b) }) : no(new Error("no image"))), "image/jpeg", 0.9));
         } catch (e) { no(e); }
       };
@@ -3376,10 +3385,11 @@
     const gate = (fn) => { if (open) return fn(); const first = !pend; pend = fn; if (first) group.add(() => { open = true; if (live()) pend(); }); };
     const showBig = (u) => gate(() => { big = true; el.style.setProperty("--plain", `url("${u.plain}")`); el.classList.add("wm"); el.src = u.marked; tell(); });
     if (READY.has(id)) { showBig(READY.get(id)); return; }
-    const t = new Image(); t.src = img(id, rk, 400);
+    // The quick small preview is already marked, so the mark is on the card the moment the card shows (no later swap).
+    const t = new Image(); t.crossOrigin = "anonymous"; t.src = img(id, rk, 400);
     t.decode().catch(() => {}).then(() => {
       if (!live() || big) return;
-      gate(() => { if (big) return; el.classList.remove("wm"); el.style.removeProperty("--plain"); fitImg(el, t.naturalWidth, t.naturalHeight); el.src = t.src; tell(); });
+      quickStamp(t).catch(() => t.src).then((src) => gate(() => { if (big) return; el.classList.remove("wm"); el.style.removeProperty("--plain"); fitImg(el, t.naturalWidth, t.naturalHeight); el.src = src; tell(); }));
     });
     ready(id, rk).then((u) => { if (live()) requestAnimationFrame(() => { if (live()) showBig(u); }); })
       .catch(() => { if (live()) gate(() => { el.src = img(id, rk, 1600); tell(); }); });   // no mark possible: plain large image
