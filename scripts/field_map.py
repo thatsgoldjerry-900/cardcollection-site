@@ -189,7 +189,7 @@ def main():
     out = {"generatedBy": "scripts/field_map.py", "note": "Static scan: field names, counts and line numbers only. No values.",
            "recordCounts": {"players": len(d["players"]), "cardPlayers": len(d.get("cardPlayers", []))},
            "scriptsThatWritePlayersJson": writers_of_players, "workflowScripts": wf_calls,
-           "fields": rows, "wikiSubfields": wikif, "dataFiles": files, "overlaps": overlaps,
+           "fields": rows, "wikiSubfields": wikif, "dataFiles": dict(sorted(files.items())), "overlaps": overlaps,
            "appJsNote": "index.html loads assets/app.min.js, built from assets/app.js by scripts/minify_assets.sh; line numbers are for app.js."}
     json.dump(out, open("docs/field-map.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 

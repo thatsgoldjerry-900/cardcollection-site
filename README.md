@@ -1,5 +1,7 @@
 # IanBadeer.com
 
+> **Working on the code or data (or starting a new chat)? Read `CLAUDE.md`, then [docs/SITE-MAP.md](docs/SITE-MAP.md): where every page, data file, script and workflow lives.**
+
 > **Before going live at ianbadeer.com, work through [LAUNCH-CHECKLIST.md](LAUNCH-CHECKLIST.md).**
 
 
@@ -64,7 +66,7 @@ mkdir -p data/lists && for f in husker-pros inventory-stats; do curl -sf -o data
 
 ## College stats for Husker football players
 
-`data/players.json` gets college stats from three places, in this order:
+`data/players.json` gets college stats from three places, in this order (the two filled sources are saved in `data/college-fills.json`, so a weekly refresh puts them back):
 
 1. Wikipedia college stats tables (`scripts/build_players.py`).
 2. CollegeFootballData.com: season totals, plus game box scores added up into seasons where the season totals

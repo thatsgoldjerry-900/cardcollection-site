@@ -1,0 +1,130 @@
+# Site map: where everything lives (start here)
+
+For a new chat. Read `CLAUDE.md` (Ian's standing rules) first, then this file. Other docs, and when to read them:
+
+| Doc | Read it when |
+|---|---|
+| `CLAUDE.md` | Always. Ian's rules: privacy, sources, what to hide, deploy to `main`. |
+| `docs/SITE-MAP.md` (this file) | Always. Where each piece of information is built, stored and shown. |
+| `docs/AUTOMATION.md` | Before changing any workflow, gate or script they run. |
+| `docs/FIELD-MAP.md` | Before touching a player field. Generated: field → source file → writer script → app.js lines. |
+| `docs/DATA-AUDIT.md` | For the history of the 2026-11-30 data audit (overlaps, conflicts, what was fixed, what is open). |
+| `docs/CHECKLIST-DETAILS.md` | Only when working on a feature it covers (launch items). Don't volunteer it to Ian. |
+| `README.md` | Ian's own how-to: adding cards, hosting, running locally. |
+| `LAUNCH-CHECKLIST.md` | Only if Ian asks for it. |
+
+## How the site works
+
+A static site on GitHub Pages: `index.html` + `assets/app.js` (vanilla JS) + `assets/style.css`. **The browser builds the pages**
+from JSON in `data/`. `index.html` loads the minified copies `assets/app.min.js` and `assets/style.min.css`, built by
+`scripts/minify_assets.sh` (CI fails if they're stale). After changing `app.js` or `style.css`: run the script and bump the `?v=` on both
+links in `index.html`. `sw.js` is the service worker (data files show from the phone first, then refresh). `404.html` hands any unknown
+address to the site.
+
+Cards come from Google Drive file names (`scripts/build_catalog.py` → `data/catalog.json`); `scripts/split_catalog.py` writes the small
+`data/site.json` (settings, collections, photos) that the first screen needs.
+
+### Pages (hash routes in `assets/app.js`, the `route()` function near the end of the file)
+
+| Address | Function | Data it reads |
+|---|---|---|
+| `#/` home, `#/cards` | `home`, `cardsHome` | `data/site.json`, `data/catalog.json` |
+| `#/c/<slug>`, `#/customs`, `#/all`, `#/rarest`, `#/duplicates`, `#/recent`, `#/search` | `collection` | `catalog.json`, `logos.json` ("site"), `config` sections via `site.json` |
+| `#/checklist[/tier-2 \| tier-3 \| mlb \| nba]` | `checklist` | `data/lists/husker-pros.json` (private, CI only), `players.json`, `logos.json` ("clubs") |
+| `#/nfl-huskers` | `hub` | same lists, `players.json` |
+| `#/nfl-teams[/<team>]` | `nflTeams` | `nfl-teams.json`, `team-years.json`, `logos.json` ("era") |
+| `#/player/<slug>` | `player` | `players.json`, `hall-of-fame.json`, `card-text.json`, `catalog.json`, `logos.json`, `team-years.json`, `nfl-teams.json`, the private lists (ProBallers ids, notes) |
+| `#/player-cards/<slug>`, `#/set/<id>`, `#/letters[/<id>]` | `playerCardsPage`, `setPage`, `allLettersPage` | `catalog.json` |
+| `#/rainbow/<id>`, `#/chase/<slug>` | `rainbow`, `chasePage` | `rainbow-wants.json`, `chases.json`, `data/tcdb/*.json` |
+| `#/dye-career` | `dyeCareer` | `players.json`, `logos.json`, config `dyeStory` |
+| `#/stats`, `#/stats/players`, `#/tracker` | `statsPage`, `statsPlayers`, `trackerPage` | `tracker.json` (which embeds the launch-check and link-check results), `data/lists/inventory-stats.json` (private) |
+| `#/media`, `#/about`, `#/picks` | `media`, `aboutPage`, `picksPage` | `config/site.json` |
+| `#/card/<id>` | (opens a card over its collection) | `catalog.json` |
+
+Crawlable copies: `build_static_pages.py` writes plain HTML player and list pages plus `sitemap.xml`; `build_route_pages.py` writes a copy of
+`index.html` at each real address. These folders (`c/`, `player/`, `players/`, `nfl-huskers/`, `checklist/`, …) are built by CI and are in
+`.gitignore`, never committed.
+
+## Data files (`data/`)
+
+Rule for all of them: **never rewrite researched data automatically.** Edit hand-written files by hand; builders only touch their own file.
+`update-catalog.yml` commits any change under `data/` that its build made (so `catalog.json`, `site.json`, `tracker*.json`, `logos.json` "era", etc.).
+
+| File | What it holds | Written by | Hand-edited? |
+|---|---|---|---|
+| `catalog.json`, `site.json` | Every card (from Drive names) and the small core | `build_catalog.py`, `split_catalog.py` | no |
+| `lists/*.json` | Ian's private spreadsheet lists (approved columns only) | `build_lists.py` in CI | **never committed** (`.gitignore`); locally fetch from the live site (README) |
+| `players.json` | One page of facts per player (`players`, plus `cardPlayers` for custom-card pages) | `build_players.py` then the merges below | no: rebuilt, see "Player data" |
+| `letter-years.json`, `letter-aliases.json` | University letter-winner years by player; name aliases and multi-sport players | `build_letter_years.py` (PDFs by hand), aliases by hand | aliases yes |
+| `roster-years.json` | CollegeFootballData roster seasons for players with no Nebraska range | `build_roster_years.py` | no |
+| `college-notes.json` | Ian's hand-written Nebraska years and "also played at" lines | nobody (hand) | yes |
+| `college-fills.json` | College stats filled from box scores or the record book | the two `college_from_*.py` scripts | no |
+| `baseball-stats.json` | Stat tables read from card backs (`hold: true` keeps one out until Ian checks it) | nobody (hand) | yes |
+| `team-years.json` | NFL team years from Pro Football Archives where Ian's notes give none | `pfa_team_years.py` (manual) | no |
+| `nfl-teams.json` | The 32 franchises: names, nicknames, logo, colors | nobody (hand) | yes |
+| `logos.json` | All team logos: `era` (past NFL names, other leagues), `clubs` (MLB/NBA and each player's clubs), `site` (team collection pages, Dye filter) | `build_team_logos.py` (era), `build_sports_team_logos.py` (clubs); site by hand | site yes |
+| `hall-of-fame.json` | Nebraska Football Hall of Fame (huskers.com) and Pro Hall of Fame links | nobody (hand) | yes |
+| `card-text.json` | Transcriptions of custom card backs (Ian checks them before they go live) | nobody (hand) | yes |
+| `rainbow-wants.json`, `chases.json`, `data/tcdb/*.json` | TCDb collection and want lists; chase pages | `tcdb_import.py` (CSV in), `build_rainbow_wants.py`, `build_chases.py` | tcdb: import |
+| `tracker.json`, `tracker-history.json`, `launch-checks.json`, `link-check.json` | Completeness tracker; launch and link results are inputs to `build_tracker.py` (the site fetches only `tracker.json`) | `scrape_tracker.js` + `build_tracker.py`, `launch_checks.py`, `check_links.py` (CI) | no |
+| `lists-structure.json` | Shape of the private lists (no values) | `build_lists.py` | no |
+
+Docs generated from the code, never edited by hand: `docs/FIELD-MAP.md` and `docs/field-map.json` (`python3 scripts/field_map.py`).
+
+## Config (`config/`)
+
+- `config/site.json`: everything Ian edits: intro text, links, sections and Drive folder IDs, `cardPlayers`, `playerAliases`, `signatures`, `chases`, `media`, `tcdb` names, `awardsAdd`, `dyeStory`, contact (encoded, never plain). Keys starting with `_` are help text.
+- `config/players.json`: which lists get player pages and Wikipedia article overrides (`overrides`, `"none"` drops a wrong match).
+- `config/private-lists.json`: the approved private spreadsheet lists and ranges. The robot account is read-only; publish only what is listed here.
+
+## Player data (the part most worth understanding)
+
+Three layers, always in this order:
+
+1. **Sources** (`data/*.json` satellites above, Ian's checklist, Wikipedia, CollegeFootballData). Researched and hand-checked values live here.
+2. **Build:** `build_players.py` rebuilds `data/players.json` from scratch (Wikipedia, CollegeFootballData, Ian's list). It then re-runs the merges.
+3. **Merges** copy each satellite back into `players.json`: `build_letter_years.py` (`letters`, `collegeNote`), `build_roster_years.py --merge` (`rosterYears`),
+   `build_college_fills.py --merge` (`college`, `collegeSource`), `build_baseball_stats.py --merge` (`baseballStats`), `pro_seasons.py` (`proLast`).
+   The site reads **only the `players.json` copy** (plus `team-years.json` and `logos.json`, which are separate files).
+
+Because step 2 rewrites the file, a value stored only in `players.json` and not in a satellite is lost on the next rebuild. To add a field:
+give it a source file, a merge step run after `build_players.py` (in `build_players.py`'s closing list and in `refresh-players.yml`),
+a check in `scripts/data_drift_check.py`, and a line in `docs/FIELD-MAP.md` (rerun `field_map.py`).
+
+Safety nets: `players_gate.py` (no player or filled field may disappear), `data_drift_check.py` (each merged copy equals its source),
+`privacy_check.py`. The weekly refresh never commits: its result is an artifact for a person to review.
+
+Where each fact on a player page comes from: the table "What a player's bio page is built from" in `docs/AUTOMATION.md`, and per field in `docs/FIELD-MAP.md`.
+
+## Scripts (`scripts/`)
+
+| Purpose | Scripts |
+|---|---|
+| Card list | `build_catalog.py`, `split_catalog.py`, `catalog_gate.py` |
+| Private lists | `build_lists.py` |
+| Player data | `build_players.py`, `build_letter_years.py`, `build_roster_years.py`, `build_college_fills.py`, `college_from_games.py`, `college_from_recordbook.py`, `build_baseball_stats.py`, `pfa_team_years.py`, `pro_seasons.py` |
+| Logos | `build_team_logos.py`, `build_sports_team_logos.py`, `logos_file.py` (shared reader/writer for `data/logos.json`) |
+| TCDb, chases, rainbow | `tcdb_import.py`, `build_rainbow_wants.py`, `build_chases.py` |
+| Crawlable pages | `build_static_pages.py`, `build_route_pages.py`, `make_preview_images.py` (link previews in `assets/previews/`) |
+| Tracker and checks | `scrape_tracker.js`, `build_tracker.py`, `launch_checks.py`, `check_links.py` |
+| Gates and tests | `players_gate.py`, `players_diff.py`, `data_drift_check.py`, `privacy_check.py`, `site_check.js`, `perf_budget.py` |
+| Docs and build | `field_map.py`, `minify_assets.sh` |
+
+## Workflows (`.github/workflows/`, details in `docs/AUTOMATION.md`)
+
+- `update-catalog.yml`: every 6 h and on every push to `main`: Drive → catalog → lists → static pages → deploy.
+- `refresh-players.yml`: Mondays: 25 players (15 active pros, 10 oldest checks) refreshed, gates run, artifact only, nothing committed.
+- `qa-review.yml`: privacy check, drift check, browser smoke test on every site change.
+- `perf-budget.yml`: minified files current and under budget. `dead-links.yml`: Tuesdays, link check.
+
+## Before you commit (checklist)
+
+```bash
+python3 scripts/data_drift_check.py && python3 scripts/privacy_check.py && python3 scripts/perf_budget.py
+python3 -m http.server 8123 --bind 127.0.0.1 &      # then:
+NODE_PATH="$(npm root -g)" node scripts/site_check.js http://127.0.0.1:8123/
+```
+
+If `app.js` or `style.css` changed: `scripts/minify_assets.sh`, bump `?v=` in `index.html`. If a player field or data file changed:
+`python3 scripts/field_map.py`. Commit and push straight to `main` (never a `claude/*` branch). Pages that need the private lists
+(checklists, team pages, player timelines) can't render locally without them: fetch them as described in the README, never commit them.

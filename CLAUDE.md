@@ -8,8 +8,15 @@ Read docs/CHECKLIST-DETAILS.md only when working on a feature it covers.
 
 Automation (the GitHub workflows, their gates and secrets) is documented in docs/AUTOMATION.md. Read it before
 changing any workflow or the scripts they run.
+Where everything lives (pages, data files, config, scripts, how player data is built and merged) is in docs/SITE-MAP.md: read it
+at the start of any data or site task. Per-field detail (source file, writer script, app.js lines) is the generated docs/FIELD-MAP.md.
 
 ## Ian's standing rules (don't undo these)
+- **Researched player data is never rewritten automatically (Ian, 2026-11-30).** No workflow may overwrite data/players.json from scratch
+  without a gate and a human review, and any change to data must keep every researched field that currently has a value. Hand-checked
+  values live in their own files (data/letter-years.json, college-notes.json, baseball-stats.json, college-fills.json, team-years.json, hall-of-fame.json);
+  players.json holds derived copies that scripts/build_players.py rebuilds, so a new field needs a source file, a merge step and a
+  check in scripts/data_drift_check.py (see docs/SITE-MAP.md, "Player data"). Never print spreadsheet data or private notes.
 - **Private spreadsheets:** the robot account is read-only. Publish only the approved lists and ranges
   (`config/private-lists.json`). Never print spreadsheet data in public logs, never commit .xlsx files or
   `data/lists/`.

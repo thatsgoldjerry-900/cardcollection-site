@@ -2096,32 +2096,13 @@
    ],
    "readByAppJs": []
   },
-  "data/players.json": {
-   "writtenBy": [
-    "scripts/build_baseball_stats.py",
-    "scripts/build_college_fills.py",
-    "scripts/build_letter_years.py",
-    "scripts/build_players.py",
-    "scripts/build_roster_years.py",
-    "scripts/college_from_games.py",
-    "scripts/college_from_recordbook.py",
-    "scripts/pro_seasons.py"
-   ],
+  "data/card-text.json": {
+   "writtenBy": [],
    "readByScripts": [
-    "scripts/build_chases.py",
-    "scripts/build_route_pages.py",
-    "scripts/build_sports_team_logos.py",
-    "scripts/build_static_pages.py",
-    "scripts/build_team_logos.py",
-    "scripts/build_tracker.py",
-    "scripts/check_links.py",
-    "scripts/data_drift_check.py",
-    "scripts/launch_checks.py",
-    "scripts/perf_budget.py"
+    "scripts/build_static_pages.py"
    ],
    "readByAppJs": [
-    1076,
-    1284
+    3467
    ]
   },
   "data/catalog.json": {
@@ -2141,26 +2122,6 @@
    ],
    "readByAppJs": [
     248
-   ]
-  },
-  "data/tcdb": {
-   "writtenBy": [],
-   "readByScripts": [
-    "scripts/build_chases.py",
-    "scripts/build_rainbow_wants.py",
-    "scripts/tcdb_import.py"
-   ],
-   "readByAppJs": []
-  },
-  "data/rainbow-wants.json": {
-   "writtenBy": [],
-   "readByScripts": [
-    "scripts/build_chases.py",
-    "scripts/build_rainbow_wants.py",
-    "scripts/perf_budget.py"
-   ],
-   "readByAppJs": [
-    2694
    ]
   },
   "data/chases.json": {
@@ -2189,6 +2150,25 @@
    ],
    "readByAppJs": []
   },
+  "data/hall-of-fame.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/check_links.py"
+   ],
+   "readByAppJs": [
+    1283,
+    2545
+   ]
+  },
+  "data/launch-checks.json": {
+   "writtenBy": [
+    "scripts/launch_checks.py"
+   ],
+   "readByScripts": [
+    "scripts/build_tracker.py"
+   ],
+   "readByAppJs": []
+  },
   "data/letter-aliases.json": {
    "writtenBy": [],
    "readByScripts": [
@@ -2203,6 +2183,14 @@
    ],
    "readByScripts": [
     "scripts/data_drift_check.py"
+   ],
+   "readByAppJs": []
+  },
+  "data/link-check.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_tracker.py",
+    "scripts/check_links.py"
    ],
    "readByAppJs": []
   },
@@ -2234,14 +2222,12 @@
     1291
    ]
   },
-  "data/roster-years.json": {
-   "writtenBy": [
-    "scripts/build_roster_years.py"
-   ],
-   "readByScripts": [
-    "scripts/data_drift_check.py"
-   ],
-   "readByAppJs": []
+  "data/lists/inventory-stats.json": {
+   "writtenBy": [],
+   "readByScripts": [],
+   "readByAppJs": [
+    3769
+   ]
   },
   "data/logos.json": {
    "writtenBy": [],
@@ -2252,15 +2238,6 @@
    ],
    "readByAppJs": [
     1071
-   ]
-  },
-  "data/card-text.json": {
-   "writtenBy": [],
-   "readByScripts": [
-    "scripts/build_static_pages.py"
-   ],
-   "readByAppJs": [
-    3467
    ]
   },
   "data/nfl-teams.json": {
@@ -2275,73 +2252,55 @@
     1431
    ]
   },
-  "data/launch-checks.json": {
+  "data/players.json": {
    "writtenBy": [
-    "scripts/launch_checks.py"
+    "scripts/build_baseball_stats.py",
+    "scripts/build_college_fills.py",
+    "scripts/build_letter_years.py",
+    "scripts/build_players.py",
+    "scripts/build_roster_years.py",
+    "scripts/college_from_games.py",
+    "scripts/college_from_recordbook.py",
+    "scripts/pro_seasons.py"
    ],
    "readByScripts": [
-    "scripts/build_tracker.py"
-   ],
-   "readByAppJs": []
-  },
-  "data/tracker-pages.json": {
-   "writtenBy": [],
-   "readByScripts": [
-    "scripts/build_tracker.py"
-   ],
-   "readByAppJs": []
-  },
-  "data/link-check.json": {
-   "writtenBy": [],
-   "readByScripts": [
+    "scripts/build_chases.py",
+    "scripts/build_route_pages.py",
+    "scripts/build_sports_team_logos.py",
+    "scripts/build_static_pages.py",
+    "scripts/build_team_logos.py",
     "scripts/build_tracker.py",
-    "scripts/check_links.py"
-   ],
-   "readByAppJs": []
-  },
-  "data/tracker.json": {
-   "writtenBy": [
-    "scripts/build_tracker.py"
-   ],
-   "readByScripts": [
+    "scripts/check_links.py",
+    "scripts/data_drift_check.py",
+    "scripts/launch_checks.py",
     "scripts/perf_budget.py"
    ],
    "readByAppJs": [
-    2523
+    1076,
+    1284
    ]
   },
-  "data/tracker-history.json": {
-   "writtenBy": [
-    "scripts/build_tracker.py"
-   ],
-   "readByScripts": [],
-   "readByAppJs": []
-  },
-  "data/hall-of-fame.json": {
+  "data/rainbow-wants.json": {
    "writtenBy": [],
    "readByScripts": [
-    "scripts/check_links.py"
+    "scripts/build_chases.py",
+    "scripts/build_rainbow_wants.py",
+    "scripts/perf_budget.py"
    ],
    "readByAppJs": [
-    1283,
-    2545
+    2694
    ]
   },
+  "data/roster-years.json": {
+   "writtenBy": [
+    "scripts/build_roster_years.py"
+   ],
+   "readByScripts": [
+    "scripts/data_drift_check.py"
+   ],
+   "readByAppJs": []
+  },
   "data/site-team-logos.json": {
-   "writtenBy": [],
-   "readByScripts": [
-    "scripts/logos_file.py"
-   ],
-   "readByAppJs": []
-  },
-  "data/team-logos.json": {
-   "writtenBy": [],
-   "readByScripts": [
-    "scripts/logos_file.py"
-   ],
-   "readByAppJs": []
-  },
-  "data/sports-team-logos.json": {
    "writtenBy": [],
    "readByScripts": [
     "scripts/logos_file.py"
@@ -2359,6 +2318,36 @@
     3771
    ]
   },
+  "data/sports-team-logos.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/logos_file.py"
+   ],
+   "readByAppJs": []
+  },
+  "data/tcdb": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_chases.py",
+    "scripts/build_rainbow_wants.py",
+    "scripts/tcdb_import.py"
+   ],
+   "readByAppJs": []
+  },
+  "data/tcdb/${f}-collection.json": {
+   "writtenBy": [],
+   "readByScripts": [],
+   "readByAppJs": [
+    2511
+   ]
+  },
+  "data/team-logos.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/logos_file.py"
+   ],
+   "readByAppJs": []
+  },
   "data/team-years.json": {
    "writtenBy": [
     "scripts/pfa_team_years.py"
@@ -2370,18 +2359,29 @@
     1432
    ]
   },
-  "data/tcdb/${f}-collection.json": {
-   "writtenBy": [],
+  "data/tracker-history.json": {
+   "writtenBy": [
+    "scripts/build_tracker.py"
+   ],
    "readByScripts": [],
-   "readByAppJs": [
-    2511
-   ]
+   "readByAppJs": []
   },
-  "data/lists/inventory-stats.json": {
+  "data/tracker-pages.json": {
    "writtenBy": [],
-   "readByScripts": [],
+   "readByScripts": [
+    "scripts/build_tracker.py"
+   ],
+   "readByAppJs": []
+  },
+  "data/tracker.json": {
+   "writtenBy": [
+    "scripts/build_tracker.py"
+   ],
+   "readByScripts": [
+    "scripts/perf_budget.py"
+   ],
    "readByAppJs": [
-    3769
+    2523
    ]
   }
  },

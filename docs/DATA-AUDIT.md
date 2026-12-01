@@ -79,4 +79,6 @@ Suggested default per field is the file the site already reads. Nothing has been
 - `data/college-fills.json` + `scripts/build_college_fills.py`: saves the box-score and record-book college stats (223 players) and puts them back after every rebuild, so a refresh can't drop them. Merge never overwrites a value the refresh has.
 - Letter aliases for `T.J. Hollowell` and `Lester McDonald` added; their two keys in letter-years.json renamed to the site names (the PDFs weren't available to rebuild). players.json `letters` went from 786 to 788 records; nothing else changed.
 - `scripts/data_drift_check.py`: fails when a merged copy stops matching its source. Runs in QA review and the weekly refresh.
-- Not done (waiting on Ian): logo files, `proLast`.
+- Logo files merged into `data/logos.json` (era / clubs / site parts; values unchanged; `nfl-teams.json` left as is). The NFL and MLB "Pittsburgh Pirates" and "St. Louis Cardinals" now live in different parts, which settles conflict 5.
+- `proLast` kept and put to use: the weekly batch gives 15 of 25 places to active pros (last pro season within two years) and 10 to the oldest checks overall.
+- Still open: Jermaine Dye's baseball-stats entry has no player record, so it is never merged (the drift check notes it each run).
