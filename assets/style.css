@@ -125,9 +125,10 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 /* Card grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:22px 16px}
 .grid.small{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
-.cd{display:flex;flex-direction:column;gap:8px;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.cd{display:flex;position:relative;flex-direction:column;gap:8px;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.cd-hit{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;background:none}
 .cd .ph{position:relative;aspect-ratio:5/7;border-radius:7px;overflow:hidden;background:var(--panel);box-shadow:0 0 0 1px var(--line);transition:transform .18s, box-shadow .18s}
-.cd:hover .ph,.cd:focus-visible .ph{transform:translateY(-3px);box-shadow:0 0 0 1px var(--acc),0 14px 26px -14px rgba(0,0,0,.9)}
+.cd:hover .ph,.cd:focus-visible .ph,.cd:has(.cd-hit:focus-visible) .ph{transform:translateY(-3px);box-shadow:0 0 0 1px var(--acc),0 14px 26px -14px rgba(0,0,0,.9)}
 .cd .ph img{width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s}
 .cd .ph img.ok{opacity:1}
 .cd .badges{position:absolute;top:6px;left:6px;right:6px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;pointer-events:none}
@@ -1277,7 +1278,7 @@ body[data-bg="royals"] .logo,body[data-bg="royals"] .logo span{color:#fff}
 body[data-bg="royals"] .logo span{color:var(--cream)}
 body[data-bg="royals"] .nav a,body[data-bg="royals"] .dd-btn{color:#dce8ff}
 body[data-bg="royals"] .nav a:hover,body[data-bg="royals"] .dd-btn:hover,body[data-bg="royals"] .dd-btn[aria-expanded="true"]{color:#fff;background:rgba(255,255,255,.2)}
-body[data-bg="royals"] .nav a[aria-current="page"],body[data-bg="royals"] .dd-btn.on{color:#fff;background:rgba(255,255,255,.26)}
+body[data-bg="royals"] .nav a[aria-current="page"],body[data-bg="royals"] .dd-btn.on{color:#fff;background:rgba(255,255,255,.14)}
 body[data-bg="royals"] .top .search{background:rgba(0,0,0,.28);border-color:rgba(212,176,90,.4)}
 body[data-bg="royals"] .top .search:focus-within{border-color:var(--cream)}
 body[data-bg="royals"] .top .search svg{stroke:var(--cream)}

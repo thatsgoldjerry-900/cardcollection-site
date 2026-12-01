@@ -377,9 +377,11 @@
   }
   // lite: letterman pages show the card without print run, AUTO or picks star.
   function cardHTML(c, q, lite) {
-    return `<button class="cd" type="button" data-i="${c.i}" aria-label="${esc(c.name)}">
+    // The tile is a plain box; its one keyboard button and the pick star sit side by side, never inside each other (nested controls break screen readers).
+    // Clicking anywhere on the tile opens the card through the delegated click handler (see "Viewer").
+    return `<div class="cd" data-i="${c.i}"><button class="cd-hit" type="button" aria-label="${esc(c.name)}"></button>
       <div class="ph"><img loading="lazy" decoding="async" alt="" src="${img(c.id, c.rk, 400)}" onload="this.classList.add('ok')"><div class="badges">${badges(c, lite)}</div>${lite ? "" : pickStar(c)}</div>
-      <div class="cap"><b>${hl(c.title, q)}</b>${hl(c.sub, q)}${c.par ? `<br><span class="par">${hl(c.par, q)}</span>` : ""}</div></button>`;
+      <div class="cap"><b>${hl(c.title, q)}</b>${hl(c.sub, q)}${c.par ? `<br><span class="par">${hl(c.par, q)}</span>` : ""}</div></div>`;
   }
   const pctText = (sec) => sec.progressText || sec.progress + "%";
   // The live summary table for a collection, laid out like the Inventory Stats master:
@@ -813,7 +815,7 @@
       <div style="height:56px"></div>
     </div>`;
     // The copy only exists so the loop looks seamless; keep it out of keyboard tab order.
-    document.querySelectorAll(".mq-dup .cd").forEach((b) => (b.tabIndex = -1));
+    document.querySelectorAll(".mq-dup .cd-hit, .mq-dup .pick").forEach((b) => (b.tabIndex = -1));
     state.list = newest;
     // Live from the checklist: share of NFL Huskers whose autograph is in the collection.
     loadCheckQuiet().then(() => {
@@ -2184,9 +2186,9 @@
     const meta = (it) => `<div class="md-meta"><b>${esc(it.outlet || "")}</b>${when(it)}</div>`;
     const watch = items.filter((it) => it.type === "video"), listen = items.filter((it) => it.type === "podcast"), read = items.filter((it) => it.type === "article");
     const vid = (it) => `<figure class="vid md-card">
-        ${it.youtube ? `<div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(it.youtube)}${it.start ? `?start=${+it.start}` : ""}" title="${esc(it.title)}" loading="lazy"
+        ${it.youtube ? `<div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(it.youtube)}${it.start ? `?start=${+it.start}` : ""}" title="${esc(it.title || "Video")}" loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : ""}
-        ${/^https:\/\/(creators|open)\.spotify\.com\//.test(it.spotify || "") ? `<iframe class="md-pod" src="${esc(it.spotify)}" title="${esc(it.title)}" loading="lazy" allow="encrypted-media"></iframe>` : ""}
+        ${/^https:\/\/(creators|open)\.spotify\.com\//.test(it.spotify || "") ? `<iframe class="md-pod" src="${esc(it.spotify)}" title="${esc(it.title || "Podcast")}" loading="lazy" allow="encrypted-media"></iframe>` : ""}
         <figcaption>${meta(it)}<h3>${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)} ↗</a>` : esc(it.title)}</h3>${it.note ? `<p>${esc(it.note)}</p>` : ""}</figcaption></figure>`;
     const art = (it) => `<a class="md-art md-card" href="${esc(it.url)}" target="_blank" rel="noopener">${meta(it)}<h3>${esc(it.title)} ↗</h3>${it.note ? `<p>${esc(it.note)}</p>` : ""}</a>`;
     $("#app").innerHTML = `<div class="wrap ck md"><div class="c-head">

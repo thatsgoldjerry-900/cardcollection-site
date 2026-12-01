@@ -45,10 +45,10 @@ const ok = (msg) => console.log("ok   " + msg);
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e.message || e)));
   await page.goto(BASE + "#/c/husker-other", { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("button.cd", { timeout: 30000 });
+  await page.waitForSelector(".cd[data-i]", { timeout: 30000 });
   let tested = 0;
   for (let i = 0; i < 80 && tested < 3; i++) {
-    await page.evaluate((k) => document.querySelectorAll("button.cd")[k]?.click(), i);
+    await page.evaluate((k) => document.querySelectorAll(".cd[data-i]")[k]?.click(), i);
     await page.waitForTimeout(150);
     const btn = await page.$("#v-more a.rb-btn");
     if (!btn) { await page.evaluate(() => document.getElementById("v-close").click()); continue; }
@@ -61,7 +61,7 @@ const ok = (msg) => console.log("ok   " + msg);
     else ok(`card button "${label}": opens its page`);
     tested++;
     await page.goto(BASE + "#/c/husker-other", { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("button.cd", { timeout: 30000 });
+    await page.waitForSelector(".cd[data-i]", { timeout: 30000 });
   }
   if (!tested) fail("no card with a set or rainbow button found to test");
   if (errors.length) fail(`card buttons: JavaScript error(s), first: ${errors[0].slice(0, 160)}`);
