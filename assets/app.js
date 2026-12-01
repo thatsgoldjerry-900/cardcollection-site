@@ -259,7 +259,9 @@
   /* ---------- Shared bits ---------- */
   // The Customs page has its own filters (all its cards are customs).
   // Extra filter chips for particular pages.
-  const INSCR = ["inscr", "Inscriptions"], BIBLE = ["bible", "Bible verses"], PAGE_FILTERS = { "husker-football": [INSCR], customs: [INSCR, BIBLE] };
+  const INSCR = ["inscr", "Inscriptions"], BIBLE = ["bible", "Bible verses"], PAGE_FILTERS = { "husker-football": [INSCR], customs: [INSCR] };
+  // The Bible verses chip shows on every page except the Want List and the Detroit Lions (Ian, 2026-12-01).
+  const BIBLE_OFF = new Set(["want-list", "lions"]);
   const CUSTOM_FILTERS = [["auto", "Autographs"], ["relic", "Relics & Patches"], ["royals", "Royals"], ["huskers", "Huskers"], ["nonsport", "Non-Sport"]];
   // Kinds only some collections have: their chip shows only where the page has at least one such card.
   const RARE_FILTERS = new Set(["button", "nameplate", "dirt"]);
@@ -880,7 +882,7 @@
         ${slug === "search" ? `${pageShortcut(state.q)}<div id="pmatch"></div>` : ""}
         ${slug === "customs" ? withPlayers() : ""}
         <div class="tools">
-          <div class="chips" role="group" aria-label="Filters">${[...(slug === "customs" ? CUSTOM_FILTERS : FILTERS), ...(PAGE_FILTERS[slug] || [])].filter(([k]) => !(PAGE_NO_FILTERS[slug] || new Set()).has(k)).filter(([k]) => !RARE_FILTERS.has(k) || state.filters.has(k) || base.some((c) => c.tags.has(k))).map(([k, l]) => `<label class="chip fchip" data-f="${k}"><input type="checkbox" data-f="${k}"${state.filters.has(k) ? " checked" : ""}><span>${l}</span></label>`).join("")}</div>
+          <div class="chips" role="group" aria-label="Filters">${[...(slug === "customs" ? CUSTOM_FILTERS : FILTERS), ...(PAGE_FILTERS[slug] || []), ...(BIBLE_OFF.has(slug) ? [] : [BIBLE])].filter(([k]) => !(PAGE_NO_FILTERS[slug] || new Set()).has(k)).filter(([k]) => !RARE_FILTERS.has(k) || state.filters.has(k) || base.some((c) => c.tags.has(k))).map(([k, l]) => `<label class="chip fchip" data-f="${k}"><input type="checkbox" data-f="${k}"${state.filters.has(k) ? " checked" : ""}><span>${l}</span></label>`).join("")}</div>
           <div class="tools-r">${binderBtn()}${(sec || slug === "customs") && gi < 0 ? `<button type="button" class="btn" data-share-c="${slug}" aria-label="Share this collection">Share</button>` : ""}<span class="count" id="count"></span>${(() => { const ds = [...new Set(base.filter((c) => c.year < 9999).map((c) => Math.floor(c.year / 10) * 10))].sort((a, b) => b - a);
             const teams = [...new Set(base.map((c) => c.team).filter(Boolean))].sort((a, b) => a.localeCompare(b));
             const tm = teams.length ? `<label class="sr" for="tm">Team</label><select id="tm"><option value="">All Teams</option>${teams.map((t) => `<option value="${esc(t)}"${state.team === t ? " selected" : ""}>${esc(t)} (${fmt(base.filter((c) => c.team === t).length)})</option>`).join("")}</select>` : "";
