@@ -6,6 +6,7 @@ description and link-preview picture (search engines and link previews read thes
 Any other address (a search, a card…) reaches 404.html, which hands it to the site. Built by the GitHub Action;
 these folders are not kept in the repo. Adds the addresses to sitemap.xml."""
 import html, json, os, re
+from urllib.parse import urlparse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cat = json.load(open(os.path.join(ROOT, "data", "catalog.json")))
 site = cat["site"]; base = (site.get("siteUrl") or "").rstrip("/") + "/"
@@ -15,9 +16,13 @@ def img(cid, rk="", w=800): return f"https://lh3.googleusercontent.com/d/{cid}=w
 def meta(t, name, val, attr="property"):
     pat = re.compile(rf'<meta {attr}="{re.escape(name)}" content="[^"]*">')
     return pat.sub(f'<meta {attr}="{name}" content="{e(val)}">', t, count=1) if pat.search(t) else t
+# index.html sets <base> with a script (it works at any address); each copy here gets the plain tag for siteUrl's folder
+# (so assets/... resolves from /about/, /player/x/ ...). It changes with siteUrl at the domain switch.
+BASE_PATH = urlparse(base).path or "/"
+STATIC_BASE = re.compile(r"<script>(?:(?!</script>).)*?document\.write\('<base href=(?:(?!</script>).)*?</script>", re.S)
 made = []
 def write(rel, title, desc, image=None, large=True):
-    t = TEMPLATE
+    t = STATIC_BASE.sub(f'<base href="{BASE_PATH}">', TEMPLATE)   # crawlers that don't run scripts need the base written out
     full = f"{title} · IanBadeer.com" if title else "IanBadeer.com"
     t = re.sub(r"<title>[^<]*</title>", f"<title>{e(full)}</title>", t, count=1)
     t = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(desc)}">', t, count=1)
