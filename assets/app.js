@@ -2750,7 +2750,7 @@
     setNav(sec.slug); setTitle(title);
     $("#app").innerHTML = `<div class="wrap coll solo rb-page c-${sec.color || "royal"}"><div style="min-width:0">
       <a class="back" href="#/c/${sec.slug}">← ${esc(sec.title)}</a>
-      <div class="c-head"><div class="kick">Set rainbow</div><h1>${esc(title)}</h1><p>${fmt(players)} players, ${fmt(all.length)} scans, in card-number order.</p></div><div class="b-row">${binderBtn()}</div>
+      <div class="c-head"><div class="kick">Set</div><h1>${esc(title)}</h1><p>${fmt(players)} players, ${fmt(all.length)} scans, in card-number order.</p></div><div class="b-row">${binderBtn()}</div>
       <div class="grid" id="grid">${all.map((x) => cardHTML(x)).join("")}</div></div></div>`;
     state.list = all;
   }
