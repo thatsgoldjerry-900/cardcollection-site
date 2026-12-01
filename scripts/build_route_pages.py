@@ -5,7 +5,7 @@ description and link-preview picture (search engines and link previews read thes
   checklist/ (+ tier-2/ tier-3/ mlb/ nba/)  player/<slug>/ for every player page
 Any other address (a search, a card…) reaches 404.html, which hands it to the site. Built by the GitHub Action;
 these folders are not kept in the repo. Adds the addresses to sitemap.xml."""
-import html, json, os, re
+import datetime, html, json, os, re, sys
 from urllib.parse import urlparse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cat = json.load(open(os.path.join(ROOT, "data", "catalog.json")))
@@ -48,10 +48,12 @@ def _also(x, s):   # config "alsoShow" (Royals): Alex Gordon's Royals-tagged car
         return True
     return False
 in_section = lambda x, i, s: x[3] == i or (s.get("teamTag") and x[8] == s["teamTag"] and x[3] not in _want) or (x[3] not in _want and _also(x, s))
+colls = []
 for i, s in enumerate(cat["sections"]):
     n = sum(1 for x in cards if in_section(x, i, s))
     if not n: continue
     write(f"c/{s['slug']}/", s["title"], f"{first(s.get('blurb'))} {n:,} high-resolution scans.".strip(), prev(s["slug"]))
+    colls.append((s["slug"], s["title"]))
 _cust = {k for k, x in enumerate(cat["sections"]) if x.get("customs")}   # customs-only Drive folders: every scan is a custom
 nc = sum(1 for x in cards if x[3] in _cust or re.search(r"\bcustom\b", x[2], re.I))
 write("customs/", "Custom Cards", f"Custom cards are a labor of love, made by hand. {nc:,} scans.", prev("customs"))
@@ -89,6 +91,24 @@ for p in players + extra:
     league = {"baseball": "MLB", "basketball": "NBA"}.get(p.get("sport"), "")
     desc = f"{p['name']}{', ' + pos if pos else ''}: Nebraska Cornhusker{' in the ' + league if league else ''}. Career, cards and autographs from Ian Badeer's collection."
     write(f"player/{p['slug']}/", p["name"], desc, img(x[0], x[1]) if x else None, large=False)
+# HTML site map (site-map/): a plain page of links to every main part of the site, for people and for crawlers that skip scripts.
+# Public pages only (no lists, notes or card details); links are relative, so it works at any siteUrl.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_static_pages import page as plain_page
+def _ul(rows): return "<ul>" + "".join(f'<li><a href="../{e(h)}">{e(t)}</a></li>' for h, t in rows) + "</ul>"
+_map = [("Collections", [(f"c/{sl}/", t) for sl, t in colls] + [("customs/", "Custom Cards"), ("duplicates/", "Duplicates"), ("rarest/", "Rarest Cards"), ("letters/", "All letterman sets")]),
+        ("Chases", [(f"chase/{ch['slug']}/", ch["title"]) for ch in site.get("chases", [])]),
+        ("Huskers in the pros", [("husker-bios/", "Husker Bios: a page for every Husker who made the pros"), ("nfl-teams/", "Huskers by NFL Team")]
+            + [("checklist/" + pth, lb) for pth, lb in (("", "NFL Tier 1 Huskers Autograph List"), ("tier-2/", "NFL Tier 2 Huskers Autograph List"), ("tier-3/", "NFL Tier 3 Huskers Autograph List"), ("mlb/", "MLB Huskers Autograph List"), ("nba/", "NBA Huskers Autograph List"))]
+            + [("nfl-huskers/", "Plain versions of the NFL lists")]),
+        ("About the site", [("cards/", "The Cards"), ("stats/", "Scanned Collection Stats"), ("media/", "Media"), ("about/", "About & sharing"), ("picks/", "My picks")])]
+_body = '<div class="kick"><a href="../">IanBadeer.com</a></div>\n<h1>Site map</h1>\n<p class="lead">Every main part of IanBadeer.com in one list.</p>\n' + "".join(f"<h2>{e(h)}</h2>\n{_ul(r)}\n" for h, r in _map if r)
+_when = datetime.date.today().isoformat()
+os.makedirs(os.path.join(ROOT, "site-map"), exist_ok=True)
+open(os.path.join(ROOT, "site-map", "index.html"), "w", encoding="utf-8").write(
+    plain_page("Site map", "Every main part of IanBadeer.com in one list: collections, Husker bios, autograph lists and more.", _body, _when,
+               {"@context": "https://schema.org", "@type": "WebPage", "name": "Site map", "dateModified": _when}))
+made.append("site-map/")
 # Sitemap: add these addresses
 sm = os.path.join(ROOT, "sitemap.xml")
 if os.path.exists(sm):

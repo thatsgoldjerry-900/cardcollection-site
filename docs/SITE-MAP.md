@@ -42,7 +42,7 @@ Cards come from Google Drive file names (`scripts/build_catalog.py` → `data/ca
 | `#/card/<id>` | (opens a card over its collection) | `catalog.json` |
 
 Crawlable copies: `build_static_pages.py` writes plain HTML player and list pages plus `sitemap.xml`; `build_route_pages.py` writes a copy of
-`index.html` at each real address. These folders (`c/`, `player/`, `players/`, `nfl-huskers/`, `checklist/`, …) are built by CI and are in
+`index.html` at each real address. These folders (`c/`, `player/`, `players/`, `nfl-huskers/`, `checklist/`, `site-map/` (the HTML site map, from `build_route_pages.py`), …) are built by CI and are in
 `.gitignore`, never committed.
 
 ## Data files (`data/`)

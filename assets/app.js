@@ -171,7 +171,7 @@
     let u; try { u = new URL(a.href); } catch (err) { return; }
     if (u.origin !== location.origin || !u.pathname.startsWith(BASE)) return;
     const rel = u.pathname.slice(BASE.length);
-    if (/^(assets|data|nfl-huskers|players)\//.test(rel) || /\.[a-z0-9]+$/i.test(rel)) return;   // files and the plain pages
+    if (/^(assets|data|nfl-huskers|players|site-map)\//.test(rel) || /\.[a-z0-9]+$/i.test(rel)) return;   // files and the plain pages
     e.preventDefault(); history.pushState(null, "", u.pathname + u.search); fireRoute();
   });
   /* ---------- Data ---------- */
@@ -534,7 +534,7 @@
   $("#nav").addEventListener("scroll", closeDD, { passive: true });
   function renderFoot() {
     const s = DATA.site;
-    $("#foot").innerHTML = `<div class="wrap"><span>Trades, questions, or a card I need? ${gform() ? `<button type="button" class="linkish" data-form data-item="" data-body="">Send me a message</button> · ` : ""}<button type="button" class="linkish" data-mail data-subject="Hello from IanBadeer.com">Email me</button> · <button type="button" class="linkish" data-copymail>Copy my email</button></span><span>${fmt(CARDS.length)} scans · updated ${esc(DATA.generated.slice(0, 10))} · <a href="#/about">About &amp; sharing</a></span></div>`;
+    $("#foot").innerHTML = `<div class="wrap"><span>Trades, questions, or a card I need? ${gform() ? `<button type="button" class="linkish" data-form data-item="" data-body="">Send me a message</button> · ` : ""}<button type="button" class="linkish" data-mail data-subject="Hello from IanBadeer.com">Email me</button> · <button type="button" class="linkish" data-copymail>Copy my email</button></span><span>${fmt(CARDS.length)} scans · updated ${esc(DATA.generated.slice(0, 10))} · <a href="#/about">About &amp; sharing</a> · <a href="site-map/">Site map</a></span></div>`;
   }
   // Each page gets its own browser-tab title, so tabs, bookmarks and shared links say where they go.
   function setTitle(t) { document.title = t ? `${t} · IanBadeer.com` : "IanBadeer.com"; }
