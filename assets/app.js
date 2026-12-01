@@ -3272,10 +3272,12 @@
   addEventListener("resize", fitViewer);
   function openViewer(k, list, random) {
     V.list = list; V.k = k; V.back = false; V.zoom = false; V.random = !!random;
-    fitViewer(); $("#viewer").hidden = false; document.body.style.overflow = "hidden"; showCard(); $("#v-close").focus();
     // An extra history step, so the phone's Back button closes the card instead of leaving the page.
     // The step remembers which list and card were open, so coming Back to it reopens the same card.
+    // Pushed before showCard(), which puts the card's address on the current step: that must be the new step,
+    // not the page underneath (else Back lands on a card address and the card pops open again).
     if (!(history.state && history.state.v)) { const t = ++VSEQ; VIEWS.set(t, { list: V.list, k: V.k, random: V.random }); history.pushState({ v: 1, t }, "", location.href); }
+    fitViewer(); $("#viewer").hidden = false; document.body.style.overflow = "hidden"; showCard(); $("#v-close").focus();
   }
   const VIEWS = new Map(); let VSEQ = 0, FROM_CARD = null, FROM_Y = 0;
   // Back onto a step where a card was open (e.g. from a rainbow or set page opened in the viewer): reopen that card.
