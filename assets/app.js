@@ -3323,12 +3323,6 @@
     g.strokeStyle = "rgba(255,255,255,.42)"; g.strokeText(word, x, y);
     g.fillStyle = "rgba(60,60,60,.40)"; g.fillText(word, x, y);
   }
-  // A marked copy of an already-loaded small image (the viewer's quick preview).
-  function quickStamp(im) {
-    const cv = document.createElement("canvas"); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
-    const g = cv.getContext("2d"); g.drawImage(im, 0, 0); wmDraw(g, cv.width, cv.height);
-    return new Promise((r, no) => cv.toBlob((b) => (b ? r(URL.createObjectURL(b)) : no(new Error("no image"))), "image/jpeg", 0.9));
-  }
   function marked(id, rk) {
     if (MARKED.has(id)) return MARKED.get(id);
     const p = new Promise((ok, no) => {
@@ -3385,20 +3379,8 @@
     const gate = (fn) => { if (open) return fn(); const first = !pend; pend = fn; if (first) group.add(() => { open = true; if (live()) pend(); }); };
     const showBig = (u) => gate(() => { big = true; el.style.setProperty("--plain", `url("${u.plain}")`); el.classList.add("wm"); el.src = u.marked; tell(); });
     if (READY.has(id)) { showBig(READY.get(id)); return; }
-    // Site rule (Ian): the small copy shows only when the browser asks for data saving. Otherwise the large marked copy
-    // waits and shows as one step, with its watermark.
-    const saver = SAVER;
-    if (!saver) {
-      ready(id, rk).then((u) => { if (live()) requestAnimationFrame(() => { if (live()) showBig(u); }); })
-        .catch(() => { if (live()) gate(() => { el.src = img(id, rk, 1600); tell(); }); });
-      return;
-    }
-    // Data saver on: the quick small preview, already marked, so the mark is on the card the moment the card shows.
-    const t = new Image(); t.crossOrigin = "anonymous"; t.src = img(id, rk, 400);
-    t.decode().catch(() => {}).then(() => {
-      if (!live() || big) return;
-      quickStamp(t).catch(() => t.src).then((src) => gate(() => { if (big) return; el.classList.remove("wm"); el.style.removeProperty("--plain"); fitImg(el, t.naturalWidth, t.naturalHeight); el.src = src; tell(); }));
-    });
+    // Site rule (Ian): one download per view. The marked copy (960px with data saver on, 1600px off) waits and
+    // appears in one step with its watermark. No small preview.
     ready(id, rk).then((u) => { if (live()) requestAnimationFrame(() => { if (live()) showBig(u); }); })
       .catch(() => { if (live()) gate(() => { el.src = img(id, rk, 1600); tell(); }); });   // no mark possible: plain large image
   }

@@ -31,10 +31,10 @@ at the start of any data or site task. Per-field detail (source file, writer scr
   article; link Ian's PDF.
 - **Cards shown:** hide any card whose name says "sold" or "gifted to", and 2nd/3rd copies. Keep custom cards even when
   they're copies (they were commissions).
-- **Image loading (Ian, 2026-12-01):** the small quick copy of a card shows only when the site's data saver is on
-  (the header / slim-bar toggle, `SAVER` in assets/app.js, remembered per device; it starts from the browser's
-  `navigator.connection.saveData` until a visitor flips it). Otherwise the large watermarked copy waits and appears in
-  one step, with its mark. Never show a card without its watermark.
+- **Image loading (Ian, 2026-12-01):** one download per card view. The viewer shows only the marked copy, which
+  waits and appears in one step with its watermark. Data saver (the header / slim-bar toggle, `SAVER` in
+  assets/app.js, remembered per device, starting from the browser's `navigator.connection.saveData`) makes that copy
+  960px instead of 1600px. No small preview. Never show a card without its watermark.
 - **Scans are never altered.** Effects go around the card (viewer auras), not on it. The IANBADEER.COM
   watermark shows on every card at all times (display only), and saved images carry it too.
   Signature showcase (player pages, config `signatures`): the signature's ink is lifted out on screen and shown as a red neon
