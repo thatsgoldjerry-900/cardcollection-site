@@ -67,7 +67,8 @@
     // Collector's Choice (and other "Choice") Gold/Silver Signature parallels carry a printed facsimile, not an autograph.
     let autoName = name.replace(/^(\d{4}(?:-\d{2})?\s+)Signature Rookies\b/i, "$1").replace(/\bauto\s*phonex\b/i, "");
     if (/\bchoice\b/i.test(autoName)) autoName = autoName.replace(/\b(?:gold|silver)\s+signatures?\b/gi, "");
-    if (RX.auto.test(autoName)) out.tags.add("auto");
+    // Facsimile and reprint signatures are printed, not signed by the player: never an AUTO.
+    if (RX.auto.test(autoName) && !/\b(?:facsimile|reprints?)\b/i.test(name)) out.tags.add("auto");
     // Brand names that sound like relics but aren't (Absolute Memorabilia, Certified Materials, Throwback Threads,
     // Alternate Threads, SP Game Used): their real relics also say Materials, Fabric, Jersey, Patch and so on.
     // On photo variations (VAR), "Blue Jersey" or "Logo" describes the picture, not a swatch.
