@@ -85,6 +85,8 @@
     // An inscribed autograph: Ian adds the word "inscription" to the file name. (Plural "Inscriptions" is a set name, e.g.
     // Score Inscriptions, so only the singular word counts.)
     if (/\binscription\b/i.test(name)) out.tags.add("inscr");
+    // A Bible verse inscription: the file name says "Bible Verse" (e.g. "Bible Verse Inscription Autograph Custom").
+    if (/\bbible\s+verses?\b/i.test(name)) out.tags.add("bible");
     // "RC" inside a card number (#BTL-RC, #SS-RC = Roger Craig's initials) isn't a rookie card.
     if (RX.rc.test(name.replace(/#\S+/g, " "))) out.tags.add("rc");
     if (codes && !codes.full) { if (codes.rc) out.tags.add("rc"); if (codes.sp) out.tags.add("sp"); }
@@ -253,7 +255,7 @@
   /* ---------- Shared bits ---------- */
   // The Customs page has its own filters (all its cards are customs).
   // Extra filter chips for particular pages.
-  const INSCR = ["inscr", "Inscriptions"], PAGE_FILTERS = { "husker-football": [INSCR], customs: [INSCR] };
+  const INSCR = ["inscr", "Inscriptions"], BIBLE = ["bible", "Bible verses"], PAGE_FILTERS = { "husker-football": [INSCR], customs: [INSCR, BIBLE] };
   const CUSTOM_FILTERS = [["auto", "Autographs"], ["relic", "Relics & Patches"], ["royals", "Royals"], ["huskers", "Huskers"], ["nonsport", "Non-Sport"]];
   // Kinds only some collections have: their chip shows only where the page has at least one such card.
   const RARE_FILTERS = new Set(["button", "nameplate", "dirt"]);
