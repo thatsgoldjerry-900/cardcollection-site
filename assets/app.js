@@ -730,18 +730,18 @@
   function home() {
     setNav(null); setTitle("");
     $("#app").innerHTML = `<div class="wrap-tiles">
-      <a class="tile-full tile-cards" href="#/cards" aria-label="The Cards" style="--tile-bg:#0b0d10;--tile-fg:#ffffff">
+      <a class="tile-full tile-cards" href="#/cards" style="--tile-bg:#0b0d10;--tile-fg:#ffffff">
         <div class="tile-copy"><h1>The Cards</h1>
           <p>Legends remembered through cardboard treasures</p></div>
         <img class="tile-bg" width="3400" height="1818" src="assets/home-cards.jpg?v=2" alt="">
       </a>
-      <a class="tile-full tile-players" href="#/nfl-huskers" aria-label="The Players" style="--tile-bg:#e0283f;--tile-fg:#fff8e7">
+      <a class="tile-full tile-players" href="#/nfl-huskers" style="--tile-bg:#e0283f;--tile-fg:#fff8e7">
         <div class="tile-copy"><p class="tile-k">Husker pro history</p><h1>The Players</h1>
           <p>Nebraska players who went on to the NFL, MLB, NBA and beyond.</p></div>
         <img class="tile-bg" width="2752" height="1536" src="assets/home-players.jpg?v=2" alt="Illustrative artwork of a vintage football player (not a real person)">
         <span class="tile-tag">Illustrative</span>
       </a>
-      <a class="tile-full tile-chase" href="#/checklist" aria-label="The Chase" style="--tile-bg:#c9a46a;--tile-fg:#2a1a08">
+      <a class="tile-full tile-chase" href="#/checklist" style="--tile-bg:#c9a46a;--tile-fg:#2a1a08">
         <div class="tile-copy"><h1>The Chase</h1>
           <p>One autograph of every Husker to play in the NFL</p></div>
         <img class="tile-bg" width="3400" height="2261" src="assets/home-chase.jpg?v=2" alt="">
