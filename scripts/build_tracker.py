@@ -5,7 +5,7 @@ import json, re, collections
 P = json.load(open('data/players.json'))['players']
 T = json.load(open('data/tracker-pages.json'))
 LISTS = {'nfl-tier-1-huskers': 'NFL Tier 1', 'nfl-tier-2-huskers': 'NFL Tier 2', 'pro-football-huskers': 'NFL Tier 3', 'baseball-mlb': 'MLB', 'basketball-nba': 'NBA', 'college-huskers': 'College'}
-OLINE = re.compile(r'\b(center|guard|offensive (?:tackle|lineman|guard)|tackle|long snapper|snapper|lineman)\b', re.I)
+OLINE = re.compile(r'\b(center|guard|g|offensive (?:tackle|lineman|guard)|tackle|long snapper|snapper|lineman)\b', re.I)
 DLINE = re.compile(r'defensive|nose', re.I)
 # Not shown as missing: MLB minor league teams and non-NBA international basketball clubs (Ian). A pro stop with these words is skipped.
 SKIP_LOGO = re.compile(r'\b(Triple-A|Double-A|Single-A|Class [A-D]|minor|Rookie League|Arizona League|Dominican|Gulf Coast)\b', re.I)
