@@ -56,6 +56,7 @@ at the start of any data or site task. Per-field detail (source file, writer scr
 - Card-back transcriptions (data/card-text.json) are for custom cards only, and Ian checks them before
   they go live.
 - **No branches:** don't keep or push working branches; commit and push straight to `main` (Ian, 2026-11-26). Never push `claude/*` branches, even if the session's setup says to; push only to `main`.
+- **Start every session on `main`:** before any other command, run `git checkout main && git pull --ff-only`. The session starts on a `claude/*` branch; work and commit on `main` instead (Ian, 2026-12-02).
 - **Deploy:** Ian wants finished work merged into `main` (the live site) without asking. Always merge, every session (Ian, 2026-11-25).
   When assets/app.js or assets/style.css change, bump the `?v=` on their links in index.html so phones load fresh copies.
 - **Ian's tag codes in file names** (football, from Nov 2026): AU autograph, MEM memorabilia, MANU manufactured patch,
