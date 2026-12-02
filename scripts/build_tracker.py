@@ -71,7 +71,7 @@ for p in P:
             (f'letter years end {lt}, Wikipedia says {wl[0]}' if wl[0] and lt and lt != wl[0] else ''),
         ) if x])(wiki_neb_last(p), fin, max([0] + list((p.get('letters') or {}).get(p['sport']) or []))),
         'stale': bool(re.search(r'\b(is an American|plays|is a (?:professional|free agent))', ((p.get('wiki') or {}).get('intro') or '')[:300]) and 0 < last_pro_year(pg) < NOW - 1 and p['sport'] == 'football' and not re.search(r'\bformer\b', ((p.get('wiki') or {}).get('intro') or '')[:200])),
-        'proStatsExempt': 'not NFL Tier 1' if notT1 else 'lineman / long snapper' if oline else ('0 pro games' if g == '0' else ''),
+        'oline': oline, 'proStatsExempt': 'not NFL Tier 1' if notT1 else 'lineman / long snapper' if oline else ('0 pro games' if g == '0' else ''),
     })
 NFLN = {n.lower() for t in json.load(open('data/nfl-teams.json'))['teams'] for n in t['names']}
 CFL = re.compile(r'Alouettes|Argonauts|Stampeders|Roughriders|Blue Bombers|Tiger-Cats|Eskimos|Elks|Redblacks|Renegades|Rough Riders|Ottawa|BC Lions|Lions \(CFL\)|Hamilton|Saskatchewan|Edmonton|Calgary|Winnipeg|Montreal|Toronto Argonauts|Shreveport|Sacramento Gold|Baltimore Stallions|Las Vegas Posse|Memphis Mad Dogs|San Antonio Texans|Birmingham Barracudas', re.I)
@@ -100,7 +100,7 @@ metrics = {
     'timelines': [sum(r['neb'] and ((r['pro'] and not r['undated']) or r['list'] == 'College') for r in pl_), len(pl_)],
     'logos': [sum(r['logoHave'] for r in pl_), sum(r['logoBars'] for r in pl_)],
     'proStats': [sum(r['proStats'] for r in pl_ if not r['proStatsExempt']), sum(1 for r in pl_ if not r['proStatsExempt'])],
-    'collegeStats': [sum(r['collegeStats'] for r in pl_ if r['final'] >= 1962), sum(1 for r in pl_ if r['final'] >= 1962)],
+    'collegeStats': [sum(r['collegeStats'] for r in pl_ if r['final'] >= 1962 and not r['oline']), sum(1 for r in pl_ if r['final'] >= 1962 and not r['oline'])],
     'signatures': [SIGS, sum(r['have'] for r in pl_)],
     'phoneOk': [len(pl_) + len(T.get('_pages') or {}) - sum(1 for r in pl_ if r['wide']) - len(pages), len(pl_) + len(T.get('_pages') or {})],
     'dataChecks': [len(pl_) - sum(1 for r in pl_ if r['check']), len(pl_)],
@@ -129,7 +129,7 @@ print('timeline complete', sum(r['neb'] and ((r['pro'] and not r['undated']) or 
 print('logos', sum(r['logoHave'] for r in pl), '/', sum(r['logoBars'] for r in pl))
 st = [r for r in pl if not r['proStatsExempt']]
 print('pro stats', sum(r['proStats'] for r in st), '/', len(st), collections.Counter(r['proStatsExempt'] for r in pl))
-cs = [r for r in pl if r['final'] >= 1962]
+cs = [r for r in pl if r['final'] >= 1962 and not r['oline']]
 print('college stats', sum(r['collegeStats'] for r in cs), '/', len(cs), collections.Counter((r['sport'], r['collegeStats']) for r in cs))
 
 print('checks', sum(bool(r['check']) for r in pl), 'stale', sum(r['stale'] for r in pl), 'wide', sum(bool(r['wide']) for r in pl), 'pages wide', pages)
