@@ -68,7 +68,7 @@ for p in P:
         'have': bool(p.get('have')), 'wide': pg.get('wide'),
         'check': (lambda wl, fin_, lt: [x for x in (
             (f'Wikipedia says Nebraska ended {wl[0]}, my final year is {fin_}' if wl[0] and fin_ and wl[0] != fin_ else ''),
-            (f'letter years end {lt}, Wikipedia says {wl[0]}' if wl[0] and lt and lt != wl[0] else ''),
+            (f'letter years end {lt}, past Wikipedia ({wl[0]}) and my final year ({fin_ or "none"})' if wl[0] and lt and lt > wl[0] and (not fin_ or lt > fin_) else ''),   # a letter year before the end year is normal: letters are not the full timeline
         ) if x])(wiki_neb_last(p), fin, max([0] + list((p.get('letters') or {}).get(p['sport']) or []))),
         'stale': bool(re.search(r'\b(is an American|plays|is a (?:professional|free agent))', ((p.get('wiki') or {}).get('intro') or '')[:300]) and 0 < last_pro_year(pg) < NOW - 1 and p['sport'] == 'football' and not re.search(r'\bformer\b', ((p.get('wiki') or {}).get('intro') or '')[:200])),
         'oline': oline, 'proStatsExempt': 'not NFL Tier 1' if notT1 else 'lineman / long snapper' if oline else ('0 pro games' if g == '0' else ''),
