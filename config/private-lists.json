@@ -30,7 +30,10 @@
         "Last Neb Year": "Last Year"
       },
       "hideNotes": [
-        "Thunder Collins"
+        "Thunder Collins",
+        "Jordon Riley",
+        "Casey Rogers",
+        "Isaiah Stalbird"
       ],
       "_proballers": "Ian, 2026-11-27: the ProBallers player link on each NBA player name, AX14:AX27 on the Main tab (moved from AK on 2026-12-04), one per NBA Husker row. Only the number in the proballers.com address is published (the site's Pro stats widget).",
       "proballersRange": {

@@ -20,7 +20,7 @@ at the start of any data or site task. Per-field detail (source file, writer scr
 - **Private spreadsheets:** the robot account is read-only. Publish only the approved lists and ranges
   (`config/private-lists.json`). Never print spreadsheet data in public logs, never commit .xlsx files or
   `data/lists/`.
-- **Private notes stay off the site:** outreach, "need to confirm", "Source:" lines, URLs in notes, and players
+- **Private notes stay off the site (outreach about autograph requests, e.g. Stalbird, Rogers, Riley, is hidden by pattern in scripts/build_lists.py PRIVATE_NOTE and by name in `hideNotes`; Ian, 2026-12-04):** outreach, "need to confirm", "Source:" lines, URLs in notes, and players
   in `hideNotes`.
 - **Sports focus:** Wikipedia bios keep only sports content; sentences about crimes, prison, suicide and
   similar are filtered out (scripts/build_players.py OFF_FIELD). Neutral jobs like "chief of police" are fine.

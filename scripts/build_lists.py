@@ -57,7 +57,7 @@ def extract(xlsx_bytes, spec):
 
 # Private research in a player note never goes on the site: outreach (messaging someone, asking for an
 # address), to-dos ("need to confirm") and "Source: …" credits. Removed sentence by sentence; the rest stays.
-PRIVATE_NOTE = r"\b(messag(?:e|ed|ing)|reached out|reach out|mailing address|dm'?d|e-?mailed|wrote (?:to )?him|asked (?:him|his|her)|to see if (?:he|she|they) (?:knows?|has|have)|need(?:s)? to confirm|(?:to|will|must|should) (?:verify|confirm)|(?:verify|confirm) (?:if|when|whether)|to be confirmed|for checking|follow up|todo)\b"
+PRIVATE_NOTE = r"\b(messag(?:e|ed|ing)|reached out|reach out|mailing address|dm'?d|e-?mailed|wrote (?:to )?him|asked (?:him|his|her)|to see if (?:he|she|they) (?:knows?|has|have)|autograph requests?|(?:request(?:s|ed)?|ask(?:s|ed)?) (?:for )?(?:an? |his |her )?autographs?|mail(?:ed|ing) (?:him |her |them )?(?:an? |the )?(?:autograph|request|card|letter|envelope)|(?:sent|mailed) (?:him |her |them )?(?:an? |the )?(?:autograph )?(?:request|letter|envelope|cards?)|(?:his|her|their) [\w ]{0,20}address|(?:did not|didn't|hasn't|has not|never|no) (?:reply|replied|respond|responded|response)|\bttm\b|sase|need(?:s)? to confirm|(?:to|will|must|should) (?:verify|confirm)|(?:verify|confirm) (?:if|when|whether)|to be confirmed|for checking|follow up|todo)\b"
 def private_out(t):
     import re
     paras = []
