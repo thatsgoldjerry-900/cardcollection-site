@@ -85,6 +85,7 @@ Three layers, always in this order:
 2. **Build:** `build_players.py` rebuilds `data/players.json` from scratch (Wikipedia, CollegeFootballData, Ian's list). It then re-runs the merges.
 3. **Merges** copy each satellite back into `players.json`: `build_letter_years.py` (`letters`, `collegeNote`), `build_roster_years.py --merge` (`rosterYears`),
    `build_college_fills.py --merge` (`college`, `collegeSource`), `build_baseball_stats.py --merge` (`baseballStats`), `pro_seasons.py` (`proLast`).
+   Exception (2026-12-04): the checklist's `Nebraska Years` and `Other Schools` columns are not copied into `players.json`; the player page reads them live from the published list (`data/lists/husker-pros.json`, rebuilt every run) and they rank first, so they can't drift. The sheet's `Last Neb Year` heading is renamed to `Last Year` by `columnAliases` in `config/private-lists.json`.
    The site reads **only the `players.json` copy** (plus `team-years.json` and `logos.json`, which are separate files).
 
 Because step 2 rewrites the file, a value stored only in `players.json` and not in a satellite is lost on the next rebuild. To add a field:

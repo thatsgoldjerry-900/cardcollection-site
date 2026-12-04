@@ -1388,7 +1388,9 @@
         used.add(slug);
         ALL.push({ sport, league, listSlug, back, backLabel, name, slug, year: r[c["Last Year"]], have: r[c["Autograph"]] === "Yes",
           games: c["NFL Games Played"] >= 0 ? r[c["NFL Games Played"]] : "", notes: c["Career Notes"] >= 0 && listSlug !== "college-huskers" ? r[c["Career Notes"]] : "",
-          signed: c["Signed"] >= 0 ? r[c["Signed"]] : "", link: (l.links || {})[r[0]] || "" });
+          signed: c["Signed"] >= 0 ? r[c["Signed"]] : "", link: (l.links || {})[r[0]] || "",
+          // Ian's checklist columns (2026-12-04): his Nebraska years and other schools rank first for the page's range and timeline.
+          chkNeb: c["Nebraska Years"] >= 0 ? r[c["Nebraska Years"]] : "", chkSchools: c["Other Schools"] >= 0 ? r[c["Other Schools"]] : "" });
       });
     });
     // People I made custom cards of who aren't on a list (config "cardPlayers"): a page from their cards and my write-ups.
@@ -1925,11 +1927,15 @@
       // One Nebraska range per page: the stat box, the Hall of Fame card and the career timeline all read this value.
       // Card-back college years (baseball) widen the Nebraska range too.
       const cardCollegeYrs = !football && p && p.baseballStats ? p.baseballStats.tables.filter((t) => t.level === "College").flatMap((t) => t.rows.map((r) => +r[0]).filter((y) => y > 1900)) : [];
-      const nebStr = (info.collegeNote && info.collegeNote.nebraska) || nebYears(useWiki ? wikiNeb : "", [...(((info.letters || {})[sport]) || info.rosterYears || []), ...cardCollegeYrs]);
+      // "2022-2025" and "1936, 1938-1940" from the checklist: en dashes, same look as the other sources. It ranks first (Ian, 2026-12-04).
+      const chkNeb = String(info.chkNeb || "").replace(/(\d)\s*-\s*(\d)/g, "$1–$2").trim();
+      // "Wyoming 2020-2021; Texas 2022-2023" becomes "Wyoming (2020–2021), Texas (2022–2023)", the shape the Also played at line and the timeline read.
+      const chkAlso = String(info.chkSchools || "").split(";").map((x) => x.trim()).filter(Boolean).map((x) => { const m = x.match(/^(.*?)\s+((?:19|20)\d{2}.*)$/); return m ? `${m[1]} (${m[2].replace(/(\d)\s*-\s*(\d)/g, "$1–$2")})` : x; }).join(", ");
+      const nebStr = chkNeb || (info.collegeNote && info.collegeNote.nebraska) || nebYears(useWiki ? wikiNeb : "", [...(((info.letters || {})[sport]) || info.rosterYears || []), ...cardCollegeYrs]);
       // The final season is the Nebraska range's last year (Ian, 2026-11-26), so the box shows only when there is no range. The spreadsheet's Last Year can be a pro year.
       const nebLast = Math.max(0, ...(nebStr.match(/(?:19|20)\d{2}/g) || []).map(Number));
       // Hand-written "also" line (data/college-notes.json): its schools join the timeline, and a school with an alsoLinks URL is linked.
-      const alsoNote = (info.collegeNote && info.collegeNote.also) || "", alsoLinks = (info.collegeNote && info.collegeNote.alsoLinks) || {};
+      const alsoNote = chkAlso || (info.collegeNote && info.collegeNote.also) || "", alsoLinks = (info.collegeNote && info.collegeNote.alsoLinks) || {};
       const alsoSchools = [...alsoNote.matchAll(/([^(),]+?)\s*\(([^)]*)\)/g)].map((m) => [m[1].trim(), m[2].trim()]).filter(([n]) => !/nebraska/i.test(n));
       const alsoHtml = alsoNote && Object.keys(alsoLinks).length ? { html: alsoNote.split(/,\s*(?![^()]*\))/).map((part) => { const n = Object.keys(alsoLinks).find((k) => part.startsWith(k)); return n ? `<a href="${esc(alsoLinks[n])}" target="_blank" rel="noopener">${esc(n)}</a>${esc(part.slice(n.length))}` : esc(part); }).join(", ") } : "";
       // ProBallers id: the spreadsheet's ProBallers column (config/private-lists.json proballersRange), else config/site.json proballers.ids.
@@ -1938,7 +1944,7 @@
         ["Nebraska years", nebStr],
         // A player who lettered in another sport too (multiSport in data/letter-aliases.json): a timeline for each.
         ...Object.entries(info.letters || {}).filter(([sp]) => sp !== sport).map(([sp, ys]) => [`Nebraska ${sp} years`, yearRanges([...new Set(ys)].sort((x, y) => x - y))]),
-        [useWiki || myFinal ? "Also played at" : "College", alsoHtml || (info.collegeNote && info.collegeNote.also) || schools.filter(([n]) => !/nebraska/i.test(n)).map(([n, y]) => `${n} (${y})`).join(", ")],
+        [useWiki || myFinal ? "Also played at" : "College", alsoHtml || alsoNote || schools.filter(([n]) => !/nebraska/i.test(n)).map(([n, y]) => `${n} (${y})`).join(", ")],
         ["NFL draft", (pick("NFL draft") || [])[1]], ["NBA draft", (pick("NBA draft") || [])[1]], ["MLB draft", (pick("MLB draft") || [])[1]],
         [debut ? debut[0] : "", debut ? (debut[1][0] || [])[0] : ""],
         ["NFL games", football ? info.games || info.nflGames : ""], ["Born", (pick("Born") || [])[1] || line(/^Born:\s*/)],
@@ -2135,7 +2141,7 @@
           ${refHTML}
         </div>
         ${(football || sport === "basketball" || sport === "baseball") && !info.card ? careerTimeline({ pfaCareer: football && !!TEAMCAREERS[slug], info: { ...info, playingCollege: useWiki || !myFinal ? (sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && /nebraska/i.test(r[1])) : [] },
-          schools: schools.filter(([n]) => useWiki || !/nebraska/i.test(n)).concat(alsoSchools.filter(([n]) => !schools.some(([m]) => m === n))), careerLines: mergeClubs([...sec["Career history"] || [], ...sec["Playing"] || [], ...(football ? [] : sec["Teams"] || [])]).filter((r) => r.length === 1 || (football && r.length === 2 && /^\d{4}/.test(r[0]) && !/nebraska/i.test(r[1]))).map((r) => (r.length === 1 ? r[0] : `${r[1].replace(/\s*\n[\s\S]*/, "").trim()} (${r[0]})`))
+          schools: schools.filter(([n]) => (/nebraska/i.test(n) ? useWiki && !chkNeb : !chkAlso)).concat(alsoSchools.filter(([n]) => chkAlso || !schools.some(([m]) => m === n))), careerLines: mergeClubs([...sec["Career history"] || [], ...sec["Playing"] || [], ...(football ? [] : sec["Teams"] || [])]).filter((r) => r.length === 1 || (football && r.length === 2 && /^\d{4}/.test(r[0]) && !/nebraska/i.test(r[1]))).map((r) => (r.length === 1 ? r[0] : `${r[1].replace(/\s*\n[\s\S]*/, "").trim()} (${r[0]})`))
             .concat((sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && !/nebraska/i.test(r[1])).map(([y, t]) => `${t.trim()} (${y})`))
             // Older pages list a plain "Football" table of [years, team]: playing stops come first, coaching rows follow (marked "(line)", "(assistant)" or after one).
             .concat(football && !(sec["Playing career"] || []).length && !(sec["Career history"] || []).length && !(sec["Football"] || []).some((r) => r.length === 2 && /\d{4}/.test(r[0])) ? TEAMCAREERS[slug] || [] : [])
