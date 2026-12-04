@@ -1433,7 +1433,7 @@
   }
   // The stats page linked from each name in my checklist, labelled by site.
   const SITES = { "footballdb.com": "FootballDB", "profootballarchives.com": "Pro Football Archives", "pro-football-reference.com": "Pro Football Reference",
-    "sports-reference.com": "Sports Reference", "baseball-reference.com": "Baseball Reference", "basketball-reference.com": "Basketball Reference", "wikipedia.org": "Wikipedia", "huskers.com": "Huskers.com" };
+    "sports-reference.com": "Sports Reference", "baseball-reference.com": "Baseball Reference", "basketball-reference.com": "Basketball Reference", "wikipedia.org": "Wikipedia", "huskers.com": "Huskers.com", "thebaseballcube.com": "The Baseball Cube" };
   function siteName(url) {
     let h = ""; try { h = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
     const k = Object.keys(SITES).find((d) => h === d || h.endsWith("." + d));
@@ -1983,7 +1983,8 @@
       const coachRows = [sec["Coaching"], sec["Coaching career (HC unless noted)"], sec["Coaching career"], fb.length ? fb.slice(posAt + 1) : null]
         .find((r) => r && r.length) || [];
       const coaching = info.card ? coachRows.filter((r) => r[0] !== "Position").map((r) => `<li>${esc((r.length === 2 ? `${r[1]} (${r[0]})` : r[0]).replace(/\s*\n\s*/g, " · "))}</li>`).join("") : "";
-      const statsLink = football && /^https?:\/\//i.test(info.link || "") ? info.link : w && w.statsLink ? w.statsLink.url : "";
+      const statsLink = (football || sport === "baseball") && /^https?:\/\//i.test(info.link || "") ? info.link :   // baseball: the Baseball Cube link on the name in my MLB list (Ian, 2026-12-04)
+         w && w.statsLink ? w.statsLink.url : "";
       const college = p && p.college;
       const DEF = /defensive|linebacker|cornerback|safety|end\b|tackle/i;
       const CATS = [["passing", "Passing", ["COMPLETIONS", "ATT", "PCT", "YDS", "YPA", "TD", "INT"]], ["rushing", "Rushing", ["CAR", "YDS", "YPC", "LONG", "TD"]],
