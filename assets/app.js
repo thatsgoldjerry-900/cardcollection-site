@@ -2110,7 +2110,7 @@
               : p.collegeSource === "games" ? "From CollegeFootballData.com (season totals added up from game box scores)." : "From CollegeFootballData.com."}</p>`
             : `<p class="muted">Not available yet.</p>`}</section>`;
       const pbSec = pbId ? `<section class="pb-sec"><h2>Pro stats</h2><div class="pb-wrap"><div class="proballers-widget-player-player-unit" data-proballers-player-id="${esc(String(pbId))}" data-proballers-locale="en" data-proballers-base-url="https://widgets.proballers.com"><a href="https://www.proballers.com/" target="_blank" rel="noopener">See stats on Proballers</a></div></div><p class="note">Stats widget from <a href="https://www.proballers.com/" target="_blank" rel="noopener">ProBallers</a>.</p><img alt="" width="1" height="1" class="pb-go" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="loadProballers()"></section>` : "";
-      const sGroups = { college: [csList.length ? "" : collegeSec, ...csList, ...bbList.filter((x) => x.g === "college").map((x) => x.h)],
+      const sGroups = { college: [csList.length ? "" : collegeSec, ...csList, ...(csList.length ? [] : bbList.filter((x) => x.g === "college").map((x) => x.h))],  // a card-back College table only duplicates the University tables
         minor: bbList.filter((x) => x.g === "minor").map((x) => x.h), pro: bbList.filter((x) => x.g === "pro").map((x) => x.h) };
       const STAB_LBL = { college: "College", minor: "Minor League", pro: "Pro" };
       const sKeys = ["college", "minor", "pro"].filter((k) => sGroups[k].some(Boolean));

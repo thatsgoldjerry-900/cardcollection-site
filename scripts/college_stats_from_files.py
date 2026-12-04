@@ -14,8 +14,8 @@ those counts (rounded half up), as are basketball points (2 per field goal + 1 p
 defensive), so a slip in the file's rate cannot get through. The Total row is calculated from the season rows and compared with the Total
 row the file prints; every correction and difference is reported and saved in the player's "checks" (not shown on the site). Opponents'
 batting average (B/AVG) needs at-bats against, which the files lack, so season values are the file's and the pitching Total is a dash. Seasons the file marks "*" (played at another school) are kept when the school can be named from Wikipedia's infobox (shown in a School column; Totals for Nebraska and for all schools); otherwise they are left out. A player with one season gets no Total row (it would repeat the season).
-Batting tables (Ian, 2026-12-04) run Year G AB R H 2B 3B HR RBI SB CS BB K AVG SLG, then fielding PO A E FLD%; CS is attempts minus SB, OBP is
-left out (no hit-by-pitch or sacrifice flies in the file), and a column is dropped when any season lacks it (see batting_layout).
+Batting tables (Ian, 2026-12-04) run Year G AB R H 2B 3B HR RBI SB CS BB K AVG SLG, then fielding PO A E FLD%; CS is attempts minus SB, OBP (and OPS = OBP + SLG) appears only for
+players whose hand-checked card-back College table supplies it (the file has no hit-by-pitch or sacrifice flies), and a column is dropped when any season lacks it (see batting_layout).
 A stat the file never recorded for a season (old basketball minutes, assists...) shows "–", and a Total is "–" when any season lacks it.
 
 --dry-run prints the report and writes nothing. Without it, entries for the matched players are written (replacing their old entries);
@@ -207,26 +207,58 @@ def build_baseball_table(block, tab, slug, issues):
                 if abs(float(tot[i]) - float(fv)) <= 0.0011: continue  # a rounding step in AVG or ERA
             except ValueError: pass
             issues.append(f"{slug}: Total {c}: calculated {tot[i]}, file prints {fv}")
-    if kind == "hit": head, out, tot = batting_layout(head, out, tot)
+    if kind == "hit": head, out, tot = batting_layout(head, out, tot, slug, issues)
     # One season needs no Total row: it would repeat the season
     return {"title": "College batting" if kind == "hit" else "College pitching", "head": head, "rows": out + ([tot] if len(out) > 1 else [])}
 
 
-def batting_layout(head, rows, tot):
+def add3(a, b):
+    """Two rates like .426 and .495 added as whole thousandths: '.921' (1.140 over one)."""
+    n = int(round(float("0" + a) * 1000)) + int(round(float("0" + b) * 1000))
+    return f"{n // 1000 or ''}.{n % 1000:03d}"
+
+
+def card_obp(slug):
+    """OBP per season (and Total) from the hand-checked College batting table in data/baseball-stats.json, or None."""
+    f = os.path.join(ROOT, "data", "baseball-stats.json")
+    for t in (json.load(open(f, encoding="utf-8")).get("players", {}).get(slug, {}).get("tables") or []):
+        if t.get("level") != "College" or "OBP" not in t["head"]: continue
+        hd = {c: i for i, c in enumerate(t["head"])}
+        pick = lambda r: {c: r[hd[c]] for c in ("G", "AB", "H", "BB", "OBP") if c in hd}
+        rows = {r[0]: pick(r) for r in t["rows"] if r[0].isdigit()}
+        tot = next((pick(r) for r in t["rows"] if r[0].lower() == "total"), None)
+        if all(len(v) == 5 for v in rows.values()): return {"rows": rows, "total": tot if tot and len(tot) == 5 else None}
+    return None
+
+
+def batting_layout(head, rows, tot, slug, issues):
     """Ian's batting layout (2026-12-04): G AB R H 2B 3B HR RBI SB CS BB K AVG OBP SLG, then fielding. SB and CS come from the file's
     SB-A (stolen bases - attempts; CS = attempts - SB, so a season printed '9--' has SB only). OBP needs hit-by-pitch and sacrifice flies,
-    which the file does not have, so it is left out. A column is dropped when any season lacks it, and GS is not in the layout."""
+    which the file does not have, so OBP is taken from the hand-checked College table in data/baseball-stats.json (season rows matched by year and
+    checked against our G, AB, H and BB; Total OBP is that table's Total) and left out for everyone else. OPS is OBP + SLG, calculated here.
+    A column is dropped when any season lacks it, and GS is not in the layout."""
     h = {c: i for i, c in enumerate(head)}
     def split(r):
         v = r[h["SB-A"]]; m = re.fullmatch(r"(\d+)(?:-(\d+))?", v)
         return (m[1], str(int(m[2]) - int(m[1])) if m[2] else DASH) if m else (DASH, DASH)
-    new = ["Year", "G", "AB", "R", "H", "2B", "3B", "HR", "RBI", "SB", "CS", "BB", "K", "AVG", "SLG", "PO", "A", "E", "FLD%"]
+    new = ["Year", "G", "AB", "R", "H", "2B", "3B", "HR", "RBI", "SB", "CS", "BB", "K", "AVG", "OBP", "SLG", "OPS", "PO", "A", "E", "FLD%"]
     src = {"G": "GP", "K": "SO"}
     def mk(r):
         sb, cs = split(r)
-        return [sb if c == "SB" else cs if c == "CS" else r[h[src.get(c, c)]] for c in new]
+        return [sb if c == "SB" else cs if c == "CS" else DASH if c in ("OBP", "OPS") else r[h[src.get(c, c)]] for c in new]
     nrows = [mk(r) for r in rows]
     ntot = mk(tot)
+    obp = card_obp(slug)
+    if obp:
+        o, sl, ops, gi = new.index("OBP"), new.index("SLG"), new.index("OPS"), {c: new.index(c) for c in ("G", "AB", "H", "BB")}
+        ok = all(r[0] in obp["rows"] and all(obp["rows"][r[0]][c] == r[gi[c]] for c in gi) for r in nrows)
+        if not ok: issues.append(f"{slug}: OBP not added: the card-back College table's seasons or counts differ from the file's")
+        else:
+            for r in nrows: r[o] = obp["rows"][r[0]]["OBP"]; r[ops] = add3(r[o], r[sl])
+            t = obp.get("total")
+            if t and all(c is not None for c in t.values()) and t["G"] == ntot[gi["G"]] and t["AB"] == ntot[gi["AB"]] and t["H"] == ntot[gi["H"]]:
+                ntot[o] = t["OBP"]; ntot[ops] = add3(ntot[o], ntot[sl])
+            issues.append(f"{slug}: OBP is from the hand-checked card-back College table (no hit-by-pitch or sacrifice flies in the file); OPS = OBP + SLG")
     keep = [i for i, c in enumerate(new) if i == 0 or all(r[i] != DASH for r in nrows)]
     return [new[i] for i in keep], [[r[i] for i in keep] for r in nrows], [ntot[i] for i in keep]
 
