@@ -1700,7 +1700,7 @@ body.ice-bg .page-bg .pb-ice{-webkit-mask-image:linear-gradient(90deg,#000 calc(
 /* Player page video: on wide screens it sits in the top right corner beside the name, so it doesn't push the facts down. */
 @media (min-width:1300px){.pl-top:not(.has-refs) .pl-main{position:relative}
   .pl-top:not(.has-refs) .pl-vid{position:absolute;top:0;right:0;width:520px;margin:0}
-  .pl-top:not(.has-refs) .pl-main>.kick,.pl-top:not(.has-refs) .pl-main>.pl-name,.pl-top:not(.has-refs) .pl-main>.pl-badges{max-width:calc(100% - 560px)}}
+  .pl-top:not(.has-refs) .pl-main>:not(.pl-vid){max-width:calc(100% - 560px)}}
 @media (min-width:1750px){.pl-top.has-refs .pl-main{position:relative}
   .pl-top.has-refs .pl-vid{position:absolute;top:0;right:0;width:520px;margin:0}
-  .pl-top.has-refs .pl-main>.kick,.pl-top.has-refs .pl-main>.pl-name,.pl-top.has-refs .pl-main>.pl-badges{max-width:calc(100% - 560px)}}
+  .pl-top.has-refs .pl-main>:not(.pl-vid){max-width:calc(100% - 560px)}}
