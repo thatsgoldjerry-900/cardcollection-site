@@ -1969,7 +1969,7 @@
         ["Bats / throws", line(/^(?=Bat(?:s|ted):)/).replace(/Bat(?:s|ted):\s*/, "").replace(/\s*Thr(?:ows|ew):\s*/, " / ")],
         ...Object.entries(sec).filter(([k]) => /^Last .*appearance$/i.test(k)).map(([k, v]) => [k, (v[0] || [])[0]]),
         ["High school", (pick("High school") || [])[1]], ["Height / weight", [(pick("Listed height") || [])[1], (pick("Listed weight") || [])[1]].filter(Boolean).join(" · ")]]
-        .filter(([, v]) => v && String(v).trim());
+        .filter(([k, v]) => v && String(v).trim() && !(/draft$/i.test(k) && /undrafted/i.test(String(v))));   // no "undrafted" box (Ian, 2026-12-04)
       // What Ian's custom card backs add (data/card-text.json, "player": this page): facts join the facts grid,
       // stats get a box next to the other stats, and his write-up leads the bio. Marked ★ so sources stay clear.
       // A card about several players ("people") gives each his own part. Several cards often repeat the same write-up
