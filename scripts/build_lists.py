@@ -119,6 +119,9 @@ def extract_side_by_side(xlsx_bytes, spec):
         t = (h.target or "").strip() if h else ""
         return t if re.match(r"^https?://", t, re.I) else ""
     titles, headers = rows[spec["titleRow"] - 1], rows[spec["headerRow"] - 1]
+    # Ian renamed "Last Year" to "Last Neb Year" (2026-12-04); everything downstream still reads "Last Year".
+    alias = spec.get("columnAliases", {})
+    headers = [alias.get(h, h) for h in headers]
     width = max(len(titles), len(headers))
     titles += [""] * (width - len(titles)); headers += [""] * (width - len(headers))
     starts = [i for i, t in enumerate(titles) if t]

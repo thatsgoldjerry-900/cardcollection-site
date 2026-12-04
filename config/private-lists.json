@@ -23,15 +23,19 @@
         "nfl-tier-2-huskers",
         "pro-football-huskers"
       ],
-      "_college": "Ian, 2026-11-28: the College Huskers list (W14:AA325 on the Main tab: Player, Career Notes, Last Year, Signed, Autograph) is published so college-only Huskers get player pages. Cell notes (comments) are not published for it.",
+      "_college": "Ian, 2026-11-28: the College Huskers list (AE14 on the Main tab: Player, Career Notes, Other Schools, Nebraska Years, Last Neb Year, Signed, Autograph) is published so college-only Huskers get player pages. Cell notes (comments) are not published for it.",
       "_notes": "\"notesLists\": lists whose player-name cell notes are published (Tier 2 and Tier 3 only). \"hideNotes\": players whose note is never published.",
+      "_aliases": "Ian, 2026-12-04: his sheet now says \"Last Neb Year\"; the site's code still reads \"Last Year\", so the heading is renamed when the list is read. The new \"Other Schools\" and \"Nebraska Years\" columns are published with each list.",
+      "columnAliases": {
+        "Last Neb Year": "Last Year"
+      },
       "hideNotes": [
         "Thunder Collins"
       ],
-      "_proballers": "Ian, 2026-11-27: the ProBallers player link in AK14:AK27 on the Main tab, one per NBA Husker row. Only the number in the proballers.com address is published (the site's Pro stats widget).",
+      "_proballers": "Ian, 2026-11-27: the ProBallers player link on each NBA player name, AX14:AX27 on the Main tab (moved from AK on 2026-12-04), one per NBA Husker row. Only the number in the proballers.com address is published (the site's Pro stats widget).",
       "proballersRange": {
         "list": "basketball-nba",
-        "column": "AK",
+        "column": "AX",
         "rows": "14:27"
       }
     },

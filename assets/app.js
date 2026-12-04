@@ -1179,7 +1179,7 @@
   function table() {
     const l = CHECK.lists[CK.list], cols = l.columns, ai = cols.indexOf("Autograph");
     const hasPages = SPORT_LISTS.some((x) => x[1] === l.slug);   // only these lists have player pages to link to
-    const shown = cols.map((c, i) => i).filter((i) => i !== ai);
+    const shown = cols.map((c, i) => i).filter((i) => i !== ai && cols[i] !== "Other Schools" && cols[i] !== "Nebraska Years");   // those two feed the timelines, not this table
     const opt = (c) => /notes|games|role/i.test(c) ? " opt" : "";
     const label = (c) => (c === "Signed" ? "Signed on" : c);
     // A name that finds nobody tries the closest spelling among this list's players ("ndamukong sue" → "ndamukong suh").
