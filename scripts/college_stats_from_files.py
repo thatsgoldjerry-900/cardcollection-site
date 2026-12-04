@@ -9,7 +9,7 @@ checked against the letter years (data/letter-years.json) so a namesake is never
 Sources (Ian's files, 2026-12-04): the huskers.com baseball "All-Time Player Statistics" PDF (rosters 1976-2024; two columns per page) and
 the Nebraska basketball "Individual Career History" report (Apr 10, 2025). Needs pdfplumber (baseball only).
 
-The counts in each season row are the file's own; every rate (AVG, FLD%, ERA, FG%, 3P%, FT%, MPG, RPG, PPG) is recalculated here from
+The counts in each season row are the file's own; every rate (AVG, SLG, FLD%, ERA, FG%, 3P%, FT%, MPG, RPG, PPG) is recalculated here from
 those counts (rounded half up), as are basketball points (2 per field goal + 1 per three + 1 per free throw) and rebounds (offensive +
 defensive), so a slip in the file's rate cannot get through. The Total row is calculated from the season rows and compared with the Total
 row the file prints; every correction and difference is reported and saved in the player's "checks" (not shown on the site). Opponents'
@@ -43,7 +43,7 @@ FIXES = {
 
 POS = r"(?:PITCHER|CATCHER|INFIELDER|OUTFIELDER|FIRST BASEMAN|SECOND BASEMAN|THIRD BASEMAN|SHORTSTOP|DESIGNATED HITTER|UTILITY)"
 POSLINE = re.compile(r"^(?P<name>[A-Z][A-Z .'’\-]+?)\s+(?P<pos>" + POS + r"(?:/" + POS + r")*)\s*•")
-HIT = ["Year", "AVG", "GP", "GS", "AB", "R", "H", "2B", "3B", "HR", "RBI", "BB", "SO", "SB-A", "PO", "A", "E", "FLD%"]
+HIT = ["Year", "AVG", "SLG", "GP", "GS", "AB", "R", "H", "2B", "3B", "HR", "RBI", "BB", "SO", "SB-A", "PO", "A", "E", "FLD%"]
 PIT = ["Year", "ERA", "W-L", "G", "GS", "CG", "SV", "IP", "H", "R", "ER", "BB", "SO", "HR", "B/AVG", "WP", "HBP", "BK"]
 BKT = ["Year", "GP", "GS", "MIN", "MPG", "FG-FGA", "FG%", "3P-3PA", "3P%", "FT-FTA", "FT%", "Off-Def", "REB", "RPG", "PF-FO", "AST", "TO", "BLK", "STL", "PTS", "PPG"]
 
@@ -128,7 +128,7 @@ def bb_row(tok, kind):
         y, avg, gps, ab, r, h, d, t, hr, rbi, bb, so, sba, po, a, e, fld = tok
         gp, gs = pair(gps)
         gp, gs = str(gp), "-" if gs is None else str(gs)
-        return [y, avg, gp, gs, ab, r, h, d, t, hr, rbi, bb, so, sba, po, a, e, fld]
+        return [y, avg, "-", gp, gs, ab, r, h, d, t, hr, rbi, bb, so, sba, po, a, e, fld]
     y, era, wl, ggs, cg, sv, ip, h, r, er, bb, so, hr, bavg, wp, hbp, bk = tok
     g, gs = pair(ggs)
     g, gs = str(g), "-" if gs is None else str(gs)
@@ -158,6 +158,8 @@ def build_baseball_table(block, tab, slug, issues):
             ab, hh, po, a_, e = (num(r[h[c]]) for c in ("AB", "H", "PO", "A", "E"))
             if None in (ab, hh): continue
             if hh > ab or hh < num(r[h["2B"]]) + num(r[h["3B"]]) + num(r[h["HR"]]): issues.append(f"{slug}: {r[0]} hits do not fit at-bats and extra-base hits: {r}")
+            # Slugging: total bases (a single is 1, so H + 2B + 2 x 3B + 3 x HR) over at-bats; the files do not print it
+            r[h["SLG"]] = pct(hh + num(r[h["2B"]]) + 2 * num(r[h["3B"]]) + 3 * num(r[h["HR"]]), ab)
             for c, new in (("AVG", pct(hh, ab)), ("FLD%", pct(po + a_, po + a_ + e))):
                 if str(r[h[c]]) != new and not (new == DASH and r[h[c]] == "-"):
                     issues.append(f"{slug}: corrected: {r[0]} {c} printed {r[h[c]]}, recalculated {new}"); r[h[c]] = new
@@ -165,6 +167,7 @@ def build_baseball_table(block, tab, slug, issues):
         for c in ("GP", "AB", "R", "H", "2B", "3B", "HR", "RBI", "BB", "SO", "PO", "A", "E"): tot[h[c]] = cell(ssum(col(c)))
         gs = ssum(col("GS")); tot[h["GS"]] = cell(gs)
         tot[h["AVG"]] = pct(sum(col("H")), sum(col("AB")))
+        tot[h["SLG"]] = pct(sum(col("H")) + sum(col("2B")) + 2 * sum(col("3B")) + 3 * sum(col("HR")), sum(col("AB")))
         sb = [pair(r[h["SB-A"]]) if re.match(r"^\d+-", r[h["SB-A"]]) else None for r in rows]
         sbn = ssum([s[0] if s else None for s in sb]); sba = ssum([s[1] if s else None for s in sb])
         tot[h["SB-A"]] = DASH if sbn is None else (f"{sbn}-{sba}" if sba is not None else str(sbn))
@@ -197,7 +200,7 @@ def build_baseball_table(block, tab, slug, issues):
     if fl is not None:
         for i, c in enumerate(head):
             fv = DASH if str(fl[i]) == "-" else str(fl[i])
-            if c in ("Year", "B/AVG") or tot[i] == fv: continue
+            if c in ("Year", "B/AVG", "SLG") or tot[i] == fv: continue
             try:
                 if abs(float(tot[i]) - float(fv)) <= 0.0011: continue  # a rounding step in AVG or ERA
             except ValueError: pass
