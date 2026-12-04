@@ -4879,6 +4879,139 @@
       "w": 2000,
       "grow": 0,
       "minArea": 0.0003
+    },
+    "thad-randle": {
+      "id": "1bQzYmllrmCmqD1bBUXyLBkUCZ16C9_Z9",
+      "box": [
+        0.098,
+        0.775,
+        0.25,
+        0.107
+      ],
+      "ar": 1.2987,
+      "ink": "gray",
+      "t": 110,
+      "w": 2000,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "justin-jackson": {
+      "id": "1bQzYmllrmCmqD1bBUXyLBkUCZ16C9_Z9",
+      "box": [
+        0.2,
+        0.883,
+        0.215,
+        0.085
+      ],
+      "ar": 1.2987,
+      "ink": "gray",
+      "t": 110,
+      "w": 2000,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "cole-pensick": {
+      "id": "1bQzYmllrmCmqD1bBUXyLBkUCZ16C9_Z9",
+      "box": [
+        0.6138,
+        0.6788,
+        0.1163,
+        0.1756
+      ],
+      "ar": 1.2987,
+      "ink": "gray",
+      "t": 110,
+      "w": 2000,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "barney-cotton": {
+      "id": "1XTIP6k5wWVnpGNohUY2C1j2Q0viheURv",
+      "src": "assets/signatures/barney-cotton.webp",
+      "box": [
+        0.02,
+        0.02,
+        0.96,
+        0.96
+      ],
+      "ar": 1.2907,
+      "ink": "black",
+      "t": 55,
+      "grow": 1
+    },
+    "ken-geddes": {
+      "id": "1Ok5b81uTjt38-7d13_DLr0GWBnJqYwn8",
+      "box": [
+        0.1252,
+        0.3559,
+        0.6922,
+        0.2742
+      ],
+      "ar": 1.4967,
+      "ink": "black",
+      "t": 75,
+      "w": 1600,
+      "grow": 2,
+      "minArea": 0.0003
+    },
+    "glenn-presnell": {
+      "id": "1V3x7P10coiXOs05lKfq1BfgXsObfGWbb",
+      "box": [
+        0.185,
+        0.4013,
+        0.5963,
+        0.2301
+      ],
+      "ar": 1.4925,
+      "ink": "black",
+      "t": 75,
+      "w": 1600,
+      "grow": 2,
+      "minArea": 0.0003
+    },
+    "bob-devaney": {
+      "id": "13Mwdjs7rHMEgW7o5IAd3qKOz8v9_5E2P",
+      "box": [
+        0.0978,
+        0.2645,
+        0.7387,
+        0.4841
+      ],
+      "ar": 1.4898,
+      "ink": "black",
+      "t": 75,
+      "w": 1600,
+      "grow": 2,
+      "minArea": 0.0003
+    },
+    "forrest-behm": {
+      "id": "1U30C9FRhyyJFYc-oh9TjOACBSe032ZZP",
+      "box": [
+        0.2243,
+        0.5326,
+        0.6118,
+        0.2337
+      ],
+      "ar": 1.4898,
+      "ink": "black",
+      "t": 75,
+      "w": 1600,
+      "grow": 2,
+      "minArea": 0.0003
+    },
+    "phillip-dillard": {
+      "id": "1z2YlqGmm-msg8lwY_AlkvLi1kTuftQMM",
+      "src": "assets/signatures/phillip-dillard.webp",
+      "box": [
+        0.02,
+        0.02,
+        0.96,
+        0.96
+      ],
+      "ar": 1.2112,
+      "ink": "black",
+      "t": 55,
+      "grow": 1
     }
   },
   "fanDay": {
