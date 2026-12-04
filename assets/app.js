@@ -1203,7 +1203,7 @@
     const mlbCol = cols.indexOf("MLB Teams"), mlbOf = {};   // baseball: the logos follow my MLB Teams column
     if (mlbCol >= 0) l.groups.forEach((g) => g.rows.forEach((r) => { mlbOf[r[0]] = r[mlbCol]; }));
     const clubs = (name) => (mlbOf[name] ? sheetTeams(mlbOf[name], (SPORTTEAMS || {}).teams).map((t) => t.full) : (SPORTTEAMS && SPORTTEAMS.players && SPORTTEAMS.players[name]) || []);
-    const clubLogos = (name) => clubs(name).map((t) => { const L = ((SPORTTEAMS || {}).teams || {})[t] || {};
+    const clubLogos = (name) => clubs(name).map((t) => { const L = ((SPORTTEAMS || {}).teams || {})[ERA_LOGO[t] || t] || {};
       return L.logo ? `<img class="tl" alt="" title="${esc(t)}" src="${esc(L.logo)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tl-txt',textContent:'${esc(t)}'}))">` : `<span class="tl-txt">${esc(t)}</span>`; }).join("");
     const body = l.groups.map((g) => {
       const rows = sortRows(g.rows.filter((r) => passes(r, q)));
@@ -1358,9 +1358,17 @@
     const lo = Math.min(w[0], ...letters), hi = Math.max(w[w.length - 1], ...letters);
     return lo === w[0] && hi === w[w.length - 1] ? wiki : `${lo}–${hi}`; };
   // Ian's "MLB Teams" column (2026-12-04): "Padres 2023-2026; Blue Jays 2026" -> [{ full: "San Diego Padres", yrs: "2023–2026" }, ...]. `teams` is a logos.json clubs.teams object.
+  // Club names of the time (Ian, 2026-12-04): the sheet writes "Athletics 1993-1995"; the page shows Oakland, not Kansas City. ERA_LOGO sends an old name to the logo of the club it became.
+  const ERA_LOGO = { "California Angels": "Los Angeles Angels", "Anaheim Angels": "Los Angeles Angels", "Florida Marlins": "Miami Marlins", "Tampa Bay Devil Rays": "Tampa Bay Rays", "Cleveland Indians": "Cleveland Guardians", "Philadelphia Athletics": "Oakland Athletics" };
+  const eraClub = (nick, y) => ({
+    Athletics: y < 1955 ? "Philadelphia Athletics" : y < 1968 ? "Kansas City Athletics" : y <= 2024 ? "Oakland Athletics" : "Athletics",
+    Angels: y <= 1964 ? "Los Angeles Angels" : y <= 1996 ? "California Angels" : y <= 2004 ? "Anaheim Angels" : "Los Angeles Angels",
+    Indians: "Cleveland Indians", Guardians: "Cleveland Guardians", "Colt .45s": "Houston Colt .45s",
+    Marlins: y <= 2011 ? "Florida Marlins" : "Miami Marlins", Rays: y <= 2007 ? "Tampa Bay Devil Rays" : "Tampa Bay Rays" })[nick] || "";
   const sheetTeams = (str, teams) => String(str || "").split(";").map((x) => x.trim()).filter(Boolean).map((x) => {
-    const m = x.match(/^(.*?)\s+((?:19|20)\d{2}.*)$/), nick = (m ? m[1] : x).trim(), names = Object.keys(teams || {});
-    return { nick, full: names.find((t) => t === nick) || names.find((t) => t.endsWith(" " + nick)) || nick, yrs: m ? m[2].replace(/(\d)\s*-\s*(\d)/g, "$1–$2") : "" }; });
+    const m = x.match(/^(.*?)\s+((?:19|20)\d{2}.*)$/), nick = (m ? m[1] : x).trim(), names = Object.keys(teams || {}), y = m ? +m[2].slice(0, 4) : 0;
+    const full = (y && eraClub(nick, y)) || names.find((t) => t === nick) || names.find((t) => t.endsWith(" " + nick)) || nick;
+    return { nick, full, key: ERA_LOGO[full] || full, yrs: m ? m[2].replace(/(\d)\s*-\s*(\d)/g, "$1–$2") : "" }; });
   let PNAMES = null;
   function multiPlayer(c, name) {
     // A list of signers: "Program Page 15 - Randy Florell, Derrie Nelson, Dan Pensick, Bill Barnett".
@@ -1735,7 +1743,7 @@
       // The logo of the time: "St. Louis Rams" gets the St. Louis Rams logo, a CFL team its own logo.
       // MLB clubs use their club logo (data/logos.json "clubs"), matched by the career-table name; other teams use the NFL era logo.
       const nm = x.label.replace(/\*$/, "").trim();
-      if (mlb) { const L = ((SPORTLOGOS.teams || {})[(SPORTLOGOS.alias || {})[nm] || nm] || {}); if (L.logo) x.eraLogo = { logo: L.logo }; }
+      if (mlb) { const L = ((SPORTLOGOS.teams || {})[(SPORTLOGOS.alias || {})[nm] || ERA_LOGO[nm] || nm] || {}); if (L.logo) x.eraLogo = { logo: L.logo }; }
       else if (TEAMLOGOS[nm]) x.eraLogo = { logo: TEAMLOGOS[nm] }; });
     // Teams from my research notes (as on Huskers by NFL Team): a bar when the note gives a year, otherwise listed below.
     noteTeams.forEach(({ t, yrs: ys, pfa }) => {
