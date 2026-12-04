@@ -2094,7 +2094,7 @@
       const csList = football || !p || !p.collegeStats ? [] : p.collegeStats.tables.map((t) => {
         let di = 0;
         const body = t.rows.map((r) => { const tot = /^total/i.test(r[0] || ""), alt = !tot && t.rows.length > 3 && di++ % 2 ? " alt" : ""; return `<tr class="${tot ? "tot" : ""}${alt}">${r.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`; }).join("");
-        return `<section class="wide-sec"><h2>${esc(t.title)} stats</h2><div class="ct-wrap"><table class="ct"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="note">${t.head.includes("School") ? "Seasons at other schools are tagged with the school" : "Nebraska seasons only"}${t.rows.some((r) => /^total/i.test(r[0])) ? "; the Total row is added up from the seasons shown" : ""}. A dash means the stat wasn't recorded.</p></section>`;
+        return `<section class="wide-sec"><h2>${esc(t.title)} stats</h2><div class="ct-wrap"><table class="ct"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="note">${t.head.includes("School") ? "Seasons at other schools are tagged with the school" : "Nebraska seasons only"}; averages, percentages and totals are calculated from the counts shown. A dash means the stat wasn't recorded.</p></section>`;
       });
       // Reference images (e.g. a photo compilation) in a column on the right of the profile; tap to open larger.
       // Stats are one view with buttons: College, Minor league and Pro. Opens on College if there is any, else Pro, else Minor league.

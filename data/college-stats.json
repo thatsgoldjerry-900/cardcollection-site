@@ -1,5 +1,5 @@
 {
- "_help": "College stat tables for baseball and basketball bio pages, parsed from the University of Nebraska's career stat files by scripts/college_stats_from_files.py (season rows exactly as the files print them; the Total row calculated from them and checked against the file's own). A '–' is a stat the file never recorded. Merged into data/players.json as collegeStats by scripts/build_college_stats.py --merge. Hand fixes live in FIXES in the parser.",
+ "_help": "College stat tables for baseball and basketball bio pages, parsed from the University of Nebraska's career stat files by scripts/college_stats_from_files.py (the files' counts; every rate and the Total row recalculated by us, with corrections and differences from the file listed under each player's checks). A '–' is a stat the file never recorded. Merged into data/players.json as collegeStats by scripts/build_college_stats.py --merge. Hand fixes live in FIXES in the parser.",
  "players": {
   "aaron-bummer": {
    "sport": "baseball",
@@ -103,7 +103,7 @@
        "67",
        "110",
        "2",
-       ".254",
+       "–",
        "10",
        "17",
        "0"
@@ -1056,7 +1056,7 @@
        "59",
        "136",
        "11",
-       ".241",
+       "–",
        "5",
        "12",
        "2"
@@ -1315,7 +1315,7 @@
        "24",
        "114",
        "14",
-       ".260",
+       "–",
        "6",
        "5",
        "0"
@@ -1433,6 +1433,9 @@
       ]
      ]
     }
+   ],
+   "checks": [
+    "fixed 2010 AB: printed '2-0'; the file's Total AB (541) minus 2009 (124) and 2011 (208) is 209, and 65 H / .311 AVG = 209"
    ]
   },
   "dalano-banton": {
@@ -1644,7 +1647,7 @@
        "50",
        "95",
        "4",
-       ".240",
+       "–",
        "13",
        "9",
        "1"
@@ -2612,7 +2615,7 @@
        ".724",
        "53-147",
        "200",
-       "6.2",
+       "6.3",
        "103-4",
        "53",
        "48",
@@ -2846,7 +2849,7 @@
       ],
       [
        "2016",
-       ".325",
+       ".326",
        "57",
        "57",
        "227",
@@ -3004,13 +3007,16 @@
        "28",
        "112",
        "13",
-       ".244",
+       "–",
        "2",
        "9",
        "1"
       ]
      ]
     }
+   ],
+   "checks": [
+    "corrected: 2016 AVG printed .325, recalculated .326"
    ]
   },
   "jamal-strong": {
@@ -3193,6 +3199,9 @@
       ]
      ]
     }
+   ],
+   "checks": [
+    "Total H: calculated 178, file prints 175"
    ]
   },
   "ken-harvey": {
@@ -3732,7 +3741,7 @@
        "43",
        "253",
        "28",
-       ".272",
+       "–",
        "11",
        "22",
        "3"
@@ -3830,7 +3839,7 @@
       ],
       [
        "Total",
-       "5.62",
+       "5.63",
        "10-8",
        "41",
        "22",
@@ -3843,13 +3852,16 @@
        "63",
        "123",
        "19",
-       ".289",
+       "–",
        "7",
        "16",
        "0"
       ]
      ]
     }
+   ],
+   "checks": [
+    "Total ERA: calculated 5.63, file prints 5.62"
    ]
   },
   "mikki-moore": {
@@ -4123,7 +4135,7 @@
        "49",
        "129",
        "12",
-       ".295",
+       "–",
        "23",
        "12",
        "3"
@@ -4266,6 +4278,9 @@
       ]
      ]
     }
+   ],
+   "checks": [
+    "Total SB-A: calculated 5, file prints 5--"
    ]
   },
   "rich-king": {
@@ -4533,7 +4548,7 @@
        "134",
        "510",
        "26",
-       ".227",
+       "–",
        "32",
        "27",
        "7"
@@ -4923,6 +4938,9 @@
       ]
      ]
     }
+   ],
+   "checks": [
+    "Total SB-A: calculated 16, file prints 16--"
    ]
   },
   "stu-lantz": {
@@ -5080,7 +5098,7 @@
      "rows": [
       [
        "2007",
-       "5.62",
+       "5.63",
        "1-2",
        "21",
        "1",
@@ -5133,13 +5151,16 @@
        "45",
        "102",
        "7",
-       ".295",
+       "–",
        "14",
        "8",
        "4"
       ]
      ]
     }
+   ],
+   "checks": [
+    "corrected: 2007 ERA printed 5.62, recalculated 5.63"
    ]
   },
   "tim-burke": {
@@ -5362,6 +5383,9 @@
       ]
      ]
     }
+   ],
+   "checks": [
+    "Total PO: calculated 1375, file prints 1,375"
    ]
   },
   "tony-farmer": {
@@ -5521,7 +5545,7 @@
        "80",
        "189",
        "23",
-       ".248",
+       "–",
        "7",
        "21",
        "8"
@@ -5954,7 +5978,7 @@
        "79",
        "196",
        "11",
-       ".235",
+       "–",
        "25",
        "23",
        "3"

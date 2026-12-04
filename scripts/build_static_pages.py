@@ -185,7 +185,7 @@ def college_html(p):
                        + "".join(f"<th>{esc(h)}</th>" for h in t["head"]) + "</tr></thead><tbody>"
                        + "".join("<tr>" + "".join(f'<td{"" if i == 0 else " class=n"}>{esc(v)}</td>' for i, v in enumerate(r)) + "</tr>" for r in t["rows"])
                        + "</tbody></table></div>")
-        return "".join(out) + f'<p class="mu" style="font-size:13px">{"Seasons at other schools are tagged with the school" if any("School" in t["head"] for t in cs["tables"]) else "Nebraska seasons only"}; totals are added up from the seasons shown.</p>'
+        return "".join(out) + f'<p class="mu" style="font-size:13px">{"Seasons at other schools are tagged with the school" if any("School" in t["head"] for t in cs["tables"]) else "Nebraska seasons only"}; averages, percentages and totals are calculated from the counts shown.</p>'
     col = p.get("college")
     if col:
         out = []

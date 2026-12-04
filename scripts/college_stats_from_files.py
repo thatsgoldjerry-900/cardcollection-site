@@ -9,9 +9,11 @@ checked against the letter years (data/letter-years.json) so a namesake is never
 Sources (Ian's files, 2026-12-04): the huskers.com baseball "All-Time Player Statistics" PDF (rosters 1976-2024; two columns per page) and
 the Nebraska basketball "Individual Career History" report (Apr 10, 2025). Needs pdfplumber (baseball only).
 
-Every season row is the file's own numbers. The Total row is calculated here from the season rows (sums for counting stats, and
-AVG, FLD%, ERA, FG%, FT%, per-game averages recomputed from those sums) and compared with the Total row the file prints; any
-difference is reported. Seasons the file marks "*" (played at another school) are kept when the school can be named from Wikipedia's infobox (shown in a School column; Totals for Nebraska and for all schools); otherwise they are left out. A player with one season gets no Total row (it would repeat the season).
+The counts in each season row are the file's own; every rate (AVG, FLD%, ERA, FG%, 3P%, FT%, MPG, RPG, PPG) is recalculated here from
+those counts (rounded half up), as are basketball points (2 per field goal + 1 per three + 1 per free throw) and rebounds (offensive +
+defensive), so a slip in the file's rate cannot get through. The Total row is calculated from the season rows and compared with the Total
+row the file prints; every correction and difference is reported and saved in the player's "checks" (not shown on the site). Opponents'
+batting average (B/AVG) needs at-bats against, which the files lack, so season values are the file's and the pitching Total is a dash. Seasons the file marks "*" (played at another school) are kept when the school can be named from Wikipedia's infobox (shown in a School column; Totals for Nebraska and for all schools); otherwise they are left out. A player with one season gets no Total row (it would repeat the season).
 A stat the file never recorded for a season (old basketball minutes, assists...) shows "–", and a Total is "–" when any season lacks it.
 
 --dry-run prints the report and writes nothing. Without it, entries for the matched players are written (replacing their old entries);
@@ -60,14 +62,22 @@ def pair(t):
     return int(m[1]), (int(m[2]) if m[2] is not None else None)
 
 
+def rnd(a, b, nd):
+    """a / b rounded half up to nd decimals, from whole numbers (no float rounding), as a string like '0.262'."""
+    q = (a * 10 ** nd * 2 + b) // (2 * b)
+    s = str(q).rjust(nd + 1, "0")
+    return s[:-nd] + "." + s[-nd:]
+
+
 def pct(a, b):
+    """A rate like .262 (1.000 for all); a dash when nothing was attempted."""
     if not b: return DASH
-    s = f"{a / b:.3f}"
+    s = rnd(a, b, 3)
     return s[1:] if s.startswith("0.") else s
 
 
 def per(a, g):
-    return DASH if not g else f"{a / g:.1f}"
+    return DASH if not g else rnd(a, g, 1)
 
 
 def ssum(vals):
@@ -143,10 +153,14 @@ def build_baseball_table(block, tab, slug, issues):
     h = {c: i for i, c in enumerate(head)}
     col = lambda c, f=num: [f(r[h[c]]) for r in rows]
     if kind == "hit":
-        AB, H = col("AB"), col("H")
-        for r, ab, hh in zip(rows, AB, H):
-            avg = num(r[h["AVG"]])
-            if ab is None or hh is None or (ab and abs(hh / ab - avg) > 0.0006): issues.append(f"{slug}: {r[0]} AVG does not match H/AB: {r}")
+        # Our own numbers: every rate is recalculated from the counts, so an error in the file's rate cannot get through.
+        for r in rows:
+            ab, hh, po, a_, e = (num(r[h[c]]) for c in ("AB", "H", "PO", "A", "E"))
+            if None in (ab, hh): continue
+            if hh > ab or hh < num(r[h["2B"]]) + num(r[h["3B"]]) + num(r[h["HR"]]): issues.append(f"{slug}: {r[0]} hits do not fit at-bats and extra-base hits: {r}")
+            for c, new in (("AVG", pct(hh, ab)), ("FLD%", pct(po + a_, po + a_ + e))):
+                if str(r[h[c]]) != new and not (new == DASH and r[h[c]] == "-"):
+                    issues.append(f"{slug}: corrected: {r[0]} {c} printed {r[h[c]]}, recalculated {new}"); r[h[c]] = new
         tot = [DASH] * len(head); tot[0] = "Total"
         for c in ("GP", "AB", "R", "H", "2B", "3B", "HR", "RBI", "BB", "SO", "PO", "A", "E"): tot[h[c]] = cell(ssum(col(c)))
         gs = ssum(col("GS")); tot[h["GS"]] = cell(gs)
@@ -168,12 +182,15 @@ def build_baseball_table(block, tab, slug, issues):
         for c in ("CG", "SV", "H", "R", "ER", "BB", "SO", "HR", "WP", "HBP", "BK"): tot[h[c]] = cell(ssum(col(c)))
         tot[h["IP"]] = ip_str(sum(th))
         er = sum(col("ER"))
-        tot[h["ERA"]] = f"{er * 27 / sum(th):.2f}" if sum(th) else DASH
-        # Opponents' batting average needs at-bats against, which the file does not give: the file's own total is shown.
-        tot[h["B/AVG"]] = fl[h["B/AVG"]] if fl is not None and re.fullmatch(r"1?\.\d{3}", fl[h["B/AVG"]]) else DASH
-        for r in rows + [tot]:
-            if r is not tot:
-                g = pair(f"{r[h['W-L']]}") ;
+        tot[h["ERA"]] = rnd(er * 27, sum(th), 2) if sum(th) else DASH
+        # Opponents' batting average needs at-bats against, which the file does not give, so no Total is shown.
+        tot[h["B/AVG"]] = DASH
+        # Each season's ERA is recalculated from its earned runs and innings (innings are thirds: 22.1 is 22 and 1/3).
+        for r, t3 in zip(rows, th):
+            er_ = num(r[h["ER"]])
+            new = rnd(er_ * 27, t3, 2) if t3 and er_ is not None else DASH
+            if str(r[h["ERA"]]) != new and not (new == DASH and r[h["ERA"]] in ("-", "INF")):
+                issues.append(f"{slug}: corrected: {r[0]} ERA printed {r[h['ERA']]}, recalculated {new}"); r[h["ERA"]] = new
     # A season cell printed '-' (not recorded) shows as a dash
     out = [[(DASH if v == "-" else str(v)) for v in r] for r in rows]
     # Compare with the file's printed Total
@@ -226,7 +243,14 @@ def other_school(p, season):
 def season_dict(t, slug, issues):
     gp, gs = pair(t[1]); mn, _ = t[2].split("/"); fg, fga = pair(t[3]); t3, t3a = pair(t[5]) if t[5] != "-" else (0, 0)
     ft, fta = pair(t[7]); off, de = pair(t[9]); pf, fo = pair(t[12]); pts = int(t[17].split("/")[0])
-    d = dict(y=t[0].rstrip("*"), gp=gp, gs=gs, mn=int(mn), fg=fg, fga=fga, t3=t3, t3a=t3a, ft=ft, fta=fta, off=off, de=de, reb=int(t[10]),
+    # Our own numbers: points are 2 per field goal, 1 more per three, 1 per free throw; rebounds are offensive plus defensive
+    # (before the two were split the file prints 0 and the total). Rates are recalculated from the counts wherever they are shown.
+    if pts != 2 * fg + t3 + ft:
+        issues.append(f"{slug}: corrected: {t[0]} points printed {pts}, recalculated {2 * fg + t3 + ft}"); pts = 2 * fg + t3 + ft
+    reb = int(t[10])
+    if off and off + de != reb:
+        issues.append(f"{slug}: corrected: {t[0]} rebounds printed {reb}, recalculated {off + de}"); reb = off + de
+    d = dict(y=t[0].rstrip("*"), gp=gp, gs=gs, mn=int(mn), fg=fg, fga=fga, t3=t3, t3a=t3a, ft=ft, fta=fta, off=off, de=de, reb=reb,
              pf=pf, fo=fo, ast=int(t[13]), to=int(t[14]), blk=int(t[15]), stl=int(t[16]), pts=pts)
     # Seasons before the stat crew tracked minutes, assists... print zeros; and rebounds before offense/defense were split print 0-total.
     d["tracked"] = not (d["mn"] == 0 and d["ast"] == d["to"] == d["blk"] == d["stl"] == 0)
@@ -335,6 +359,9 @@ def main():
             if lett and not set(yrs) & set(lett): report.append(f"{p['name']}: file seasons {yrs} do not overlap letter years {lett}, skipped"); continue
             if set(lett) ^ set(yrs): report.append(f"{p['name']}: letter years {lett} vs file seasons ending {yrs}")
             found[p["slug"]] = {"sport": "basketball", "source": SRC["basketball"], "tables": [t]}
+    for slug, e in found.items():
+        mine = [i[len(slug) + 2:] for i in issues if i.startswith(slug + ":")]
+        if mine: e["checks"] = mine   # what the recalculation corrected or flagged, for review (not shown on the site)
     print(f"matched {len(found)} players")
     for r in report: print("note:", r)
     for i in issues: print("check:", i)
@@ -342,8 +369,8 @@ def main():
     old = json.load(open(OUT, encoding="utf-8")).get("players", {}) if os.path.exists(OUT) else {}
     old.update(found)
     help_ = ("College stat tables for baseball and basketball bio pages, parsed from the University of Nebraska's career stat files by "
-             "scripts/college_stats_from_files.py (season rows exactly as the files print them; the Total row calculated from them and "
-             "checked against the file's own). A '–' is a stat the file never recorded. Merged into data/players.json as collegeStats "
+             "scripts/college_stats_from_files.py (the files' counts; every rate and the Total row recalculated by us, with corrections and "
+             "differences from the file listed under each player's checks). A '–' is a stat the file never recorded. Merged into data/players.json as collegeStats "
              "by scripts/build_college_stats.py --merge. Hand fixes live in FIXES in the parser.")
     json.dump({"_help": help_, "players": dict(sorted(old.items()))}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("wrote", OUT)
