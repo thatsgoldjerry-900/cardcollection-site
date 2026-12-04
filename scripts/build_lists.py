@@ -57,7 +57,7 @@ def extract(xlsx_bytes, spec):
 
 # Private research in a player note never goes on the site: outreach (messaging someone, asking for an
 # address), to-dos ("need to confirm") and "Source: …" credits. Removed sentence by sentence; the rest stays.
-PRIVATE_NOTE = r"\b(messag(?:e|ed|ing)|reached out|reach out|mailing address|dm'?d|e-?mailed|wrote (?:to )?him|asked (?:him|his|her)|to see if (?:he|she|they) (?:knows?|has|have)|need(?:s)? to confirm|to be confirmed|for checking|follow up|todo)\b"
+PRIVATE_NOTE = r"\b(messag(?:e|ed|ing)|reached out|reach out|mailing address|dm'?d|e-?mailed|wrote (?:to )?him|asked (?:him|his|her)|to see if (?:he|she|they) (?:knows?|has|have)|need(?:s)? to confirm|(?:to|will|must|should) (?:verify|confirm)|(?:verify|confirm) (?:if|when|whether)|to be confirmed|for checking|follow up|todo)\b"
 def private_out(t):
     import re
     paras = []
