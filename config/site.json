@@ -4223,7 +4223,9 @@
       ],
       "ar": 0.6011,
       "ink": "black",
-      "t": 150
+      "t": 100,
+      "minArea": 0.0003,
+      "grow": 1
     },
     "brett-moritz": {
       "id": "13VT_weRB-GLikuWpG0aOfxqO77bsq534",
@@ -4369,9 +4371,9 @@
       ],
       "ar": 1.6736,
       "ink": "black",
-      "t": 110,
+      "t": 90,
       "w": 1600,
-      "grow": 1,
+      "grow": 2,
       "minArea": 0.0003
     },
     "wayne-meylan": {
@@ -4407,25 +4409,25 @@
     "chris-patrick": {
       "id": "1oU1X3Aw2mqzLF4pibBRTlTL6FETuH5RT",
       "box": [
-        0.0233,
-        0.2955,
-        0.9033,
-        0.6893
+        0.3037,
+        0.2666,
+        0.5119,
+        0.6613
       ],
       "ar": 1.6736,
       "ink": "black",
-      "t": 110,
+      "t": 90,
       "w": 1600,
-      "grow": 1,
+      "grow": 2,
       "minArea": 0.0003
     },
     "pat-ricketts": {
       "id": "18MspfpF-OQrN8l1Yl9LHJDNlufAaI1zJ",
       "box": [
-        -0.0007,
-        0.2947,
-        1.0026,
-        0.6401
+        0.1338,
+        0.265,
+        0.6449,
+        0.6732
       ],
       "ar": 1.6667,
       "ink": "black",
@@ -4444,9 +4446,9 @@
       ],
       "ar": 1.6789,
       "ink": "blue",
-      "t": 30,
+      "t": 22,
       "w": 1600,
-      "grow": 1,
+      "grow": 2,
       "minArea": 0.0003
     },
     "maury-damkroger": {
@@ -4722,9 +4724,9 @@
     "stan-bahnsen": {
       "id": "1LzevthRL7McxzyzRc-jzD8yzEKVnUUxR",
       "box": [
-        0.5016,
+        0.523,
         0.2825,
-        0.4231,
+        0.4017,
         0.4615
       ],
       "ar": 1.4085,
