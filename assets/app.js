@@ -1200,7 +1200,9 @@
     const sortRows = (rows) => rows.map((r, k) => ({ r, k })).sort((a, b) => cmp(a, b) * CK.dir).map((x) => x.r);
     // MLB and NBA lists are short, so each player's default card (his bio's picture) gets a column before the scans.
     const photos = ["baseball", "basketball"].includes(SPORT_OF_LIST[l.slug]);
-    const clubs = (name) => (SPORTTEAMS && SPORTTEAMS.players && SPORTTEAMS.players[name]) || [];
+    const mlbCol = cols.indexOf("MLB Teams"), mlbOf = {};   // baseball: the logos follow my MLB Teams column
+    if (mlbCol >= 0) l.groups.forEach((g) => g.rows.forEach((r) => { mlbOf[r[0]] = r[mlbCol]; }));
+    const clubs = (name) => (mlbOf[name] ? sheetTeams(mlbOf[name], (SPORTTEAMS || {}).teams).map((t) => t.full) : (SPORTTEAMS && SPORTTEAMS.players && SPORTTEAMS.players[name]) || []);
     const clubLogos = (name) => clubs(name).map((t) => { const L = ((SPORTTEAMS || {}).teams || {})[t] || {};
       return L.logo ? `<img class="tl" alt="" title="${esc(t)}" src="${esc(L.logo)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'tl-txt',textContent:'${esc(t)}'}))">` : `<span class="tl-txt">${esc(t)}</span>`; }).join("");
     const body = l.groups.map((g) => {
@@ -1355,6 +1357,10 @@
     if (!w.length) return yearRanges([...new Set(letters)].sort((x, y) => x - y));
     const lo = Math.min(w[0], ...letters), hi = Math.max(w[w.length - 1], ...letters);
     return lo === w[0] && hi === w[w.length - 1] ? wiki : `${lo}–${hi}`; };
+  // Ian's "MLB Teams" column (2026-12-04): "Padres 2023-2026; Blue Jays 2026" -> [{ full: "San Diego Padres", yrs: "2023–2026" }, ...]. `teams` is a logos.json clubs.teams object.
+  const sheetTeams = (str, teams) => String(str || "").split(";").map((x) => x.trim()).filter(Boolean).map((x) => {
+    const m = x.match(/^(.*?)\s+((?:19|20)\d{2}.*)$/), nick = (m ? m[1] : x).trim(), names = Object.keys(teams || {});
+    return { nick, full: names.find((t) => t === nick) || names.find((t) => t.endsWith(" " + nick)) || nick, yrs: m ? m[2].replace(/(\d)\s*-\s*(\d)/g, "$1–$2") : "" }; });
   let PNAMES = null;
   function multiPlayer(c, name) {
     // A list of signers: "Program Page 15 - Randy Florell, Derrie Nelson, Dan Pensick, Bill Barnett".
@@ -1390,7 +1396,7 @@
           games: c["NFL Games Played"] >= 0 ? r[c["NFL Games Played"]] : "", notes: c["Career Notes"] >= 0 && listSlug !== "college-huskers" ? r[c["Career Notes"]] : "",
           signed: c["Signed"] >= 0 ? r[c["Signed"]] : "", link: (l.links || {})[r[0]] || "",
           // Ian's checklist columns (2026-12-04): his Nebraska years and other schools rank first for the page's range and timeline.
-          chkNeb: c["Nebraska Years"] >= 0 ? r[c["Nebraska Years"]] : "", chkSchools: c["Other Schools"] >= 0 ? r[c["Other Schools"]] : "" });
+          chkTeams: c["MLB Teams"] >= 0 ? r[c["MLB Teams"]] : "", chkNeb: c["Nebraska Years"] >= 0 ? r[c["Nebraska Years"]] : "", chkSchools: c["Other Schools"] >= 0 ? r[c["Other Schools"]] : "" });
       });
     });
     // People I made custom cards of who aren't on a list (config "cardPlayers"): a page from their cards and my write-ups.
@@ -2093,6 +2099,15 @@
       if (!football && p && p.baseballStats) p.baseballStats.tables.filter((t) => t.level === "Majors").forEach((t) => t.rows.forEach((r) => {
         const y = +r[0], n = BB_CLUB[String(r[1]).trim()]; if (y > 1900 && n) (clubYears[n] = clubYears[n] || []).push(y);
       }));
+      // Baseball: my "MLB Teams" column is the list of major-league stints (Ian, 2026-12-04). Wikipedia lines for major-league clubs are dropped (that also keeps coaching jobs out);
+      // its lines for any other club (foreign leagues) stay.
+      const chkTeamList = !football && sport === "baseball" && info.chkTeams ? sheetTeams(info.chkTeams, (SPORTLOGOS || {}).teams) : [];
+      const baseballCareer = (lines) => {
+        if (!chkTeamList.length) return lines;
+        const keep = lines.filter((e) => { const t = String(Array.isArray(e) ? e[0] : e).replace(/\s*\(.*$/, "").replace(/\*$/, "").trim();
+          return !((SPORTLOGOS.teams || {})[t] || chkTeamList.some((x) => t === x.full || t.includes(x.nick))); });
+        return [...keep, ...chkTeamList.map((x) => [x.yrs ? `${x.full} (${x.yrs})` : x.full])];
+      };
       const mergeClubs = (lines) => {
         if (!Object.keys(clubYears).length) return lines;
         const txt = (e) => String(Array.isArray(e) ? e[0] : e);
@@ -2141,7 +2156,7 @@
           ${refHTML}
         </div>
         ${(football || sport === "basketball" || sport === "baseball") && !info.card ? careerTimeline({ pfaCareer: football && !!TEAMCAREERS[slug], info: { ...info, playingCollege: useWiki || !myFinal ? (sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && /nebraska/i.test(r[1])) : [] },
-          schools: schools.filter(([n]) => (/nebraska/i.test(n) ? useWiki && !chkNeb : !chkAlso)).concat(alsoSchools.filter(([n]) => chkAlso || !schools.some(([m]) => m === n))), careerLines: mergeClubs([...sec["Career history"] || [], ...sec["Playing"] || [], ...(football ? [] : sec["Teams"] || [])]).filter((r) => r.length === 1 || (football && r.length === 2 && /^\d{4}/.test(r[0]) && !/nebraska/i.test(r[1]))).map((r) => (r.length === 1 ? r[0] : `${r[1].replace(/\s*\n[\s\S]*/, "").trim()} (${r[0]})`))
+          schools: schools.filter(([n]) => (/nebraska/i.test(n) ? useWiki && !chkNeb : !chkAlso)).concat(alsoSchools.filter(([n]) => chkAlso || !schools.some(([m]) => m === n))), careerLines: baseballCareer(mergeClubs([...sec["Career history"] || [], ...sec["Playing"] || [], ...(football ? [] : sec["Teams"] || [])])).filter((r) => r.length === 1 || (football && r.length === 2 && /^\d{4}/.test(r[0]) && !/nebraska/i.test(r[1]))).map((r) => (r.length === 1 ? r[0] : `${r[1].replace(/\s*\n[\s\S]*/, "").trim()} (${r[0]})`))
             .concat((sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && !/nebraska/i.test(r[1])).map(([y, t]) => `${t.trim()} (${y})`))
             // Older pages list a plain "Football" table of [years, team]: playing stops come first, coaching rows follow (marked "(line)", "(assistant)" or after one).
             .concat(football && !(sec["Playing career"] || []).length && !(sec["Career history"] || []).length && !(sec["Football"] || []).some((r) => r.length === 2 && /\d{4}/.test(r[0])) ? TEAMCAREERS[slug] || [] : [])
