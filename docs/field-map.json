@@ -2,12 +2,13 @@
  "generatedBy": "scripts/field_map.py",
  "note": "Static scan: field names, counts and line numbers only. No values.",
  "recordCounts": {
-  "players": 1158,
-  "cardPlayers": 18
+  "players": 1157,
+  "cardPlayers": 19
  },
  "scriptsThatWritePlayersJson": [
   "scripts/build_baseball_stats.py",
   "scripts/build_college_fills.py",
+  "scripts/build_college_stats.py",
   "scripts/build_letter_years.py",
   "scripts/build_players.py",
   "scripts/build_roster_years.py",
@@ -31,6 +32,7 @@
   "refresh-players.yml": [
    "build_baseball_stats.py",
    "build_college_fills.py",
+   "build_college_stats.py",
    "build_letter_years.py",
    "build_lists.py",
    "build_players.py",
@@ -87,24 +89,24 @@
     {
      "script": "scripts/data_drift_check.py",
      "lines": [
-      58,
       59,
-      61
+      60,
+      62
      ]
     }
    ],
    "appJsLines": [
-    1914,
-    2016,
-    2052,
-    2072,
-    2134
+    1947,
+    2054,
+    2090,
+    2119,
+    2190
    ],
    "appJsAmbiguous": false,
    "ownedBy": "(Ian chooses)"
   },
   "card": {
-   "records_with_value": 18,
+   "records_with_value": 19,
    "of": 1176,
    "origin": "marks a custom-card page (config/site.json cardPlayers)",
    "satelliteFileCopiedFrom": [],
@@ -123,20 +125,20 @@
     {
      "script": "scripts/build_static_pages.py",
      "lines": [
-      298
+      307
      ]
     }
    ],
    "appJsLines": [
-    654,
-    1400,
-    1960,
-    2056,
-    2118,
-    2122,
-    2219,
-    3124,
-    3398
+    667,
+    1429,
+    1997,
+    2103,
+    2174,
+    2178,
+    2275,
+    3180,
+    3456
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -179,10 +181,10 @@
    ],
    "readByOtherScripts": [],
    "appJsLines": [
-    900,
-    2118,
-    2611,
-    3194
+    913,
+    2174,
+    2667,
+    3250
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -290,7 +292,7 @@
     {
      "script": "scripts/build_static_pages.py",
      "lines": [
-      180
+      189
      ]
     },
     {
@@ -308,29 +310,29 @@
     {
      "script": "scripts/data_drift_check.py",
      "lines": [
-      68,
-      69
+      69,
+      70
      ]
     }
    ],
    "appJsLines": [
-    1283,
-    1364,
-    1558,
-    1566,
-    1962,
-    2014,
-    2061,
-    2064,
-    2545,
-    2991,
-    3001
+    1298,
+    1391,
+    1591,
+    1599,
+    2000,
+    2052,
+    2108,
+    2111,
+    2601,
+    3047,
+    3057
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
   },
   "collegeNote": {
-   "records_with_value": 44,
+   "records_with_value": 47,
    "of": 1176,
    "origin": "Ian's hand-written lines (data/college-notes.json)",
    "satelliteFileCopiedFrom": [
@@ -360,14 +362,13 @@
     {
      "script": "scripts/data_drift_check.py",
      "lines": [
-      49
+      50
      ]
     }
    ],
    "appJsLines": [
-    1915,
-    1919,
-    1928
+    1952,
+    1956
    ],
    "appJsAmbiguous": false,
    "ownedBy": "(Ian chooses)"
@@ -435,20 +436,83 @@
     {
      "script": "scripts/build_static_pages.py",
      "lines": [
-      191
+      200
      ]
     },
     {
      "script": "scripts/data_drift_check.py",
      "lines": [
-      69,
-      72
+      70,
+      73
      ]
     }
    ],
    "appJsLines": [
-    2056,
-    2058
+    2103,
+    2105
+   ],
+   "appJsAmbiguous": false,
+   "ownedBy": "(Ian chooses)"
+  },
+  "collegeStats": {
+   "records_with_value": 52,
+   "of": 1176,
+   "origin": "University of Nebraska baseball and basketball career stat files (data/college-stats.json)",
+   "satelliteFileCopiedFrom": [
+    "data/college-stats.json"
+   ],
+   "writtenByScripts": [
+    {
+     "script": "scripts/build_college_stats.py",
+     "touches": [
+      {
+       "line": 2,
+       "how": "mentions"
+      },
+      {
+       "line": 24,
+       "how": "removes"
+      },
+      {
+       "line": 25,
+       "how": "assigns"
+      }
+     ]
+    }
+   ],
+   "readByOtherScripts": [
+    {
+     "script": "scripts/build_static_pages.py",
+     "lines": [
+      180,
+      289
+     ]
+    },
+    {
+     "script": "scripts/build_tracker.py",
+     "lines": [
+      133
+     ]
+    },
+    {
+     "script": "scripts/college_stats_from_files.py",
+     "lines": [
+      18
+     ]
+    },
+    {
+     "script": "scripts/data_drift_check.py",
+     "lines": [
+      81,
+      83
+     ]
+    }
+   ],
+   "appJsLines": [
+    2094,
+    2097,
+    2617,
+    2644
    ],
    "appJsAmbiguous": false,
    "ownedBy": "(Ian chooses)"
@@ -498,12 +562,12 @@
     {
      "script": "scripts/build_static_pages.py",
      "lines": [
-      193
+      202
      ]
     }
    ],
    "appJsLines": [
-    2006
+    2044
    ],
    "appJsAmbiguous": false,
    "ownedBy": "(Ian chooses)"
@@ -578,20 +642,20 @@
     {
      "script": "scripts/data_drift_check.py",
      "lines": [
-      31
+      32
      ]
     }
    ],
    "appJsLines": [
-    1266,
-    1703,
-    1909
+    1281,
+    1736,
+    1942
    ],
    "appJsAmbiguous": false,
    "ownedBy": "(Ian chooses)"
   },
   "have": {
-   "records_with_value": 1158,
+   "records_with_value": 1157,
    "of": 1176,
    "origin": "Ian's checklist, 'Autograph' column",
    "satelliteFileCopiedFrom": [],
@@ -615,35 +679,35 @@
     }
    ],
    "appJsLines": [
-    813,
-    953,
-    1005,
-    1122,
-    1174,
-    1199,
-    1211,
-    1533,
-    1534,
-    1560,
-    1580,
-    1599,
-    1601,
-    1604,
-    1606,
+    826,
+    966,
+    1018,
+    1135,
+    1187,
+    1214,
+    1226,
+    1566,
+    1567,
+    1593,
+    1613,
     1632,
-    1669,
-    1894,
-    2106,
-    2110,
-    2547,
-    2698,
-    2815,
-    2817,
-    2909,
-    2926,
-    2947,
-    2985,
-    2987
+    1634,
+    1637,
+    1639,
+    1665,
+    1702,
+    1927,
+    2162,
+    2166,
+    2603,
+    2754,
+    2871,
+    2873,
+    2965,
+    2982,
+    3003,
+    3041,
+    3043
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -687,10 +751,17 @@
      ]
     },
     {
+     "script": "scripts/college_stats_from_files.py",
+     "lines": [
+      285,
+      299
+     ]
+    },
+    {
      "script": "scripts/data_drift_check.py",
      "lines": [
-      35,
-      74
+      36,
+      85
      ]
     },
     {
@@ -701,16 +772,16 @@
     }
    ],
    "appJsLines": [
-    1343,
-    1915,
-    1927,
-    3117
+    1358,
+    1952,
+    1964,
+    3173
    ],
    "appJsAmbiguous": false,
    "ownedBy": "(Ian chooses)"
   },
   "list": {
-   "records_with_value": 1158,
+   "records_with_value": 1157,
    "of": 1176,
    "origin": "which checklist list the player is on",
    "satelliteFileCopiedFrom": [],
@@ -796,13 +867,13 @@
     {
      "script": "scripts/build_static_pages.py",
      "lines": [
-      254,
-      257,
-      259,
-      261,
-      269,
-      352,
-      388
+      263,
+      266,
+      268,
+      270,
+      278,
+      361,
+      397
      ]
     },
     {
@@ -821,65 +892,65 @@
     }
    ],
    "appJsLines": [
-    360,
-    751,
-    808,
-    893,
-    894,
-    895,
-    995,
-    999,
-    1084,
-    1085,
-    1087,
-    1093,
-    1124,
+    371,
+    764,
+    821,
+    906,
+    907,
+    908,
+    1008,
+    1012,
+    1097,
+    1098,
+    1100,
+    1106,
     1137,
-    1167,
-    1220,
-    1539,
-    1682,
-    2151,
-    2156,
-    2239,
-    2306,
-    2419,
-    2452,
-    2526,
-    2537,
-    2598,
-    2755,
-    2869,
-    2883,
-    2958,
-    3017,
-    3129,
-    3130,
-    3247,
-    3261,
-    3265,
-    3273,
-    3373,
-    3388,
-    3393,
-    3406,
-    3416,
-    3450,
-    3461,
-    3490,
-    3498,
-    3503,
-    3504,
-    3506,
+    1150,
+    1180,
+    1235,
+    1572,
+    1715,
+    2207,
+    2212,
+    2295,
+    2362,
+    2475,
+    2508,
+    2582,
+    2593,
+    2654,
+    2811,
+    2925,
+    2939,
+    3014,
+    3073,
+    3185,
+    3186,
+    3303,
+    3317,
+    3322,
+    3331,
+    3434,
+    3446,
+    3451,
+    3464,
+    3476,
     3510,
-    3515,
-    3521,
-    3529,
-    3534,
-    3538,
-    3735,
-    3743,
-    3759
+    3522,
+    3551,
+    3559,
+    3564,
+    3565,
+    3567,
+    3571,
+    3576,
+    3582,
+    3590,
+    3595,
+    3599,
+    3796,
+    3804,
+    3820
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -1067,10 +1138,10 @@
     {
      "script": "scripts/build_route_pages.py",
      "lines": [
-      29,
-      80,
-      83,
-      84
+      34,
+      89,
+      92,
+      93
      ]
     },
     {
@@ -1082,11 +1153,11 @@
     {
      "script": "scripts/build_static_pages.py",
      "lines": [
-      248,
-      352,
-      358,
-      388,
-      389
+      257,
+      361,
+      367,
+      397,
+      398
      ]
     },
     {
@@ -1098,13 +1169,30 @@
      ]
     },
     {
+     "script": "scripts/college_stats_from_files.py",
+     "lines": [
+      278,
+      280,
+      281,
+      282,
+      286,
+      287,
+      293,
+      294,
+      295,
+      297,
+      300,
+      301
+     ]
+    },
+    {
      "script": "scripts/data_drift_check.py",
      "lines": [
-      16,
-      29,
+      17,
       30,
-      44,
-      49
+      31,
+      45,
+      50
      ]
     },
     {
@@ -1116,157 +1204,157 @@
     }
    ],
    "appJsLines": [
-    269,
-    277,
-    351,
-    371,
-    391,
-    582,
-    600,
-    616,
-    622,
-    636,
-    653,
-    672,
-    678,
-    943,
-    946,
-    953,
-    955,
-    984,
-    985,
-    1005,
-    1017,
-    1051,
-    1114,
-    1159,
-    1202,
-    1207,
-    1236,
-    1264,
-    1265,
-    1267,
-    1297,
-    1298,
-    1303,
-    1322,
-    1323,
-    1324,
-    1348,
-    1349,
-    1350,
-    1351,
-    1383,
-    1386,
-    1393,
-    1394,
-    1395,
-    1396,
-    1399,
-    1402,
-    1471,
-    1509,
-    1510,
-    1511,
-    1512,
-    1516,
-    1521,
-    1526,
-    1531,
-    1532,
-    1533,
-    1535,
+    280,
+    288,
+    362,
+    384,
+    404,
+    595,
+    613,
+    629,
+    635,
+    649,
+    666,
+    685,
+    691,
+    956,
+    959,
+    966,
+    968,
+    997,
+    998,
+    1018,
+    1030,
+    1064,
+    1127,
+    1172,
+    1217,
+    1222,
+    1251,
+    1279,
+    1280,
+    1282,
+    1312,
+    1313,
+    1318,
+    1337,
+    1338,
+    1339,
+    1375,
+    1376,
+    1377,
+    1378,
+    1412,
+    1415,
+    1422,
+    1423,
+    1424,
+    1425,
+    1428,
+    1431,
+    1500,
     1542,
     1543,
-    1546,
-    1547,
+    1544,
+    1545,
+    1549,
+    1554,
+    1559,
+    1564,
+    1565,
+    1566,
+    1568,
+    1575,
     1576,
-    1578,
+    1579,
     1580,
-    1584,
-    1599,
-    1600,
-    1602,
-    1603,
+    1609,
+    1611,
+    1613,
+    1617,
     1632,
-    1634,
+    1633,
     1635,
-    1639,
-    1643,
+    1636,
     1665,
-    1666,
-    1674,
-    1675,
-    1678,
-    1679,
-    1719,
+    1667,
+    1668,
+    1672,
+    1676,
+    1698,
+    1699,
+    1707,
+    1708,
+    1711,
+    1712,
     1752,
-    1791,
-    1802,
-    1886,
-    1890,
-    1892,
-    1894,
+    1785,
+    1824,
+    1835,
+    1919,
     1923,
-    2088,
-    2090,
-    2092,
-    2097,
-    2098,
-    2100,
-    2101,
-    2105,
-    2106,
-    2109,
-    2114,
-    2131,
+    1925,
+    1927,
+    1960,
+    2144,
+    2146,
     2148,
-    2149,
+    2153,
     2154,
-    2200,
-    2202,
+    2156,
+    2157,
+    2161,
+    2162,
+    2165,
+    2170,
+    2187,
+    2204,
+    2205,
     2210,
-    2212,
-    2249,
-    2290,
-    2363,
-    2365,
-    2428,
-    2438,
-    2527,
-    2543,
-    2569,
-    2574,
-    2592,
-    2593,
-    2595,
-    2718,
-    2743,
-    2761,
-    2767,
-    2768,
-    2782,
-    2899,
-    2928,
-    2931,
-    2981,
-    2982,
+    2256,
+    2258,
+    2266,
+    2268,
+    2305,
+    2346,
+    2419,
+    2421,
+    2484,
+    2494,
+    2583,
+    2599,
+    2625,
+    2630,
+    2648,
+    2649,
+    2651,
+    2774,
+    2799,
+    2817,
+    2823,
+    2824,
+    2838,
+    2955,
     2984,
     2987,
-    2991,
-    2993,
-    3398,
-    3427,
-    3429,
-    3439,
-    3440,
-    3461,
-    3509,
-    3512,
-    3595,
-    3596,
-    3603,
-    3720
+    3037,
+    3038,
+    3040,
+    3043,
+    3047,
+    3049,
+    3456,
+    3487,
+    3489,
+    3499,
+    3500,
+    3522,
+    3570,
+    3573,
+    3656,
+    3657,
+    3664,
+    3781
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -1296,13 +1384,13 @@
     }
    ],
    "appJsLines": [
-    1931
+    1968
    ],
    "appJsAmbiguous": false,
    "ownedBy": "(Ian chooses)"
   },
   "notes": {
-   "records_with_value": 886,
+   "records_with_value": 885,
    "of": 1176,
    "origin": "Ian's checklist, 'Career Notes' column (private; the site filters what it shows)",
    "satelliteFileCopiedFrom": [],
@@ -1330,19 +1418,19 @@
     {
      "script": "scripts/build_static_pages.py",
      "lines": [
-      249,
-      318
+      258,
+      327
      ]
     }
    ],
    "appJsLines": [
-    1199,
-    1200,
-    1220,
-    1471,
-    1605,
-    2114,
-    2131
+    1214,
+    1215,
+    1235,
+    1500,
+    1638,
+    2170,
+    2187
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -1379,13 +1467,13 @@
     {
      "script": "scripts/build_route_pages.py",
      "lines": [
-      81
+      90
      ]
     },
     {
      "script": "scripts/build_static_pages.py",
      "lines": [
-      252
+      261
      ]
     },
     {
@@ -1396,13 +1484,14 @@
     }
    ],
    "appJsLines": [
-    1386,
-    1605,
-    1622,
-    1628,
-    1924,
-    2025,
-    2108
+    1415,
+    1638,
+    1655,
+    1661,
+    1961,
+    2063,
+    2102,
+    2164
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -1462,20 +1551,20 @@
     {
      "script": "scripts/data_drift_check.py",
      "lines": [
-      40,
-      42,
-      44
+      41,
+      43,
+      45
      ]
     }
    ],
    "appJsLines": [
-    1915
+    1952
    ],
    "appJsAmbiguous": false,
    "ownedBy": "(Ian chooses)"
   },
   "signed": {
-   "records_with_value": 807,
+   "records_with_value": 808,
    "of": 1176,
    "origin": "Ian's checklist, 'Signed' column",
    "satelliteFileCopiedFrom": [],
@@ -1492,14 +1581,14 @@
    ],
    "readByOtherScripts": [],
    "appJsLines": [
-    1005,
-    1124,
-    1181,
-    1207,
-    1604,
-    1669,
-    2106,
-    2110
+    1018,
+    1137,
+    1194,
+    1222,
+    1637,
+    1702,
+    2162,
+    2166
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -1532,6 +1621,15 @@
       },
       {
        "line": 56,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/build_college_stats.py",
+     "touches": [
+      {
+       "line": 22,
        "how": "reads"
       }
      ]
@@ -1596,10 +1694,12 @@
     {
      "script": "scripts/build_route_pages.py",
      "lines": [
-      41,
-      49,
-      59,
-      84
+      46,
+      55,
+      56,
+      68,
+      93,
+      100
      ]
     },
     {
@@ -1607,14 +1707,14 @@
      "lines": [
       133,
       137,
-      244,
-      277,
-      283,
-      300,
-      350,
-      352,
-      389,
-      390
+      253,
+      286,
+      292,
+      309,
+      359,
+      361,
+      398,
+      399
      ]
     },
     {
@@ -1624,15 +1724,25 @@
      ]
     },
     {
+     "script": "scripts/college_stats_from_files.py",
+     "lines": [
+      283,
+      288,
+      296,
+      302
+     ]
+    },
+    {
      "script": "scripts/data_drift_check.py",
      "lines": [
-      35,
-      42,
-      44,
-      49,
-      53,
-      61,
-      72
+      36,
+      43,
+      45,
+      50,
+      54,
+      62,
+      73,
+      83
      ]
     },
     {
@@ -1643,116 +1753,116 @@
     }
    ],
    "appJsLines": [
-    192,
-    214,
-    391,
-    474,
-    475,
-    478,
-    482,
-    483,
-    485,
-    493,
-    494,
-    650,
-    652,
-    754,
-    790,
-    819,
-    829,
-    859,
-    860,
-    869,
-    954,
-    1015,
-    1019,
-    1084,
-    1087,
+    198,
+    221,
+    404,
+    487,
+    488,
+    491,
+    495,
+    496,
+    498,
+    506,
+    507,
+    663,
+    665,
+    767,
+    803,
+    832,
+    842,
+    872,
+    873,
+    882,
+    967,
+    1028,
+    1032,
+    1097,
     1100,
-    1116,
-    1117,
-    1118,
+    1113,
     1129,
-    1168,
-    1189,
-    1197,
-    1198,
-    1199,
-    1200,
+    1130,
+    1131,
+    1142,
+    1181,
     1202,
-    1203,
-    1278,
-    1370,
-    1384,
-    1385,
-    1398,
-    1402,
-    1404,
-    1406,
-    1455,
-    1458,
-    1468,
-    1471,
-    1474,
-    1476,
-    1479,
-    1521,
-    1526,
-    1530,
-    1534,
-    1547,
-    1557,
+    1212,
+    1213,
+    1214,
+    1215,
+    1217,
+    1218,
+    1293,
+    1397,
+    1413,
+    1414,
+    1427,
+    1431,
+    1433,
+    1435,
+    1484,
+    1487,
+    1497,
+    1500,
+    1503,
+    1509,
+    1512,
+    1554,
     1559,
-    1600,
-    1603,
-    1621,
-    1622,
-    1629,
+    1563,
+    1567,
+    1580,
+    1590,
+    1592,
     1633,
-    1641,
-    1643,
+    1636,
+    1654,
     1655,
-    1672,
-    1752,
-    1880,
-    1881,
-    1923,
-    2114,
-    2130,
-    2131,
-    2147,
-    2196,
-    2227,
-    2231,
-    2237,
-    2527,
-    2544,
-    2548,
-    2574,
-    2592,
-    2593,
-    2595,
-    2666,
-    2750,
-    2752,
-    2790,
-    2844,
-    2876,
-    2879,
-    2950,
-    2952,
-    2973,
-    2980,
-    2981,
-    3126,
-    3512,
-    3595
+    1662,
+    1666,
+    1674,
+    1676,
+    1688,
+    1705,
+    1785,
+    1913,
+    1914,
+    1960,
+    2170,
+    2186,
+    2187,
+    2203,
+    2252,
+    2283,
+    2287,
+    2293,
+    2583,
+    2600,
+    2604,
+    2630,
+    2648,
+    2649,
+    2651,
+    2722,
+    2806,
+    2808,
+    2846,
+    2900,
+    2932,
+    2935,
+    3006,
+    3008,
+    3029,
+    3036,
+    3037,
+    3182,
+    3573,
+    3656
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
   },
   "sport": {
-   "records_with_value": 1158,
+   "records_with_value": 1157,
    "of": 1176,
    "origin": "which checklist list the player is on",
    "satelliteFileCopiedFrom": [],
@@ -1762,6 +1872,15 @@
      "touches": [
       {
        "line": 21,
+       "how": "reads"
+      }
+     ]
+    },
+    {
+     "script": "scripts/build_college_stats.py",
+     "touches": [
+      {
+       "line": 23,
        "how": "reads"
       }
      ]
@@ -1873,7 +1992,7 @@
     {
      "script": "scripts/build_route_pages.py",
      "lines": [
-      82
+      91
      ]
     },
     {
@@ -1885,7 +2004,7 @@
     {
      "script": "scripts/build_static_pages.py",
      "lines": [
-      243
+      252
      ]
     },
     {
@@ -1905,29 +2024,37 @@
      ]
     },
     {
+     "script": "scripts/college_stats_from_files.py",
+     "lines": [
+      279,
+      292
+     ]
+    },
+    {
      "script": "scripts/data_drift_check.py",
      "lines": [
-      29,
-      31
+      30,
+      32,
+      80
      ]
     }
    ],
    "appJsLines": [
-    953,
-    1235,
-    1249,
-    1400,
-    1580,
-    1599,
-    1602,
+    966,
+    1250,
+    1264,
+    1429,
+    1613,
     1632,
-    1885,
-    1889,
-    2108,
-    2541,
-    2588,
-    3000,
-    3009
+    1635,
+    1665,
+    1918,
+    1922,
+    2164,
+    2597,
+    2644,
+    3056,
+    3065
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -2028,8 +2155,8 @@
     {
      "script": "scripts/build_static_pages.py",
      "lines": [
-      201,
-      251
+      210,
+      260
      ]
     },
     {
@@ -2054,11 +2181,11 @@
     }
    ],
    "appJsLines": [
-    1052,
-    1406,
-    1462,
-    1557,
-    1883
+    1065,
+    1435,
+    1491,
+    1590,
+    1916
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -2102,7 +2229,7 @@
     "scripts/build_static_pages.py"
    ],
    "readByAppJs": [
-    3467
+    3528
    ]
   },
   "data/catalog.json": {
@@ -2121,7 +2248,7 @@
     "scripts/split_catalog.py"
    ],
    "readByAppJs": [
-    248
+    256
    ]
   },
   "data/chases.json": {
@@ -2130,7 +2257,7 @@
    ],
    "readByScripts": [],
    "readByAppJs": [
-    2965
+    3021
    ]
   },
   "data/college-fills.json": {
@@ -2150,14 +2277,31 @@
    ],
    "readByAppJs": []
   },
+  "data/college-stats.json": {
+   "writtenBy": [
+    "scripts/college_stats_from_files.py"
+   ],
+   "readByScripts": [
+    "scripts/build_college_stats.py",
+    "scripts/data_drift_check.py"
+   ],
+   "readByAppJs": []
+  },
   "data/hall-of-fame.json": {
    "writtenBy": [],
    "readByScripts": [
     "scripts/check_links.py"
    ],
    "readByAppJs": [
-    1283,
-    2545
+    1298,
+    2601
+   ]
+  },
+  "data/inscriptions.json": {
+   "writtenBy": [],
+   "readByScripts": [],
+   "readByAppJs": [
+    257
    ]
   },
   "data/launch-checks.json": {
@@ -2182,6 +2326,7 @@
     "scripts/build_letter_years.py"
    ],
    "readByScripts": [
+    "scripts/college_stats_from_files.py",
     "scripts/data_drift_check.py"
    ],
    "readByAppJs": []
@@ -2216,17 +2361,17 @@
     "scripts/pfa_team_years.py"
    ],
    "readByAppJs": [
-    498,
-    1079,
-    1282,
-    1291
+    511,
+    1092,
+    1297,
+    1306
    ]
   },
   "data/lists/inventory-stats.json": {
    "writtenBy": [],
    "readByScripts": [],
    "readByAppJs": [
-    3769
+    3830
    ]
   },
   "data/logos.json": {
@@ -2237,7 +2382,7 @@
     "scripts/logos_file.py"
    ],
    "readByAppJs": [
-    1071
+    1084
    ]
   },
   "data/nfl-teams.json": {
@@ -2249,13 +2394,14 @@
     "scripts/pro_seasons.py"
    ],
    "readByAppJs": [
-    1431
+    1460
    ]
   },
   "data/players.json": {
    "writtenBy": [
     "scripts/build_baseball_stats.py",
     "scripts/build_college_fills.py",
+    "scripts/build_college_stats.py",
     "scripts/build_letter_years.py",
     "scripts/build_players.py",
     "scripts/build_roster_years.py",
@@ -2271,13 +2417,14 @@
     "scripts/build_team_logos.py",
     "scripts/build_tracker.py",
     "scripts/check_links.py",
+    "scripts/college_stats_from_files.py",
     "scripts/data_drift_check.py",
     "scripts/launch_checks.py",
     "scripts/perf_budget.py"
    ],
    "readByAppJs": [
-    1076,
-    1284
+    1089,
+    1299
    ]
   },
   "data/rainbow-wants.json": {
@@ -2288,7 +2435,7 @@
     "scripts/perf_budget.py"
    ],
    "readByAppJs": [
-    2694
+    2750
    ]
   },
   "data/roster-years.json": {
@@ -2315,7 +2462,7 @@
     "scripts/perf_budget.py"
    ],
    "readByAppJs": [
-    3771
+    3832
    ]
   },
   "data/sports-team-logos.json": {
@@ -2338,7 +2485,7 @@
    "writtenBy": [],
    "readByScripts": [],
    "readByAppJs": [
-    2511
+    2567
    ]
   },
   "data/team-logos.json": {
@@ -2353,10 +2500,11 @@
     "scripts/pfa_team_years.py"
    ],
    "readByScripts": [
+    "scripts/build_team_logos.py",
     "scripts/pro_seasons.py"
    ],
    "readByAppJs": [
-    1432
+    1461
    ]
   },
   "data/tracker-history.json": {
@@ -2381,7 +2529,7 @@
     "scripts/perf_budget.py"
    ],
    "readByAppJs": [
-    2523
+    2579
    ]
   }
  },
@@ -2403,6 +2551,12 @@
    "copy": "data/players.json baseballStats",
    "source": "data/baseball-stats.json",
    "merge": "scripts/build_baseball_stats.py --merge"
+  },
+  {
+   "field": "collegeStats",
+   "copy": "data/players.json collegeStats",
+   "source": "data/college-stats.json",
+   "merge": "scripts/build_college_stats.py --merge"
   },
   {
    "field": "collegeNote",

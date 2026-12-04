@@ -2089,6 +2089,13 @@
         }).join("");
         return { g: BB_GROUP[t.level] || "minor", h: `<section class="wide-sec"><h2>${esc(BB_LEVEL[t.level] || t.level)} stats</h2><div class="ct-wrap"><table class="ct"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="note">${esc(t.title || "")}. From the back of my card: ${esc(p.baseballStats.source)}.</p></section>` };
       });
+      // The University of Nebraska's season-by-season college tables for baseball and basketball (data/college-stats.json, built by
+      // scripts/college_stats_from_files.py), with a Total row added up from the seasons. They replace Wikipedia's college table.
+      const csList = football || !p || !p.collegeStats ? [] : p.collegeStats.tables.map((t) => {
+        let di = 0;
+        const body = t.rows.map((r) => { const tot = /^total/i.test(r[0] || ""), alt = !tot && t.rows.length > 3 && di++ % 2 ? " alt" : ""; return `<tr class="${tot ? "tot" : ""}${alt}">${r.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`; }).join("");
+        return `<section class="wide-sec"><h2>${esc(t.title)} stats</h2><div class="ct-wrap"><table class="ct"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="note">Nebraska seasons only${t.rows.length > 2 ? "; the Total row is added up from the seasons" : ""}. A dash means the stat wasn't recorded. From the ${esc(p.collegeStats.source)}.</p></section>`;
+      });
       // Reference images (e.g. a photo compilation) in a column on the right of the profile; tap to open larger.
       // Stats are one view with buttons: College, Minor league and Pro. Opens on College if there is any, else Pro, else Minor league.
       // Offensive linemen and long snappers have no college stat lines, so the box is left out (unless some stats exist); a player who also lists another position is not exempt.
@@ -2098,7 +2105,7 @@
               : p.collegeSource === "games" ? "From CollegeFootballData.com (season totals added up from game box scores)." : "From CollegeFootballData.com."}</p>`
             : `<p class="muted">Not available yet.</p>`}</section>`;
       const pbSec = pbId ? `<section class="pb-sec"><h2>Pro stats</h2><div class="pb-wrap"><div class="proballers-widget-player-player-unit" data-proballers-player-id="${esc(String(pbId))}" data-proballers-locale="en" data-proballers-base-url="https://widgets.proballers.com"><a href="https://www.proballers.com/" target="_blank" rel="noopener">See stats on Proballers</a></div></div><p class="note">Stats widget from <a href="https://www.proballers.com/" target="_blank" rel="noopener">ProBallers</a>.</p><img alt="" width="1" height="1" class="pb-go" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="loadProballers()"></section>` : "";
-      const sGroups = { college: [collegeSec, ...bbList.filter((x) => x.g === "college").map((x) => x.h)],
+      const sGroups = { college: [csList.length ? "" : collegeSec, ...csList, ...bbList.filter((x) => x.g === "college").map((x) => x.h)],
         minor: bbList.filter((x) => x.g === "minor").map((x) => x.h), pro: bbList.filter((x) => x.g === "pro").map((x) => x.h) };
       const STAB_LBL = { college: "College", minor: "Minor League", pro: "Pro" };
       const sKeys = ["college", "minor", "pro"].filter((k) => sGroups[k].some(Boolean));

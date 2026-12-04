@@ -52,8 +52,8 @@ jobs:
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
         run: python3 scripts/build_players.py --slugs="$(cat "$RUNNER_TEMP/batch.txt")"
-      - name: Re-add the letter years, college fills and baseball stats (build_players rewrites its file)
-        run: python3 scripts/build_letter_years.py && python3 scripts/build_college_fills.py --merge && python3 scripts/build_baseball_stats.py --merge
+      - name: Re-add the letter years, college fills, baseball stats and college stats (build_players rewrites its file)
+        run: python3 scripts/build_letter_years.py && python3 scripts/build_college_fills.py --merge && python3 scripts/build_baseball_stats.py --merge && python3 scripts/build_college_stats.py --merge
       - name: Set each baseball and basketball player's last pro season (for the active pool)
         run: python3 scripts/pro_seasons.py
       - name: Drift check (merged copies match their source files)

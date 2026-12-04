@@ -177,6 +177,15 @@ def img_url(card, w=600):
 
 
 def college_html(p):
+    cs = p.get("collegeStats")   # the University's baseball and basketball tables (with a Total row), instead of Wikipedia's
+    if cs:
+        out = []
+        for t in cs["tables"]:
+            out.append(f'<h3 class=mu style="font-weight:400;font-size:13px;margin:4px 0">{esc(t["title"])}</h3><div class="scroll"><table><thead><tr>'
+                       + "".join(f"<th>{esc(h)}</th>" for h in t["head"]) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f'<td{"" if i == 0 else " class=n"}>{esc(v)}</td>' for i, v in enumerate(r)) + "</tr>" for r in t["rows"])
+                       + "</tbody></table></div>")
+        return "".join(out) + f'<p class="mu" style="font-size:13px">Nebraska seasons only; the Total row is added up from the seasons. From the {esc(cs["source"])}.</p>'
     col = p.get("college")
     if col:
         out = []
@@ -277,7 +286,7 @@ def player_page(p, row, info, l, idx, updated):
     cb_facts, cb_stats, cb_story = card_backs_for(p["slug"])
     facts += cb_facts
     card = best_scan(idx, name, sport)
-    stats = college_html(p) if sport == "football" else ""
+    stats = college_html(p) if sport == "football" or p.get("collegeStats") else ""
     bio = paras(w.get("intro")) if w.get("intro") else ""
     up = f'<a href="{tier_page}">{esc(label)}</a>' if tier_page else esc(label)
     links = [f'<a href="../#/player/{esc(p["slug"])}">His cards and full page on {SITE}</a>']

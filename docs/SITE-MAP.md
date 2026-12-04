@@ -59,6 +59,7 @@ Rule for all of them: **never rewrite researched data automatically.** Edit hand
 | `roster-years.json` | CollegeFootballData roster seasons for players with no Nebraska range | `build_roster_years.py` | no |
 | `college-notes.json` | Ian's hand-written Nebraska years and "also played at" lines | nobody (hand) | yes |
 | `college-fills.json` | College stats filled from box scores or the record book | the two `college_from_*.py` scripts | no |
+| `college-stats.json` | The University's season-by-season college tables for baseball (huskers.com all-time player statistics PDF, 1976-2024 rosters) and basketball (Individual Career History, Apr 2025): the file's own season rows plus a calculated Total row; shown on the bio instead of Wikipedia's college table (2026-12-04) | `college_stats_from_files.py` (manual: needs the PDF and HTM) | fixes yes (`FIXES` in the script) |
 | `baseball-stats.json` | Stat tables read from card backs (`hold: true` keeps one out until Ian checks it) | nobody (hand) | yes |
 | `team-years.json` | NFL team years from Pro Football Archives where Ian's notes give none (`players`), the NFL draft line for players with no Wikipedia article (`drafts`), and whole NFL careers for players Wikipedia has none for (`careers`, hand-checked from PFA pages; 2026-12-04 sweep). Note: `pfa_team_years.py` rewrites only `players`, so it would drop `careers`; merge by hand | `pfa_team_years.py` (manual) | `careers` yes |
 | `nfl-teams.json` | The 32 franchises: names, nicknames, logo, colors | nobody (hand) | yes |
@@ -84,7 +85,7 @@ Three layers, always in this order:
 1. **Sources** (`data/*.json` satellites above, Ian's checklist, Wikipedia, CollegeFootballData). Researched and hand-checked values live here.
 2. **Build:** `build_players.py` rebuilds `data/players.json` from scratch (Wikipedia, CollegeFootballData, Ian's list). It then re-runs the merges.
 3. **Merges** copy each satellite back into `players.json`: `build_letter_years.py` (`letters`, `collegeNote`), `build_roster_years.py --merge` (`rosterYears`),
-   `build_college_fills.py --merge` (`college`, `collegeSource`), `build_baseball_stats.py --merge` (`baseballStats`), `pro_seasons.py` (`proLast`).
+   `build_college_fills.py --merge` (`college`, `collegeSource`), `build_baseball_stats.py --merge` (`baseballStats`), `build_college_stats.py --merge` (`collegeStats`), `pro_seasons.py` (`proLast`).
    Exception (2026-12-04): the checklist's `Nebraska Years` and `Other Schools` columns are not copied into `players.json`; the player page reads them live from the published list (`data/lists/husker-pros.json`, rebuilt every run) and they rank first, so they can't drift. The sheet's `Last Neb Year` heading is renamed to `Last Year` by `columnAliases` in `config/private-lists.json`.
    The site reads **only the `players.json` copy** (plus `team-years.json` and `logos.json`, which are separate files).
 
@@ -103,7 +104,7 @@ Where each fact on a player page comes from: the table "What a player's bio page
 |---|---|
 | Card list | `build_catalog.py`, `split_catalog.py`, `catalog_gate.py` |
 | Private lists | `build_lists.py` |
-| Player data | `build_players.py`, `build_letter_years.py`, `build_roster_years.py`, `build_college_fills.py`, `college_from_games.py`, `college_from_recordbook.py`, `build_baseball_stats.py`, `pfa_team_years.py`, `pro_seasons.py` |
+| Player data | `build_players.py`, `build_letter_years.py`, `build_roster_years.py`, `build_college_fills.py`, `college_from_games.py`, `college_from_recordbook.py`, `build_baseball_stats.py`, `college_stats_from_files.py`, `build_college_stats.py`, `pfa_team_years.py`, `pro_seasons.py` |
 | Logos | `build_team_logos.py`, `build_sports_team_logos.py`, `logos_file.py` (shared reader/writer for `data/logos.json`) |
 | TCDb, chases, rainbow | `tcdb_import.py`, `build_rainbow_wants.py`, `build_chases.py` |
 | Crawlable pages | `build_static_pages.py`, `build_route_pages.py`, `make_preview_images.py` (link previews in `assets/previews/`) |

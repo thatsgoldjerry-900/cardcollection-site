@@ -38,7 +38,7 @@ workflows, or start a run by hand. Read this before changing any workflow or scr
 
 ## Scripts behind the workflows
 
-- Data builds: `build_catalog.py`, `split_catalog.py`, `build_lists.py`, `build_players.py`, `build_baseball_stats.py`, `build_college_fills.py`, `build_team_logos.py`, `build_sports_team_logos.py`, `build_static_pages.py`, `build_route_pages.py`, `build_rainbow_wants.py`, `build_chases.py`, `build_tracker.py`.
+- Data builds: `build_catalog.py`, `split_catalog.py`, `build_lists.py`, `build_players.py`, `build_baseball_stats.py`, `build_college_stats.py`, `build_college_fills.py`, `build_team_logos.py`, `build_sports_team_logos.py`, `build_static_pages.py`, `build_route_pages.py`, `build_rainbow_wants.py`, `build_chases.py`, `build_tracker.py`.
 - Checks: `privacy_check.py`, `site_check.js`, `players_gate.py`, `data_drift_check.py`, `logos_file.py` (shared helper for `data/logos.json`), `field_map.py` (writes `docs/FIELD-MAP.md`), `catalog_gate.py`, `check_links.py`, `launch_checks.py`, `perf_budget.py`.
 - Minified files: `minify_assets.sh` (terser and clean-css, tools kept in `.tools/`).
 
@@ -55,12 +55,13 @@ from College Football Data, and everything else from Ian's own lists and the sou
 | Nebraska years (one range per player) | Wikipedia range, letter years from the University's lists, roster years from College Football Data, or Ian's hand-written line | `build_letter_years.py`, `build_roster_years.py` | `data/letter-years.json`, `data/roster-years.json`, merged into `data/players.json` |
 | Final season, games, what's signed | Ian's Nebraska and pro checklist | `build_players.py` (reads `data/lists/husker-pros.json`) | `data/players.json` |
 | Minor league, independent, college and MLB tables | `data/baseball-stats.json` (hand-checked entries marked `hold` stay out) | `build_baseball_stats.py --merge` | `data/players.json` as `baseballStats` |
+| College stat tables for baseball and basketball (season rows plus a calculated Total row) | The University of Nebraska's baseball All-Time Player Statistics PDF and basketball Individual Career History (huskers.com), parsed by hand-run `college_stats_from_files.py` | `build_college_stats.py --merge` | `data/college-stats.json`, merged into `data/players.json` as `collegeStats` |
 | NFL team years, where Ian's notes give none | Pro Football Archives | `pfa_team_years.py` (manual: it needs a list of players still missing years, which no script produces yet) | `data/team-years.json` |
 | Hall of Fame entries | Nebraska Football Hall of Fame (huskers.com), Pro Football Hall of Fame links | committed file | `data/hall-of-fame.json` |
 | Team logos on career timelines | Wikipedia (cached) | `build_team_logos.py` (in the catalog pipeline) | `data/logos.json` ("era" part; "clubs" is built by `build_sports_team_logos.py`, "site" is edited by hand) |
 | Cards and photos on the page | Google Drive scans | `build_catalog.py` (catalog pipeline) | `data/catalog.json` |
 
-Order matters: `build_players.py` rewrites `data/players.json` from scratch, so every merge runs after it. The weekly batch runs `build_letter_years.py`, `build_college_fills.py --merge` and `build_baseball_stats.py --merge` right after it, then `data_drift_check.py` (the QA workflow runs it too). `build_players.py` also re-runs the letter, roster and college-fill merges itself. A push to `main` then rebuilds
+Order matters: `build_players.py` rewrites `data/players.json` from scratch, so every merge runs after it. The weekly batch runs `build_letter_years.py`, `build_college_fills.py --merge`, `build_college_stats.py --merge` and `build_baseball_stats.py --merge` right after it, then `data_drift_check.py` (the QA workflow runs it too). `build_players.py` also re-runs the letter, roster, college-fill and college-stats merges itself. A push to `main` then rebuilds
 the player pages (`build_static_pages.py`) in the catalog pipeline.
 
 Known gaps:

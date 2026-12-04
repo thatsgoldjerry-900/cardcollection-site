@@ -4,7 +4,8 @@
   python3 scripts/data_drift_check.py          # exit 1 on any mismatch; prints counts and slugs only
 
 Checks letters (data/letter-years.json), rosterYears (data/roster-years.json), collegeNote (data/college-notes.json),
-baseballStats (data/baseball-stats.json, held entries stay out) and college fills (data/college-fills.json).
+baseballStats (data/baseball-stats.json, held entries stay out), college fills (data/college-fills.json) and
+collegeStats (data/college-stats.json, the University's baseball and basketball tables).
 Read-only: it never changes a file. Run after any merge, and in the QA workflow.
 """
 import json, os, sys
@@ -71,8 +72,18 @@ for s, f in F.items():
 for p in players:
     if p.get("collegeSource") in ("games", "recordbook") and p["slug"] not in F: bad("college fills: not saved", p["slug"])
 
+# collegeStats (baseball and basketball tables from the University's stat files)
+CS = load("data", "college-stats.json")["players"]
+for s, e in CS.items():
+    p = slugs.get(s)
+    if not p: notes.append(f"collegeStats: {s} has a source entry but no player record, so it is never merged"); continue
+    if e.get("sport") != p.get("sport"): bad("collegeStats: sport differs", s)
+    elif p.get("collegeStats") != {"source": e["source"], "tables": e["tables"]}: bad("collegeStats differ", s)
+for p in players:
+    if p.get("collegeStats") and p["slug"] not in CS: bad("collegeStats not in source", p["slug"])
+
 print(f"checked {len(players)} players: letters {sum(1 for p in players if p.get('letters'))}, rosterYears {len(R)}, "
-      f"collegeNote {len(N)}, baseballStats {len(B)}, college fills {len(F)}")
+      f"collegeNote {len(N)}, baseballStats {len(B)}, college fills {len(F)}, collegeStats {len(CS)}")
 for n in notes: print("note:", n)
 for k, v in problems: print("DRIFT", k, v)
 print("ok" if not problems else f"FAIL {len(problems)} mismatches")

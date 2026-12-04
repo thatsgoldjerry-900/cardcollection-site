@@ -45,13 +45,15 @@ ORIGIN = {
     "rosterYears": "CollegeFootballData /roster (via data/roster-years.json)",
     "collegeNote": "Ian's hand-written lines (data/college-notes.json)",
     "baseballStats": "Ian's reading of card backs (data/baseball-stats.json)",
+    "collegeStats": "University of Nebraska baseball and basketball career stat files (data/college-stats.json)",
     "proLast": "computed from Wikipedia team history, Ian's notes and data/team-years.json (scripts/pro_seasons.py)",
     "card": "marks a custom-card page (config/site.json cardPlayers)",
 }
 
 
 MERGES = {"letters": "data/letter-years.json", "rosterYears": "data/roster-years.json",
-          "baseballStats": "data/baseball-stats.json", "collegeNote": "data/college-notes.json"}
+          "baseballStats": "data/baseball-stats.json", "collegeNote": "data/college-notes.json",
+          "collegeStats": "data/college-stats.json"}
 
 
 def read(path):
@@ -181,6 +183,7 @@ def main():
         {"field": "letters", "copy": "data/players.json letters", "source": "data/letter-years.json", "merge": "scripts/build_letter_years.py"},
         {"field": "rosterYears", "copy": "data/players.json rosterYears", "source": "data/roster-years.json", "merge": "scripts/build_roster_years.py --merge"},
         {"field": "baseballStats", "copy": "data/players.json baseballStats", "source": "data/baseball-stats.json", "merge": "scripts/build_baseball_stats.py --merge"},
+        {"field": "collegeStats", "copy": "data/players.json collegeStats", "source": "data/college-stats.json", "merge": "scripts/build_college_stats.py --merge"},
         {"field": "collegeNote", "copy": "data/players.json collegeNote", "source": "data/college-notes.json", "merge": "scripts/build_letter_years.py"},
         {"field": "pro team years", "copy": "data/players.json wiki sections (Teams / Career history)", "source": "data/team-years.json", "merge": "none: app.js reads both"},
         {"field": "team logos", "copy": "data/logos.json (era / clubs / site parts)", "source": "was three files; merged 2026-11-30", "merge": "scripts/logos_file.py (each builder writes its own part)"},

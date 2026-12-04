@@ -423,8 +423,8 @@ def card_players(used, ov, old_card):
 
 if __name__ == "__main__":
     main()
-    # This script rewrites data/players.json from scratch, so put the Nebraska years back (letter years, college notes, roster years, college fills).
+    # This script rewrites data/players.json from scratch, so put the Nebraska years back (letter years, college notes, roster years, college fills, college stats).
     import subprocess
     here = os.path.dirname(os.path.abspath(__file__))
-    for cmd in (["build_letter_years.py"], ["build_roster_years.py", "--merge"], ["build_college_fills.py", "--merge"]):
+    for cmd in (["build_letter_years.py"], ["build_roster_years.py", "--merge"], ["build_college_fills.py", "--merge"], ["build_college_stats.py", "--merge"]):
         subprocess.run([sys.executable, os.path.join(here, cmd[0]), *cmd[1:]], check=True)
