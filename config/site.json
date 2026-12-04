@@ -2477,14 +2477,19 @@
       "ar": 1.6667
     },
     "mike-rozier": {
-      "id": "1KsDQSSDC2Fc0LD7hnfh4HFaZ_vG51CdD",
+      "id": "1PiUTg0RvkGYqkX0hVh9ICTFELRF5gZDS",
+      "src": "assets/signatures/mike-rozier.webp",
       "box": [
-        0.1955,
-        0.3363,
-        0.495,
-        0.3077
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.4085
+      "ar": 2.3603,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "reggie-cooper": {
       "id": "15rMXwtF4R0uHy65f_VGXZkQa6h6LXnzq",
@@ -2499,12 +2504,17 @@
     "jamel-williams": {
       "id": "1pYWd2l614LRTdIvQ5Y2AP6BAgI7EgV7k",
       "box": [
-        0.1334,
-        0.2038,
-        0.8333,
-        0.5269
+        0.15,
+        0.12,
+        0.79,
+        0.57
       ],
-      "ar": 1.6393
+      "ar": 1.6393,
+      "ink": "blue",
+      "t": 25,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0005
     },
     "stanley-morgan": {
       "id": "1VhNLmBVV3eyz8iN9LpFct7wHpoOK9_-g",
@@ -2827,14 +2837,19 @@
       "ar": 0.7092
     },
     "johnny-rodgers": {
-      "id": "1EdBkUGuebubpV9mRnxWGwMZseD0qsinS",
+      "id": "1fQ3YFL5twdub7--18IFRNREr7rAJ1P4F",
+      "src": "assets/signatures/johnny-rodgers.webp",
       "box": [
-        0.0829,
-        0.6504,
-        0.8422,
-        0.2165
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 0.7163
+      "ar": 3.2571,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "dan-alexander": {
       "id": "1VUg4fBRPln_nOiEkZTCVYH0CwLaHDhNo",
@@ -3324,15 +3339,18 @@
     },
     "warren-powers": {
       "id": "1mY_yOR3rdVCR7BH5ybMZS_kzXZqbSMaw",
+      "src": "assets/signatures/warren-powers.webp",
       "box": [
-        0.0723,
-        0.1057,
-        0.8534,
-        0.3368
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.6667,
+      "ar": 3.2937,
       "ink": "black",
-      "t": 105
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "jim-burrow": {
       "id": "1Xo9jUtZlyKSPsuj6-rOf4SFu46MuA1qX",
@@ -3525,16 +3543,16 @@
       "id": "149wBJt_sxBhaNZA5OvlLQS7AuWFElDiQ",
       "src": "assets/signatures/tom-alward.webp",
       "box": [
-        0.08,
-        0.06,
-        0.88,
-        0.92
+        0,
+        0,
+        1,
+        1
       ],
       "ar": 1.2786,
-      "ink": "blue",
-      "t": 40,
-      "grow": 1,
-      "minArea": 0.001
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "zaire-anderson": {
       "id": "16P5v0rWLTkkLHGIfakltnw_D4BVjrMdT",
@@ -3555,16 +3573,16 @@
       "id": "1mHX44lRzUcpSfPhusSrQ3AMtoGn99d2N",
       "src": "assets/signatures/george-andrews.webp",
       "box": [
-        0.03,
-        0.1,
-        0.88,
-        0.86
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.7307,
+      "ar": 1.2838,
       "ink": "black",
       "t": 120,
       "grow": 0,
-      "minArea": 0.0005
+      "minArea": 0.0002
     },
     "troy-dumas": {
       "id": "1Pfwv7FdKRVQisku89ataxkCuRftxQ1V4",
@@ -3634,6 +3652,7 @@
       "ar": 2.2471,
       "ink": "black",
       "t": 120,
+      "grow": 0,
       "minArea": 0.0002
     },
     "brant-banks": {
@@ -3762,14 +3781,18 @@
     },
     "luke-gifford": {
       "id": "1wbmxjX4F9dN86OWqpQU0MyYu_mQzw69V",
+      "src": "assets/signatures/luke-gifford.webp",
       "box": [
-        0.1972,
-        0.7366,
-        0.6007,
-        0.1725
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 0.7143,
-      "ink": "red"
+      "ar": 2.3882,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "spencer-schwellenbach": {
       "id": "1DByKtZMkkWT7BgA50J3zq1MtdjOxBsig",
@@ -3794,16 +3817,19 @@
       "ink": "blue"
     },
     "brett-maher": {
-      "id": "1L8JITWN2yqasB4gtHXvpz4q4GvpphWQV",
+      "id": "1qOupKuuj7QPqNITi3vDR9h6IgpEhrgP9",
+      "src": "assets/signatures/brett-maher.webp",
       "box": [
-        0.0729,
-        0.0477,
-        0.816,
-        0.9422
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.0874,
+      "ar": 2.8807,
       "ink": "black",
-      "t": 150
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "eric-johnson": {
       "id": "15uRBiyY2Fwd8zqq9tszoRCq9rI2Bx9Jt",
@@ -3911,14 +3937,15 @@
     "steve-octavien": {
       "id": "1HFhjZeYhUQ3Uwx3o5lC4R_WlrT2z-TGx",
       "box": [
-        0.0291,
-        0.0833,
-        0.9162,
-        0.796
+        0.04,
+        0.035,
+        0.917,
+        0.83
       ],
       "ar": 2.2814,
       "ink": "black",
-      "t": 150
+      "t": 150,
+      "minArea": 0.004
     },
     "greg-bell": {
       "id": "1mmwBFbw1ZqGbDa_N5AYc5WVg4G2ZiW4G",
@@ -4274,62 +4301,62 @@
     },
     "tom-welter": {
       "id": "1tYnxRMknypVDoXd09k-PEm2xqmp4hxih",
+      "src": "assets/signatures/tom-welter.webp",
       "box": [
-        0.0736,
-        0.145,
-        0.4998,
-        0.6861
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.6598,
-      "ink": "blue",
-      "t": 22,
-      "w": 1600,
-      "grow": 1,
-      "minArea": 0.0003
+      "ar": 1.2059,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "johnny-stanton": {
       "id": "18ot66a4oJ8MrdIXK4QG3BD59xlHIayZV",
       "box": [
         0.0454,
-        0.6794,
+        0.69,
         0.9206,
-        0.2454
+        0.234
       ],
       "ar": 0.7097,
       "ink": "purple",
       "w": 1600,
-      "grow": 1,
-      "minArea": 0.0003
+      "grow": 2,
+      "minArea": 0.001
     },
     "john-lee": {
       "id": "1iAX9Qzcqo3Wf7CQv9WtNRgwK_SHlrce0",
+      "src": "assets/signatures/john-lee.webp",
       "box": [
-        0.1673,
-        0.181,
-        0.7198,
-        0.6358
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.7112,
+      "ar": 1.9073,
       "ink": "black",
-      "t": 70,
-      "w": 1600,
-      "grow": 2,
-      "minArea": 0.0003
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "henry-waechter": {
       "id": "1lPAIXM8RGyOHZ_H05qZLSgcMhhFhU_Fs",
+      "src": "assets/signatures/henry-waechter.webp",
       "box": [
-        0.1522,
-        0.143,
-        0.3661,
-        0.3003
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.6512,
-      "ink": "blue",
-      "t": 30,
-      "w": 1600,
-      "grow": 1,
-      "minArea": 0.0003
+      "ar": 1.9942,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "larry-jacobson": {
       "id": "1cg29fMHeNytopdVP1FIqi5WxQGqfPuFn",
@@ -4348,18 +4375,18 @@
     },
     "mitch-krenk": {
       "id": "16h04_qvju7MQSTSmWeaIGjA4itisnvDM",
+      "src": "assets/signatures/mitch-krenk.webp",
       "box": [
-        0.173,
-        0.2341,
-        0.516,
-        0.5494
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.6529,
-      "ink": "blue",
-      "t": 30,
-      "w": 1600,
-      "grow": 1,
-      "minArea": 0.0003
+      "ar": 1.5299,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "dick-rupert": {
       "id": "1uNT0SpcxC6TinEyxSqKcQXdpszoo07cs",
@@ -4378,18 +4405,18 @@
     },
     "wayne-meylan": {
       "id": "13wI7_WnBKD4bUlMmVCUEnJDDu1I5PEJ9",
+      "src": "assets/signatures/wayne-meylan.webp",
       "box": [
-        0.1536,
-        0.2249,
-        0.3796,
-        0.2821
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.6495,
-      "ink": "blue",
-      "t": 30,
-      "w": 1600,
-      "grow": 1,
-      "minArea": 0.0003
+      "ar": 2.1838,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "de-mornay-pierson-el": {
       "id": "1EYYHIwc_k0HSZjbNSwDPbKLtp-gJh_Xq",
@@ -4409,17 +4436,17 @@
     "chris-patrick": {
       "id": "1oU1X3Aw2mqzLF4pibBRTlTL6FETuH5RT",
       "box": [
-        0.3037,
-        0.2666,
-        0.5119,
-        0.6613
+        0.315,
+        0.15,
+        0.485,
+        0.75
       ],
       "ar": 1.6736,
       "ink": "black",
-      "t": 90,
+      "t": 55,
       "w": 1600,
       "grow": 2,
-      "minArea": 0.0003
+      "minArea": 0.0008
     },
     "pat-ricketts": {
       "id": "18MspfpF-OQrN8l1Yl9LHJDNlufAaI1zJ",
@@ -4438,33 +4465,33 @@
     },
     "bob-schmit": {
       "id": "1G-HSOnITMsHkUv9A1nBKb3m1xlxZLhmc",
+      "src": "assets/signatures/bob-schmit.webp",
       "box": [
-        0.1508,
-        0.2952,
-        0.7428,
-        0.3098
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.6789,
-      "ink": "blue",
-      "t": 22,
-      "w": 1600,
-      "grow": 2,
-      "minArea": 0.0003
+      "ar": 3.9828,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "maury-damkroger": {
       "id": "1dAJRUyqDbfNMK6qLlGSa2VMHG8FB-Ngg",
+      "src": "assets/signatures/maury-damkroger.webp",
       "box": [
-        -0.0219,
-        0.7822,
-        0.8392,
-        0.2061
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 0.7111,
-      "ink": "blue",
-      "t": 30,
-      "w": 1600,
-      "grow": 1,
-      "minArea": 0.0003
+      "ar": 2.6181,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "craig-sundberg": {
       "id": "18C0HzcnxblR6sXSzjc_12F3HuJo77v1c",
@@ -4543,18 +4570,18 @@
     },
     "dominic-raiola": {
       "id": "199Ark31PNQSL_rDpwxZ_0UZKgCIdUck_",
+      "src": "assets/signatures/dominic-raiola.webp",
       "box": [
-        0.1087,
-        0.6493,
-        0.8932,
-        0.3376
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 0.7096,
-      "ink": "blue",
-      "t": 30,
-      "w": 1600,
-      "grow": 1,
-      "minArea": 0.0003
+      "ar": 1.8767,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "andrew-white": {
       "id": "1aY94WAVE_7U5_qkipgqcrZnEEOi7CLNU",
@@ -4573,33 +4600,33 @@
     },
     "will-compton": {
       "id": "1LCsPYR6hOgSpDmBIWVF-ylO_Aq9jF0NA",
+      "src": "assets/signatures/will-compton.webp",
       "box": [
-        0.1035,
-        0.5889,
-        0.7806,
-        0.2365
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 0.7021,
-      "ink": "blue",
-      "t": 30,
-      "w": 1600,
-      "grow": 1,
-      "minArea": 0.0003
+      "ar": 2.2888,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "matt-farniok": {
-      "id": "1truNO_M0jNJ4s4v8txahvyzQesNHZNj6",
+      "id": "18Lx0LH-EqTkMr3raIHWZw2Co06XecfOK",
+      "src": "assets/signatures/matt-farniok.webp",
       "box": [
-        0.1174,
-        0.7184,
-        0.6363,
-        0.115
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 0.7135,
-      "ink": "blue",
-      "t": 30,
-      "w": 1600,
-      "grow": 1,
-      "minArea": 0.0003
+      "ar": 2.8484,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "chase-urbach": {
       "id": "1aGqiT8Ios-3_wpITvIX_69_a_rNUI1qA",
@@ -4635,16 +4662,16 @@
       "id": "1XnPTCCx7tGbYR21NflxdQifLCcybGBxD",
       "box": [
         0.4599,
-        0.6482,
+        0.64,
         0.5254,
-        0.1549
+        0.163
       ],
       "ar": 0.7198,
       "ink": "blue",
-      "t": 30,
+      "t": 45,
       "w": 1600,
       "grow": 1,
-      "minArea": 0.001
+      "minArea": 0.002
     },
     "jermaine-dye": {
       "id": "1L44VZfGZkpZzSlhm_ljmheVoWhr_G_SL",
@@ -4685,10 +4712,10 @@
         0.2709
       ],
       "ar": 1.3913,
-      "ink": "blue",
-      "t": 30,
+      "ink": "black",
+      "t": 55,
       "w": 1600,
-      "grow": 1,
+      "grow": 2,
       "minArea": 0.0003
     },
     "brice-matthews": {
@@ -4736,19 +4763,19 @@
       "minArea": 0.0003
     },
     "devine-ozigbo": {
-      "id": "1bx6pdlVlq4dfetV52Ori9slNYtkTZMkm",
+      "id": "1UDYz9WwL8rfrd-KGVBai8-Q1a0fWJRuZ",
+      "src": "assets/signatures/devine-ozigbo.webp",
       "box": [
-        0.0296,
-        0.8138,
-        0.768,
-        0.1705
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 0.7126,
-      "ink": "blue",
-      "t": 30,
-      "w": 1600,
-      "grow": 1,
-      "minArea": 0.0003
+      "ar": 3.8251,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "tom-osborne": {
       "id": "1tEDaQGSt414oskOhlJjYRWahKQQdfyjg",
@@ -4957,19 +4984,19 @@
       "minArea": 0.0003
     },
     "glenn-presnell": {
-      "id": "1V3x7P10coiXOs05lKfq1BfgXsObfGWbb",
+      "id": "1L4d4O_crMMtd9XmX-7WRjq3cyMHaldqA",
+      "src": "assets/signatures/glenn-presnell.webp",
       "box": [
-        0.185,
-        0.4013,
-        0.5963,
-        0.2301
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.4925,
+      "ar": 4.0936,
       "ink": "black",
-      "t": 75,
-      "w": 1600,
-      "grow": 2,
-      "minArea": 0.0003
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "bob-devaney": {
       "id": "13Mwdjs7rHMEgW7o5IAd3qKOz8v9_5E2P",
@@ -5019,15 +5046,16 @@
       "id": "1dHmSGScNZMW92iNq02aOCvOWTHgsWge5",
       "src": "assets/signatures/oudious-lee.webp",
       "box": [
-        0.02,
-        0.02,
-        0.96,
-        0.96
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.4191,
+      "ar": 1.3009,
       "ink": "black",
-      "t": 55,
-      "grow": 1
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "steve-damkroger": {
       "id": "1Do4UEljR4rozGW3vB9vaem-DVwtY59w1",
