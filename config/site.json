@@ -3635,6 +3635,1250 @@
       "ink": "black",
       "t": 120,
       "minArea": 0.0002
+    },
+    "brant-banks": {
+      "id": "1hLuXKY6aYQpbY845AWEJ2SAHZkzXBta0",
+      "box": [
+        0.5879,
+        0.6604,
+        0.1152,
+        0.104
+      ],
+      "ar": 1.3149,
+      "ink": "red",
+      "w": 2000
+    },
+    "emmett-johnson": {
+      "id": "1CJNCulY7s-vMRI2EmEPYrT-df4dYY23Z",
+      "box": [
+        0.7458,
+        0.5502,
+        0.159,
+        0.0823
+      ],
+      "ar": 1.3089,
+      "ink": "red",
+      "w": 2000
+    },
+    "isaiah-neyor": {
+      "id": "1H_HPBo6PXWLmYYNX_ZJwQzF-gFYdRv-6",
+      "box": [
+        0.0839,
+        0.5169,
+        0.1147,
+        0.1048
+      ],
+      "ar": 1.308,
+      "ink": "red",
+      "w": 2000
+    },
+    "john-bullock": {
+      "id": "1KJaGlMiqrOWhUAyqQWUUAwI6CNG_6Im7",
+      "box": [
+        0.4159,
+        0.0915,
+        0.1271,
+        0.1001
+      ],
+      "ar": 1.3021,
+      "ink": "red",
+      "w": 2000
+    },
+    "nate-boerkircher": {
+      "id": "1t4lbPiR89ImQZVI4E6FRY6NjdBnWFECa",
+      "box": [
+        0.7672,
+        0.7981,
+        0.146,
+        0.0739
+      ],
+      "ar": 1.2987,
+      "ink": "red",
+      "w": 2000
+    },
+    "omar-brown": {
+      "id": "1t4lbPiR89ImQZVI4E6FRY6NjdBnWFECa",
+      "box": [
+        0.6108,
+        0.3486,
+        0.1449,
+        0.0781
+      ],
+      "ar": 1.2987,
+      "ink": "red",
+      "w": 2000
+    },
+    "omar-manning": {
+      "id": "1hLuXKY6aYQpbY845AWEJ2SAHZkzXBta0",
+      "box": [
+        0.7433,
+        0.395,
+        0.1439,
+        0.0969
+      ],
+      "ar": 1.3149,
+      "ink": "black",
+      "t": 150,
+      "w": 2000
+    },
+    "thomas-fidone": {
+      "id": "1NtVa8oUVJvsXCS6fyBIQrSGrjs5jzp9U",
+      "box": [
+        0.5865,
+        0.524,
+        0.1255,
+        0.0977
+      ],
+      "ar": 1.3072,
+      "ink": "purple",
+      "w": 2000
+    },
+    "travis-vokolek": {
+      "id": "1NtVa8oUVJvsXCS6fyBIQrSGrjs5jzp9U",
+      "box": [
+        0.5838,
+        0.0953,
+        0.1439,
+        0.0977
+      ],
+      "ar": 1.3072,
+      "ink": "black",
+      "t": 150,
+      "w": 2000,
+      "minArea": 0.0003
+    },
+    "ty-robinson": {
+      "id": "1VYy2jq2whDdZG2PD5EJGAQCeigPaqJ-N",
+      "box": [
+        0.0833,
+        0.1064,
+        0.1309,
+        0.088
+      ],
+      "ar": 1.3765,
+      "ink": "red",
+      "w": 2000,
+      "minArea": 0.0003
+    },
+    "luke-gifford": {
+      "id": "1wbmxjX4F9dN86OWqpQU0MyYu_mQzw69V",
+      "box": [
+        0.1972,
+        0.7366,
+        0.6007,
+        0.1725
+      ],
+      "ar": 0.7143,
+      "ink": "red"
+    },
+    "spencer-schwellenbach": {
+      "id": "1DByKtZMkkWT7BgA50J3zq1MtdjOxBsig",
+      "box": [
+        0.188,
+        0.7132,
+        0.5548,
+        0.0999
+      ],
+      "ar": 0.7096,
+      "ink": "blue"
+    },
+    "jake-meyers": {
+      "id": "1PC3VbzXok2TAzj_C9nSvUAd90wzRRetZ",
+      "box": [
+        0.0726,
+        0.8008,
+        0.589,
+        0.1341
+      ],
+      "ar": 0.7113,
+      "ink": "blue"
+    },
+    "brett-maher": {
+      "id": "1L8JITWN2yqasB4gtHXvpz4q4GvpphWQV",
+      "box": [
+        0.0729,
+        0.0477,
+        0.816,
+        0.9422
+      ],
+      "ar": 1.0874,
+      "ink": "black",
+      "t": 150
+    },
+    "eric-johnson": {
+      "id": "15uRBiyY2Fwd8zqq9tszoRCq9rI2Bx9Jt",
+      "box": [
+        0.0276,
+        0.2765,
+        0.9031,
+        0.6488
+      ],
+      "ar": 1.5524,
+      "ink": "black",
+      "t": 150,
+      "grow": 1
+    },
+    "cade-povich": {
+      "id": "1wAdbDGQ3m6p8kDgPuXNzJ2dIwcMp8knX",
+      "box": [
+        0.2975,
+        0.6171,
+        0.3451,
+        0.1211
+      ],
+      "ar": 0.7177,
+      "ink": "blue"
+    },
+    "andrew-brown": {
+      "id": "1B2XRdP5wReuSIVrN7bqzwn6uE1mlla65",
+      "box": [
+        0.2094,
+        0.6659,
+        0.5179,
+        0.1434
+      ],
+      "ar": 0.7164,
+      "ink": "blue"
+    },
+    "alex-gordon": {
+      "id": "1MKTP_AD_YKM28YKB2wyZXSNY7M16Uqbc",
+      "box": [
+        0.4807,
+        0.597,
+        0.3919,
+        0.1986
+      ],
+      "ar": 1.4019,
+      "ink": "blue"
+    },
+    "ken-ramos": {
+      "id": "1dCM0oryW1mN3A7EMBn8_WXgA586Gk7Ny",
+      "box": [
+        0.1687,
+        0.345,
+        0.5134,
+        0.3775
+      ],
+      "ar": 1.6552,
+      "ink": "blue"
+    },
+    "bob-cerv": {
+      "id": "1GVoJAcJNKZ0D_2Sm-karI9-rusef58lK",
+      "box": [
+        0.319,
+        0.3655,
+        0.3928,
+        0.2578
+      ],
+      "ar": 1.6713,
+      "ink": "blue",
+      "grow": 1
+    },
+    "bryce-mcgowens": {
+      "id": "12OonyyiEiAPgQTJS4AIk5UjrBjECh0T8",
+      "box": [
+        0.2908,
+        0.749,
+        0.4585,
+        0.1408
+      ],
+      "ar": 0.7096,
+      "ink": "blue"
+    },
+    "pheldarious-payne": {
+      "id": "1TWI_IbKWpObkJYAzzsP478mVMBE4PQdu",
+      "box": [
+        0.1793,
+        0.6542,
+        0.3847,
+        0.2717
+      ],
+      "ar": 1.6736,
+      "ink": "black",
+      "t": 150
+    },
+    "alex-henery": {
+      "id": "1fWJjZai5LUaMJKYNE5vw0i1yTwiov1sQ",
+      "box": [
+        0.4967,
+        0.6745,
+        0.3892,
+        0.2161
+      ],
+      "ar": 1.4035,
+      "ink": "blue"
+    },
+    "steve-octavien": {
+      "id": "1HFhjZeYhUQ3Uwx3o5lC4R_WlrT2z-TGx",
+      "box": [
+        0.0291,
+        0.0833,
+        0.9162,
+        0.796
+      ],
+      "ar": 2.2814,
+      "ink": "black",
+      "t": 150
+    },
+    "greg-bell": {
+      "id": "1mmwBFbw1ZqGbDa_N5AYc5WVg4G2ZiW4G",
+      "box": [
+        0.1919,
+        0.7301,
+        0.382,
+        0.1307
+      ],
+      "ar": 0.7105,
+      "ink": "blue"
+    },
+    "dedrick-young": {
+      "id": "1w-xDzal4lVU5MgizsHMb0CcypH_G-2tJ",
+      "box": [
+        0.0231,
+        0.2261,
+        0.9355,
+        0.5617
+      ],
+      "ar": 1.6713,
+      "ink": "red"
+    },
+    "josh-mitchell": {
+      "id": "1pBj-40oVaqPrWWlLPfS-X8EHkGtTSJfE",
+      "box": [
+        0.0856,
+        0.1937,
+        0.3496,
+        0.3626
+      ],
+      "ar": 1.676,
+      "ink": "red"
+    },
+    "d-j-jones": {
+      "id": "1bZ1G-mkGZxSf-rBOVt5f0kmFRK1nm2xN",
+      "box": [
+        0.0431,
+        0.048,
+        0.8996,
+        0.9056
+      ],
+      "ar": 1.607,
+      "ink": "black",
+      "t": 150
+    },
+    "adi-kunalic": {
+      "id": "1uNmjL1OtAGjxucohxEmfsJqd7hTn2NJP",
+      "box": [
+        0.0068,
+        0.0654,
+        0.9922,
+        0.9228
+      ],
+      "ar": 1.3378,
+      "ink": "black",
+      "t": 150
+    },
+    "armando-murillo": {
+      "id": "1jfbZfZ-6TrSHWuxalLp9dt42KXcgyvWf",
+      "box": [
+        0.2679,
+        0.1588,
+        0.3334,
+        0.3259
+      ],
+      "ar": 1.5385,
+      "ink": "black",
+      "t": 150
+    },
+    "jamie-sutcliffe": {
+      "id": "10bddqmFSSa0gR7jInMI3LHewpQfvTbNA",
+      "box": [
+        0.1114,
+        0.0219,
+        0.7413,
+        0.9458
+      ],
+      "ar": 1.3499,
+      "ink": "black",
+      "t": 150
+    },
+    "tim-marlowe": {
+      "id": "1sQ81NvPyLfNgB-UXvCQdlbwo4wyuMAan",
+      "box": [
+        0.3059,
+        0.146,
+        0.409,
+        0.6624
+      ],
+      "ar": 1.6598,
+      "ink": "red"
+    },
+    "jay-martin": {
+      "id": "1ZInZsCG4-TcA2RSjaUVff-xq0M-LBcH7",
+      "box": [
+        0.1986,
+        0.3338,
+        0.3829,
+        0.284
+      ],
+      "ar": 1.5287,
+      "ink": "red",
+      "grow": 1
+    },
+    "colin-mcdermott": {
+      "id": "1V0qTwIh07JD5MTJPdt4bg6acKHDESLR0",
+      "box": [
+        0.139,
+        0.2049,
+        0.2803,
+        0.3827
+      ],
+      "ar": 1.6713,
+      "ink": "black",
+      "t": 150
+    },
+    "marcus-mendoza": {
+      "id": "1nMEetl0CzcHBffGmhE47hayEbTXNPRN1",
+      "box": [
+        0.0094,
+        0.0511,
+        0.607,
+        0.5613
+      ],
+      "ar": 1.5894,
+      "ink": "red"
+    },
+    "terrence-moore": {
+      "id": "1gq6Dr2_qDna2Zkx92A9TQ5vWIh-9pr7k",
+      "box": [
+        0.1141,
+        0.2057,
+        0.5719,
+        0.4686
+      ],
+      "ar": 1.6,
+      "ink": "red"
+    },
+    "cameron-meredith": {
+      "id": "1j5GGlcpL0ApOBXLD-EiYP1xMUhjDA0JP",
+      "box": [
+        0.0811,
+        0.2158,
+        0.652,
+        0.4549
+      ],
+      "ar": 1.5484,
+      "ink": "red"
+    },
+    "drew-brown": {
+      "id": "16PbVCj4ucjtEj_M6AIsoVdeGyX_YrMX8",
+      "box": [
+        0.0277,
+        0.0395,
+        0.949,
+        0.9373
+      ],
+      "ar": 1.5213,
+      "ink": "black",
+      "t": 150
+    },
+    "jon-damkroger": {
+      "id": "1cDq_R9-UbJlvlHv2tGyc3trRfXFC0nGd",
+      "box": [
+        0.0606,
+        0.0312,
+        0.8725,
+        0.9348
+      ],
+      "ar": 1.2195,
+      "ink": "black",
+      "t": 150
+    },
+    "frank-solich": {
+      "id": "1-t5kAvAWciwexPbxG9S_aYrUIRcofauU",
+      "box": [
+        0.1252,
+        0.258,
+        0.7,
+        0.4645
+      ],
+      "ar": 1.487,
+      "ink": "black",
+      "t": 150,
+      "grow": 1
+    },
+    "max-mcshane": {
+      "id": "12C-NqW1mCoI2bH3j_ZeONmNr0WCnhYWp",
+      "box": [
+        0.1197,
+        0.2644,
+        0.5764,
+        0.3991
+      ],
+      "ar": 1.6644,
+      "ink": "red"
+    },
+    "david-morock": {
+      "id": "1duWRBO2dpLZG0dE2PfpIhDlk6vuuGHEF",
+      "box": [
+        0.0433,
+        0.0368,
+        0.891,
+        0.8107
+      ],
+      "ar": 1.888,
+      "ink": "black",
+      "t": 150
+    },
+    "brewer-hicklen": {
+      "id": "1-X83nPUM9vD5JUKowM9hyFiK86NnpJFX",
+      "box": [
+        0.359,
+        0.6838,
+        0.2578,
+        0.1021
+      ],
+      "ar": 0.7117,
+      "ink": "blue"
+    },
+    "jordan-ober": {
+      "id": "1wJlqKEBc45WnfbUDLrS9HpSpApkqTfph",
+      "box": [
+        0.0962,
+        0.0255,
+        0.7146,
+        0.9408
+      ],
+      "ar": 1.2921,
+      "ink": "black",
+      "t": 150
+    },
+    "tre-neal": {
+      "id": "12YoFlYoNcXjbiOuZ5K-6q7bohI0SgfLk",
+      "box": [
+        0.1725,
+        0.7111,
+        0.6376,
+        0.2042
+      ],
+      "ar": 0.7126,
+      "ink": "black",
+      "t": 150
+    },
+    "ben-martin": {
+      "id": "14s318PurjkYjzYEgvpdLZNOA0mZ7aHvZ",
+      "box": [
+        0.1886,
+        0.2204,
+        0.6511,
+        0.4678
+      ],
+      "ar": 1.6854,
+      "ink": "black",
+      "t": 150,
+      "grow": 1
+    },
+    "robbie-mcewen": {
+      "id": "1LoIMQaM7qXrD8dlIyv-IOPgkzKJONe2x",
+      "box": [
+        0.1554,
+        0.1769,
+        0.6925,
+        0.2641
+      ],
+      "ar": 1.6086,
+      "ink": "black",
+      "t": 150,
+      "grow": 1
+    },
+    "mark-mauer": {
+      "id": "1tRIiOJc4g2b_WMopsJz3lgSIwNcxm3X_",
+      "box": [
+        0.005,
+        0.8382,
+        0.6808,
+        0.1641
+      ],
+      "ar": 0.7194,
+      "ink": "blue"
+    },
+    "darin-erstad": {
+      "id": "1TaE_Dyuv4QdhU1fcvAo4tTDoQayqFtXj",
+      "box": [
+        0.0983,
+        0.7446,
+        0.6385,
+        0.2356
+      ],
+      "ar": 0.7105,
+      "ink": "black",
+      "t": 150
+    },
+    "tyrone-williams": {
+      "id": "1TXDuap334r-q4W7D0xxvLcRKtP_x4lWg",
+      "box": [
+        0.0595,
+        0.6357,
+        0.6457,
+        0.2653
+      ],
+      "ar": 0.6011,
+      "ink": "black",
+      "t": 150
+    },
+    "brett-moritz": {
+      "id": "13VT_weRB-GLikuWpG0aOfxqO77bsq534",
+      "box": [
+        0.1468,
+        0.1936,
+        0.597,
+        0.4966
+      ],
+      "ar": 1.6444,
+      "ink": "blue",
+      "t": 22,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "frank-patrick": {
+      "id": "1geH3EValo_p7Wxn80op3JpqI8lJR-nvL",
+      "box": [
+        0.1464,
+        0.2503,
+        0.5572,
+        0.4235
+      ],
+      "ar": 1.6667,
+      "ink": "black",
+      "t": 100,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "joe-sims": {
+      "id": "1VkTtzfblhKucz8H5e6-Y2e7pJBQ5gclp",
+      "box": [
+        0.4967,
+        0.2286,
+        0.3297,
+        0.5376
+      ],
+      "ar": 1.6824,
+      "ink": "blue",
+      "t": 22,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "tom-welter": {
+      "id": "1tYnxRMknypVDoXd09k-PEm2xqmp4hxih",
+      "box": [
+        0.0736,
+        0.145,
+        0.4998,
+        0.6861
+      ],
+      "ar": 1.6598,
+      "ink": "blue",
+      "t": 22,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "johnny-stanton": {
+      "id": "18ot66a4oJ8MrdIXK4QG3BD59xlHIayZV",
+      "box": [
+        0.0454,
+        0.6794,
+        0.9206,
+        0.2454
+      ],
+      "ar": 0.7097,
+      "ink": "purple",
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "john-lee": {
+      "id": "1iAX9Qzcqo3Wf7CQv9WtNRgwK_SHlrce0",
+      "box": [
+        0.1673,
+        0.181,
+        0.7198,
+        0.6358
+      ],
+      "ar": 1.7112,
+      "ink": "black",
+      "t": 70,
+      "w": 1600,
+      "grow": 2,
+      "minArea": 0.0003
+    },
+    "henry-waechter": {
+      "id": "1lPAIXM8RGyOHZ_H05qZLSgcMhhFhU_Fs",
+      "box": [
+        0.1522,
+        0.143,
+        0.3661,
+        0.3003
+      ],
+      "ar": 1.6512,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "larry-jacobson": {
+      "id": "1cg29fMHeNytopdVP1FIqi5WxQGqfPuFn",
+      "box": [
+        0.0716,
+        0.1849,
+        0.7205,
+        0.625
+      ],
+      "ar": 1.6701,
+      "ink": "black",
+      "t": 110,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "mitch-krenk": {
+      "id": "16h04_qvju7MQSTSmWeaIGjA4itisnvDM",
+      "box": [
+        0.173,
+        0.2341,
+        0.516,
+        0.5494
+      ],
+      "ar": 1.6529,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "dick-rupert": {
+      "id": "1uNT0SpcxC6TinEyxSqKcQXdpszoo07cs",
+      "box": [
+        0.1322,
+        0.2781,
+        0.5369,
+        0.2671
+      ],
+      "ar": 1.6736,
+      "ink": "black",
+      "t": 110,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "wayne-meylan": {
+      "id": "13wI7_WnBKD4bUlMmVCUEnJDDu1I5PEJ9",
+      "box": [
+        0.1536,
+        0.2249,
+        0.3796,
+        0.2821
+      ],
+      "ar": 1.6495,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "de-mornay-pierson-el": {
+      "id": "1EYYHIwc_k0HSZjbNSwDPbKLtp-gJh_Xq",
+      "box": [
+        0.1331,
+        0.1969,
+        0.5119,
+        0.3789
+      ],
+      "ar": 1.6684,
+      "ink": "black",
+      "t": 110,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "chris-patrick": {
+      "id": "1oU1X3Aw2mqzLF4pibBRTlTL6FETuH5RT",
+      "box": [
+        0.0233,
+        0.2955,
+        0.9033,
+        0.6893
+      ],
+      "ar": 1.6736,
+      "ink": "black",
+      "t": 110,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "pat-ricketts": {
+      "id": "18MspfpF-OQrN8l1Yl9LHJDNlufAaI1zJ",
+      "box": [
+        -0.0007,
+        0.2947,
+        1.0026,
+        0.6401
+      ],
+      "ar": 1.6667,
+      "ink": "black",
+      "t": 110,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "bob-schmit": {
+      "id": "1G-HSOnITMsHkUv9A1nBKb3m1xlxZLhmc",
+      "box": [
+        0.1508,
+        0.2952,
+        0.7428,
+        0.3098
+      ],
+      "ar": 1.6789,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "maury-damkroger": {
+      "id": "1dAJRUyqDbfNMK6qLlGSa2VMHG8FB-Ngg",
+      "box": [
+        -0.0219,
+        0.7822,
+        0.8392,
+        0.2061
+      ],
+      "ar": 0.7111,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "craig-sundberg": {
+      "id": "18C0HzcnxblR6sXSzjc_12F3HuJo77v1c",
+      "box": [
+        -0.0245,
+        0.8158,
+        0.8477,
+        0.1658
+      ],
+      "ar": 0.7172,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "kevin-jordan": {
+      "id": "1RhDUnmGlV1RZgFEesP2vb0MCvYso1_hK",
+      "box": [
+        0.1655,
+        0.7912,
+        0.5551,
+        0.1611
+      ],
+      "ar": 0.718,
+      "ink": "black",
+      "t": 110,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "jammal-lord": {
+      "id": "1tIojZ3_IB8ydRwd112ss25MkQllaT0QL",
+      "box": [
+        0.0078,
+        0.7494,
+        0.9086,
+        0.2308
+      ],
+      "ar": 0.711,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "dahrran-diedrick": {
+      "id": "1GB5S9Y8BzMFNDGhQm-TPRA9eaUVpOFxR",
+      "box": [
+        0.0266,
+        0.7388,
+        0.9192,
+        0.2091
+      ],
+      "ar": 0.7099,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "dejuan-groce": {
+      "id": "1BCLpdUWpRDO8UyyVI53OIbrKnt3SEFVY",
+      "box": [
+        0.0035,
+        0.7424,
+        0.5245,
+        0.2489
+      ],
+      "ar": 0.7153,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "dominic-raiola": {
+      "id": "199Ark31PNQSL_rDpwxZ_0UZKgCIdUck_",
+      "box": [
+        0.1087,
+        0.6493,
+        0.8932,
+        0.3376
+      ],
+      "ar": 0.7096,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "andrew-white": {
+      "id": "1aY94WAVE_7U5_qkipgqcrZnEEOi7CLNU",
+      "box": [
+        0.2547,
+        0.4921,
+        0.5939,
+        0.1584
+      ],
+      "ar": 0.7142,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "will-compton": {
+      "id": "1LCsPYR6hOgSpDmBIWVF-ylO_Aq9jF0NA",
+      "box": [
+        0.1035,
+        0.5889,
+        0.7806,
+        0.2365
+      ],
+      "ar": 0.7021,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "matt-farniok": {
+      "id": "1truNO_M0jNJ4s4v8txahvyzQesNHZNj6",
+      "box": [
+        0.1174,
+        0.7184,
+        0.6363,
+        0.115
+      ],
+      "ar": 0.7135,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "chase-urbach": {
+      "id": "1aGqiT8Ios-3_wpITvIX_69_a_rNUI1qA",
+      "box": [
+        0.0668,
+        0.0907,
+        0.9065,
+        0.9073
+      ],
+      "ar": 1.6075,
+      "ink": "black",
+      "t": 110,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "chris-payton-jones": {
+      "id": "19bNm-Q_zQwDSZgbV_k9jECVOBR1-DR4P",
+      "box": [
+        0.1427,
+        0.654,
+        0.7524,
+        0.1901
+      ],
+      "ar": 0.7146,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "eric-hagg": {
+      "id": "1XnPTCCx7tGbYR21NflxdQifLCcybGBxD",
+      "box": [
+        0.4599,
+        0.6482,
+        0.5254,
+        0.1549
+      ],
+      "ar": 0.7198,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.001
+    },
+    "jermaine-dye": {
+      "id": "1L44VZfGZkpZzSlhm_ljmheVoWhr_G_SL",
+      "box": [
+        0.2116,
+        0.6965,
+        0.6139,
+        0.2096
+      ],
+      "ar": 0.7097,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "fred-duda": {
+      "id": "10cqXTAyJ9GozFVoTVaXTzs67xXxl60nI",
+      "box": [
+        0.0095,
+        0.8205,
+        0.6352,
+        0.1606
+      ],
+      "ar": 0.7194,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "chris-brooks": {
+      "id": "12mgKZnZQu3tl4XVkdD-HjBUHd45wj-9l",
+      "box": [
+        0.5629,
+        0.2859,
+        0.3661,
+        0.2709
+      ],
+      "ar": 1.3913,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "brice-matthews": {
+      "id": "1_WzYOiGq5DdAADa8k8sQsZ2fddT2rpt6",
+      "box": [
+        0.365,
+        0.1253,
+        0.4775,
+        0.1382
+      ],
+      "ar": 1.3889,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "joba-chamberlain": {
+      "id": "1NH4S-oBuPRzFLdvguOB_5lrT1raPKuxB",
+      "box": [
+        0.2945,
+        0.4134,
+        0.4228,
+        0.1617
+      ],
+      "ar": 1.406,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "stan-bahnsen": {
+      "id": "1LzevthRL7McxzyzRc-jzD8yzEKVnUUxR",
+      "box": [
+        0.5016,
+        0.2825,
+        0.4231,
+        0.4615
+      ],
+      "ar": 1.4085,
+      "ink": "red",
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "devine-ozigbo": {
+      "id": "1bx6pdlVlq4dfetV52Ori9slNYtkTZMkm",
+      "box": [
+        0.0296,
+        0.8138,
+        0.768,
+        0.1705
+      ],
+      "ar": 0.7126,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "tom-osborne": {
+      "id": "1tEDaQGSt414oskOhlJjYRWahKQQdfyjg",
+      "box": [
+        0.0509,
+        0.6563,
+        0.9055,
+        0.2423
+      ],
+      "ar": 0.714,
+      "ink": "purple",
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "grant-campbell": {
+      "id": "1i4lfyaGbqu3WKXn8CB2MSvg1xknkjOUG",
+      "box": [
+        0.3138,
+        0.3958,
+        0.6773,
+        0.2946
+      ],
+      "ar": 1.3925,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "tyronn-lue": {
+      "id": "1dQH8F3X1Gy-aW6iGfm3Z_ERZ723KBgZy",
+      "box": [
+        0.1848,
+        0.6779,
+        0.6091,
+        0.1566
+      ],
+      "ar": 0.7099,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "clete-pillen": {
+      "id": "13s2FIoiDCJ12dPz3pvgi3RH4TQ9BMFEY",
+      "box": [
+        0.0224,
+        0.8144,
+        0.7108,
+        0.14
+      ],
+      "ar": 0.7158,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "kerry-weinmaster": {
+      "id": "1HY2gzje7Q8xKSDozSnkGvEw1rJk5XLa8",
+      "box": [
+        0.0019,
+        0.7976,
+        0.7823,
+        0.188
+      ],
+      "ar": 0.7134,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "adam-shabala": {
+      "id": "1Pe7Rj2wGMdoCa0o8L9ukJDLC186h2mr4",
+      "box": [
+        0.3337,
+        0.5337,
+        0.5236,
+        0.1577
+      ],
+      "ar": 0.7168,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "marlon-lucky": {
+      "id": "1PZjYLZ-oCk3asze4IjrqGvj7Chk3EEiB",
+      "box": [
+        0.4397,
+        0.2661,
+        0.52,
+        0.5309
+      ],
+      "ar": 1.4011,
+      "ink": "purple",
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "tommy-armstrong": {
+      "id": "1WZyXv7527_kbSvg-lMlEyPOqeW1-X_Xv",
+      "box": [
+        0.0548,
+        0.6995,
+        0.8091,
+        0.2269
+      ],
+      "ar": 0.7178,
+      "ink": "purple",
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "sam-meginnis": {
+      "id": "1umMGBc-yVCZaKb4MHVOBlLPKu1sxsgdV",
+      "box": [
+        0.0003,
+        0.0143,
+        0.9911,
+        0.9496
+      ],
+      "ar": 1.4837,
+      "ink": "gray",
+      "t": 110,
+      "w": 2000,
+      "grow": 0,
+      "minArea": 0.0003
     }
   },
   "fanDay": {
