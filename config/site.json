@@ -5012,6 +5012,77 @@
       "ink": "black",
       "t": 55,
       "grow": 1
+    },
+    "oudious-lee": {
+      "id": "1dHmSGScNZMW92iNq02aOCvOWTHgsWge5",
+      "src": "assets/signatures/oudious-lee.webp",
+      "box": [
+        0.02,
+        0.02,
+        0.96,
+        0.96
+      ],
+      "ar": 1.4191,
+      "ink": "black",
+      "t": 55,
+      "grow": 1
+    },
+    "steve-damkroger": {
+      "id": "1Do4UEljR4rozGW3vB9vaem-DVwtY59w1",
+      "box": [
+        0.0025,
+        0.8131,
+        0.7568,
+        0.1857
+      ],
+      "ar": 0.7135,
+      "ink": "blue",
+      "t": 30,
+      "w": 1600,
+      "grow": 1,
+      "minArea": 0.0003
+    },
+    "tom-penney": {
+      "id": "1_YEy9XY0z5LxGQFTn0h4GjtBhxGjbckk",
+      "src": "assets/signatures/tom-penney.webp",
+      "box": [
+        0.02,
+        0.02,
+        0.96,
+        0.96
+      ],
+      "ar": 2.5114,
+      "ink": "black",
+      "t": 55,
+      "grow": 1
+    },
+    "phil-ellis": {
+      "id": "13ffY2pETwdborZElNpeFvGShLTP2Toj8",
+      "src": "assets/signatures/phil-ellis.webp",
+      "box": [
+        0.02,
+        0.02,
+        0.96,
+        0.96
+      ],
+      "ar": 1.3426,
+      "ink": "black",
+      "t": 55,
+      "grow": 1
+    },
+    "wally-winter": {
+      "id": "1V5kK0iu1qDFpC6JsmHXXl8B3BSqUN_Uv",
+      "src": "assets/signatures/wally-winter.webp",
+      "box": [
+        0.02,
+        0.02,
+        0.96,
+        0.96
+      ],
+      "ar": 1.6268,
+      "ink": "black",
+      "t": 55,
+      "grow": 1
     }
   },
   "fanDay": {
