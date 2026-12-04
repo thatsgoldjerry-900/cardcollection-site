@@ -14,6 +14,8 @@ those counts (rounded half up), as are basketball points (2 per field goal + 1 p
 defensive), so a slip in the file's rate cannot get through. The Total row is calculated from the season rows and compared with the Total
 row the file prints; every correction and difference is reported and saved in the player's "checks" (not shown on the site). Opponents'
 batting average (B/AVG) needs at-bats against, which the files lack, so season values are the file's and the pitching Total is a dash. Seasons the file marks "*" (played at another school) are kept when the school can be named from Wikipedia's infobox (shown in a School column; Totals for Nebraska and for all schools); otherwise they are left out. A player with one season gets no Total row (it would repeat the season).
+Batting tables (Ian, 2026-12-04) run Year G AB R H 2B 3B HR RBI SB CS BB K AVG SLG, then fielding PO A E FLD%; CS is attempts minus SB, OBP is
+left out (no hit-by-pitch or sacrifice flies in the file), and a column is dropped when any season lacks it (see batting_layout).
 A stat the file never recorded for a season (old basketball minutes, assists...) shows "–", and a Total is "–" when any season lacks it.
 
 --dry-run prints the report and writes nothing. Without it, entries for the matched players are written (replacing their old entries);
@@ -205,8 +207,28 @@ def build_baseball_table(block, tab, slug, issues):
                 if abs(float(tot[i]) - float(fv)) <= 0.0011: continue  # a rounding step in AVG or ERA
             except ValueError: pass
             issues.append(f"{slug}: Total {c}: calculated {tot[i]}, file prints {fv}")
+    if kind == "hit": head, out, tot = batting_layout(head, out, tot)
     # One season needs no Total row: it would repeat the season
     return {"title": "College batting" if kind == "hit" else "College pitching", "head": head, "rows": out + ([tot] if len(out) > 1 else [])}
+
+
+def batting_layout(head, rows, tot):
+    """Ian's batting layout (2026-12-04): G AB R H 2B 3B HR RBI SB CS BB K AVG OBP SLG, then fielding. SB and CS come from the file's
+    SB-A (stolen bases - attempts; CS = attempts - SB, so a season printed '9--' has SB only). OBP needs hit-by-pitch and sacrifice flies,
+    which the file does not have, so it is left out. A column is dropped when any season lacks it, and GS is not in the layout."""
+    h = {c: i for i, c in enumerate(head)}
+    def split(r):
+        v = r[h["SB-A"]]; m = re.fullmatch(r"(\d+)(?:-(\d+))?", v)
+        return (m[1], str(int(m[2]) - int(m[1])) if m[2] else DASH) if m else (DASH, DASH)
+    new = ["Year", "G", "AB", "R", "H", "2B", "3B", "HR", "RBI", "SB", "CS", "BB", "K", "AVG", "SLG", "PO", "A", "E", "FLD%"]
+    src = {"G": "GP", "K": "SO"}
+    def mk(r):
+        sb, cs = split(r)
+        return [sb if c == "SB" else cs if c == "CS" else r[h[src.get(c, c)]] for c in new]
+    nrows = [mk(r) for r in rows]
+    ntot = mk(tot)
+    keep = [i for i, c in enumerate(new) if i == 0 or all(r[i] != DASH for r in nrows)]
+    return [new[i] for i in keep], [[r[i] for i in keep] for r in nrows], [ntot[i] for i in keep]
 
 
 # ------------------------------------------------------------------ basketball HTML
