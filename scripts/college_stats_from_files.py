@@ -11,7 +11,7 @@ the Nebraska basketball "Individual Career History" report (Apr 10, 2025). Needs
 
 Every season row is the file's own numbers. The Total row is calculated here from the season rows (sums for counting stats, and
 AVG, FLD%, ERA, FG%, FT%, per-game averages recomputed from those sums) and compared with the Total row the file prints; any
-difference is reported. Seasons the file marks "*" (played at another school) are left out, so Total is Nebraska only. A player with one season gets no Total row (it would repeat the season).
+difference is reported. Seasons the file marks "*" (played at another school) are kept when the school can be named from Wikipedia's infobox (shown in a School column; Totals for Nebraska and for all schools); otherwise they are left out. A player with one season gets no Total row (it would repeat the season).
 A stat the file never recorded for a season (old basketball minutes, assists...) shows "–", and a Total is "–" when any season lacks it.
 
 --dry-run prints the report and writes nothing. Without it, entries for the matched players are written (replacing their old entries);
@@ -209,60 +209,95 @@ def flip(label):
     return label
 
 
-def build_basketball_table(block, slug, issues):
-    seasons, filed = [], None
+def other_school(p, season):
+    """The school a '*' season (stats from a prior school) was played at, from the Wikipedia infobox "College" lines of the player
+    (e.g. "Kansas (2012-2014)"): the one whose year range holds the whole season. None when no school or more than one fits."""
+    rows = ((p.get("wiki") or {}).get("sections") or {}).get("Career information") or []
+    start = int(season[:4]); end = start + 1
+    hits = []
+    for r in rows:
+        if r[0] != "College": continue
+        for line in r[1].split("\n"):
+            m = re.match(r"^(.+?)\s*\((\d{4})(?:[–-](\d{4}))?\)$", line.strip())
+            if m and m[1] != "Nebraska" and int(m[2]) <= start and end <= int(m[3] or m[2]): hits.append(m[1])
+    return hits[0] if len(set(hits)) == 1 else None
+
+
+def season_dict(t, slug, issues):
+    gp, gs = pair(t[1]); mn, _ = t[2].split("/"); fg, fga = pair(t[3]); t3, t3a = pair(t[5]) if t[5] != "-" else (0, 0)
+    ft, fta = pair(t[7]); off, de = pair(t[9]); pf, fo = pair(t[12]); pts = int(t[17].split("/")[0])
+    d = dict(y=t[0].rstrip("*"), gp=gp, gs=gs, mn=int(mn), fg=fg, fga=fga, t3=t3, t3a=t3a, ft=ft, fta=fta, off=off, de=de, reb=int(t[10]),
+             pf=pf, fo=fo, ast=int(t[13]), to=int(t[14]), blk=int(t[15]), stl=int(t[16]), pts=pts)
+    # Seasons before the stat crew tracked minutes, assists... print zeros; and rebounds before offense/defense were split print 0-total.
+    d["tracked"] = not (d["mn"] == 0 and d["ast"] == d["to"] == d["blk"] == d["stl"] == 0)
+    d["split"] = not (off == 0 and de == d["reb"])
+    # Check the row's own printed averages against its numbers
+    if t[2].split("/")[1] and gp and abs(int(mn) / gp - float(t[2].split("/")[1])) > 0.051 and d["mn"]:
+        issues.append(f"{slug}: {t[0]} minutes average {t[2]} does not match {mn}/{gp}")
+    if gp and abs(pts / gp - float(t[17].split("/")[1])) > 0.051: issues.append(f"{slug}: {t[0]} points average {t[17]} does not match")
+    if fga and abs(fg / fga - float(t[4])) > 0.0006: issues.append(f"{slug}: {t[0]} FG% {t[4]} does not match {fg}/{fga}")
+    return d
+
+
+def bk_row(label, P, school=None, single=False):
+    """One table row: a season (P has one dict) or a total (P has several)."""
+    S = lambda k: sum(d[k] for d in P)
+    allt = lambda k: all(d[k] for d in P)
+    g = S("gp"); tr = allt("tracked")
+    r = [label, str(g), str(S("gs")), str(S("mn")) if tr else DASH, per(S("mn"), g) if tr else DASH,
+         f"{S('fg')}-{S('fga')}", pct(S("fg"), S("fga")), f"{S('t3')}-{S('t3a')}" if S("t3a") or S("t3") else DASH, pct(S("t3"), S("t3a")),
+         f"{S('ft')}-{S('fta')}", pct(S("ft"), S("fta")),
+         f"{S('off')}-{S('de')}" if allt("split") else DASH, str(S("reb")), per(S("reb"), g), f"{S('pf')}-{S('fo')}",
+         *(str(S(k)) if tr else DASH for k in ("ast", "to", "blk", "stl")), str(S("pts")), per(S("pts"), g)]
+    return r
+
+
+def check_total(slug, name, P, filed, issues):
+    S = lambda k: sum(d[k] for d in P)
+    gp, gs = pair(filed[1]); fg, fga = pair(filed[3]); ft, fta = pair(filed[7]); mins = filed[2].split("/")
+    checks = [("GP", S("gp"), gp), ("GS", S("gs"), gs), ("FG", S("fg"), fg), ("FGA", S("fga"), fga), ("FT", S("ft"), ft), ("FTA", S("fta"), fta),
+              ("REB", S("reb"), int(filed[10])), ("PTS", S("pts"), int(filed[17].split("/")[0])), ("MIN", S("mn"), int(mins[0])),
+              ("AST", S("ast"), int(filed[13])), ("TO", S("to"), int(filed[14])), ("BLK", S("blk"), int(filed[15])), ("STL", S("stl"), int(filed[16]))]
+    for n, mine, theirs in checks:
+        if mine != theirs: issues.append(f"{slug}: {name} {n}: calculated {mine}, file prints {theirs}")
+    g = S("gp")
+    if g and abs(S("pts") / g - float(filed[17].split("/")[1])) > 0.051: issues.append(f"{slug}: {name} PPG calculated {per(S('pts'), g)}, file prints {filed[17]}")
+    if g and abs(S("reb") / g - float(filed[11])) > 0.051: issues.append(f"{slug}: {name} RPG calculated {per(S('reb'), g)}, file prints {filed[11]}")
+
+
+def build_basketball_table(block, p, issues, report):
+    """Nebraska seasons, plus any seasons at other schools (rows the file marks '*'). With other-school rows the table gets a School
+    column tagging every row, and totals for Nebraska (when it has more than one season) and for all schools."""
+    slug = p["slug"]
+    neb, oth, filed, filed_all = [], [], None, None
     for tok in block["rows"]:
         if len(tok) != 18: issues.append(f"{slug}: row has {len(tok)} cells: {' '.join(tok)}"); return None
         if tok[0] == "TOTAL": filed = tok
-        elif tok[0].startswith("All"): pass
-        elif not tok[0].endswith("*"): seasons.append(tok)
-    if not seasons: return None
-    P = []
-    for t in seasons:
-        gp, gs = pair(t[1]); mn, _ = t[2].split("/"); fg, fga = pair(t[3]); t3, t3a = pair(t[5]) if t[5] != "-" else (0, 0)
-        ft, fta = pair(t[7]); off, de = pair(t[9]); pf, fo = pair(t[12]); pts = int(t[17].split("/")[0])
-        d = dict(y=t[0], gp=gp, gs=gs, mn=int(mn), fg=fg, fga=fga, t3=t3, t3a=t3a, ft=ft, fta=fta, off=off, de=de, reb=int(t[10]),
-                 pf=pf, fo=fo, ast=int(t[13]), to=int(t[14]), blk=int(t[15]), stl=int(t[16]), pts=pts)
-        # Seasons before the stat crew tracked minutes, assists... print zeros; and rebounds before offense/defense were split print 0-total.
-        d["tracked"] = not (d["mn"] == 0 and d["ast"] == d["to"] == d["blk"] == d["stl"] == 0)
-        d["split"] = not (off == 0 and de == d["reb"])
-        P.append(d)
-        # Check the row's own printed averages against its numbers
-        if t[2].split("/")[1] and gp and abs(int(mn) / gp - float(t[2].split("/")[1])) > 0.051 and d["mn"]:
-            issues.append(f"{slug}: {t[0]} minutes average {t[2]} does not match {mn}/{gp}")
-        if gp and abs(pts / gp - float(t[17].split("/")[1])) > 0.051: issues.append(f"{slug}: {t[0]} points average {t[17]} does not match")
-        if fga and abs(fg / fga - float(t[4])) > 0.0006: issues.append(f"{slug}: {t[0]} FG% {t[4]} does not match {fg}/{fga}")
-    S = lambda k: sum(d[k] for d in P)
-    allt = lambda k: all(d[k] for d in P)
-
-    def row(d):
-        g = d["gp"]; tr = d["tracked"]
-        return [d["y"], str(g), str(d["gs"]), str(d["mn"]) if tr else DASH, per(d["mn"], g) if tr else DASH,
-                f"{d['fg']}-{d['fga']}", pct(d["fg"], d["fga"]), f"{d['t3']}-{d['t3a']}" if d["t3a"] or d["t3"] else DASH, pct(d["t3"], d["t3a"]),
-                f"{d['ft']}-{d['fta']}", pct(d["ft"], d["fta"]),
-                f"{d['off']}-{d['de']}" if d["split"] else DASH, str(d["reb"]), per(d["reb"], g), f"{d['pf']}-{d['fo']}",
-                *(str(d[k]) if tr else DASH for k in ("ast", "to", "blk", "stl")), str(d["pts"]), per(d["pts"], g)]
-    rows = [row(d) for d in P]
-    g = S("gp"); tr = allt("tracked")
-    tot = ["Total", str(g), str(S("gs")), str(S("mn")) if tr else DASH, per(S("mn"), g) if tr else DASH,
-           f"{S('fg')}-{S('fga')}", pct(S("fg"), S("fga")), f"{S('t3')}-{S('t3a')}" if S("t3a") else DASH, pct(S("t3"), S("t3a")),
-           f"{S('ft')}-{S('fta')}", pct(S("ft"), S("fta")),
-           f"{S('off')}-{S('de')}" if allt("split") else DASH, str(S("reb")), per(S("reb"), g), f"{S('pf')}-{S('fo')}",
-           *(str(S(k)) if tr else DASH for k in ("ast", "to", "blk", "stl")), str(S("pts")), per(S("pts"), g)]
-    # Compare with the file's printed Total
-    if filed:
-        gp, gs = pair(filed[1]); fg, fga = pair(filed[3]); ft, fta = pair(filed[7]); mins = filed[2].split("/")
-        checks = [("GP", g, gp), ("GS", S("gs"), gs), ("FG", S("fg"), fg), ("FGA", S("fga"), fga), ("FT", S("ft"), ft), ("FTA", S("fta"), fta),
-                  ("REB", S("reb"), int(filed[10])), ("PTS", S("pts"), int(filed[17].split("/")[0])), ("MIN", S("mn"), int(mins[0])),
-                  ("AST", S("ast"), int(filed[13])), ("TO", S("to"), int(filed[14])), ("BLK", S("blk"), int(filed[15])), ("STL", S("stl"), int(filed[16]))]
-        for n, mine, theirs in checks:
-            if mine != theirs: issues.append(f"{slug}: Total {n}: calculated {mine}, file prints {theirs}")
-        if g and abs(S("pts") / g - float(filed[17].split("/")[1])) > 0.051: issues.append(f"{slug}: Total PPG calculated {per(S('pts'), g)}, file prints {filed[17]}")
-        if g and abs(S("reb") / g - float(filed[11])) > 0.051: issues.append(f"{slug}: Total RPG calculated {per(S('reb'), g)}, file prints {filed[11]}")
-    # Drop columns with nothing in any row (a stat the file never recorded for that player)
-    keep = [i for i in range(len(BKT)) if any(r[i] != DASH for r in rows + [tot])]
-    return {"title": "College basketball", "head": [BKT[i] for i in keep], "rows": [[r[i] for i in keep] for r in rows + ([tot] if len(rows) > 1 else [])]}, \
-           sorted({int(d["y"][:4]) + 1 for d in P})
+        elif tok[0].startswith("All"): filed_all = tok
+        elif tok[0].endswith("*"): oth.append(tok)
+        else: neb.append(tok)
+    if not neb: return None
+    N = [season_dict(t, slug, issues) for t in neb]
+    O = []
+    for t in oth:
+        d = season_dict(t, slug, issues); d["school"] = other_school(p, d["y"])
+        if not d["school"]: report.append(f"{p['name']}: {d['y']} was at another school, but its name is not in Wikipedia's infobox, so that season is left out"); continue
+        O.append(d)
+    O.sort(key=lambda d: d["y"])
+    rows, tag = [], bool(O)
+    for d in O + N: rows.append(bk_row(d["y"], [d]) + [d.get("school", "Nebraska")])
+    if filed: check_total(slug, "Total", N, filed, issues)
+    if O and len(O) == len(oth) and filed_all: check_total(slug, "All-schools total", O + N, filed_all, issues)
+    if tag:
+        if len(N) > 1: rows.append(bk_row("Total (Nebraska)", N) + [""])
+        rows.append(bk_row("Total (all schools)", O + N) + [""])
+    elif len(N) > 1: rows.append(bk_row("Total", N) + [""])
+    head = BKT + ["School"]
+    # Move School next to Year, drop columns with nothing in any row (a stat the file never recorded for that player), and the School column when only Nebraska
+    order = [0, len(BKT)] + list(range(1, len(BKT))) if tag else list(range(len(BKT)))
+    keep = [i for i in order if (i == len(BKT) or any(r[i] != DASH for r in rows)) and (tag or i != len(BKT))]
+    return {"title": "College basketball", "head": [head[i] for i in keep], "rows": [[r[i] for i in keep] for r in rows]}, \
+           sorted({int(d["y"][:4]) + 1 for d in N})
 
 
 # ------------------------------------------------------------------ match, build, write
@@ -293,7 +328,7 @@ def main():
             hits = idx.get(NAME_ALIAS.get(norm(p["name"]), norm(p["name"])), [])
             if not hits: report.append(f"no match in the basketball file: {p['name']}"); continue
             if len(hits) > 1: report.append(f"{p['name']}: {len(hits)} namesakes in the file, skipped"); continue
-            res = build_basketball_table(hits[0], p["slug"], issues)
+            res = build_basketball_table(hits[0], p, issues, report)
             if not res: report.append(f"{p['name']}: no Nebraska season rows"); continue
             t, yrs = res
             lett = (p.get("letters") or {}).get("basketball") or []
