@@ -1493,6 +1493,10 @@
       for (const m of (note || "").matchAll(nick)) {
         if (/\b(BC|B\.C\.)\s$/.test(note.slice(Math.max(0, m.index - 5), m.index))) continue;   // the CFL's BC Lions
         const t = byNick[m[1]]; if (!t || fromWiki.has(t.slug)) continue;
+        // A team named only as an opponent ("a scrimmage against the Patriots"), as a sender of letters ("I got letters from the Bears") or as a baseball club
+        // ("baseball with the Lincoln Chiefs") is not a team he was on.
+        const before = note.slice(0, m.index), sentence = before.slice(Math.max(before.lastIndexOf("."), before.lastIndexOf("\n"), before.lastIndexOf("!"), before.lastIndexOf("?")) + 1);
+        if (/\b(?:against|vs\.?|versus)\s+(?:the\s+)?(?:[A-Z][\w.'’-]*\s+){0,2}$/.test(before.slice(-45)) || /\b(?:letters? from|baseball)\b/i.test(sentence)) continue;
         const y = noteYear(note, m.index, m.index + m[0].length, nick);
         (stints[t.slug] = stints[t.slug] || []).push(y);
       }

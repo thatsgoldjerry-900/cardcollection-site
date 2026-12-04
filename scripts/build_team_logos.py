@@ -36,6 +36,13 @@ for p in players:
             if n in current or any(n.lower().startswith(x.lower()) for x in current): continue
             names.add(n)
 
+# Teams in the hand-checked NFL careers (data/team-years.json "careers", from Pro Football Archives): "Rock Island Independents (1920)".
+for lines in (json.load(open(os.path.join(ROOT, "data", "team-years.json"))).get("careers") or {}).values():
+    for e in lines:
+        n = re.split(r"\s*\(", e.strip())[0].strip()
+        if len(n.split()) < 2 or n in current or any(n.lower().startswith(x.lower()) for x in current): continue
+        names.add(n)
+
 class Failed(Exception): pass
 def api(params):
     u = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({**params, "format": "json", "formatversion": 2})

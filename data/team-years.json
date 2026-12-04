@@ -1,5 +1,5 @@
 {
- "_help": "NFL team years from Pro Football Archives for players whose research note names the team without a year (scripts/pfa_team_years.py). Used only where the note gives no year; shown as from Pro Football Archives.",
+ "_help": "NFL team years from Pro Football Archives for players whose research note names the team without a year (scripts/pfa_team_years.py). Used only where the note gives no year; shown as from Pro Football Archives. The \"careers\" block lists whole NFL careers (\"Team (years)\", \"*\" = camp, practice squad or injured reserve only) for players Wikipedia has no career for; PFA player pages, the 2026-12-04 sweep.",
  "source": "https://www.profootballarchives.com/",
  "players": {
   "tony-jeter": {
@@ -148,6 +148,71 @@
   "elmer-wynne": [
    "Chicago Bears (1928)",
    "Dayton Triangles (1929)"
+  ],
+  "john-reece": [
+   "Arizona Cardinals (1994)*",
+   "Indianapolis Colts (1994)*",
+   "Kansas City Chiefs (1994–1995)*",
+   "Los Angeles Raiders (1994)*",
+   "St. Louis Rams (1995)",
+   "Amsterdam Admirals (1996)"
+  ],
+  "tahaun-lewis": [
+   "Kansas City Chiefs (1992)"
+  ],
+  "keith-jones": [
+   "Los Angeles Rams (1988)*",
+   "Cleveland Browns (1989)",
+   "Dallas Cowboys (1990–1991)*"
+  ],
+  "tom-welter": [
+   "St. Louis Cardinals (1987)"
+  ],
+  "harry-wilson": [
+   "Philadelphia Eagles (1967–1970)"
+  ],
+  "ed-mitchell": [
+   "San Diego Chargers (1965–1967)",
+   "Houston Oilers (1967–1968)*"
+  ],
+  "hugh-smith": [
+   "Washington Redskins (1962)",
+   "Denver Broncos (1963)*",
+   "Edmonton Eskimos (1963)",
+   "Indianapolis Capitols (1968)"
+  ],
+  "charles-toogood": [
+   "Los Angeles Rams (1951–1956)",
+   "New York Giants (1957)*",
+   "Chicago Cardinals (1957)"
+  ],
+  "clete-fischer": [
+   "New York Giants (1949)"
+  ],
+  "joseph-byler": [
+   "New York Giants (1946)"
+  ],
+  "vic-schleich": [
+   "Cleveland Browns (1946)*",
+   "New York Yankees (1946–1947)"
+  ],
+  "harold-wilder": [
+   "St. Louis All-Stars (1923)"
+  ],
+  "ted-riddell": [
+   "Rock Island Independents (1920)"
+  ],
+  "adi-kunalic": [
+   "Carolina Panthers (2011–2012)"
+  ],
+  "scott-raridon": [
+   "Philadelphia Eagles (1984)*",
+   "New York Jets (1984)*",
+   "Denver Broncos (1985)*"
+  ],
+  "paul-rogers": [
+   "Pittsburgh Steelers (1971)*",
+   "New York Giants (1972)*"
   ]
  }
 }
