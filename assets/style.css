@@ -457,6 +457,9 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .tms-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;max-width:300px}
 .ck .tl{height:26px;width:auto;max-width:44px;object-fit:contain;display:block}
 .ck .tl-txt{font:600 11px var(--f-m);color:var(--mu)}
+.ck .ck-tm{display:inline-flex;align-items:center;gap:6px}
+.ck .tm-y{font-size:14px;color:var(--tx,inherit);white-space:nowrap}
+.ck td .tms-in{gap:8px 18px;max-width:none;align-content:center}
 @media (max-width:640px){.ck .tl{height:20px;max-width:34px}.ck td.tms,.ck th.tms{min-width:0}.tms-in{max-width:180px;gap:4px}}
 /* MLB and NBA autograph lists: each player's default card, shown as a thumbnail before the scans */
 .ck td.ph,.ck th.ph{width:78px;padding-top:6px;padding-bottom:6px}
