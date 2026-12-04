@@ -102,7 +102,7 @@ def logos_for(articles):
         for pg in d.get("query", {}).get("pages") or []:
             if pg.get("missing") or not pg.get("revisions"): continue
             text = pg["revisions"][0]["slots"]["main"]["content"]
-            m = INFOBOX_LOGO.search(text)
+            m = INFOBOX_LOGO.search(re.sub(r"<!--.*?-->", "", text, flags=re.S))   # the Blue Jays infobox has a comment right after the file name
             found[pg["title"]] = (m.group(1).strip() if m else None,
                                   "https://en.wikipedia.org/wiki/" + urllib.parse.quote(pg["title"].replace(" ", "_")))
     files = {f"File:{v[0]}" for v in found.values() if v[0]}
