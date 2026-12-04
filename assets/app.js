@@ -1752,7 +1752,7 @@
       if (v.length) spans.push({ lane: "p", a: Math.min(...v), b: Math.max(...v), label: t.name, team: t, soft: /offseason|practice/i.test(ys), fromNote: !pfa, pfa });
       else if (!undated.includes(t)) undated.push(t);
     });
-    const d = String(draft || "").match(/((?:19|20)\d{2})\s*[:/]?\s*(.*)/);
+    const d = /undrafted/i.test(String(draft || "")) ? null : String(draft || "").match(/((?:19|20)\d{2})\s*[:/]?\s*(.*)/);
     if (d) marks.push({ y: +d[1], label: draftLabel, sub: d[2].replace(/(\d+)(?:st|nd|rd|th) round,?\s*/i, "Rd $1, ").replace(/(\d+)(?:st|nd|rd|th) overall pick/i, "#$1").replace(/,\s*$/, ""), kind: "d" });
     // Dated moments from my research notes ("Released by the Broncos on 8/24/94"), one per sentence.
     if (note && TEAMIDX_NICK) {
