@@ -1364,7 +1364,7 @@
     return lo === w[0] && hi === w[w.length - 1] ? wiki : `${lo}–${hi}`; };
   // Ian's "MLB Teams" column (2026-12-04): "Padres 2023-2026; Blue Jays 2026" -> [{ full: "San Diego Padres", yrs: "2023–2026" }, ...]. `teams` is a logos.json clubs.teams object.
   // Club names of the time (Ian, 2026-12-04): the sheet writes "Athletics 1993-1995"; the page shows Oakland, not Kansas City. ERA_LOGO sends an old name to the logo of the club it became.
-  const ERA_LOGO = { "California Angels": "Los Angeles Angels", "Anaheim Angels": "Los Angeles Angels", "Florida Marlins": "Miami Marlins", "Tampa Bay Devil Rays": "Tampa Bay Rays", "Cleveland Indians": "Cleveland Guardians", "Philadelphia Athletics": "Oakland Athletics" };
+  const ERA_LOGO = { "California Angels": "Los Angeles Angels", "Anaheim Angels": "Los Angeles Angels", "Florida Marlins": "Miami Marlins", "Tampa Bay Devil Rays": "Tampa Bay Rays", "Philadelphia Athletics": "Oakland Athletics" };
   const eraClub = (nick, y) => ({
     Athletics: y < 1955 ? "Philadelphia Athletics" : y < 1968 ? "Kansas City Athletics" : y <= 2024 ? "Oakland Athletics" : "Athletics",
     Angels: y <= 1964 ? "Los Angeles Angels" : y <= 1996 ? "California Angels" : y <= 2004 ? "Anaheim Angels" : "Los Angeles Angels",

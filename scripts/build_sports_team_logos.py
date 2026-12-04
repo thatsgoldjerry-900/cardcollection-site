@@ -55,6 +55,17 @@ NBA = {
 }
 ALL = {**MLB, **NBA}
 
+# Logos Ian picked by hand (2026-12-04), kept whether or not a lookup finds one and never pruned: the sheet's "MLB Teams" column
+# names clubs (Colt .45s, Indians, Senators) that no Wikipedia career table lists. Washington Senators = the 1901-1960 club.
+CM = "https://upload.wikimedia.org/wikipedia/commons/thumb/"
+MANUAL = {
+    "Toronto Blue Jays": {"logo": "https://upload.wikimedia.org/wikipedia/en/thumb/c/cc/Toronto_Blue_Jay_Primary_Logo.svg/250px-Toronto_Blue_Jay_Primary_Logo.svg.png", "page": "https://en.wikipedia.org/wiki/Toronto_Blue_Jays"},
+    "Texas Rangers": {"logo": CM + "c/c7/Texas_Rangers_logo.svg/250px-Texas_Rangers_logo.svg.png", "page": "https://en.wikipedia.org/wiki/Texas_Rangers_(baseball)"},
+    "Cleveland Indians": {"logo": CM + "e/ee/Cleveland_Indians_primary_logo.svg/250px-Cleveland_Indians_primary_logo.svg.png", "page": "https://en.wikipedia.org/wiki/2018_Cleveland_Indians_season"},
+    "Washington Senators": {"logo": CM + "8/8d/Washington_Senators_Primary_Logo_1957-1960.png/250px-Washington_Senators_Primary_Logo_1957-1960.png", "page": "https://en.wikipedia.org/wiki/Washington_Senators_(1901%E2%80%931960)"},
+    "Houston Colt .45s": {"logo": "assets/logos/houston-colt-45s.webp", "page": "https://en.wikipedia.org/wiki/Houston_Astros"},
+}
+
 def clean(s):
     s = re.sub(r"\(.*?\)", "", s).replace("\n", " ").strip()
     s = re.sub(r"^[→*\s]+", "", s)
@@ -132,8 +143,9 @@ def main():
         if art in got:
             cache["teams"][t] = {"logo": got[art][0], "page": got[art][1]}
             print(t, "->", "logo" if got[art][0] else "no logo")
-    # Keep only clubs still used by a player.
-    cache["teams"] = {k: v for k, v in cache["teams"].items() if k in names}
+    cache["teams"].update(MANUAL)
+    # Keep only clubs still used by a player (and the hand-picked ones above).
+    cache["teams"] = {k: v for k, v in cache["teams"].items() if k in names or k in MANUAL}
     # Club names as the career tables and timelines write them -> the club's key above (a renamed or relocated club).
     cache["alias"] = {raw: art for raw, art in ALL.items() if raw != art}
     logos_file.save_part("clubs", cache)
