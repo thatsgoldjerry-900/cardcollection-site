@@ -60,7 +60,7 @@ Rule for all of them: **never rewrite researched data automatically.** Edit hand
 | `college-notes.json` | Ian's hand-written Nebraska years and "also played at" lines | nobody (hand) | yes |
 | `college-fills.json` | College stats filled from box scores or the record book | the two `college_from_*.py` scripts | no |
 | `baseball-stats.json` | Stat tables read from card backs (`hold: true` keeps one out until Ian checks it) | nobody (hand) | yes |
-| `team-years.json` | NFL team years from Pro Football Archives where Ian's notes give none (`players`), and whole NFL careers for players Wikipedia has none for (`careers`, hand-checked from PFA pages; 2026-12-04 sweep). Note: `pfa_team_years.py` rewrites only `players`, so it would drop `careers`; merge by hand | `pfa_team_years.py` (manual) | `careers` yes |
+| `team-years.json` | NFL team years from Pro Football Archives where Ian's notes give none (`players`), the NFL draft line for players with no Wikipedia article (`drafts`), and whole NFL careers for players Wikipedia has none for (`careers`, hand-checked from PFA pages; 2026-12-04 sweep). Note: `pfa_team_years.py` rewrites only `players`, so it would drop `careers`; merge by hand | `pfa_team_years.py` (manual) | `careers` yes |
 | `nfl-teams.json` | The 32 franchises: names, nicknames, logo, colors | nobody (hand) | yes |
 | `logos.json` | All team logos: `era` (past NFL names, other leagues), `clubs` (MLB/NBA and each player's clubs), `site` (team collection pages, Dye filter) | `build_team_logos.py` (era), `build_sports_team_logos.py` (clubs); site by hand | site yes |
 | `hall-of-fame.json` | Nebraska Football Hall of Fame (huskers.com) and Pro Hall of Fame links | nobody (hand) | yes |

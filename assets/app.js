@@ -1444,13 +1444,13 @@
   // Rams; "*" marks an offseason or practice-squad stint) and from the teams named in my research notes.
   let NFLTEAMS = null, TEAMIDX = null, NFLTEAMS_LIST = null;
   // Team years from Pro Football Archives, for teams my notes name without a year (data/team-years.json).
-  let TEAMYEARS = {}, TEAMCAREERS = {}, TEAMLOGOS = {};   // TEAMLOGOS: logos by team name of the time (data/logos.json, "era")
+  let TEAMYEARS = {}, TEAMCAREERS = {}, TEAMDRAFTS = {}, TEAMLOGOS = {};   // TEAMLOGOS: logos by team name of the time (data/logos.json, "era")
   // MLB club logos for the player timelines (data/logos.json "clubs": teams, alias = career-table name → club key).
   let SPORTLOGOS = {};
   const sportLogosData = () => logosFile().then((d) => (SPORTLOGOS = d.clubs || {}));
   const nflTeamData = () => NFLTEAMS || (NFLTEAMS = Promise.all([
     fetch("data/nfl-teams.json").then((r) => (r.ok ? r.json() : { teams: [] })).then((d) => d.teams || []).catch(() => []),
-    fetch("data/team-years.json").then((r) => (r.ok ? r.json() : {})).then((d) => { TEAMYEARS = d.players || {}; TEAMCAREERS = d.careers || {}; }).catch(() => {}),
+    fetch("data/team-years.json").then((r) => (r.ok ? r.json() : {})).then((d) => { TEAMYEARS = d.players || {}; TEAMCAREERS = d.careers || {}; TEAMDRAFTS = d.drafts || {}; }).catch(() => {}),
     logosFile().then((d) => (TEAMLOGOS = (d.era || {}).byName || {}))]).then(([t]) => t));
   // The year a research note gives for a team: the nearest date after the team's name in that sentence
   // ("Released by the Broncos on 8/24/94", "the Raiders in '92"), else the nearest one before it
@@ -1955,7 +1955,7 @@
         // A player who lettered in another sport too (multiSport in data/letter-aliases.json): a timeline for each.
         ...Object.entries(info.letters || {}).filter(([sp]) => sp !== sport).map(([sp, ys]) => [`Nebraska ${sp} years`, yearRanges([...new Set(ys)].sort((x, y) => x - y))]),
         [useWiki || myFinal ? "Also played at" : "College", alsoHtml || alsoNote || schools.filter(([n]) => !/nebraska/i.test(n)).map(([n, y]) => `${n} (${y})`).join(", ")],
-        ["NFL draft", (pick("NFL draft") || [])[1]], ["NBA draft", (pick("NBA draft") || [])[1]], ["MLB draft", (pick("MLB draft") || [])[1]],
+        ["NFL draft", (pick("NFL draft") || [])[1] || (football && TEAMDRAFTS[slug]) || ""], ["NBA draft", (pick("NBA draft") || [])[1]], ["MLB draft", (pick("MLB draft") || [])[1]],
         [debut ? debut[0] : "", debut ? (debut[1][0] || [])[0] : ""],
         ["NFL games", football ? info.games || info.nflGames : ""], ["Born", (pick("Born") || [])[1] || line(/^Born:\s*/)],
         ["Bats / throws", line(/^(?=Bat(?:s|ted):)/).replace(/Bat(?:s|ted):\s*/, "").replace(/\s*Thr(?:ows|ew):\s*/, " / ")],
@@ -2169,7 +2169,7 @@
             // Basketball: Wikipedia's career history rows are [years, team]; "→" marks a G League assignment (drawn as a lighter bar).
             .concat(football ? [] : [...(sec["Career history"] || []), ...(sec["Playing"] || [])].filter((r) => r.length === 2 && /\d{4}/.test(r[0])).map(([y, t]) => `${t.replace(/^→/, "").trim()} (${y.replace(/\s*[;\n]\s*/g, ", ")})${/^→/.test(t) ? "*" : ""}`)),
           noteTeams: NFLTEAMS_LIST && football ? (() => { const idx = teamIndex(NFLTEAMS_LIST); return NFLTEAMS_LIST.flatMap((t) => (idx[t.slug] || []).filter((e) => e.x.slug === slug).map((e) => ({ t, yrs: e.yrs, pfa: e.pfa }))); })() : [],
-          neb: nebStr, mlb: sport === "baseball", draft: (pick(football ? "NFL draft" : "NBA draft") || [])[1], draftLabel: football ? "NFL draft" : "NBA draft", note: (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug); return l && (l.notes || {})[row.name]; })(), hof: football ? hof : null, pro: football ? pro : null }) : ""}
+          neb: nebStr, mlb: sport === "baseball", draft: (pick(football ? "NFL draft" : "NBA draft") || [])[1] || (football && TEAMDRAFTS[slug]) || "", draftLabel: football ? "NFL draft" : "NBA draft", note: (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug); return l && (l.notes || {})[row.name]; })(), hof: football ? hof : null, pro: football ? pro : null }) : ""}
         <div class="pl-grid">
 
           ${statKey && !pbId && !(p && p.baseballStats && p.baseballStats.tables.some((t) => /^(Majors|NFL|NBA|WNBA)$/.test(t.level))) ? `<section><h2>${esc(statKey.replace(/\s*\n.*$/s, "").replace(/\s+as of.*$/i, ""))}</h2><table class="kv">${sec[statKey].filter((r) => r.length === 2).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table></section>` : ""}

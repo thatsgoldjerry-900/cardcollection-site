@@ -1,5 +1,5 @@
 {
- "_help": "NFL team years from Pro Football Archives for players whose research note names the team without a year (scripts/pfa_team_years.py). Used only where the note gives no year; shown as from Pro Football Archives. The \"careers\" block lists whole NFL careers (\"Team (years)\", \"*\" = camp, practice squad or injured reserve only) for players Wikipedia has no career for; PFA player pages, the 2026-12-04 sweep.",
+ "_help": "NFL team years from Pro Football Archives for players whose research note names the team without a year (scripts/pfa_team_years.py). Used only where the note gives no year; shown as from Pro Football Archives. The \"careers\" block lists whole NFL careers (\"Team (years)\", \"*\" = camp, practice squad or injured reserve only) for players Wikipedia has no career for; PFA player pages, the 2026-12-04 sweep. The \"drafts\" block gives the NFL draft line (\"1944: 15th round, 148th overall pick, Green Bay Packers\") for players with no Wikipedia article; Wikipedia's line wins where there is one.",
  "source": "https://www.profootballarchives.com/",
  "players": {
   "tony-jeter": {
@@ -213,5 +213,8 @@
   "george-mills": [
    "New York Jets (1977)*"
   ]
+ },
+ "drafts": {
+  "bert-gissler": "1944: 15th round, 148th overall pick, Green Bay Packers"
  }
 }
