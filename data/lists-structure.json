@@ -1,10 +1,12 @@
 [
  {
   "slug": "arena-indoor-semi-pro-football-huskers",
-  "startColumn": "R",
+  "startColumn": "X",
   "columns": [
    "Player",
    "Career Notes",
+   "Other Schools",
+   "Nebraska Years",
    "Last Year",
    "Signed",
    "Autograph"
@@ -13,7 +15,7 @@
  },
  {
   "slug": "husker-coaches",
-  "startColumn": "AB",
+  "startColumn": "AL",
   "columns": [
    "Coach",
    "Role & Notes",
@@ -25,9 +27,11 @@
  },
  {
   "slug": "basketball-non-nba-wnba",
-  "startColumn": "AN",
+  "startColumn": "BC",
   "columns": [
    "Player",
+   "Other Schools",
+   "Nebraska Years",
    "Last Year",
    "Autograph"
   ],
