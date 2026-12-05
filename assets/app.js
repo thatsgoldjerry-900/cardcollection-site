@@ -1704,7 +1704,8 @@
     if (SEASONS) return go();
     (SEASONS_P || (SEASONS_P = fetch("data/nebraska-seasons.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => (SEASONS = d)))).then(go);
   }
-  // Teammates: players I have an autograph of (same sport) whose Nebraska years overlap his, most shared seasons first; six show, the rest open on a tap.
+  // Teammates: players I have an autograph of (same sport) whose Nebraska years overlap his. Capped at six (Ian, 2026-12-05):
+  // most shared seasons first, then Hall of Famers, then those with a scan to show.
   function teammatesHTML(slug, sport, years) {
     if (!years.length) return "";
     const mine = new Set(years), P = new Map(((PLAYERS && PLAYERS.players) || []).map((q) => [q.slug, q]));
@@ -1716,13 +1717,13 @@
       return ys; };
     const mates = allPlayers().filter((x) => x.sport === sport && x.have && x.slug !== slug)
       .map((x) => { const ys = span(x); return { x, ys, n: ys.filter((y) => mine.has(y)).length }; }).filter((o) => o.n)
-      .sort((a, b) => b.n - a.n || (!!(HOF && hofFor(b.x)) - !!(HOF && hofFor(a.x))) || a.x.name.localeCompare(b.x.name));
+      .map((o) => ({ ...o, sc: bestScan(o.x.name, o.x.sport) }))
+      .sort((a, b) => b.n - a.n || (!!(HOF && hofFor(b.x)) - !!(HOF && hofFor(a.x))) || (!!b.sc - !!a.sc) || a.x.name.localeCompare(b.x.name)).slice(0, 6);
     if (!mates.length) return "";
     const yr = (ys) => (ys.length > 1 ? `${ys[0]}–${String(ys[ys.length - 1]).slice(-2)}` : `${ys[0]}`);
-    const row = ({ x, ys }) => { const sc = bestScan(x.name, x.sport), pos = (P.get(x.slug) || {}).position || "";
+    const row = ({ x, ys, sc }) => { const pos = (P.get(x.slug) || {}).position || "";
       return `<a class="pm" href="#/player/${x.slug}"><span class="pm-ph">${sc ? `<img alt="" loading="lazy" src="${img(sc.id, sc.rk, 160)}" onload="thumbFit(this)">` : ""}</span><span class="pm-t"><b>${esc(x.name)}${hofMarks(x)}</b><small>${pos ? `${esc(titlePos(pos))} · ` : ""}Nebraska ${yr(ys)}</small></span></a>`; };
-    return `<section class="st-mates"><h3 class="st-k">Teammates in my collection <span>${mates.length}</span></h3><div class="pm-list">${mates.slice(0, 6).map(row).join("")}</div>
-      ${mates.length > 6 ? `<div class="pm-list st-mates-rest" hidden>${mates.slice(6).map(row).join("")}</div><button type="button" class="st-mates-more">Show ${mates.length - 6} more</button>` : ""}</section>`;
+    return `<section class="st-mates"><h3 class="st-k">Teammates in my collection</h3><div class="pm-list">${mates.map(row).join("")}</div></section>`;
   }
   // After a steady page is drawn: the name shrinks to fit one line, the scroll position carries over from ← / →,
   // and the previous and next players' photos start loading so they appear at once.
@@ -1781,7 +1782,6 @@
   }
   // Steady pages: a tab stays open from player to player (for the visit).
   document.addEventListener("click", (e) => {
-    const mm = e.target.closest && e.target.closest(".st-mates-more"); if (mm) { const r = mm.previousElementSibling; if (r) r.hidden = false; mm.remove(); scrollHints(); return; }
     const b = e.target.closest && e.target.closest(".st-tab"); if (b) {
       STEADY_TAB = b.dataset.tab; try { sessionStorage.setItem("stTab", STEADY_TAB); } catch (err) {}
       document.querySelectorAll("#app .st-tab").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
