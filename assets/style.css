@@ -1782,26 +1782,33 @@ a.st-bdg:hover{border-color:var(--acc)}
   .st-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-steady .st-bar{flex-wrap:wrap}.pl-steady .st-bar .pl-nav{width:100%}
   .pl-steady .st-bar .pl-nav a,.pl-steady .st-bar .pl-nav span{width:auto;flex:1;min-width:0}.st-sig:empty{display:none}
   .st-name{height:auto;line-height:1.1}.st-bdgs{height:auto}.st-bdg{flex:none;min-height:78px}.st-bdgs.n1 .st-bdg{min-height:150px}.st-bdgs.n3 .st-bic{display:grid}}
-/* Steady pages: the standing career timeline (left of the tabs on wide screens; Ian, 2026-12-05). */
-.vtl{display:flex;flex-direction:column;gap:8px;min-width:0}
-.vtl-body{display:grid;grid-template-columns:36px auto minmax(0,1fr);column-gap:10px;flex:none;margin-top:6px}
-.vtl-years,.vtl-bars,.vtl-labels{position:relative}
-.vtl-years span{position:absolute;left:0;transform:translateY(-50%);font:600 11px var(--f-m);color:var(--mu)}
-.vtl-bar{position:absolute;width:10px;border-radius:5px;background:#3b6fd8}
-.vtl-bar.c{background:#5c6b7d}.vtl-bar.c.neb{background:var(--husker)}
-.vtl-bar.soft{background:transparent;border:1.5px dashed #6f8fd8;box-sizing:border-box}
-.vtl-mk{position:absolute;left:-15px;width:9px;height:9px;border-radius:50%;background:#3b6fd8;box-shadow:0 0 0 2px var(--bg)}
-.vtl-mk.n{background:#d9a441}.vtl-mk.c{background:var(--husker)}
-.vtl-l{position:absolute;left:0;right:0;height:var(--lh);display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
-.vtl-l .tl-logo{width:18px;height:18px}
-.vtl-t{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-.vtl-t em{font-style:normal;font-weight:400;color:var(--mu)}
-.vtl-l small{margin-left:auto;padding-left:6px;flex:none;font:500 11px var(--f-m);color:var(--mu)}
-.vtl-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#3b6fd8}
-.vtl-dot.c{background:#5c6b7d}.vtl-dot.neb{background:var(--husker)}.vtl-dot.soft{background:none;border:1.5px dashed #6f8fd8}
-.vtl-dot.m{border-radius:2px;transform:rotate(45deg);width:7px;height:7px}.vtl-dot.m.n{background:#d9a441}.vtl-dot.m.c{background:var(--husker)}
-.vtl-und{margin:0;font-size:12px;color:var(--mu)}
-.vtl .note{margin:0;font-size:11.5px}
+/* Steady pages: the standing career timeline, a list of blocks with the team name inside (Ian, 2026-12-05). */
+.vtl{display:flex;flex-direction:column;min-width:0}
+.vtl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.vtl-r{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start}
+.vtl-y{font:600 11px var(--f-m);color:var(--mu);padding-top:8px;white-space:nowrap}
+.vtl-b{display:flex;align-items:flex-start;gap:8px;padding:6px 10px;border-radius:8px;background:#3b6fd8;color:#fff;min-width:0}
+.vtl-b b{font-size:13px;font-weight:600;line-height:18px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vtl-b .tl-logo{flex:none;width:18px;height:18px;border-radius:3px;background:#fff;padding:1px}
+.vtl-b.c{background:#5c6b7d}.vtl-b.c.neb{background:var(--husker)}
+.vtl-b.soft{background:transparent;border:1.5px dashed #6f8fd8;color:var(--fg)}
+.vtl-m{display:flex;align-items:center;gap:8px;min-height:30px;font-size:12.5px;font-weight:600;color:var(--fg)}
+.vtl-m i{flex:none;width:8px;height:8px;transform:rotate(45deg);border-radius:2px;background:#3b6fd8}
+.vtl-m.n i{background:#d9a441}.vtl-m.c i{background:var(--husker)}.vtl-m.d i{background:#e9b955}
+.vtl-m em{font-style:normal;font-weight:400;color:var(--mu)}
+.vtl-und{margin:12px 0 0;font-size:12px;color:var(--mu)}
+.vtl .note{margin:10px 0 0;font-size:11.5px}
+/* Wide screens: timeline and tabs are boxes of one fixed height whose bottoms line up; longer content scrolls inside, and the bottom edge fades while there is more. */
+.st-scroll{scrollbar-width:thin;scrollbar-color:#3a4556 transparent}
+.st-scroll:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+@media (min-width:1101px){
+  .st-body{height:580px}
+  .st-side,.st-content,.st-side .vtl{display:flex;flex-direction:column;min-height:0;height:100%}
+  .st-side .vtl>.st-k,.st-content .st-tabrow{flex:none;height:47px;box-sizing:border-box;margin:0}
+  .st-side .vtl>.st-k{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+  .vtl-box{flex:1;min-height:0;overflow-y:auto;margin-top:20px;padding-right:8px}
+  .pl-grid.st-panel{flex:1;min-height:0;overflow-y:auto;padding-right:10px}
+  .st-scroll.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}}
 /* The photo box turns through his cards: a crossfade with a scarlet glow around the box (effects around the card, never on it). */
 .pl-steady .pl-ph img{position:absolute;inset:0;transition:opacity .9s ease}
 .pl-steady .pl-ph img.rot{opacity:0}

@@ -1674,8 +1674,18 @@
   }
   // After a steady page is drawn: the name shrinks to fit one line, the scroll position carries over from ← / →,
   // and the previous and next players' photos start loading so they appear at once.
+  // Steady pages: the timeline and tab boxes have a fixed height; while there is more below, their bottom edge fades.
+  function scrollHints() {
+    document.querySelectorAll("#app .st-scroll").forEach((b) => {
+      const set = () => b.classList.toggle("more", b.scrollHeight - b.scrollTop - b.clientHeight > 4);
+      if (!b.dataset.hint) { b.dataset.hint = "1"; b.addEventListener("scroll", set, { passive: true }); b.querySelectorAll("img").forEach((im) => im.addEventListener("load", set)); }
+      set();
+    });
+  }
+  window.addEventListener("resize", () => { if ($("#app .pl-steady")) scrollHints(); });
   function steadyAfter(slug, rot) {
     if (rot) photoRotator(rot);
+    scrollHints(); setTimeout(scrollHints, 600); if (document.fonts && document.fonts.ready) document.fonts.ready.then(scrollHints);
     const h = $("#app .st-name");
     const fit = () => { if (!h || !h.isConnected) return; h.style.fontSize = ""; let f = parseFloat(getComputedStyle(h).fontSize);
       while (h.scrollWidth > h.clientWidth + 1 && f > 30) { f -= 2; h.style.fontSize = f + "px"; } };
@@ -1723,6 +1733,8 @@
       STEADY_TAB = b.dataset.tab; try { sessionStorage.setItem("stTab", STEADY_TAB); } catch (err) {}
       document.querySelectorAll("#app .st-tab").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
       document.querySelectorAll("#app .st-pane").forEach((x) => { x.hidden = x.id !== "st-p-" + STEADY_TAB; });
+      const pn = $("#app .st-panel"); if (pn) pn.scrollTop = 0;
+      scrollHints();
       return;
     }
     const a = e.target.closest && e.target.closest(".pl-steady .st-bar .pl-nav a"); if (a) KEEP_Y = scrollY;
@@ -1835,7 +1847,7 @@
     // Positions are percentages, so a short career fills the width; long careers get a minimum spacing and scroll.
     const lo = Math.min(...all), hi = Math.max(...all), n = hi - lo + 1, px = (y) => ((y - lo) / n) * 100, step = n > 30 ? 10 : n > 14 ? 5 : n > 8 ? 2 : 1;
     const credit = `From Wikipedia, my research notes${pfaCareer || spans.some((x) => x.pfa) ? ` and <a href="https://www.profootballarchives.com/" target="_blank" rel="noopener">Pro Football Archives</a>` : ""}.`;
-    if (vertical) return vTimeline({ spans, marks, undated, lo, n, logo, NEB, credit });
+    if (vertical) return vTimeline({ spans, marks, undated, logo, NEB, credit });
     // Bars that would overlap go on another row.
     const rowsFor = (items, a, b) => { const ends = []; return items.map((it) => { let r = ends.findIndex((e) => e < a(it)); if (r < 0) r = ends.length; ends[r] = b(it); return r; }); };
     const bars = (lane) => { const it = spans.filter((x) => x.lane === lane).sort((x, y) => x.a - y.a), rows = rowsFor(it, (x) => x.a, (x) => x.b);
@@ -1854,35 +1866,25 @@
   }
   // The same timeline standing up (steady player pages, wide screens; Ian 2026-12-05): years run down the left, earliest at the top,
   // each stop is a bar down its years, and its team sits to the right. Labels that would overlap are nudged apart.
-  function vTimeline({ spans, marks, undated, lo, n, logo, NEB, credit }) {
-    // At least 22px a line: a long career makes a taller timeline instead of labels piled on top of each other.
-    const TH = Math.max(380, (spans.length + marks.length) * 24), y2 = (y) => ((y - lo) / n) * TH, step = n > 30 ? 10 : n > 14 ? 5 : n > 8 ? 2 : 1;
-    const cols = (lane) => { const it = spans.filter((x) => x.lane === lane).sort((x, y) => x.a - y.a), ends = [];
-      it.forEach((x) => { let r = ends.findIndex((e) => e < x.a); if (r < 0) r = ends.length; ends[r] = x.b; x.col = r; }); return ends.length; };
-    const cN = cols("c"), pN = cols("p");
-    // Many stops at once (a journeyman's career): thinner bars, closer together, so the team names keep their room.
-    const CW = cN + pN > 3 ? 8 : 14, BW = cN + pN > 3 ? 6 : 10;
-    spans.forEach((x) => { x.x = (x.lane === "c" ? x.col : cN + x.col) * CW; });
-    const barsW = (cN + pN) * CW;
+  function vTimeline({ spans, marks, undated, logo, NEB, credit }) {
+    // Each stop is a block with the team's name inside, in time order, its years on the left; a longer stay makes a taller block.
+    // Stints at the same time follow one another, so nothing overlaps however crowded the career. The box keeps a fixed height and scrolls inside.
     const yrTxt = (a, b) => (b > a ? `${a}–${String(b).slice(-2)}` : `${a}`);
-    const items = [...spans.map((x) => ({ y: x.a, top: y2(x.a), html: `<i class="vtl-dot ${x.lane}${x.neb ? " neb" : ""}${x.soft ? " soft" : ""}"></i>${logo(x.neb ? NEB : x.eraLogo || x.team)}<span class="vtl-t">${esc(x.label)}</span><small>${yrTxt(x.a, x.b)}</small>`,
-        title: `${x.label} (${x.a}${x.b > x.a ? "–" + x.b : ""})${x.soft ? ", offseason / practice squad" : ""}${x.fromNote ? " (from my research notes)" : x.pfa ? " (year from Pro Football Archives)" : ""}` })),
-      ...marks.map((m) => ({ y: m.y, top: y2(m.y + 0.5) - 10, html: `<i class="vtl-dot m ${m.kind}"></i><span class="vtl-t">${esc(m.label)}${m.sub ? ` <em>${esc(m.sub)}</em>` : ""}</span><small>${m.y}</small>`, title: m.full || "" }))]
-      .sort((a, b) => a.top - b.top || a.y - b.y);
-    const LH = 22;
-    items.forEach((it, k) => { it.top = Math.max(0, it.top, k ? items[k - 1].top + LH : 0); });
-    for (let k = items.length - 1; k >= 0; k--) items[k].top = Math.min(items[k].top, (k === items.length - 1 ? TH : items[k + 1].top) - LH);
-    const ticks = Array.from({ length: n + 1 }, (_, k) => lo + k).filter((y) => y % step === 0 && y < lo + n);
-    if (!ticks.length || y2(ticks[0]) >= 26) ticks.unshift(lo);
+    const rows = [...spans.map((x) => ({ y: x.a, end: x.b, o: x.lane === "c" ? 0 : 2, x })), ...marks.map((m) => ({ y: m.y, end: m.y, o: 1, m }))]
+      .sort((a, b) => a.y - b.y || a.o - b.o);
+    let last = null;
+    const html = rows.map((r) => {
+      const gap = last != null && r.y > last + 1 ? Math.min(36, (r.y - last - 1) * 10) : 0;
+      if (!r.m || r.m.kind !== "n") last = Math.max(last ?? r.end, r.end);
+      const st = gap ? ` style="margin-top:${gap + 6}px"` : "";
+      if (r.m) return `<li class="vtl-r mk"${st}${r.m.full ? ` title="${esc(r.m.full)}"` : ""}><span class="vtl-y">${r.m.y}</span><div class="vtl-m ${r.m.kind}"><i></i>${esc(r.m.label)}${r.m.sub ? ` <em>${esc(r.m.sub)}</em>` : ""}</div></li>`;
+      const x = r.x, title = `${x.label} (${x.a}${x.b > x.a ? "–" + x.b : ""})${x.soft ? ", offseason / practice squad" : ""}${x.fromNote ? " (from my research notes)" : x.pfa ? " (year from Pro Football Archives)" : ""}`;
+      return `<li class="vtl-r"${st} title="${esc(title)}"><span class="vtl-y">${yrTxt(x.a, x.b)}</span><div class="vtl-b ${x.lane}${x.neb ? " neb" : ""}${x.soft ? " soft" : ""}" style="min-height:${30 + (x.b - x.a) * 14}px">${logo(x.neb ? NEB : x.eraLogo || x.team)}<b>${esc(x.label)}</b></div></li>`;
+    }).join("");
     return `<section class="vtl" aria-label="Career timeline"><div class="st-k">Career timeline</div>
-      <div class="vtl-body" style="height:${TH}px;--lh:${LH}px">
-        <div class="vtl-years">${ticks.map((y) => `<span style="top:${y2(y)}px">${y}</span>`).join("")}</div>
-        <div class="vtl-bars" style="width:${barsW}px">${spans.map((x) => `<i class="vtl-bar ${x.lane}${x.neb ? " neb" : ""}${x.soft ? " soft" : ""}" style="left:${x.x}px;width:${BW}px;top:${y2(x.a)}px;height:${Math.max(4, y2(x.b + 1) - y2(x.a) - 2)}px"></i>`).join("")}
-          ${marks.map((m) => `<i class="vtl-mk ${m.kind}" style="top:${y2(m.y + 0.5) - 5}px"></i>`).join("")}</div>
-        <div class="vtl-labels">${items.map((it) => `<div class="vtl-l" style="top:${it.top}px"${it.title ? ` title="${esc(it.title)}"` : ""}>${it.html}</div>`).join("")}</div>
-      </div>
+      <div class="vtl-box st-scroll" tabindex="0"><ol class="vtl-list">${html}</ol>
       ${undated.length ? `<p class="vtl-und">Also with ${undated.map((t) => `<a href="#/nfl-teams/${t.slug}">${esc(t.name)}</a>`).join(", ")} (year not in my notes)</p>` : ""}
-      <p class="note">${credit}</p></section>`;
+      <p class="note">${credit}</p></div></section>`;
   }
   // Bars too short for their name are widened just enough to hold it (the start year stays true; a bar at the far right is nudged left), then stacked by pixel overlap so bars never collide.
   function tlFit(sec) {
@@ -2290,7 +2292,8 @@
       // The badge box at the top right of a steady page (Ian, 2026-12-05): one fixed-size box that holds one to three badges, best first.
       // 1 Hall of Fame: Pro, College, Nebraska. 2 Honors from his Wikipedia awards list: All-Pro or MVP in any pro league, Pro Bowl or All-Star,
       // All-American (national college awards such as the Heisman or Outland just ahead of it), all-conference (conference awards just ahead),
-      // Nebraska team honors. One badge per kind of honor; championships, stat titles and team halls of fame aren't badges.
+      // Nebraska team honors, then championships (Super Bowl or NFL, World Series, NBA, then national champion; Ian, 2026-12-05).
+      // One badge per kind of honor; conference and bowl titles, stat titles and team halls of fame aren't badges.
       // No honors: 3 notable stats (Nebraska first, then pro, then NFL games). Nothing else: 4 his Nebraska years.
       const heroBadges = () => {
         const hon = [];
@@ -2299,6 +2302,8 @@
         if (hof) hon.push({ c: "hof", k: "Nebraska Football Hall of Fame", b: `Class of ${hof.class}`, s: hof.role ? (hof.role === "Coach" ? "Inducted as a coach" : hof.role) : "", href: "https://huskers.com/nebraska-football-hall-of-fame" });
         const CONF = /^(?:Consensus |Unanimous |(?:First|Second|Third)-team |The Sporting News )?(?:All-)?(?:Big (?:Eight|Ten|12|Seven|Six)|Pac-\d+|SEC|ACC|AAC|MVFC|MVC|Mountain West|Sun Belt|MAC|Conference USA)\b/i;
         const RULES = [
+          [60, /^(?:Super Bowl|NFL|World Series|NBA) champion/i],
+          [62, /national champion/i],
           [0, /coach|hall of fame|champion|leader\b|all-rookie|freshman|greatest|all-time (?!all-american)|newcomer|NFL Alumni|protectors/i],
           [10, /\bAll-Pro\b|^(?:(?:First|Second)-team |\d+x )?All-(?:AFL|UFL|Arena)\b(?! All-Star)|All-Decade|(?<!\bBowl )\bMVP\b|Super Bowl MVP|Most Valuable Player/i],
           [0, /Bowl MVP/i],
@@ -2411,7 +2416,7 @@
           <div class="st-content">
             ${timelineHTML}
             <div class="st-tabrow"><div class="st-tabs" role="tablist" aria-label="${esc(info.name)}: details">${tabBtns}</div>${statsLink ? `<a class="st-statlink" href="${esc(statsLink)}" target="_blank" rel="noopener">Career stats at ${esc(siteName(statsLink))} ↗</a>` : ""}</div>
-            <div class="pl-grid st-panel">${panes}</div>
+            <div class="pl-grid st-panel st-scroll" tabindex="0">${panes}</div>
           </div>
         </div>
         ${tailHTML.replace(/<section class="more-huskers">/, '<section class="more-huskers st-mh">')}
