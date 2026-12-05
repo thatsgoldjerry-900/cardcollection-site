@@ -2339,7 +2339,7 @@
       // All-American (national college awards such as the Heisman or Outland just ahead of it), all-conference (conference awards just ahead),
       // Nebraska team honors, then championships (Super Bowl or NFL, World Series, NBA, then national champion; Ian, 2026-12-05).
       // One badge per kind of honor; conference and bowl titles, stat titles and team halls of fame aren't badges.
-      // No honors: 3 notable stats (Nebraska first, then pro, then NFL games). Nothing else: 4 his Nebraska years.
+      // No honors: 3 notable stats (Nebraska first, including the other totals of his college table, then pro, then NFL games). Nothing else: his Nebraska years.
       const heroBadges = () => {
         const hon = [];
         [hofProH, hofColH, hofNebH].filter(Boolean).forEach((raw) => hon.push({ raw }));   // the Hall of Fame cards, as they look elsewhere
@@ -2423,15 +2423,24 @@
           st = sec[statKey].filter((r) => r.length === 2 && /\d/.test(r[1]) && !/average|rating|percent|per |games/i.test(r[0])).slice(0, 2).map(([k, v]) => stat(k, v, lg));
         }
         if (!st.length && football && +(info.games || info.nflGames) > 0) st = [stat("NFL games", +(info.games || info.nflGames), "Pro career")];
-        if (hon.length) {   // honors first, then notable stats to make three: his stats at Nebraska, then his pro career, then NFL games
-          const need = 3 - hon.length, have = new Set(st.map((x) => x.k)), more = [...st];
-          if (statKey && more.length < need) sec[statKey].filter((r) => r.length === 2 && /\d/.test(r[1]) && !/average|rating|percent|per |games/i.test(r[0]) && !have.has(r[0])).slice(0, need - more.length)
-            .forEach(([k, v]) => more.push(stat(k, v, /MLB/.test(statKey) ? "MLB career" : /NBA/.test(statKey) ? "NBA career" : /CFL/.test(statKey) ? "CFL career" : /AFL/.test(statKey) ? "AFL career" : "NFL career")));
-          if (football && more.length < need && +(info.games || info.nflGames) > 0 && !more.some((x) => /games/i.test(x.k))) more.push(stat("NFL games", +(info.games || info.nflGames), "Pro career"));
-          return { head: "Honors", items: [...hon, ...more.slice(0, need).map((x) => ({ ...x, s: x.s || x.sc }))] };
-        }
-        if (st.length) { const sc = st[0].sc, one = st.every((x) => x.sc === sc);
-          return { head: one ? `Notable stats · ${sc}` : "Notable stats", items: st.map((x) => ({ ...x, s: x.s || (one ? "" : x.sc) })) }; }
+        // Fill up to three (Ian, 2026-12-05): his stats at Nebraska first (the other totals of his college table), then his pro career, then NFL games.
+        const topUp = (list, need) => {
+          const more = [...list], have = new Set(list.map((x) => x.k)), add = (x) => { if (x && x.b && x.b !== "0" && !have.has(x.k) && more.length < need) { have.add(x.k); more.push(x); } };
+          if (tot && more.length < need) {
+            const v = (k) => { const j = tot.h.indexOf(k); return j < 0 ? "" : tot.r[j]; };
+            const NEB = sport === "basketball" ? [["PTS", "Points"], ["REB", "Rebounds"], ["AST", "Assists"], ["STL", "Steals"], ["BLK", "Blocks"]]
+              : v("ERA") ? [["W", "Wins"], ["ERA", "ERA"], ["SO", "Strikeouts"], ["SV", "Saves"], ["IP", "Innings pitched"]]
+              : [["AVG", "Batting average"], ["HR", "Home runs"], ["RBI", "Runs batted in"], ["H", "Hits"], ["R", "Runs"], ["SB", "Stolen bases"], ["BB", "Walks"]];
+            NEB.forEach(([c, lb]) => { const x = v(c); if (x !== "" && x != null) add(stat(lb, c === "AVG" || c === "ERA" ? x : num(x), "At Nebraska")); });
+          }
+          if (statKey && more.length < need) sec[statKey].filter((r) => r.length === 2 && /\d/.test(r[1]) && !/average|rating|percent|per |games/i.test(r[0]))
+            .forEach(([k, v]) => add(stat(k, v, /MLB/.test(statKey) ? "MLB career" : /NBA/.test(statKey) ? "NBA career" : /CFL/.test(statKey) ? "CFL career" : /AFL/.test(statKey) ? "AFL career" : "NFL career")));
+          if (football && +(info.games || info.nflGames) > 0 && !more.some((x) => /games/i.test(x.k))) add(stat("NFL games", +(info.games || info.nflGames), "Pro career"));
+          return more;
+        };
+        if (hon.length) return { head: "Honors", items: [...hon, ...topUp(st, 3 - hon.length).slice(0, 3 - hon.length).map((x) => ({ ...x, s: x.s || x.sc }))] };
+        if (st.length) { const m = topUp(st, 3), sc = m[0].sc, one = m.every((x) => x.sc === sc);
+          return { head: one ? `Notable stats · ${sc}` : "Notable stats", items: m.map((x) => ({ ...x, s: x.s || (one ? "" : x.sc) })) }; }
         const lt = ((info.letters || {})[sport] || []).length;
         return { head: "At Nebraska", items: [{ c: "yrs", k: "Nebraska years", b: nebStr || (myFinal && myFinal !== "Active" ? `Final season ${myFinal}` : "Cornhusker"), s: lt ? `${lt}× letterman` : "" }] };
       };
