@@ -1,0 +1,3442 @@
+{
+ "_help": "Nebraska team seasons for the player pages' Nebraska seasons box. Built by scripts/build_nebraska_seasons.py from CollegeFootballData (football) and CollegeBasketballData (men's basketball; keyed by the year the season ends) and Wikipedia's List of Nebraska Cornhuskers baseball seasons (CC BY-SA). Do not edit by hand: rerun the script.",
+ "baseball": {
+  "1889": {
+   "w": 1,
+   "l": 2,
+   "t": 0
+  },
+  "1890": {
+   "w": 2,
+   "l": 3,
+   "t": 0
+  },
+  "1891": {
+   "w": 1,
+   "l": 0,
+   "t": 0
+  },
+  "1892": {
+   "w": 0,
+   "l": 2,
+   "t": 1
+  },
+  "1893": {
+   "w": 3,
+   "l": 0,
+   "t": 0
+  },
+  "1897": {
+   "w": 8,
+   "l": 5,
+   "t": 1
+  },
+  "1898": {
+   "w": 6,
+   "l": 4,
+   "t": 0
+  },
+  "1899": {
+   "w": 8,
+   "l": 4,
+   "t": 0
+  },
+  "1900": {
+   "w": 8,
+   "l": 12,
+   "t": 0
+  },
+  "1901": {
+   "w": 9,
+   "l": 11,
+   "t": 0
+  },
+  "1902": {
+   "w": 17,
+   "l": 8,
+   "t": 0
+  },
+  "1904": {
+   "w": 10,
+   "l": 3,
+   "t": 0
+  },
+  "1905": {
+   "w": 5,
+   "l": 16,
+   "t": 1
+  },
+  "1906": {
+   "w": 5,
+   "l": 12,
+   "t": 1
+  },
+  "1907": {
+   "w": 5,
+   "l": 11,
+   "t": 1
+  },
+  "1908": {
+   "w": 4,
+   "l": 12,
+   "t": 2
+  },
+  "1909": {
+   "w": 12,
+   "l": 14,
+   "t": 0
+  },
+  "1910": {
+   "w": 7,
+   "l": 7,
+   "t": 1
+  },
+  "1912": {
+   "w": 3,
+   "l": 0,
+   "t": 0
+  },
+  "1919": {
+   "w": 5,
+   "l": 3,
+   "t": 0
+  },
+  "1920": {
+   "w": 7,
+   "l": 6,
+   "t": 0
+  },
+  "1921": {
+   "w": 8,
+   "l": 5,
+   "t": 0
+  },
+  "1922": {
+   "w": 12,
+   "l": 4,
+   "t": 0
+  },
+  "1923": {
+   "w": 6,
+   "l": 12,
+   "t": 0
+  },
+  "1924": {
+   "w": 10,
+   "l": 8,
+   "t": 0
+  },
+  "1925": {
+   "w": 8,
+   "l": 7,
+   "t": 0
+  },
+  "1929": {
+   "w": 12,
+   "l": 5,
+   "t": 1,
+   "conf": "MVIAA / Big Eight",
+   "cw": 10,
+   "cl": 5,
+   "ct": 0,
+   "finish": "1st"
+  },
+  "1930": {
+   "w": 9,
+   "l": 7,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 7,
+   "cl": 5,
+   "ct": 0,
+   "finish": "3rd"
+  },
+  "1931": {
+   "w": 2,
+   "l": 10,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 2,
+   "cl": 8,
+   "ct": 0,
+   "finish": "6th"
+  },
+  "1933": {
+   "w": 3,
+   "l": 1,
+   "t": 0
+  },
+  "1934": {
+   "w": 5,
+   "l": 9,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 2,
+   "cl": 8,
+   "ct": 0,
+   "finish": "–"
+  },
+  "1935": {
+   "w": 4,
+   "l": 12,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 2,
+   "cl": 7,
+   "ct": 0,
+   "finish": "5th"
+  },
+  "1936": {
+   "w": 3,
+   "l": 11,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 2,
+   "cl": 9,
+   "ct": 0,
+   "finish": "5th"
+  },
+  "1937": {
+   "w": 5,
+   "l": 12,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 4,
+   "cl": 9,
+   "ct": 0,
+   "finish": "4th"
+  },
+  "1938": {
+   "w": 7,
+   "l": 8,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 5,
+   "cl": 5,
+   "ct": 0,
+   "finish": "4th"
+  },
+  "1939": {
+   "w": 5,
+   "l": 13,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 4,
+   "cl": 6,
+   "ct": 0,
+   "finish": "3rd"
+  },
+  "1940": {
+   "w": 4,
+   "l": 12,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 3,
+   "cl": 9,
+   "ct": 0,
+   "finish": "5th"
+  },
+  "1941": {
+   "w": 2,
+   "l": 14,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 2,
+   "cl": 8,
+   "ct": 0,
+   "finish": "6th"
+  },
+  "1942": {
+   "w": 3,
+   "l": 11,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 3,
+   "cl": 6,
+   "ct": 0,
+   "finish": "5th"
+  },
+  "1946": {
+   "w": 9,
+   "l": 7,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 9,
+   "cl": 5,
+   "ct": 0,
+   "finish": "2nd"
+  },
+  "1947": {
+   "w": 6,
+   "l": 9,
+   "t": 1,
+   "conf": "MVIAA / Big Eight",
+   "cw": 6,
+   "cl": 7,
+   "ct": 0,
+   "finish": "4th"
+  },
+  "1948": {
+   "w": 17,
+   "l": 6,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 14,
+   "cl": 3,
+   "ct": 0,
+   "finish": "1st",
+   "postName": "NCAA District playoffs"
+  },
+  "1949": {
+   "w": 9,
+   "l": 13,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 7,
+   "cl": 10,
+   "ct": 0,
+   "finish": "7th"
+  },
+  "1950": {
+   "w": 16,
+   "l": 8,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 11,
+   "cl": 3,
+   "ct": 0,
+   "finish": "1st",
+   "postName": "NCAA District playoffs"
+  },
+  "1951": {
+   "w": 10,
+   "l": 5,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 5,
+   "cl": 4,
+   "ct": 0,
+   "finish": "3rd"
+  },
+  "1952": {
+   "w": 13,
+   "l": 7,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 8,
+   "cl": 5,
+   "ct": 0,
+   "finish": "7th"
+  },
+  "1953": {
+   "w": 12,
+   "l": 5,
+   "t": 2,
+   "conf": "MVIAA / Big Eight",
+   "cw": 10,
+   "cl": 3,
+   "ct": 0,
+   "finish": "2nd"
+  },
+  "1954": {
+   "w": 10,
+   "l": 10,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 4,
+   "cl": 8,
+   "ct": 0,
+   "finish": "6th"
+  },
+  "1955": {
+   "w": 15,
+   "l": 5,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 10,
+   "cl": 4,
+   "ct": 0,
+   "finish": "3rd"
+  },
+  "1956": {
+   "w": 12,
+   "l": 8,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 8,
+   "cl": 4,
+   "ct": 0,
+   "finish": "2nd"
+  },
+  "1957": {
+   "w": 12,
+   "l": 10,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 8,
+   "cl": 9,
+   "ct": 0,
+   "finish": "5th"
+  },
+  "1958": {
+   "w": 17,
+   "l": 10,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 12,
+   "cl": 9,
+   "ct": 0,
+   "finish": "5th"
+  },
+  "1959": {
+   "w": 11,
+   "l": 11,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 11,
+   "cl": 4,
+   "ct": 0,
+   "finish": "2nd"
+  },
+  "1960": {
+   "w": 9,
+   "l": 12,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 6,
+   "cl": 11,
+   "ct": 0,
+   "finish": "7th"
+  },
+  "1961": {
+   "w": 9,
+   "l": 14,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 7,
+   "cl": 11,
+   "ct": 0,
+   "finish": "6th"
+  },
+  "1962": {
+   "w": 15,
+   "l": 11,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 10,
+   "cl": 10,
+   "ct": 0,
+   "finish": "5th"
+  },
+  "1963": {
+   "w": 10,
+   "l": 16,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 5,
+   "cl": 15,
+   "ct": 0,
+   "finish": "6th"
+  },
+  "1964": {
+   "w": 9,
+   "l": 18,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 7,
+   "cl": 14,
+   "ct": 0,
+   "finish": "6th"
+  },
+  "1965": {
+   "w": 12,
+   "l": 8,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 12,
+   "cl": 6,
+   "ct": 0,
+   "finish": "2nd"
+  },
+  "1966": {
+   "w": 16,
+   "l": 9,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 12,
+   "cl": 8,
+   "ct": 0,
+   "finish": "3rd"
+  },
+  "1967": {
+   "w": 8,
+   "l": 16,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 7,
+   "cl": 11,
+   "ct": 0,
+   "finish": "6th"
+  },
+  "1968": {
+   "w": 10,
+   "l": 15,
+   "t": 1,
+   "conf": "MVIAA / Big Eight",
+   "cw": 7,
+   "cl": 13,
+   "ct": 0,
+   "finish": "7th"
+  },
+  "1969": {
+   "w": 9,
+   "l": 15,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 4,
+   "cl": 12,
+   "ct": 0,
+   "finish": "8th"
+  },
+  "1970": {
+   "w": 14,
+   "l": 12,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 11,
+   "cl": 8,
+   "ct": 0,
+   "finish": "3rd"
+  },
+  "1971": {
+   "w": 10,
+   "l": 20,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 7,
+   "cl": 13,
+   "ct": 0,
+   "finish": "7th"
+  },
+  "1972": {
+   "w": 12,
+   "l": 17,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 8,
+   "cl": 11,
+   "ct": 0,
+   "finish": "7th"
+  },
+  "1973": {
+   "w": 15,
+   "l": 14,
+   "t": 1,
+   "conf": "MVIAA / Big Eight",
+   "cw": 7,
+   "cl": 11,
+   "ct": 0,
+   "finish": "6th"
+  },
+  "1974": {
+   "w": 13,
+   "l": 27,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 4,
+   "cl": 16,
+   "ct": 0,
+   "finish": "8th"
+  },
+  "1975": {
+   "w": 13,
+   "l": 20,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 7,
+   "cl": 8,
+   "ct": 0,
+   "finish": "5th"
+  },
+  "1976": {
+   "w": 21,
+   "l": 24,
+   "t": 1,
+   "conf": "MVIAA / Big Eight",
+   "cw": 0,
+   "cl": 2,
+   "ct": 0,
+   "finish": "7th"
+  },
+  "1977": {
+   "w": 29,
+   "l": 13,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 5,
+   "cl": 7,
+   "ct": 0,
+   "finish": "3rd (East)"
+  },
+  "1978": {
+   "w": 36,
+   "l": 20,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 7,
+   "cl": 7,
+   "ct": 0,
+   "finish": "3rd (East)"
+  },
+  "1979": {
+   "w": 49,
+   "l": 15,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 14,
+   "cl": 6,
+   "ct": 0,
+   "finish": "2nd (East)",
+   "postName": "NCAA Regional"
+  },
+  "1980": {
+   "w": 49,
+   "l": 15,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 16,
+   "cl": 4,
+   "ct": 0,
+   "finish": "1st (East)",
+   "postName": "NCAA Regional",
+   "ap": 14
+  },
+  "1981": {
+   "w": 42,
+   "l": 22,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 11,
+   "cl": 11,
+   "ct": 0,
+   "finish": "4th"
+  },
+  "1982": {
+   "w": 44,
+   "l": 13,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 15,
+   "cl": 5,
+   "ct": 0,
+   "finish": "2nd",
+   "ap": 10
+  },
+  "1983": {
+   "w": 44,
+   "l": 15,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 8,
+   "cl": 10,
+   "ct": 0,
+   "finish": "5th"
+  },
+  "1984": {
+   "w": 46,
+   "l": 20,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 15,
+   "cl": 6,
+   "ct": 0,
+   "finish": "3rd"
+  },
+  "1985": {
+   "w": 45,
+   "l": 24,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 16,
+   "cl": 6,
+   "ct": 0,
+   "finish": "3rd",
+   "postName": "NCAA Regional",
+   "ap": 16
+  },
+  "1986": {
+   "w": 35,
+   "l": 25,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 14,
+   "cl": 9,
+   "ct": 0,
+   "finish": "3rd"
+  },
+  "1987": {
+   "w": 36,
+   "l": 21,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 12,
+   "cl": 8,
+   "ct": 0,
+   "finish": "3rd"
+  },
+  "1988": {
+   "w": 48,
+   "l": 23,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 12,
+   "cl": 12,
+   "ct": 0,
+   "finish": "4th"
+  },
+  "1989": {
+   "w": 27,
+   "l": 31,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 8,
+   "cl": 16,
+   "ct": 0,
+   "finish": "7th"
+  },
+  "1990": {
+   "w": 42,
+   "l": 26,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 12,
+   "cl": 12,
+   "ct": 0,
+   "finish": "3rd"
+  },
+  "1991": {
+   "w": 37,
+   "l": 22,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 10,
+   "cl": 14,
+   "ct": 0,
+   "finish": "6th"
+  },
+  "1992": {
+   "w": 31,
+   "l": 25,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 11,
+   "cl": 13,
+   "ct": 0,
+   "finish": "5th"
+  },
+  "1993": {
+   "w": 35,
+   "l": 23,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 16,
+   "cl": 12,
+   "ct": 0,
+   "finish": "4th"
+  },
+  "1994": {
+   "w": 32,
+   "l": 28,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 14,
+   "cl": 16,
+   "ct": 0,
+   "finish": "5th"
+  },
+  "1995": {
+   "w": 35,
+   "l": 23,
+   "t": 0,
+   "conf": "MVIAA / Big Eight",
+   "cw": 13,
+   "cl": 14,
+   "ct": 0,
+   "finish": "4th"
+  },
+  "1996": {
+   "w": 27,
+   "l": 27,
+   "t": 1,
+   "conf": "MVIAA / Big Eight",
+   "cw": 8,
+   "cl": 17,
+   "ct": 0,
+   "finish": "7th"
+  },
+  "1997": {
+   "w": 27,
+   "l": 35,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 7,
+   "cl": 23,
+   "ct": 0,
+   "finish": "10th"
+  },
+  "1998": {
+   "w": 24,
+   "l": 20,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 10,
+   "cl": 13,
+   "ct": 0,
+   "finish": "7th"
+  },
+  "1999": {
+   "w": 42,
+   "l": 18,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 16,
+   "cl": 9,
+   "ct": 0,
+   "finish": "5th",
+   "postName": "NCAA Regional",
+   "ap": 25
+  },
+  "2000": {
+   "w": 51,
+   "l": 17,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 21,
+   "cl": 9,
+   "ct": 0,
+   "finish": "2nd",
+   "postName": "NCAA Super Regional",
+   "ap": 11
+  },
+  "2001": {
+   "w": 50,
+   "l": 16,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 20,
+   "cl": 8,
+   "ct": 0,
+   "finish": "1st",
+   "postName": "College World Series",
+   "ap": 6
+  },
+  "2002": {
+   "w": 47,
+   "l": 21,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 16,
+   "cl": 11,
+   "ct": 0,
+   "finish": "2nd",
+   "postName": "College World Series",
+   "ap": 8
+  },
+  "2003": {
+   "w": 47,
+   "l": 18,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 20,
+   "cl": 7,
+   "ct": 0,
+   "finish": "1st",
+   "postName": "NCAA Regional",
+   "ap": 13
+  },
+  "2004": {
+   "w": 36,
+   "l": 23,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 11,
+   "cl": 16,
+   "ct": 0,
+   "finish": "8th",
+   "ap": 12
+  },
+  "2005": {
+   "w": 57,
+   "l": 15,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 19,
+   "cl": 8,
+   "ct": 0,
+   "finish": "1st",
+   "postName": "College World Series",
+   "ap": 5
+  },
+  "2006": {
+   "w": 42,
+   "l": 17,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 17,
+   "cl": 10,
+   "ct": 0,
+   "finish": "3rd",
+   "postName": "NCAA Regional",
+   "ap": 15
+  },
+  "2007": {
+   "w": 32,
+   "l": 27,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 14,
+   "cl": 13,
+   "ct": 0,
+   "finish": "4th",
+   "postName": "NCAA Regional"
+  },
+  "2008": {
+   "w": 41,
+   "l": 16,
+   "t": 1,
+   "conf": "Big 12",
+   "cw": 17,
+   "cl": 9,
+   "ct": 1,
+   "finish": "3rd",
+   "postName": "NCAA Regional",
+   "ap": 20
+  },
+  "2009": {
+   "w": 25,
+   "l": 28,
+   "t": 1,
+   "conf": "Big 12",
+   "cw": 8,
+   "cl": 19,
+   "ct": 0,
+   "finish": "10th"
+  },
+  "2010": {
+   "w": 27,
+   "l": 27,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 10,
+   "cl": 17,
+   "ct": 0,
+   "finish": "9th"
+  },
+  "2011": {
+   "w": 30,
+   "l": 25,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 9,
+   "cl": 17,
+   "ct": 0,
+   "finish": "9th"
+  },
+  "2012": {
+   "w": 35,
+   "l": 23,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 14,
+   "cl": 10,
+   "ct": 0,
+   "finish": "4th"
+  },
+  "2013": {
+   "w": 29,
+   "l": 30,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 15,
+   "cl": 9,
+   "ct": 0,
+   "finish": "2nd"
+  },
+  "2014": {
+   "w": 41,
+   "l": 21,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 18,
+   "cl": 6,
+   "ct": 0,
+   "finish": "2nd",
+   "postName": "NCAA Regional"
+  },
+  "2015": {
+   "w": 34,
+   "l": 23,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 9,
+   "cl": 14,
+   "ct": 0,
+   "finish": "8th"
+  },
+  "2016": {
+   "w": 37,
+   "l": 22,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 16,
+   "cl": 8,
+   "ct": 0,
+   "finish": "2nd",
+   "postName": "NCAA Regional"
+  },
+  "2017": {
+   "w": 35,
+   "l": 22,
+   "t": 1,
+   "conf": "Big Ten",
+   "cw": 16,
+   "cl": 7,
+   "ct": 1,
+   "finish": "1st",
+   "postName": "NCAA Regional"
+  },
+  "2018": {
+   "w": 24,
+   "l": 28,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 8,
+   "cl": 14,
+   "ct": 0,
+   "finish": "10th"
+  },
+  "2019": {
+   "w": 32,
+   "l": 24,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 15,
+   "cl": 9,
+   "ct": 0,
+   "finish": "3rd",
+   "postName": "NCAA Regional"
+  },
+  "2020": {
+   "w": 7,
+   "l": 8,
+   "t": 0,
+   "postName": "Canceled (COVID-19)"
+  },
+  "2021": {
+   "w": 34,
+   "l": 14,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 31,
+   "cl": 12,
+   "ct": 0,
+   "finish": "1st",
+   "postName": "NCAA Regional",
+   "ap": 20
+  },
+  "2022": {
+   "w": 23,
+   "l": 30,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 10,
+   "cl": 14,
+   "ct": 0,
+   "finish": "9th"
+  },
+  "2023": {
+   "w": 33,
+   "l": 23,
+   "t": 1,
+   "conf": "Big Ten",
+   "cw": 15,
+   "cl": 9,
+   "ct": 0,
+   "finish": "4th"
+  },
+  "2024": {
+   "w": 40,
+   "l": 22,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 16,
+   "cl": 8,
+   "ct": 0,
+   "finish": "2nd",
+   "postName": "NCAA Regional"
+  },
+  "2025": {
+   "w": 32,
+   "l": 27,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 15,
+   "cl": 15,
+   "ct": 0,
+   "finish": "8th",
+   "postName": "NCAA Regional"
+  },
+  "2026": {
+   "w": 43,
+   "l": 17,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 23,
+   "cl": 7,
+   "ct": 0,
+   "finish": "2nd",
+   "postName": "NCAA Regional",
+   "ap": 20
+  }
+ },
+ "football": {
+  "1892": {
+   "w": 1,
+   "l": 0,
+   "t": 0
+  },
+  "1899": {
+   "w": 0,
+   "l": 3,
+   "t": 0
+  },
+  "1900": {
+   "w": 7,
+   "l": 1,
+   "t": 2,
+   "conf": "FBS Independents",
+   "cw": 3,
+   "cl": 0,
+   "ct": 0
+  },
+  "1901": {
+   "w": 7,
+   "l": 2,
+   "t": 0,
+   "conf": "FBS Independents",
+   "cw": 3,
+   "cl": 0,
+   "ct": 0
+  },
+  "1902": {
+   "w": 10,
+   "l": 0,
+   "t": 0,
+   "conf": "FBS Independents",
+   "cw": 6,
+   "cl": 0,
+   "ct": 0
+  },
+  "1903": {
+   "w": 11,
+   "l": 0,
+   "t": 0,
+   "conf": "FBS Independents",
+   "cw": 5,
+   "cl": 0,
+   "ct": 0
+  },
+  "1904": {
+   "w": 9,
+   "l": 3,
+   "t": 0,
+   "conf": "FBS Independents",
+   "cw": 1,
+   "cl": 2,
+   "ct": 0
+  },
+  "1905": {
+   "w": 9,
+   "l": 2,
+   "t": 0,
+   "conf": "FBS Independents",
+   "cw": 3,
+   "cl": 0,
+   "ct": 0
+  },
+  "1906": {
+   "w": 6,
+   "l": 4,
+   "t": 0,
+   "conf": "FBS Independents",
+   "cw": 1,
+   "cl": 2,
+   "ct": 0
+  },
+  "1907": {
+   "w": 8,
+   "l": 2,
+   "t": 0,
+   "conf": "Missouri Valley",
+   "cw": 1,
+   "cl": 0,
+   "ct": 0,
+   "finish": "T–1st"
+  },
+  "1908": {
+   "w": 7,
+   "l": 2,
+   "t": 1,
+   "conf": "Missouri Valley",
+   "cw": 2,
+   "cl": 1,
+   "ct": 0,
+   "finish": "T–2nd"
+  },
+  "1909": {
+   "w": 3,
+   "l": 3,
+   "t": 2,
+   "conf": "Missouri Valley",
+   "cw": 0,
+   "cl": 2,
+   "ct": 1,
+   "finish": "T–5th"
+  },
+  "1910": {
+   "w": 7,
+   "l": 1,
+   "t": 0,
+   "conf": "Missouri Valley",
+   "cw": 2,
+   "cl": 0,
+   "ct": 0,
+   "finish": "1st"
+  },
+  "1911": {
+   "w": 5,
+   "l": 1,
+   "t": 2,
+   "conf": "Missouri Valley",
+   "cw": 2,
+   "cl": 0,
+   "ct": 1,
+   "finish": "T–1st"
+  },
+  "1912": {
+   "w": 7,
+   "l": 1,
+   "t": 0,
+   "conf": "Missouri Valley",
+   "cw": 2,
+   "cl": 0,
+   "ct": 0,
+   "finish": "T–1st"
+  },
+  "1913": {
+   "w": 8,
+   "l": 0,
+   "t": 0,
+   "conf": "Missouri Valley",
+   "cw": 3,
+   "cl": 0,
+   "ct": 0,
+   "finish": "T–1st"
+  },
+  "1914": {
+   "w": 7,
+   "l": 0,
+   "t": 1,
+   "conf": "Missouri Valley",
+   "cw": 3,
+   "cl": 0,
+   "ct": 0,
+   "finish": "1st"
+  },
+  "1915": {
+   "w": 8,
+   "l": 0,
+   "t": 0,
+   "conf": "Missouri Valley",
+   "cw": 4,
+   "cl": 0,
+   "ct": 0,
+   "finish": "1st"
+  },
+  "1916": {
+   "w": 6,
+   "l": 2,
+   "t": 0,
+   "conf": "Missouri Valley",
+   "cw": 3,
+   "cl": 1,
+   "ct": 0,
+   "finish": "1st"
+  },
+  "1917": {
+   "w": 5,
+   "l": 2,
+   "t": 0,
+   "conf": "Missouri Valley",
+   "cw": 2,
+   "cl": 0,
+   "ct": 0,
+   "finish": "1st"
+  },
+  "1918": {
+   "w": 2,
+   "l": 3,
+   "t": 1,
+   "conf": "Missouri Valley",
+   "cw": 0,
+   "cl": 0,
+   "ct": 0
+  },
+  "1919": {
+   "w": 3,
+   "l": 3,
+   "t": 2,
+   "conf": "FBS Independents",
+   "cw": 1,
+   "cl": 1,
+   "ct": 0
+  },
+  "1920": {
+   "w": 5,
+   "l": 3,
+   "t": 1,
+   "conf": "FBS Independents",
+   "cw": 1,
+   "cl": 2,
+   "ct": 0
+  },
+  "1921": {
+   "w": 7,
+   "l": 1,
+   "t": 0,
+   "conf": "Missouri Valley",
+   "cw": 3,
+   "cl": 0,
+   "ct": 0,
+   "finish": "1st"
+  },
+  "1922": {
+   "w": 7,
+   "l": 1,
+   "t": 0,
+   "conf": "Missouri Valley",
+   "cw": 5,
+   "cl": 0,
+   "ct": 0,
+   "finish": "1st"
+  },
+  "1923": {
+   "w": 4,
+   "l": 2,
+   "t": 2,
+   "conf": "Missouri Valley",
+   "cw": 3,
+   "cl": 0,
+   "ct": 2,
+   "finish": "1st"
+  },
+  "1924": {
+   "w": 5,
+   "l": 3,
+   "t": 0,
+   "conf": "Missouri Valley",
+   "cw": 3,
+   "cl": 1,
+   "ct": 0,
+   "finish": "2nd"
+  },
+  "1925": {
+   "w": 4,
+   "l": 2,
+   "t": 2,
+   "conf": "Missouri Valley",
+   "cw": 2,
+   "cl": 2,
+   "ct": 1,
+   "finish": "5th"
+  },
+  "1926": {
+   "w": 6,
+   "l": 2,
+   "t": 0,
+   "conf": "Missouri Valley",
+   "cw": 5,
+   "cl": 1,
+   "ct": 0,
+   "finish": "2nd"
+  },
+  "1927": {
+   "w": 6,
+   "l": 2,
+   "t": 0,
+   "conf": "Missouri Valley",
+   "cw": 4,
+   "cl": 1,
+   "ct": 0,
+   "finish": "2nd"
+  },
+  "1928": {
+   "w": 7,
+   "l": 1,
+   "t": 1,
+   "conf": "Big 6",
+   "cw": 5,
+   "cl": 0,
+   "ct": 0,
+   "finish": "1st"
+  },
+  "1929": {
+   "w": 4,
+   "l": 1,
+   "t": 3,
+   "conf": "Big 6",
+   "cw": 3,
+   "cl": 0,
+   "ct": 2,
+   "finish": "1st"
+  },
+  "1930": {
+   "w": 4,
+   "l": 3,
+   "t": 2,
+   "conf": "Big 6",
+   "cw": 2,
+   "cl": 2,
+   "ct": 1,
+   "finish": "4th"
+  },
+  "1931": {
+   "w": 8,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 6",
+   "cw": 5,
+   "cl": 0,
+   "ct": 0,
+   "finish": "1st"
+  },
+  "1932": {
+   "w": 7,
+   "l": 1,
+   "t": 1,
+   "conf": "Big 6",
+   "cw": 5,
+   "cl": 0,
+   "ct": 0,
+   "finish": "1st"
+  },
+  "1933": {
+   "w": 8,
+   "l": 1,
+   "t": 0,
+   "conf": "Big 6",
+   "cw": 5,
+   "cl": 0,
+   "ct": 0,
+   "finish": "1st"
+  },
+  "1934": {
+   "w": 6,
+   "l": 3,
+   "t": 0,
+   "conf": "Big 6",
+   "cw": 4,
+   "cl": 1,
+   "ct": 0,
+   "finish": "2nd"
+  },
+  "1935": {
+   "w": 6,
+   "l": 2,
+   "t": 1,
+   "conf": "Big 6",
+   "cw": 4,
+   "cl": 0,
+   "ct": 1,
+   "finish": "1st"
+  },
+  "1936": {
+   "w": 7,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 6",
+   "cw": 5,
+   "cl": 0,
+   "ct": 0,
+   "ap": 9,
+   "finish": "1st"
+  },
+  "1937": {
+   "w": 6,
+   "l": 1,
+   "t": 2,
+   "conf": "Big 6",
+   "cw": 3,
+   "cl": 0,
+   "ct": 2,
+   "ap": 11,
+   "finish": "1st"
+  },
+  "1938": {
+   "w": 3,
+   "l": 5,
+   "t": 1,
+   "conf": "Big 6",
+   "cw": 2,
+   "cl": 3,
+   "ct": 0,
+   "finish": "T–3rd"
+  },
+  "1939": {
+   "w": 7,
+   "l": 1,
+   "t": 1,
+   "conf": "Big 6",
+   "cw": 4,
+   "cl": 1,
+   "ct": 0,
+   "ap": 18,
+   "finish": "2nd"
+  },
+  "1940": {
+   "w": 8,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 6",
+   "cw": 5,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Stanford",
+     "us": 13,
+     "them": 21,
+     "name": "Rose Bowl"
+    }
+   ],
+   "ap": 7,
+   "finish": "1st"
+  },
+  "1941": {
+   "w": 4,
+   "l": 5,
+   "t": 0,
+   "conf": "Big 6",
+   "cw": 3,
+   "cl": 2,
+   "ct": 0,
+   "finish": "T–2nd"
+  },
+  "1942": {
+   "w": 3,
+   "l": 7,
+   "t": 0,
+   "conf": "Big 6",
+   "cw": 3,
+   "cl": 2,
+   "ct": 0,
+   "finish": "3rd"
+  },
+  "1943": {
+   "w": 2,
+   "l": 6,
+   "t": 0,
+   "conf": "Big 6",
+   "cw": 2,
+   "cl": 3,
+   "ct": 0,
+   "finish": "T–4th"
+  },
+  "1944": {
+   "w": 2,
+   "l": 6,
+   "t": 0,
+   "conf": "Big 6",
+   "cw": 2,
+   "cl": 3,
+   "ct": 0,
+   "finish": "4th"
+  },
+  "1945": {
+   "w": 4,
+   "l": 5,
+   "t": 0,
+   "conf": "Big 6",
+   "cw": 2,
+   "cl": 3,
+   "ct": 0,
+   "finish": "4th"
+  },
+  "1946": {
+   "w": 3,
+   "l": 6,
+   "t": 0,
+   "conf": "Big 6",
+   "cw": 3,
+   "cl": 2,
+   "ct": 0,
+   "finish": "T–3rd"
+  },
+  "1947": {
+   "w": 2,
+   "l": 7,
+   "t": 0,
+   "conf": "Big 6",
+   "cw": 2,
+   "cl": 3,
+   "ct": 0,
+   "finish": "4th"
+  },
+  "1948": {
+   "w": 2,
+   "l": 8,
+   "t": 0,
+   "conf": "Big 7",
+   "cw": 2,
+   "cl": 4,
+   "ct": 0,
+   "finish": "T–5th"
+  },
+  "1949": {
+   "w": 4,
+   "l": 5,
+   "t": 0,
+   "conf": "Big 7",
+   "cw": 3,
+   "cl": 3,
+   "ct": 0,
+   "finish": "T–3rd"
+  },
+  "1950": {
+   "w": 6,
+   "l": 2,
+   "t": 1,
+   "conf": "Big 7",
+   "cw": 4,
+   "cl": 2,
+   "ct": 0,
+   "ap": 17,
+   "finish": "2nd"
+  },
+  "1951": {
+   "w": 1,
+   "l": 8,
+   "t": 1,
+   "conf": "Big 7",
+   "cw": 2,
+   "cl": 4,
+   "ct": 0,
+   "finish": "T–4th"
+  },
+  "1952": {
+   "w": 5,
+   "l": 4,
+   "t": 1,
+   "conf": "Big 7",
+   "cw": 3,
+   "cl": 2,
+   "ct": 1,
+   "finish": "3rd"
+  },
+  "1953": {
+   "w": 3,
+   "l": 6,
+   "t": 1,
+   "conf": "Big 7",
+   "cw": 2,
+   "cl": 4,
+   "ct": 0,
+   "finish": "T–4th"
+  },
+  "1954": {
+   "w": 6,
+   "l": 5,
+   "t": 0,
+   "conf": "Big 7",
+   "cw": 4,
+   "cl": 2,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Duke",
+     "us": 7,
+     "them": 34,
+     "name": "Orange Bowl"
+    }
+   ],
+   "finish": "2nd"
+  },
+  "1955": {
+   "w": 5,
+   "l": 5,
+   "t": 0,
+   "conf": "Big 7",
+   "cw": 5,
+   "cl": 1,
+   "ct": 0,
+   "finish": "2nd"
+  },
+  "1956": {
+   "w": 4,
+   "l": 6,
+   "t": 0,
+   "conf": "Big 7",
+   "cw": 3,
+   "cl": 3,
+   "ct": 0,
+   "finish": "4th"
+  },
+  "1957": {
+   "w": 1,
+   "l": 9,
+   "t": 0,
+   "conf": "Big 7",
+   "cw": 1,
+   "cl": 5,
+   "ct": 0,
+   "finish": "7th"
+  },
+  "1958": {
+   "w": 3,
+   "l": 7,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 1,
+   "cl": 5,
+   "ct": 0,
+   "finish": "6th"
+  },
+  "1959": {
+   "w": 4,
+   "l": 6,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 2,
+   "cl": 4,
+   "ct": 0,
+   "finish": "6th"
+  },
+  "1960": {
+   "w": 4,
+   "l": 6,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 2,
+   "cl": 5,
+   "ct": 0,
+   "finish": "T–6th"
+  },
+  "1961": {
+   "w": 3,
+   "l": 6,
+   "t": 1,
+   "conf": "Big 8",
+   "cw": 2,
+   "cl": 5,
+   "ct": 0,
+   "finish": "T–6th"
+  },
+  "1962": {
+   "w": 9,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 5,
+   "cl": 2,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Miami",
+     "us": 36,
+     "them": 34,
+     "name": "Gotham Bowl"
+    }
+   ],
+   "finish": "3rd"
+  },
+  "1963": {
+   "w": 10,
+   "l": 1,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 7,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Auburn",
+     "us": 13,
+     "them": 7,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 6,
+   "finish": "1st"
+  },
+  "1964": {
+   "w": 9,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 6,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Arkansas",
+     "us": 7,
+     "them": 10,
+     "name": "Cotton Bowl"
+    }
+   ],
+   "ap": 6,
+   "finish": "1st"
+  },
+  "1965": {
+   "w": 10,
+   "l": 1,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 7,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Alabama",
+     "us": 28,
+     "them": 39,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 5,
+   "finish": "1st"
+  },
+  "1966": {
+   "w": 9,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 6,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Alabama",
+     "us": 7,
+     "them": 34,
+     "name": "Sugar Bowl"
+    }
+   ],
+   "ap": 6,
+   "finish": "1st"
+  },
+  "1967": {
+   "w": 6,
+   "l": 4,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 3,
+   "cl": 4,
+   "ct": 0,
+   "finish": "5th"
+  },
+  "1968": {
+   "w": 6,
+   "l": 4,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 3,
+   "cl": 4,
+   "ct": 0,
+   "finish": "T–4th"
+  },
+  "1969": {
+   "w": 9,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 6,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Georgia",
+     "us": 45,
+     "them": 6,
+     "name": "Sun Bowl"
+    }
+   ],
+   "ap": 11,
+   "finish": "T–1st"
+  },
+  "1970": {
+   "w": 11,
+   "l": 0,
+   "t": 1,
+   "conf": "Big 8",
+   "cw": 7,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "LSU",
+     "us": 17,
+     "them": 12,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 1,
+   "finish": "1st"
+  },
+  "1971": {
+   "w": 13,
+   "l": 0,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 7,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Alabama",
+     "us": 38,
+     "them": 6,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 1,
+   "finish": "1st"
+  },
+  "1972": {
+   "w": 9,
+   "l": 2,
+   "t": 1,
+   "conf": "Big 8",
+   "cw": 5,
+   "cl": 1,
+   "ct": 1,
+   "post": [
+    {
+     "opp": "Notre Dame",
+     "us": 40,
+     "them": 6,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 4,
+   "finish": "1st"
+  },
+  "1973": {
+   "w": 9,
+   "l": 2,
+   "t": 1,
+   "conf": "Big 8",
+   "cw": 4,
+   "cl": 2,
+   "ct": 1,
+   "post": [
+    {
+     "opp": "Texas",
+     "us": 19,
+     "them": 3,
+     "name": "Cotton Bowl"
+    }
+   ],
+   "ap": 7,
+   "finish": "T–2nd"
+  },
+  "1974": {
+   "w": 9,
+   "l": 3,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 5,
+   "cl": 2,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Florida",
+     "us": 13,
+     "them": 10,
+     "name": "Sugar Bowl"
+    }
+   ],
+   "ap": 9,
+   "finish": "T–2nd"
+  },
+  "1975": {
+   "w": 10,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 6,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Arizona State",
+     "us": 14,
+     "them": 17,
+     "name": "Fiesta Bowl"
+    }
+   ],
+   "ap": 9,
+   "finish": "T–1st"
+  },
+  "1976": {
+   "w": 9,
+   "l": 3,
+   "t": 1,
+   "conf": "Big 8",
+   "cw": 4,
+   "cl": 3,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Texas Tech",
+     "us": 27,
+     "them": 24,
+     "name": "Astro-Bluebonnet Bowl"
+    }
+   ],
+   "ap": 9,
+   "finish": "T–4th"
+  },
+  "1977": {
+   "w": 9,
+   "l": 3,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 5,
+   "cl": 2,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "North Carolina",
+     "us": 21,
+     "them": 17,
+     "name": "Liberty Bowl"
+    }
+   ],
+   "ap": 12,
+   "finish": "T–2nd"
+  },
+  "1978": {
+   "w": 9,
+   "l": 3,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 6,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Oklahoma",
+     "us": 24,
+     "them": 31,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 8,
+   "finish": "T–1st"
+  },
+  "1979": {
+   "w": 10,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 6,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Houston",
+     "us": 14,
+     "them": 17,
+     "name": "Cotton Bowl"
+    }
+   ],
+   "ap": 9,
+   "finish": "2nd"
+  },
+  "1980": {
+   "w": 10,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 6,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Mississippi State",
+     "us": 31,
+     "them": 17,
+     "name": "Sun Bowl"
+    }
+   ],
+   "ap": 7,
+   "finish": "2nd"
+  },
+  "1981": {
+   "w": 9,
+   "l": 3,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 7,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Clemson",
+     "us": 15,
+     "them": 22,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 11,
+   "finish": "1st"
+  },
+  "1982": {
+   "w": 12,
+   "l": 1,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 7,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "LSU",
+     "us": 21,
+     "them": 20,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 3,
+   "finish": "1st"
+  },
+  "1983": {
+   "w": 12,
+   "l": 1,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 7,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Miami",
+     "us": 30,
+     "them": 31,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 2,
+   "finish": "1st"
+  },
+  "1984": {
+   "w": 10,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 6,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "LSU",
+     "us": 28,
+     "them": 10,
+     "name": "Sugar Bowl"
+    }
+   ],
+   "ap": 4,
+   "finish": "T–1st"
+  },
+  "1985": {
+   "w": 9,
+   "l": 3,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 6,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Michigan",
+     "us": 23,
+     "them": 27,
+     "name": "Fiesta Bowl"
+    }
+   ],
+   "ap": 11,
+   "finish": "2nd"
+  },
+  "1986": {
+   "w": 10,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 5,
+   "cl": 2,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "LSU",
+     "us": 30,
+     "them": 15,
+     "name": "Sugar Bowl"
+    }
+   ],
+   "ap": 5,
+   "finish": "3rd"
+  },
+  "1987": {
+   "w": 10,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 6,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Florida State",
+     "us": 28,
+     "them": 31,
+     "name": "Fiesta Bowl"
+    }
+   ],
+   "ap": 6,
+   "finish": "2nd"
+  },
+  "1988": {
+   "w": 11,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 7,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Miami",
+     "us": 3,
+     "them": 23,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 10,
+   "finish": "1st"
+  },
+  "1989": {
+   "w": 10,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 6,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Florida State",
+     "us": 17,
+     "them": 41,
+     "name": "Fiesta Bowl"
+    }
+   ],
+   "ap": 11,
+   "finish": "2nd"
+  },
+  "1990": {
+   "w": 9,
+   "l": 3,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 5,
+   "cl": 2,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Georgia Tech",
+     "us": 21,
+     "them": 45,
+     "name": "Florida Citrus Bowl"
+    }
+   ],
+   "ap": 24,
+   "finish": "3rd"
+  },
+  "1991": {
+   "w": 9,
+   "l": 2,
+   "t": 1,
+   "conf": "Big 8",
+   "cw": 6,
+   "cl": 0,
+   "ct": 1,
+   "post": [
+    {
+     "opp": "Miami",
+     "us": 0,
+     "them": 22,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 15,
+   "finish": "T–1st"
+  },
+  "1992": {
+   "w": 9,
+   "l": 3,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 6,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Florida State",
+     "us": 14,
+     "them": 27,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 14,
+   "finish": "1st"
+  },
+  "1993": {
+   "w": 11,
+   "l": 1,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 7,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Florida State",
+     "us": 16,
+     "them": 18,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 3,
+   "finish": "1st"
+  },
+  "1994": {
+   "w": 13,
+   "l": 0,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 7,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Miami",
+     "us": 24,
+     "them": 17,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 1,
+   "finish": "1st"
+  },
+  "1995": {
+   "w": 12,
+   "l": 0,
+   "t": 0,
+   "conf": "Big 8",
+   "cw": 7,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Florida",
+     "us": 62,
+     "them": 24,
+     "name": "Fiesta Bowl"
+    }
+   ],
+   "ap": 1,
+   "finish": "1st"
+  },
+  "1996": {
+   "w": 11,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 8,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Texas",
+     "us": 27,
+     "them": 37,
+     "name": "Big 12 Championship"
+    },
+    {
+     "opp": "Virginia Tech",
+     "us": 41,
+     "them": 21,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 6,
+   "finish": "1st (North)"
+  },
+  "1997": {
+   "w": 13,
+   "l": 0,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 8,
+   "cl": 0,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Texas A&M",
+     "us": 54,
+     "them": 15,
+     "name": "Big 12 Championship"
+    },
+    {
+     "opp": "Tennessee",
+     "us": 42,
+     "them": 17,
+     "name": "Orange Bowl"
+    }
+   ],
+   "ap": 2,
+   "finish": "1st (North)"
+  },
+  "1998": {
+   "w": 9,
+   "l": 4,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 5,
+   "cl": 3,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Arizona",
+     "us": 20,
+     "them": 23,
+     "name": "Holiday Bowl"
+    }
+   ],
+   "ap": 19,
+   "finish": "T–2nd (North)"
+  },
+  "1999": {
+   "w": 12,
+   "l": 1,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 7,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Texas",
+     "us": 22,
+     "them": 6,
+     "name": "Big 12 Championship"
+    },
+    {
+     "opp": "Tennessee",
+     "us": 31,
+     "them": 21,
+     "name": "Fiesta Bowl"
+    }
+   ],
+   "ap": 3,
+   "finish": "1st (North)"
+  },
+  "2000": {
+   "w": 10,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 6,
+   "cl": 2,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Northwestern",
+     "us": 66,
+     "them": 17,
+     "name": "Alamo Bowl"
+    }
+   ],
+   "ap": 8,
+   "finish": "T–1st (North)"
+  },
+  "2001": {
+   "w": 11,
+   "l": 2,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 7,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Miami",
+     "us": 14,
+     "them": 37,
+     "name": "Rose Bowl"
+    }
+   ],
+   "ap": 4,
+   "finish": "T–1st (North)"
+  },
+  "2002": {
+   "w": 7,
+   "l": 7,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 3,
+   "cl": 5,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Ole Miss",
+     "us": 23,
+     "them": 27,
+     "name": "Independence Bowl"
+    }
+   ],
+   "finish": "4th (North)"
+  },
+  "2003": {
+   "w": 10,
+   "l": 3,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 5,
+   "cl": 3,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Michigan State",
+     "us": 17,
+     "them": 3,
+     "name": "Alamo Bowl"
+    }
+   ],
+   "ap": 19,
+   "finish": "2nd (North)"
+  },
+  "2004": {
+   "w": 5,
+   "l": 6,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 3,
+   "cl": 5,
+   "ct": 0,
+   "finish": "3rd (North)"
+  },
+  "2005": {
+   "w": 8,
+   "l": 4,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 4,
+   "cl": 4,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Michigan",
+     "us": 32,
+     "them": 28,
+     "name": "Alamo Bowl"
+    }
+   ],
+   "ap": 24,
+   "finish": "T–2nd (North)"
+  },
+  "2006": {
+   "w": 9,
+   "l": 5,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 6,
+   "cl": 2,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Auburn",
+     "us": 14,
+     "them": 17,
+     "name": "Cotton Bowl"
+    }
+   ],
+   "finish": "1st (North)"
+  },
+  "2007": {
+   "w": 5,
+   "l": 7,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 2,
+   "cl": 6,
+   "ct": 0,
+   "finish": "T–5th (North)"
+  },
+  "2008": {
+   "w": 9,
+   "l": 4,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 5,
+   "cl": 3,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Clemson",
+     "us": 26,
+     "them": 21,
+     "name": "Gator Bowl"
+    }
+   ],
+   "finish": "T–1st (North)"
+  },
+  "2009": {
+   "w": 10,
+   "l": 4,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 6,
+   "cl": 2,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Arizona",
+     "us": 33,
+     "them": 0,
+     "name": "Holiday Bowl"
+    }
+   ],
+   "ap": 14,
+   "finish": "1st (North)"
+  },
+  "2010": {
+   "w": 10,
+   "l": 4,
+   "t": 0,
+   "conf": "Big 12",
+   "cw": 6,
+   "cl": 2,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Washington",
+     "us": 7,
+     "them": 19,
+     "name": "Holiday Bowl"
+    }
+   ],
+   "ap": 20,
+   "finish": "T–1st (North)"
+  },
+  "2011": {
+   "w": 9,
+   "l": 4,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 5,
+   "cl": 3,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "South Carolina",
+     "us": 13,
+     "them": 30,
+     "name": "Capital One Bowl"
+    }
+   ],
+   "ap": 24,
+   "finish": "3rd (Legends)"
+  },
+  "2012": {
+   "w": 10,
+   "l": 4,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 7,
+   "cl": 1,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Georgia",
+     "us": 31,
+     "them": 45,
+     "name": "Capital One Bowl"
+    }
+   ],
+   "ap": 25,
+   "finish": "1st (Legends)"
+  },
+  "2013": {
+   "w": 9,
+   "l": 4,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 5,
+   "cl": 3,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Georgia",
+     "us": 24,
+     "them": 19,
+     "name": "Gator Bowl"
+    }
+   ],
+   "finish": "T–2nd (Legends)"
+  },
+  "2014": {
+   "w": 9,
+   "l": 4,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 5,
+   "cl": 3,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "USC",
+     "us": 42,
+     "them": 45,
+     "name": "Holiday Bowl"
+    }
+   ],
+   "finish": "T–2nd (West)"
+  },
+  "2015": {
+   "w": 6,
+   "l": 7,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 3,
+   "cl": 5,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "UCLA",
+     "us": 37,
+     "them": 29,
+     "name": "Foster Farms Bowl"
+    }
+   ],
+   "finish": "4th (West)"
+  },
+  "2016": {
+   "w": 9,
+   "l": 4,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 6,
+   "cl": 3,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Tennessee",
+     "us": 24,
+     "them": 38,
+     "name": "Music City Bowl"
+    }
+   ],
+   "finish": "T–2nd (West)"
+  },
+  "2017": {
+   "w": 4,
+   "l": 8,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 3,
+   "cl": 6,
+   "ct": 0,
+   "finish": "5th (West)"
+  },
+  "2018": {
+   "w": 4,
+   "l": 8,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 3,
+   "cl": 6,
+   "ct": 0,
+   "finish": "T–5th (West)"
+  },
+  "2019": {
+   "w": 5,
+   "l": 7,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 3,
+   "cl": 6,
+   "ct": 0,
+   "finish": "T–5th (West)"
+  },
+  "2020": {
+   "w": 3,
+   "l": 5,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 3,
+   "cl": 5,
+   "ct": 0,
+   "finish": "5th (West)"
+  },
+  "2021": {
+   "w": 3,
+   "l": 9,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 1,
+   "cl": 8,
+   "ct": 0,
+   "finish": "T–6th (West)"
+  },
+  "2022": {
+   "w": 4,
+   "l": 8,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 3,
+   "cl": 6,
+   "ct": 0,
+   "finish": "6th (West)"
+  },
+  "2023": {
+   "w": 5,
+   "l": 7,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 3,
+   "cl": 6,
+   "ct": 0,
+   "finish": "T–4th (West)"
+  },
+  "2024": {
+   "w": 7,
+   "l": 6,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 3,
+   "cl": 6,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Boston College",
+     "us": 20,
+     "them": 15,
+     "name": "Pinstripe Bowl"
+    }
+   ],
+   "finish": "T–12th"
+  },
+  "2025": {
+   "w": 7,
+   "l": 6,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 4,
+   "cl": 5,
+   "ct": 0,
+   "post": [
+    {
+     "opp": "Utah",
+     "us": 22,
+     "them": 44,
+     "name": "Las Vegas Bowl"
+    }
+   ],
+   "finish": "T–10th"
+  },
+  "2026": {
+   "w": 7,
+   "l": 5,
+   "t": 0,
+   "conf": "Big Ten",
+   "cw": 4,
+   "cl": 5,
+   "ct": 0
+  }
+ },
+ "basketball": {
+  "1950": {
+   "label": "1949–50",
+   "w": 11,
+   "l": 7
+  },
+  "1951": {
+   "label": "1950–51",
+   "w": 6,
+   "l": 14
+  },
+  "1952": {
+   "label": "1951–52",
+   "w": 3,
+   "l": 16
+  },
+  "1953": {
+   "label": "1952–53",
+   "w": 7,
+   "l": 11
+  },
+  "1954": {
+   "label": "1953–54",
+   "w": 7,
+   "l": 13
+  },
+  "1955": {
+   "label": "1954–55",
+   "w": 7,
+   "l": 11
+  },
+  "1956": {
+   "label": "1955–56",
+   "w": 6,
+   "l": 16
+  },
+  "1957": {
+   "label": "1956–57",
+   "w": 11,
+   "l": 12
+  },
+  "1958": {
+   "label": "1957–58",
+   "w": 9,
+   "l": 13
+  },
+  "1959": {
+   "label": "1958–59",
+   "w": 11,
+   "l": 13
+  },
+  "1960": {
+   "label": "1959–60",
+   "w": 7,
+   "l": 17
+  },
+  "1961": {
+   "label": "1960–61",
+   "w": 9,
+   "l": 14
+  },
+  "1962": {
+   "label": "1961–62",
+   "w": 9,
+   "l": 16
+  },
+  "1963": {
+   "label": "1962–63",
+   "w": 5,
+   "l": 19
+  },
+  "1964": {
+   "label": "1963–64",
+   "w": 7,
+   "l": 18
+  },
+  "1965": {
+   "label": "1964–65",
+   "w": 9,
+   "l": 15
+  },
+  "1966": {
+   "label": "1965–66",
+   "w": 19,
+   "l": 5
+  },
+  "1967": {
+   "label": "1966–67",
+   "w": 16,
+   "l": 9,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 0,
+     "l": 1
+    }
+   ]
+  },
+  "1968": {
+   "label": "1967–68",
+   "w": 13,
+   "l": 8
+  },
+  "1969": {
+   "label": "1968–69",
+   "w": 11,
+   "l": 14
+  },
+  "1970": {
+   "label": "1969–70",
+   "w": 13,
+   "l": 9
+  },
+  "1971": {
+   "label": "1970–71",
+   "w": 17,
+   "l": 8
+  },
+  "1972": {
+   "label": "1971–72",
+   "w": 14,
+   "l": 12
+  },
+  "1973": {
+   "label": "1972–73",
+   "w": 8,
+   "l": 17
+  },
+  "1974": {
+   "label": "1973–74",
+   "w": 10,
+   "l": 12
+  },
+  "1975": {
+   "label": "1974–75",
+   "w": 13,
+   "l": 12
+  },
+  "1976": {
+   "label": "1975–76",
+   "w": 18,
+   "l": 8
+  },
+  "1977": {
+   "label": "1976–77",
+   "w": 13,
+   "l": 13
+  },
+  "1978": {
+   "label": "1977–78",
+   "w": 18,
+   "l": 8,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 1,
+     "l": 1
+    }
+   ]
+  },
+  "1979": {
+   "label": "1978–79",
+   "w": 11,
+   "l": 13
+  },
+  "1980": {
+   "label": "1979–80",
+   "w": 13,
+   "l": 13,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 0,
+     "l": 1
+    }
+   ]
+  },
+  "1981": {
+   "label": "1980–81",
+   "w": 13,
+   "l": 12
+  },
+  "1982": {
+   "label": "1981–82",
+   "w": 13,
+   "l": 12
+  },
+  "1983": {
+   "label": "1982–83",
+   "w": 18,
+   "l": 10,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 3,
+     "l": 1
+    }
+   ]
+  },
+  "1984": {
+   "label": "1983–84",
+   "w": 15,
+   "l": 12,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 1,
+     "l": 1
+    }
+   ]
+  },
+  "1985": {
+   "label": "1984–85",
+   "w": 13,
+   "l": 14,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 1,
+     "l": 1
+    }
+   ]
+  },
+  "1986": {
+   "label": "1985–86",
+   "w": 17,
+   "l": 11,
+   "post": [
+    {
+     "name": "NCAA",
+     "w": 0,
+     "l": 1
+    }
+   ]
+  },
+  "1987": {
+   "label": "1986–87",
+   "w": 19,
+   "l": 12,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 4,
+     "l": 1
+    }
+   ]
+  },
+  "1988": {
+   "label": "1987–88",
+   "w": 11,
+   "l": 18
+  },
+  "1989": {
+   "label": "1988–89",
+   "w": 16,
+   "l": 16,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 1,
+     "l": 1
+    }
+   ]
+  },
+  "1990": {
+   "label": "1989–90",
+   "w": 10,
+   "l": 18
+  },
+  "1991": {
+   "label": "1990–91",
+   "w": 26,
+   "l": 8,
+   "post": [
+    {
+     "name": "NCAA",
+     "w": 0,
+     "l": 1
+    }
+   ],
+   "ap": 11
+  },
+  "1992": {
+   "label": "1991–92",
+   "w": 19,
+   "l": 10,
+   "post": [
+    {
+     "name": "NCAA",
+     "w": 0,
+     "l": 1
+    }
+   ]
+  },
+  "1993": {
+   "label": "1992–93",
+   "w": 20,
+   "l": 11,
+   "post": [
+    {
+     "name": "NCAA",
+     "w": 0,
+     "l": 1
+    }
+   ]
+  },
+  "1994": {
+   "label": "1993–94",
+   "w": 20,
+   "l": 10,
+   "post": [
+    {
+     "name": "NCAA",
+     "w": 0,
+     "l": 1
+    }
+   ],
+   "ap": 22
+  },
+  "1995": {
+   "label": "1994–95",
+   "w": 18,
+   "l": 14,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 1,
+     "l": 1
+    }
+   ]
+  },
+  "1996": {
+   "label": "1995–96",
+   "w": 21,
+   "l": 14,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 5,
+     "l": 0
+    }
+   ]
+  },
+  "1997": {
+   "label": "1996–97",
+   "w": 18,
+   "l": 15,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 2,
+     "l": 1
+    }
+   ]
+  },
+  "1998": {
+   "label": "1997–98",
+   "w": 20,
+   "l": 12,
+   "post": [
+    {
+     "name": "NCAA",
+     "w": 0,
+     "l": 1
+    }
+   ]
+  },
+  "1999": {
+   "label": "1998–99",
+   "w": 20,
+   "l": 13,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 1,
+     "l": 1
+    }
+   ]
+  },
+  "2000": {
+   "label": "1999–00",
+   "w": 11,
+   "l": 19
+  },
+  "2001": {
+   "label": "2000–01",
+   "w": 14,
+   "l": 16
+  },
+  "2002": {
+   "label": "2001–02",
+   "w": 13,
+   "l": 15
+  },
+  "2003": {
+   "label": "2002–03",
+   "w": 11,
+   "l": 19
+  },
+  "2004": {
+   "label": "2003–04",
+   "w": 18,
+   "l": 13
+  },
+  "2005": {
+   "label": "2004–05",
+   "w": 14,
+   "l": 14
+  },
+  "2006": {
+   "label": "2005–06",
+   "w": 19,
+   "l": 14
+  },
+  "2007": {
+   "label": "2006–07",
+   "w": 17,
+   "l": 14
+  },
+  "2008": {
+   "label": "2007–08",
+   "w": 20,
+   "l": 13
+  },
+  "2009": {
+   "label": "2008–09",
+   "w": 18,
+   "l": 13
+  },
+  "2010": {
+   "label": "2009–10",
+   "w": 15,
+   "l": 18
+  },
+  "2011": {
+   "label": "2010–11",
+   "w": 19,
+   "l": 13,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 0,
+     "l": 1
+    }
+   ]
+  },
+  "2012": {
+   "label": "2011–12",
+   "w": 12,
+   "l": 18
+  },
+  "2013": {
+   "label": "2012–13",
+   "w": 15,
+   "l": 18
+  },
+  "2014": {
+   "label": "2013–14",
+   "w": 19,
+   "l": 13,
+   "post": [
+    {
+     "name": "NCAA",
+     "w": 0,
+     "l": 1
+    }
+   ]
+  },
+  "2015": {
+   "label": "2014–15",
+   "w": 13,
+   "l": 18
+  },
+  "2016": {
+   "label": "2015–16",
+   "w": 16,
+   "l": 18
+  },
+  "2017": {
+   "label": "2016–17",
+   "w": 12,
+   "l": 19
+  },
+  "2018": {
+   "label": "2017–18",
+   "w": 22,
+   "l": 11,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 0,
+     "l": 1
+    }
+   ]
+  },
+  "2019": {
+   "label": "2018–19",
+   "w": 19,
+   "l": 17,
+   "post": [
+    {
+     "name": "NIT",
+     "w": 1,
+     "l": 1
+    }
+   ]
+  },
+  "2020": {
+   "label": "2019–20",
+   "w": 7,
+   "l": 25
+  },
+  "2021": {
+   "label": "2020–21",
+   "w": 7,
+   "l": 20
+  },
+  "2022": {
+   "label": "2021–22",
+   "w": 10,
+   "l": 22
+  },
+  "2023": {
+   "label": "2022–23",
+   "w": 16,
+   "l": 16
+  },
+  "2024": {
+   "label": "2023–24",
+   "w": 23,
+   "l": 11,
+   "post": [
+    {
+     "name": "NCAA",
+     "w": 0,
+     "l": 1
+    }
+   ]
+  },
+  "2025": {
+   "label": "2024–25",
+   "w": 21,
+   "l": 14
+  },
+  "2026": {
+   "label": "2025–26",
+   "w": 28,
+   "l": 7,
+   "post": [
+    {
+     "name": "NCAA",
+     "w": 2,
+     "l": 1
+    }
+   ],
+   "ap": 14
+  },
+  "2027": {
+   "label": "2026–27",
+   "w": 7,
+   "l": 1
+  }
+ }
+}

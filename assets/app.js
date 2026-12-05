@@ -1672,6 +1672,58 @@
         <span class="pm-t"><b>${esc(x.name)}${hofMarks(x)}</b><small>${esc(pos(x) || x.league + " Husker")}${x.year ? ` · ${/^\d/.test(x.year) ? "Nebraska through " + esc(x.year) : "On the Nebraska roster"}` : ""}</small></span><span class="pm-go">→</span></a>`; };
     return `<section class="more-huskers"><h2 class="more-h">More Huskers like ${esc(info.name)}</h2><div class="pm-list">${like.map(card).join("")}</div>${playerNav(slug, info)}</section>`;
   }
+  // Every year named in a Nebraska range ("2005–2009", "1936, 1938–1940", "1990-91"), in order.
+  const yearsIn = (str) => { const out = new Set();
+    for (const m of String(str || "").matchAll(/((?:18|19|20)\d{2})(?:\s*[–-]\s*((?:18|19|20)?\d{2}))?(?!\d)/g)) {
+      const a = +m[1]; let b = m[2] ? +(m[2].length === 2 ? String(a).slice(0, 2) + m[2] : m[2]) : a; if (b < a || b - a > 12) b = a;
+      for (let y = a; y <= b; y++) out.add(y); }
+    return [...out].sort((x, y) => x - y); };
+  // Steady pages, Bio tab (Ian, 2026-12-05): how Nebraska did in his seasons (data/nebraska-seasons.json, scripts/build_nebraska_seasons.py):
+  // record, conference record and finish, bowl / tournament games, and the final AP rank only when Top 25.
+  let SEASONS = null, SEASONS_P = null;
+  function seasonsHTML(sport, years) {
+    const D = (SEASONS || {})[sport] || {};
+    // Basketball seasons are keyed by the year they end: "1989–1991" means the 1989–90 and 1990–91 seasons.
+    const keys = (sport === "basketball" && years.length > 1 ? years.slice(1) : years).filter((y) => D[y]);
+    if (!keys.length) return "";
+    const rec = (w, l, t) => `${w}–${l}${t ? `–${t}` : ""}`, wl = (a, b) => (a > b ? "W" : a < b ? "L" : "T");
+    let W = 0, L = 0, T = 0;
+    const rows = keys.map((y) => { const x = D[y]; W += x.w; L += x.l; T += x.t || 0;
+      const post = sport === "football" ? (x.post || []).map((g) => `${esc(g.name || "Bowl game")}: ${wl(g.us, g.them)} ${g.us}–${g.them} vs ${esc(g.opp)}`)
+        : sport === "basketball" ? (x.post || []).map((t) => `${t.name === "NCAA" ? "NCAA Tournament" : esc(t.name)}: ${rec(t.w, t.l)}`) : x.postName ? [esc(x.postName)] : [];
+      const conf = x.conf ? `${rec(x.cw, x.cl, x.ct)} ${esc(x.conf)}${x.finish ? ` · ${esc(x.finish)}` : ""}` : "";
+      return `<li><span class="ss-y">${esc(x.label || String(y))}</span><b>${rec(x.w, x.l, x.t)}</b>${x.ap ? `<i class="ss-ap">#${x.ap} AP</i>` : "<i></i>"}${conf ? `<small>${conf}</small>` : ""}${post.map((t) => `<small class="ss-post">${t}</small>`).join("")}</li>`; }).join("");
+    const src = sport === "football" ? `From <a href="https://collegefootballdata.com/" target="_blank" rel="noopener">CollegeFootballData</a> and <a href="https://en.wikipedia.org/wiki/List_of_Nebraska_Cornhuskers_football_seasons" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA).`
+      : sport === "basketball" ? `From <a href="https://collegebasketballdata.com/" target="_blank" rel="noopener">CollegeBasketballData</a>.`
+      : `From <a href="https://en.wikipedia.org/wiki/List_of_Nebraska_Cornhuskers_baseball_seasons" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA).`;
+    return `<h3 class="st-k">The Huskers in his ${keys.length === 1 ? "season" : "seasons"}</h3><ol class="ss-list">${rows}</ol>${keys.length > 1 ? `<p class="ss-tot">Together <b>${rec(W, L, T)}</b></p>` : ""}<p class="note">${src}</p>`;
+  }
+  function fillSeasons() {
+    const el = $("#app .st-seas"); if (!el) return;
+    const go = () => { if (!el.isConnected) return; const h = seasonsHTML(el.dataset.sport, JSON.parse(el.dataset.years || "[]")); el.innerHTML = h; el.hidden = !h; scrollHints(); };
+    if (SEASONS) return go();
+    (SEASONS_P || (SEASONS_P = fetch("data/nebraska-seasons.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => (SEASONS = d)))).then(go);
+  }
+  // Teammates: players I have an autograph of (same sport) whose Nebraska years overlap his, most shared seasons first; six show, the rest open on a tap.
+  function teammatesHTML(slug, sport, years) {
+    if (!years.length) return "";
+    const mine = new Set(years), P = new Map(((PLAYERS && PLAYERS.players) || []).map((q) => [q.slug, q]));
+    const wikiNeb = (q) => { for (const rows of Object.values(((q.wiki || {}).sections) || {})) for (const r of rows) if (r.length === 2 && r[0] === "College") { const m = r[1].match(/Nebraska\s*\(([^)]*)\)/i); if (m) return m[1]; } return ""; };
+    const span = (x) => { const q = P.get(x.slug) || {};
+      let ys = yearsIn(String(x.chkNeb || "").trim() || (q.collegeNote && q.collegeNote.nebraska) || wikiNeb(q));
+      if (!ys.length) ys = [...new Set([...(((q.letters || {})[sport]) || []), ...(q.rosterYears || [])].map(Number))].sort((a, b) => a - b);
+      if (!ys.length) ys = yearsIn(x.year).slice(-1);
+      return ys; };
+    const mates = allPlayers().filter((x) => x.sport === sport && x.have && x.slug !== slug)
+      .map((x) => { const ys = span(x); return { x, ys, n: ys.filter((y) => mine.has(y)).length }; }).filter((o) => o.n)
+      .sort((a, b) => b.n - a.n || (!!(HOF && hofFor(b.x)) - !!(HOF && hofFor(a.x))) || a.x.name.localeCompare(b.x.name));
+    if (!mates.length) return "";
+    const yr = (ys) => (ys.length > 1 ? `${ys[0]}–${String(ys[ys.length - 1]).slice(-2)}` : `${ys[0]}`);
+    const row = ({ x, ys }) => { const sc = bestScan(x.name, x.sport), pos = (P.get(x.slug) || {}).position || "";
+      return `<a class="pm" href="#/player/${x.slug}"><span class="pm-ph">${sc ? `<img alt="" loading="lazy" src="${img(sc.id, sc.rk, 160)}" onload="thumbFit(this)">` : ""}</span><span class="pm-t"><b>${esc(x.name)}${hofMarks(x)}</b><small>${pos ? `${esc(titlePos(pos))} · ` : ""}Nebraska ${yr(ys)}</small></span></a>`; };
+    return `<section class="st-mates"><h3 class="st-k">Teammates in my collection <span>${mates.length}</span></h3><div class="pm-list">${mates.slice(0, 6).map(row).join("")}</div>
+      ${mates.length > 6 ? `<div class="pm-list st-mates-rest" hidden>${mates.slice(6).map(row).join("")}</div><button type="button" class="st-mates-more">Show ${mates.length - 6} more</button>` : ""}</section>`;
+  }
   // After a steady page is drawn: the name shrinks to fit one line, the scroll position carries over from ← / →,
   // and the previous and next players' photos start loading so they appear at once.
   // Steady pages: the timeline and tab boxes have a fixed height; while there is more below, their bottom edge fades.
@@ -1685,7 +1737,7 @@
   window.addEventListener("resize", () => { if ($("#app .pl-steady")) scrollHints(); });
   function steadyAfter(slug, rot) {
     if (rot) photoRotator(rot);
-    scrollHints(); setTimeout(scrollHints, 600); if (document.fonts && document.fonts.ready) document.fonts.ready.then(scrollHints);
+    fillSeasons(); scrollHints(); setTimeout(scrollHints, 600); if (document.fonts && document.fonts.ready) document.fonts.ready.then(scrollHints);
     const h = $("#app .st-name");
     const fit = () => { if (!h || !h.isConnected) return; h.style.fontSize = ""; let f = parseFloat(getComputedStyle(h).fontSize);
       while (h.scrollWidth > h.clientWidth + 1 && f > 30) { f -= 2; h.style.fontSize = f + "px"; } };
@@ -1729,6 +1781,7 @@
   }
   // Steady pages: a tab stays open from player to player (for the visit).
   document.addEventListener("click", (e) => {
+    const mm = e.target.closest && e.target.closest(".st-mates-more"); if (mm) { const r = mm.previousElementSibling; if (r) r.hidden = false; mm.remove(); scrollHints(); return; }
     const b = e.target.closest && e.target.closest(".st-tab"); if (b) {
       STEADY_TAB = b.dataset.tab; try { sessionStorage.setItem("stTab", STEADY_TAB); } catch (err) {}
       document.querySelectorAll("#app .st-tab").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
@@ -2331,7 +2384,7 @@
         // 3 Notable stats.
         const num = (v) => parseFloat(String(v).replace(/[,%]/g, "").replace(/^\./, "0.")) || 0;
         const nf = (x) => (Number.isInteger(x) ? fmt(x) : String(Math.round(x * 10) / 10));
-        const stat = (k, v, b) => ({ c: "stat", k, b: typeof v === "number" ? nf(v) : String(v), s: b });
+        const stat = (k, v, sc, sub) => ({ c: "nstat", k, b: typeof v === "number" ? nf(v) : String(v), sc, s: sub || "" });
         let st = [];
         if (football && college) {
           const T = {}; Object.values(college).forEach((yr) => Object.entries(yr || {}).forEach(([cat, o]) => { const t = T[cat] || (T[cat] = {}); Object.entries(o || {}).forEach(([k, v]) => { t[k] = (t[k] || 0) + num(v); }); }));
@@ -2351,7 +2404,7 @@
         const tot = !football && p && p.collegeStats && p.collegeStats.tables.map((t) => ({ h: t.head, r: t.rows.find((r) => /^total/i.test(r[0] || "")) || (t.rows.length === 1 ? t.rows[0] : null) })).find((t) => t.r);
         if (!st.length && tot) {
           const v = (k) => { const j = tot.h.indexOf(k); return j < 0 ? "" : tot.r[j]; }, NEBS = "At Nebraska";
-          if (sport === "basketball" && v("PTS")) st = [stat("Points", num(v("PTS")), v("PPG") ? `${v("PPG")} a game at Nebraska` : NEBS), num(v("AST")) > num(v("REB")) ? stat("Assists", num(v("AST")), NEBS) : v("REB") && stat("Rebounds", num(v("REB")), v("RPG") ? `${v("RPG")} a game at Nebraska` : NEBS)];
+          if (sport === "basketball" && v("PTS")) st = [stat("Points", num(v("PTS")), NEBS, v("PPG") ? `${v("PPG")} per game` : ""), num(v("AST")) > num(v("REB")) ? stat("Assists", num(v("AST")), NEBS) : v("REB") && stat("Rebounds", num(v("REB")), NEBS, v("RPG") ? `${v("RPG")} per game` : "")];
           else if (v("ERA")) st = [stat("Wins", num(v("W")), NEBS), stat("ERA", v("ERA"), NEBS)];
           else if (v("AVG")) st = [stat("Batting average", v("AVG"), NEBS), num(v("HR")) >= 10 ? stat("Home runs", num(v("HR")), NEBS) : stat("Runs batted in", num(v("RBI")), NEBS)];
           st = st.filter((x) => x && x.b && x.b !== "0");
@@ -2361,7 +2414,8 @@
           st = sec[statKey].filter((r) => r.length === 2 && /\d/.test(r[1]) && !/average|rating|percent|per |games/i.test(r[0])).slice(0, 2).map(([k, v]) => stat(k, v, lg));
         }
         if (!st.length && football && +(info.games || info.nflGames) > 0) st = [stat("NFL games", +(info.games || info.nflGames), "Pro career")];
-        if (st.length) return { head: "Notable stats", items: st };
+        if (st.length) { const sc = st[0].sc, one = st.every((x) => x.sc === sc);
+          return { head: one ? `Notable stats · ${sc}` : "Notable stats", items: st.map((x) => ({ ...x, s: x.s || (one ? "" : x.sc) })) }; }
         const lt = ((info.letters || {})[sport] || []).length;
         return { head: "At Nebraska", items: [{ c: "yrs", k: "Nebraska years", b: nebStr || (myFinal && myFinal !== "Active" ? `Final season ${myFinal}` : "Cornhusker"), s: lt ? `${lt}× letterman` : "" }] };
       };
@@ -2372,7 +2426,7 @@
         const SLOTS = { football: ["Nebraska years", "NFL draft", "NFL games", "Born", "High school", "Height / weight"],
           baseball: ["Nebraska years", "MLB draft", /debut$/i, /^Last .*appearance$/i, "Born", "Bats / throws"],
           basketball: ["Nebraska years", "NBA draft", "Born", "High school", "Height / weight", "Also played at"] }[sport] || [];
-        const used = new Set(["Position"]);
+        const used = new Set(["Position"]), myYears = yearsIn(nebStr);
         const slots = SLOTS.map((k) => {
           const f = facts.find(([fk]) => (typeof k === "string" ? fk === k : k.test(fk)));
           if (f) { used.add(f[0]); return f; }
@@ -2384,7 +2438,8 @@
         const about = ((DATA.site.playerExtras || {})[slug] || {}).about;
         const watch = playerMedia(slug).map((m) => `<a class="statlink watch" href="${esc(m.url)}" target="_blank" rel="noopener">▶ Watch: ${esc(m.title)} ↗</a>`).join("");
         const TABS = [
-          ["bio", "Bio", `${refs.length ? `<div class="st-refs">${refs.map((r) => `<button type="button" class="pl-ref" data-ref="${esc(r.id)}" data-ref-name="${esc(info.name)}" aria-label="Open ${esc(r.name)}"><img alt="${esc(r.name)}" loading="lazy" src="${img(r.id, r.rk, 900)}"></button>`).join("")}</div>` : ""}${about ? `<p class="pl-about">${esc(about)}</p>` : ""}${whyHTML}${extra.length ? `<dl class="facts st-extra">${extra.map(factHTML).join("")}</dl>` : ""}${ianBio ? `<div class="bio ian">${textHTML(ianBio)}<p class="note">★ From my custom card, written by me.</p></div>` : ""}${w && w.intro ? `<div class="bio">${w.intro.split("\n\n").map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}`],
+          ["bio", "Bio", `<div class="st-bio"><div class="st-bio-main">${refs.length ? `<div class="st-refs">${refs.map((r) => `<button type="button" class="pl-ref" data-ref="${esc(r.id)}" data-ref-name="${esc(info.name)}" aria-label="Open ${esc(r.name)}"><img alt="${esc(r.name)}" loading="lazy" src="${img(r.id, r.rk, 900)}"></button>`).join("")}</div>` : ""}${about ? `<p class="pl-about">${esc(about)}</p>` : ""}${whyHTML}${extra.length ? `<dl class="facts st-extra">${extra.map(factHTML).join("")}</dl>` : ""}${ianBio ? `<div class="bio ian">${textHTML(ianBio)}<p class="note">★ From my custom card, written by me.</p></div>` : ""}${w && w.intro ? `<div class="bio">${w.intro.split("\n\n").map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : !about && !whyHTML && !extra.length && !ianBio ? `<p class="muted">No biography for ${esc(info.name)} yet.</p>` : ""}</div>
+            <aside class="st-aside"><section class="st-seas" hidden data-sport="${sport}" data-years="${esc(JSON.stringify(myYears))}"></section>${teammatesHTML(slug, sport, myYears)}</aside></div>`],
           ["college", "College stats", sGroups.college.filter(Boolean).join("")],
           ["pro", "Pro stats", [statKeyHTML, cardStatsHTML, ...sGroups.minor, ...sGroups.pro, pbSec].filter(Boolean).join("")],
           ["video", "Video", videoHTML + (watch ? `<div>${watch}</div>` : "")],
@@ -2404,7 +2459,7 @@
           nfl: LOGO("https://upload.wikimedia.org/wikipedia/en/thumb/a/a2/National_Football_League_logo.svg/120px-National_Football_League_logo.svg.png", "NFL"),
           neb: LOGO("https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Nebraska_Cornhuskers_logo.svg/120px-Nebraska_Cornhuskers_logo.svg.png", "Nebraska"),
           aw: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>`,
-          stat: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>`, yrs: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>` };
+          nstat: "", yrs: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>` };
         const badgeHTML = (x) => { if (x.raw) return x.raw; const tag = x.href ? "a" : "div", ic = x.ic || x.c;
           return `<${tag} class="st-bdg ${x.c}"${x.href ? ` href="${esc(x.href)}" target="_blank" rel="noopener"` : ""}><i class="st-bic ic-${ic}${/^(lombardi|ws|nba|natl)$/.test(ic) ? " ic-trophy" : /^(nfl|neb)$/.test(ic) ? " ic-logo" : ""}">${BIC[ic]}</i><div class="st-bt">${x.k ? `<span class="st-bk">${esc(x.k)}</span>` : ""}<b>${x.n ? `<em>${esc(x.n)}</em> ` : ""}${esc(x.b)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</div></${tag}>`; };
         return `<div class="wrap pl c-husker pl-steady">
