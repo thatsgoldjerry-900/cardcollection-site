@@ -960,7 +960,7 @@
       }
       if (!hits.length) return;
       box.innerHTML = `<div class="pmatch"><h4>Bios</h4><div class="pm-list">${hits.map((p) => {
-        const sc = p.have ? bestScan(p.name, p.sport) : null;
+        const sc0 = p.have ? bestScan(p.name, p.sport) : null, sc = sc0 && fanDayOf(p.slug) && playerPhotoTier(sc0, p.name) > 7 ? null : sc0;
         return `<a class="pm" href="#/player/${p.slug}">${pmPh(sc, p.slug)}
           <span class="pm-t"><b>${hl(p.name, q)}${hofMarks(p)}</b><small>${p.tagline ? esc(p.tagline) : `${p.league} Husker`}${p.year ? ` · ${/^\d/.test(p.year) ? "Nebraska through " + esc(p.year) : "On the Nebraska roster"}` : ""}</small></span><span class="pm-go">→</span></a>`;
       }).join("")}</div></div>`;
@@ -1031,8 +1031,11 @@
     const n = norm(name); if (n.split(" ").length < 2) return [];
     // Cards filed under another name for him (config/site.json "playerAliases": "Les McDonald" → "Lester McDonald").
     const ns = [n, ...(((DATA && DATA.site.playerAliases) || {})[name] || []).map(norm)];
-    return scanIndex[sport].filter(([t]) => ns.some((x) => t.includes(" " + x + " "))).map(([, c]) => c);
+    return scanIndex[sport].filter(([t]) => ns.some((x) => t.includes(" " + x + " "))).map(([, c]) => c).filter((c) => !isPlainBack(c));
   }
+  // Card backs stay out of a player's photo box (Ian, 2026-12-05) unless the back shows the autograph: Star Pics, Pro Line portraits
+  // and Kent Wells' Elete card. A back is its own file whose name ends in "Back" (optionally followed by "(Hand Signed by ...)").
+  const isPlainBack = (c) => /\bback\s*(?:\([^)]*\))?\s*$/i.test(c.name) && !/star pics|pro line|\belete\b/i.test(c.name);
   // One page per published list. #/checklist (no suffix) stays the NFL page so old links keep working.
   const CK_PAGES = [
     { path: "", slug: "nfl-tier-1-huskers", label: "NFL Tier 1 Huskers Autograph List", blurb: "One autograph of every Husker who played in at least one NFL game." },
@@ -1631,7 +1634,7 @@
     const list = $("#hub-list"); if (!list) return;
     const next = HUB.rows.slice(HUB.shown, HUB.shown + 60); HUB.shown += next.length;
     list.insertAdjacentHTML("beforeend", next.map((p) => {
-      const sc = p.have ? bestScan(p.name, p.sport) : null;
+      const sc0 = p.have ? bestScan(p.name, p.sport) : null, sc = sc0 && fanDayOf(p.slug) && playerPhotoTier(sc0, p.name) > 7 ? null : sc0;
       const nm = `<a class="hub-name" href="#/player/${p.slug}">${hl(p.name, HUB.fixed || HUB.q)}${hofMarks(p)}</a>`;
       return `<li class="hub-row ${p.have ? "have" : "need"}">
         ${sc ? `<button type="button" class="hub-ph" data-scan="${esc(p.name)}" data-sport="${p.sport || "football"}" data-k="${Math.max(0, scansFor(p.name, p.sport).indexOf(sc))}" aria-label="View ${esc(p.name)}'s autograph"><img loading="lazy" alt="" src="${img(sc.id, sc.rk, 240)}" onload="thumbFit(this)"></button>`
@@ -2309,7 +2312,7 @@
           noteTeams: NFLTEAMS_LIST && football ? (() => { const idx = teamIndex(NFLTEAMS_LIST); return NFLTEAMS_LIST.flatMap((t) => (idx[t.slug] || []).filter((e) => e.x.slug === slug).map((e) => ({ t, yrs: e.yrs, pfa: e.pfa }))); })() : [],
           neb: nebStr, mlb: sport === "baseball", draft: (pick(football ? "NFL draft" : "NBA draft") || [])[1] || (football && TEAMDRAFTS[slug]) || "", draftLabel: football ? "NFL draft" : "NBA draft", note: (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug); return l && (l.notes || {})[row.name]; })(), hof: football ? hof : null, pro: football ? pro : null } : null;
       const timelineHTML = tlArgs ? careerTimeline(tlArgs) : "";
-      const photoHTML = !hero && fanDayOf(slug) ? `<div class="pl-ph fd-hero">${fanDayCrop(fanDayOf(slug), info.name)}</div><small>${esc(fdLabel(fanDayOf(slug).c))}</small>` : hero ? `<button type="button" class="pl-ph${scans.includes(hero) ? "" : " cd"}" ${scans.includes(hero) ? `data-scan="${esc(info.name)}" data-sport="${sport}" data-k="${Math.max(0, scans.indexOf(hero))}"` : `data-i="${hero.i}"`}><img alt="${esc(hero.name)}" src="${img(hero.id, hero.rk, 900)}" onload="fitFrame(this)"></button><small>${esc(hero.name)}</small>`
+      const photoHTML = (!hero || (fanDayOf(slug) && playerPhotoTier(hero, info.name) > 7)) && fanDayOf(slug) ? `<div class="pl-ph fd-hero">${fanDayCrop(fanDayOf(slug), info.name)}</div><small>${esc(fdLabel(fanDayOf(slug).c))}</small>` : hero ? `<button type="button" class="pl-ph${scans.includes(hero) ? "" : " cd"}" ${scans.includes(hero) ? `data-scan="${esc(info.name)}" data-sport="${sport}" data-k="${Math.max(0, scans.indexOf(hero))}"` : `data-i="${hero.i}"`}><img alt="${esc(hero.name)}" src="${img(hero.id, hero.rk, 900)}" onload="fitFrame(this)"></button><small>${esc(hero.name)}</small>`
             : `<div class="pl-ph none"><span class="st ${info.have ? "have" : "need"}">${info.have ? "Have" : "Need"}</span><p>${info.have ? `${info.signed ? `Signed ${esc(info.signed.toLowerCase())}. ` : ""}Scan coming soon.` : "I'm still looking for this autograph. Can you help?"}</p>${info.have ? "" : contactHTML("I can help with this autograph", `${info.name} autograph`, `Hi Ian,\n\nI saw you're looking for a ${info.name} autograph. I might be able to help:\n\n`, info.name)}</div>`;
       const kickText = esc(titlePos(info.position || bbPos) || (football ? "Nebraska Cornhusker" : `Nebraska Cornhuskers ${info.sport}`));
       const videoHTML = (() => { const v = ((DATA.site.playerExtras || {})[slug] || {}).video; return v && v.youtube ? `<figure class="vid pl-vid"><div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3${v.start ? `&start=${+v.start}` : ""}" title="${esc(v.title || "Video")}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${v.title ? `<figcaption>${esc(v.title)}</figcaption>` : ""}</figure>` : ""; })();
