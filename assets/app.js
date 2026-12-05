@@ -349,9 +349,6 @@
   // A star sits inside the card button, so it handles the tap itself (and keeps the card from opening).
   const onStar = (e) => { const s = e.target.closest("[data-pick]"); if (!s) return false; e.preventDefault(); e.stopPropagation(); togglePick(cardAt(+s.dataset.pick)); return true; };
   document.addEventListener("click", onStar, true);
-  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".stab-btn"); if (!b) return; const box = b.closest(".stab");
-    box.querySelectorAll(".stab-btn").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    box.querySelectorAll(".stab-pane").forEach((x) => { x.hidden = x.dataset.spane !== b.dataset.stab; }); });
   document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-pick]")) onStar(e); }, true);
   function picksPage(shared) {
     const ids = shared ? shared.split(".").filter(Boolean).slice(0, PICK_MAX) : PICKS;
@@ -1795,13 +1792,11 @@
   // Previous / next player, in the order of the list you opened him from (as sorted and filtered there:
   // a checklist, Husker Bios or a team page); otherwise his own list's order. The ← and → keys follow it too.
   const navLinks = (prev, next, label, what) => `<nav class="pl-nav" aria-label="${label}">${prev ? `<a data-dir="prev" href="${prev.href}" title="Previous ${what} (← key)">← ${esc(prev.name)}</a>` : "<span></span>"}${next ? `<a data-dir="next" href="${next.href}" title="Next ${what} (→ key)">${esc(next.name)} →</a>` : ""}</nav>`;
-  // Steady player-page layout, on trial for these players (Ian, 2026-12-05): while on trial, ← / → go round these five.
-  const STEADY = ["ndamukong-suh", "john-bullock", "emmett-johnson", "adam-stern", "rex-burkhead", "tony-farmer"];
+  // Steady player-page layout: every player page since 2026-12-05 (trialed on six players first; Ian).
   let STEADY_TAB = "bio"; try { STEADY_TAB = sessionStorage.getItem("stTab") || "bio"; } catch (e) {}
   let KEEP_Y = null;   // scroll position kept when ← / → goes from one steady page to the next
   function playerNav(slug, info) {
-    const seq = STEADY.includes(slug) ? [STEADY[STEADY.length - 1], ...STEADY, STEADY[0]].slice(STEADY.indexOf(slug), STEADY.indexOf(slug) + 3)
-      : PSEQ && PSEQ.includes(slug) ? PSEQ : allPlayers().filter((x) => x.listSlug === info.listSlug).map((x) => x.slug);
+    const seq = PSEQ && PSEQ.includes(slug) ? PSEQ : allPlayers().filter((x) => x.listSlug === info.listSlug).map((x) => x.slug);
     const at = seq.indexOf(slug); if (at < 0) return "";
     const who = (s) => { if (!s) return null; const x = allPlayers().find((q) => q.slug === s) || (PLAYERS.players || []).find((q) => q.slug === s); return x ? { href: "#/player/" + s, name: x.name } : null; };
     return navLinks(who(seq[at - 1]), who(seq[at + 1]), "Previous and next player", "player");
@@ -2261,10 +2256,6 @@
       const pbSec = pbId ? `<section class="pb-sec"><h2>Pro stats</h2><div class="pb-wrap"><div class="proballers-widget-player-player-unit" data-proballers-player-id="${esc(String(pbId))}" data-proballers-locale="en" data-proballers-base-url="https://widgets.proballers.com"><a href="https://www.proballers.com/" target="_blank" rel="noopener">See stats on Proballers</a></div></div><p class="note">Stats widget from <a href="https://www.proballers.com/" target="_blank" rel="noopener">ProBallers</a>.</p><img alt="" width="1" height="1" class="pb-go" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="loadProballers()"></section>` : "";
       const sGroups = { college: [csList.length ? "" : collegeSec, ...csList, ...(csList.length ? [] : bbList.filter((x) => x.g === "college").map((x) => x.h))],  // a card-back College table only duplicates the University tables
         minor: bbList.filter((x) => x.g === "minor").map((x) => x.h), pro: bbList.filter((x) => x.g === "pro").map((x) => x.h) };
-      const STAB_LBL = { college: "College", minor: "Minor League", pro: "Pro" };
-      const sKeys = ["college", "minor", "pro"].filter((k) => sGroups[k].some(Boolean));
-      const sDef = sKeys[0];
-      const statTabs = !sDef ? "" : `<section class="wide-sec stab">${sKeys.length > 1 ? `<div class="stab-bar" role="group" aria-label="Stats view">${sKeys.map((k) => `<button type="button" class="stab-btn" data-stab="${k}" aria-pressed="${k === sDef}">${STAB_LBL[k]}</button>`).join("")}</div>` : ""}${sKeys.map((k) => `<div class="stab-pane" data-spane="${k}"${k === sDef ? "" : " hidden"}>${sGroups[k].filter(Boolean).join("")}</div>`).join("")}</section>`;
       // Baseball: the MLB club on each card-back season (abbreviation or nickname) is merged into the Wikipedia team lines,
       // so a team's years run from the earliest to the latest season either source gives; a club the lines lack is added.
       const BB_CLUB = { ATH: "Oakland Athletics", Athletics: "Oakland Athletics", Braves: "Atlanta Braves", HOU: "Houston Astros", NYY: "New York Yankees",
@@ -2304,11 +2295,6 @@
       const hofNebH = hof ? `<section class="hof"><div class="hof-ic">${HOF_ICON}</div><div><div class="hof-k">Nebraska Football Hall of Fame</div>
               <b>Class of ${esc(String(hof.class))}</b>${hof.role ? `<span>${esc(hof.role === "Coach" ? "Inducted as a coach" : hof.role)}</span>` : ""}
               <a href="https://huskers.com/nebraska-football-hall-of-fame" target="_blank" rel="noopener">Full Hall of Fame at huskers.com ↗</a></div></section>` : "";
-      const honorsHTML = `${hofProH}
-            ${hofColH}
-            ${hofNebH}`;
-      const refHTML = refs.length || pro || hof || chof ? `<aside class="pl-refs" aria-label="Honors and reference images">${honorsHTML}${refs.map((r) => `<button type="button" class="pl-ref" data-ref="${esc(r.id)}" data-ref-name="${esc(info.name)}" aria-label="Open ${esc(r.name)}">
-        <img alt="${esc(r.name)}" loading="lazy" src="${img(r.id, r.rk, 900)}"></button>`).join("")}</aside>` : "";
       const tcdbHTML = (() => { const T = DATA.site.tcdb || {}, pid = (T.players || {})[slug]; if (!pid) return "";
               const fill = (u) => u.replace("{pid}", pid).replace("{name}", encodeURIComponent(info.name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, ""))).replace("{member}", encodeURIComponent(T.member || ""));
               return `<div class="tcdb-row">${T.collectionUrl ? `<a class="btn tcdb" href="${esc(fill(T.collectionUrl))}" target="_blank" rel="noopener">View my full ${esc(info.name)} collection on TCDb ↗</a>` : ""}${T.tradeUrl ? `<a class="btn tcdb trade" href="${esc(fill(T.tradeUrl))}" target="_blank" rel="noopener">View my ${esc(info.name)} cards for trade ↗</a>` : ""}</div>`; })();
@@ -2439,7 +2425,7 @@
         const lt = ((info.letters || {})[sport] || []).length;
         return { head: "At Nebraska", items: [{ c: "yrs", k: "Nebraska years", b: nebStr || (myFinal && myFinal !== "Active" ? `Final season ${myFinal}` : "Cornhusker"), s: lt ? `${lt}× letterman` : "" }] };
       };
-      // Steady layout (trial on STEADY players, Ian 2026-12-05): every player page has the same frame, so ← / → doesn't make the page jump.
+      // Steady layout (all players, Ian 2026-12-05): every player page has the same frame, so ← / → doesn't make the page jump.
       // Fixed photo box, one-line name, fixed signature space, an honors rail that is always there, six fact slots in a fixed order,
       // and the long content (bio, stats, video, awards, teams) in tabs that keep their place; the open tab carries over to the next player.
       const steadyHTML = () => {
@@ -2521,41 +2507,9 @@
         ${tailHTML.replace(/<section class="more-huskers">/, '<section class="more-huskers st-mh">')}
       </div>`;
       };
-      $("#app").innerHTML = STEADY.includes(slug) ? steadyHTML() : `<div class="wrap pl c-husker">
-        <a class="back" href="${back}">← ${esc(backLabel)}</a>
-        <div class="pl-top${refs.length || pro || hof || chof ? " has-refs" : ""}">
-          <div class="pl-card">${photoHTML}${tcdbHTML}</div>
-          <div class="pl-main">
-            <div class="kick">${kickText}</div>
-            <div class="pl-name"><h1>${esc(info.name)}</h1>${signatureHTML(slug, info.name)}</div>
-            <div class="pl-badges">${info.have ? "" : `<span class="st need">Need</span>`}${info.have && info.signed ? `<span class="pill">Signed ${esc(info.signed.toLowerCase())}</span>` : ""}</div>
-            ${statsLink ? `<a class="statlink" href="${esc(statsLink)}" target="_blank" rel="noopener">Career stats at ${esc(siteName(statsLink))} ↗</a>` : ""}
-            ${((DATA.site.playerExtras || {})[slug] || {}).about ? `<p class="pl-about">${esc(DATA.site.playerExtras[slug].about)}</p>` : ""}
-            ${videoHTML}
-            ${playerMedia(slug).map((m) => `<a class="statlink watch" href="${esc(m.url)}" target="_blank" rel="noopener">▶ Watch: ${esc(m.title)} ↗</a>`).join("")}
-            ${whyHTML}
-            <dl class="facts">${facts.map(([k, v, star]) => `<div><dt>${esc(k)}${star ? ' <span class="star" title="From my custom card">★</span>' : ""}</dt><dd>${v && v.html ? v.html : esc(v)}</dd></div>`).join("")}</dl>
-            ${ianBio ? `<div class="bio ian">${textHTML(ianBio)}<p class="note">★ From my custom card, written by me.</p></div>` : ""}
-            ${w && w.intro ? `<div class="bio">${w.intro.split("\n\n").map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : info.card ? "" : `<p class="muted">${p && p.checked ? "No biography available for this player yet." : "Biography coming soon."}</p>`}
-          </div>
-          ${refHTML}
-        </div>
-        ${timelineHTML}
-        <div class="pl-grid">
-
-          ${statKeyHTML}
-          ${cardStatsHTML}
-          ${statTabs}
-          ${pbSec}
-          ${coaching ? `<section><h2>Coaching career</h2><ul class="plain">${coaching}</ul></section>` : ""}
-          ${teams ? `<section><h2>Pro teams</h2><ul class="plain">${teams}</ul></section>` : ""}
-          ${awards ? `<section><h2>Awards and highlights</h2><ul class="plain">${awards}</ul></section>` : ""}
-        </div>
-        ${tailHTML}
-      </div>`;
+      $("#app").innerHTML = steadyHTML();
       state.list = scans;
-      if (STEADY.includes(slug)) steadyAfter(slug, { scans, hero, name: info.name });
-      else if (KEEP_Y != null) { KEEP_Y = null; scrollTo(0, 0); }
+      steadyAfter(slug, { scans, hero, name: info.name });
       // The photo itself becomes the watermarked copy (like the viewer's), so "Open image in new tab" or "Save image"
       // gets IANBADEER.COM too; the CSS mark shows until it's ready, then steps aside.
       const heroIm = hero && $(".pl-card .pl-ph:not(.fd-hero) img");
