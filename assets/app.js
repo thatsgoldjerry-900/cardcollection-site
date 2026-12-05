@@ -2379,10 +2379,26 @@
         // Icon: the trophy for a championship, the NFL shield for NFL honors, the Nebraska N for Nebraska team honors, else a medal.
         const icOf = (a) => (/^Super Bowl champion/i.test(a.t) ? "lombardi" : /^World Series champion/i.test(a.t) ? "ws" : /^NBA champion/i.test(a.t) ? "nba" : /national champion/i.test(a.t) ? "natl"
           : a.r === 50 ? "neb" : /^NFL champion/i.test(a.t) || (/All-Pro|Pro Bowl|^NFL |Super Bowl MVP|PFWA|All-Decade/i.test(a.t) && !/UFL|CFL|AFL|Arena/i.test(a.t)) ? "nfl" : "aw");
+        // Conference honors show the conference's logo (Wikipedia; Ian, 2026-12-05). The Big Six and Big Seven (the Big Eight's earlier names) had none, so they keep the ribbon.
+        const CONFLOGO = [
+          [/\b(?:Big Ten)\b/, "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Big_Ten_Conference_logo.svg/120px-Big_Ten_Conference_logo.svg.png"],
+          [/\b(?:Big 12)\b/, "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Big_12_Conference_%28cropped%29_logo.svg/120px-Big_12_Conference_%28cropped%29_logo.svg.png"],
+          [/\b(?:Big (?:Eight|8))\b/, "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Big_8_Conference.svg/120px-Big_8_Conference.svg.png"],
+          [/\b(?:MVFC|Missouri Valley Football)\b/, "https://upload.wikimedia.org/wikipedia/en/thumb/9/97/Missouri_Valley_Football_Conference_logo.svg/120px-Missouri_Valley_Football_Conference_logo.svg.png"],
+          [/\b(?:MVC|Missouri Valley)\b/, "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Missouri_Valley_Conference_logo.svg/120px-Missouri_Valley_Conference_logo.svg.png"],
+          [/\b(?:Mountain West)\b/, "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Mountain_West_Conference_logo.svg/120px-Mountain_West_Conference_logo.svg.png"],
+          [/\b(?:AAC|American Athletic)\b/, "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/American_Athletic_Conference_logo.svg/120px-American_Athletic_Conference_logo.svg.png"],
+          [/\b(?:SEC|Southeastern)\b/, "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Southeastern_Conference_logo_%282024%29.svg/120px-Southeastern_Conference_logo_%282024%29.svg.png"],
+          [/\b(?:Pac-12)\b/, "https://upload.wikimedia.org/wikipedia/en/thumb/c/ce/Pac-12_2026_Logo.svg/120px-Pac-12_2026_Logo.svg.png"],
+          [/\b(?:ACC|Atlantic Coast)\b/, "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Atlantic_Coast_Conference_logo.svg/120px-Atlantic_Coast_Conference_logo.svg.png"],
+          [/\b(?:Sun Belt)\b/, "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Sun_Belt_Conference_2020_logo_and_name.svg/120px-Sun_Belt_Conference_2020_logo_and_name.svg.png"],
+          [/\b(?:MAC|Mid-American)\b/, "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Mid-American_Conference_logo.svg/120px-Mid-American_Conference_logo.svg.png"],
+          [/\b(?:Conference USA|C-USA)\b/, "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/CUSA_logo.svg/120px-CUSA_logo.svg.png"]];
         const CAT = { 10: "Pro honor", 20: "Pro honor", 25: "National award", 30: "All-American", 38: "Conference award", 40: "All-conference", 50: "Nebraska honor", 60: "Champion", 62: "Champion" };
         aw.forEach((a) => {
           const val = a.n > 1 ? `${a.n} times` : /^[IVXL]+$/.test(a.yrs) && /Super Bowl/i.test(a.t) ? `Super Bowl ${a.yrs}` : a.yrs;
-          hon.push(val ? { c: "aw", ic: icOf(a), k: a.t, b: val, s: a.n > 1 ? a.yrs : "" } : { c: "aw", ic: icOf(a), k: CAT[a.r] || "Honor", b: a.t });
+          const logo = (a.r === 38 || a.r === 40) && (CONFLOGO.find(([re]) => re.test(a.t)) || [])[1];
+          hon.push({ c: "aw", ic: icOf(a), logo, ...(val ? { k: a.t, b: val, s: a.n > 1 ? a.yrs : "" } : { k: CAT[a.r] || "Honor", b: a.t }) });
         });
         if (hon.length) return { head: "Honors", items: hon.slice(0, 3) };
         // 3 Notable stats.
@@ -2465,7 +2481,7 @@
           aw: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>`,
           nstat: "", yrs: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>` };
         const badgeHTML = (x) => { if (x.raw) return x.raw;
-          if (x.c === "aw") return `<div class="hof plq"><div class="hof-ic ic-${x.ic}${/^(nfl|neb)$/.test(x.ic) ? " ic-logo" : ""}">${BIC[x.ic]}</div><div><div class="hof-k">${esc(x.k)}</div><b>${esc(x.b)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</div></div>`;
+          if (x.c === "aw") return `<div class="hof plq"><div class="hof-ic ic-${x.ic}${x.logo || /^(nfl|neb)$/.test(x.ic) ? " ic-logo" : ""}">${x.logo ? LOGO(x.logo, "") : BIC[x.ic]}</div><div><div class="hof-k">${esc(x.k)}</div><b>${esc(x.b)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</div></div>`;
           const tag = x.href ? "a" : "div", ic = x.ic || x.c;
           return `<${tag} class="st-bdg ${x.c}"${x.href ? ` href="${esc(x.href)}" target="_blank" rel="noopener"` : ""}><i class="st-bic ic-${ic}${/^(lombardi|ws|nba|natl)$/.test(ic) ? " ic-trophy" : /^(nfl|neb)$/.test(ic) ? " ic-logo" : ""}">${BIC[ic]}</i><div class="st-bt">${x.k ? `<span class="st-bk">${esc(x.k)}</span>` : ""}<b>${x.n ? `<em>${esc(x.n)}</em> ` : ""}${esc(x.b)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</div></${tag}>`; };
         return `<div class="wrap pl c-husker pl-steady">
