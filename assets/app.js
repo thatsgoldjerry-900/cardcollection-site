@@ -32,8 +32,8 @@
      When a name has them they're the authority (more accurate than guessing from words like "Signatures"),
      and they're left out of the card's caption. They're read only after the card number, so brands like
      "SP Authentic" never count. */
-  const CODE = /^(?:AU|MEM|MANU|RC|SP|SSP|SN\d+(?:\s+of\s+\d+)?|PR\d+|1 of 1|1\/1)$/;
-  const CODE_RUN = /(?:^|\s)((?:(?:AU|MEM|MANU|RC|SSP|SP|SN\d+(?:\s+of\s+\d+)?|PR\d+|1 of 1|1\/1)(?:\s*,\s*|\s+(?=(?:AU|MEM|MANU|RC|SSP|SP)\b|SN\d|PR\d|1 of 1|1\/1)))*(?:AU|MEM|MANU|RC|SSP|SP|SN\d+(?:\s+of\s+\d+)?|PR\d+|1 of 1|1\/1))(?=\s|$|\(|\)|,)/;
+  const CODE = /^(?:AU|BV|MEM|MANU|RC|SP|SSP|SN\d+(?:\s+of\s+\d+)?|PR\d+|1 of 1|1\/1)$/;
+  const CODE_RUN = /(?:^|\s)((?:(?:AU|BV|MEM|MANU|RC|SSP|SP|SN\d+(?:\s+of\s+\d+)?|PR\d+|1 of 1|1\/1)(?:\s*,\s*|\s+(?=(?:AU|BV|MEM|MANU|RC|SSP|SP)\b|SN\d|PR\d|1 of 1|1\/1)))*(?:AU|BV|MEM|MANU|RC|SSP|SP|SN\d+(?:\s+of\s+\d+)?|PR\d+|1 of 1|1\/1))(?=\s|$|\(|\)|,)/;
   function readCodes(name) {
     const h = name.indexOf("#"), tail = h >= 0 ? name.slice(h) : name.replace(/^.*?\b(?:custom|autograph|signed)\b/i, "");
     const m = tail.match(CODE_RUN); if (!m) return null;
@@ -86,8 +86,9 @@
     // An inscribed autograph: Ian adds the word "inscription" to the file name. (Plural "Inscriptions" is a set name, e.g.
     // Score Inscriptions, so only the singular word counts.)
     if (/\binscription\b/i.test(name)) out.tags.add("inscr");
-    // A Bible verse inscription: the file name says "Bible Verse" (e.g. "Bible Verse Inscription Autograph Custom").
-    if (/\bbible\s+verses?\b/i.test(name)) out.tags.add("bible");
+    // A Bible verse inscription: the file name says "Bible Verse", "Bile Verse" or BV (e.g. "Bible Verse Inscription Autograph Custom").
+    // "BV" (Ian's tag code) and "Bile Verse" (a common typo) count too (Ian, 2026-12-05).
+    if (/\b(?:bible|bile)\s+verses?\b/i.test(name) || /\bBV\b/.test(name)) out.tags.add("bible");
     // "RC" inside a card number (#BTL-RC, #SS-RC = Roger Craig's initials) isn't a rookie card.
     if (RX.rc.test(name.replace(/#\S+/g, " "))) out.tags.add("rc");
     if (codes && !codes.full) { if (codes.rc) out.tags.add("rc"); if (codes.sp) out.tags.add("sp"); }
