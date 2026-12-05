@@ -2439,9 +2439,9 @@
       // Fixed photo box, one-line name, fixed signature space, an honors rail that is always there, six fact slots in a fixed order,
       // and the long content (bio, stats, video, awards, teams) in tabs that keep their place; the open tab carries over to the next player.
       const steadyHTML = () => {
-        const SLOTS = { football: ["NFL draft", "NFL games", "Born", "High school", "Height / weight", "Nebraska letters"],
-          baseball: ["MLB draft", /debut$/i, /^Last .*appearance$/i, "Born", "Bats / throws", "Nebraska letters"],
-          basketball: ["NBA draft", "Born", "High school", "Height / weight", "Also played at", "Nebraska letters"] }[sport] || [];
+        const SLOTS = { football: ["NFL draft", "NFL games", "Born", "High school", "Height / weight", "__spare"],
+          baseball: ["MLB draft", /debut$/i, /^Last .*appearance$/i, "Born", "Bats / throws", "__spare"],
+          basketball: ["NBA draft", "Born", "High school", "Height / weight", "Also played at", "__spare"] }[sport] || [];
         // No "Nebraska years" box (Ian, 2026-12-05): the career timeline right below shows it.
         const used = new Set(["Position", "Nebraska years", "Final season at Nebraska", "Nebraska roster"]), myYears = yearsIn(nebStr);
         const slots = SLOTS.map((k) => {
@@ -2461,6 +2461,8 @@
           tNames.length ? [sport === "baseball" && sec["Teams"] ? "MLB teams" : "Pro teams", tNames.length <= 3 ? tNames.join(", ") : `${tNames.length} teams${tYears.length ? `, ${Math.min(...tYears)}–${Math.max(...tYears)}` : ""}`] : null,
           lt ? ["Nebraska letters", String(lt)] : null].filter(Boolean);
         slots.forEach((f, i) => { if (!(f[1] && String(f[1]).trim()) && spare.length) slots[i] = spare.shift(); });
+        // The sixth slot is only a place for a spare fact: with none left it is dropped, never shown as an empty box or a repeat.
+        for (let i = slots.length - 1; i >= 0; i--) if (slots[i][0] === "__spare") slots.splice(i, 1);
         extra = extra.filter((f) => !slots.includes(f));
         const factHTML = ([k, v, star]) => `<div><dt>${esc(k)}${star ? ' <span class="star" title="From my custom card">★</span>' : ""}</dt><dd${v === "—" ? ' class="no"' : v && !v.html ? ` title="${esc(v)}"` : ""}>${v && v.html ? v.html : esc(v)}</dd></div>`;
         const about = ((DATA.site.playerExtras || {})[slug] || {}).about;
