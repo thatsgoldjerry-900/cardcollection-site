@@ -1674,7 +1674,8 @@
   }
   // After a steady page is drawn: the name shrinks to fit one line, the scroll position carries over from ← / →,
   // and the previous and next players' photos start loading so they appear at once.
-  function steadyAfter(slug) {
+  function steadyAfter(slug, rot) {
+    if (rot) photoRotator(rot);
     const h = $("#app .st-name");
     const fit = () => { if (!h || !h.isConnected) return; h.style.fontSize = ""; let f = parseFloat(getComputedStyle(h).fontSize);
       while (h.scrollWidth > h.clientWidth + 1 && f > 30) { f -= 2; h.style.fontSize = f + "px"; } };
@@ -1684,6 +1685,37 @@
       const x = allPlayers().find((q) => "#/player/" + q.slug === a.getAttribute("href")); if (!x || !x.have) return;
       const sc = bestScan(x.name, x.sport || "football"); if (sc) new Image().src = img(sc.id, sc.rk, 900);
     });
+  }
+  // Steady pages: the photo box turns through every card I have of him (Ian, 2026-12-05). It opens on his best card (playerPhotoTier),
+  // holds it, then crossfades to the next, best first. Each card waits until its watermarked copy is ready and appears in one step
+  // (one download per card, 900px; 540px with Data saver). No turning with Data saver on, with reduced motion, while hovered or focused,
+  // while off screen or in a background tab. Tapping opens the card that is showing.
+  function photoRotator({ scans, hero, name }) {
+    const box = $("#app .pl-steady .pl-card .pl-ph[data-scan]"); if (!box || !hero || scans.length < 2 || !scans.includes(hero)) return;
+    const cap = box.parentNode.querySelector("small");
+    const order = [hero, ...scans.filter((c) => c !== hero).map((c, k) => ({ c, k, t: playerPhotoTier(c, name) })).sort((a, b) => a.t - b.t || a.k - b.k).map((o) => o.c)];
+    const label = (k) => { if (cap) cap.textContent = `${k + 1} of ${order.length} · ${order[k].name}`; };
+    label(0);
+    if (SAVER || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let at = 0, hold = false, seen = true, busy = false;
+    box.addEventListener("mouseenter", () => (hold = true)); box.addEventListener("mouseleave", () => (hold = false));
+    box.addEventListener("focus", () => (hold = true)); box.addEventListener("blur", () => (hold = false));
+    if (window.IntersectionObserver) new IntersectionObserver((es) => { seen = es[0].isIntersecting; }).observe(box);
+    const step = () => {
+      if (!box.isConnected) return;
+      if (hold || !seen || document.hidden || busy) return setTimeout(step, 1000);
+      busy = true; const k = (at + 1) % order.length, c = order[k];
+      marked(c.id, c.rk, 900).then((u) => { const im = new Image(); im.src = u.marked; return im.decode().catch(() => {}).then(() => u); }).then((u) => {
+        if (!box.isConnected) return;
+        const old = box.querySelector("img.on") || box.querySelector("img"), nu = document.createElement("img");
+        nu.alt = c.name; nu.src = u.marked; nu.className = "ok rot";
+        box.appendChild(nu); box.classList.add("baked");
+        requestAnimationFrame(() => requestAnimationFrame(() => { nu.classList.add("on"); old.classList.add("out"); box.classList.remove("pulse"); void box.offsetWidth; box.classList.add("pulse"); }));
+        setTimeout(() => old.remove(), 1200);
+        at = k; box.dataset.k = String(Math.max(0, scans.indexOf(c))); label(k);
+      }).catch(() => { at = (at + 1) % order.length; }).finally(() => { busy = false; setTimeout(step, 5000); });
+    };
+    setTimeout(step, 7000);
   }
   // Steady pages: a tab stays open from player to player (for the visit).
   document.addEventListener("click", (e) => {
@@ -1752,7 +1784,7 @@
   const EVENT_WORDS = [[/\bsigned\b/i, "Signed"], [/\bdrafted\b/i, "Drafted"], [/\b(released|cut)\b/i, "Released"], [/\bwaived\b/i, "Waived"], [/\bclaimed\b/i, "Claimed"],
     [/\btraded\b/i, "Traded"], [/practice squad/i, "Practice squad"], [/active roster/i, "Active roster"], [/injured reserve|\bIR\b/, "Injured reserve"], [/preseason/i, "Preseason"], [/\bretired\b/i, "Retired"]];
   const titlePos = (t) => String(t || "").replace(/(^|[\s/(-])([a-z])/g, (m, a, b) => a + b.toUpperCase());   // "Left fielder" → "Left Fielder"
-  function careerTimeline({ pfaCareer, info, schools, careerLines, draft, draftLabel = "NFL draft", note, hof, pro, neb, noteTeams = [], mlb = false }) {
+  function careerTimeline({ pfaCareer, info, schools, careerLines, draft, draftLabel = "NFL draft", note, hof, pro, neb, noteTeams = [], mlb = false, vertical = false }) {
     const NOW = new Date().getFullYear(), spans = [], marks = [], undated = [];
     // NFL team for a career-history name ("St. Louis Rams" → the Rams), for its logo.
     const teamOf = (name) => (NFLTEAMS_LIST || []).find((t) => t.names.some((n) => name.toLowerCase().startsWith(n.toLowerCase())));
@@ -1802,6 +1834,8 @@
     if (!all.length) return "";
     // Positions are percentages, so a short career fills the width; long careers get a minimum spacing and scroll.
     const lo = Math.min(...all), hi = Math.max(...all), n = hi - lo + 1, px = (y) => ((y - lo) / n) * 100, step = n > 30 ? 10 : n > 14 ? 5 : n > 8 ? 2 : 1;
+    const credit = `From Wikipedia, my research notes${pfaCareer || spans.some((x) => x.pfa) ? ` and <a href="https://www.profootballarchives.com/" target="_blank" rel="noopener">Pro Football Archives</a>` : ""}.`;
+    if (vertical) return vTimeline({ spans, marks, undated, lo, n, logo, NEB, credit });
     // Bars that would overlap go on another row.
     const rowsFor = (items, a, b) => { const ends = []; return items.map((it) => { let r = ends.findIndex((e) => e < a(it)); if (r < 0) r = ends.length; ends[r] = b(it); return r; }); };
     const bars = (lane) => { const it = spans.filter((x) => x.lane === lane).sort((x, y) => x.a - y.a), rows = rowsFor(it, (x) => x.a, (x) => x.b);
@@ -1816,7 +1850,36 @@
       ${spans.some((x) => x.lane === "p") ? `<div class="tl-lane"><b class="tl-k">Pro</b><div class="tl-track">${bars("p")}</div></div>` : ""}
       ${ms.length ? `<div class="tl-marks" style="height:${cap * 46}px">${ms.map((x, k) => `<div class="tl-m ${x.kind}${px(x.y) > 62 ? " r" : ""}" style="left:calc(${px(x.y) + 50 / n}% - 6px);top:${mrows[k] * 46}px"${x.full ? ` title="${esc(x.full)}"` : ""}>${x.kind === "c" ? `<i class="tl-n">${logo(NEB)}</i>` : "<i></i>"}<span><b>${esc(x.label)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}<small>${x.y}</small></span></div>`).join("")}</div>` : ""}
     </div></div>${undated.length ? `<div class="tl-undated"><b>With these teams</b> <span>(year not in my notes)</span>${undated.map((t) => `<a class="tl-team" href="#/nfl-teams/${t.slug}">${logo(t)}${esc(t.name)}</a>`).join("")}</div>` : ""}
-    <p class="note">From Wikipedia, my research notes${pfaCareer || spans.some((x) => x.pfa) ? ` and <a href="https://www.profootballarchives.com/" target="_blank" rel="noopener">Pro Football Archives</a>` : ""}. Swipe sideways for more years.</p></section>`;
+    <p class="note">${credit} Swipe sideways for more years.</p></section>`;
+  }
+  // The same timeline standing up (steady player pages, wide screens; Ian 2026-12-05): years run down the left, earliest at the top,
+  // each stop is a bar down its years, and its team sits to the right. Labels that would overlap are nudged apart.
+  function vTimeline({ spans, marks, undated, lo, n, logo, NEB, credit }) {
+    const TH = 380, y2 = (y) => ((y - lo) / n) * TH, step = n > 30 ? 10 : n > 14 ? 5 : n > 8 ? 2 : 1;
+    const cols = (lane) => { const it = spans.filter((x) => x.lane === lane).sort((x, y) => x.a - y.a), ends = [];
+      it.forEach((x) => { let r = ends.findIndex((e) => e < x.a); if (r < 0) r = ends.length; ends[r] = x.b; x.col = r; }); return ends.length; };
+    const cN = cols("c"), pN = cols("p");
+    spans.forEach((x) => { x.x = (x.lane === "c" ? x.col : cN + x.col) * 14; });
+    const barsW = (cN + pN) * 14;
+    const yrTxt = (a, b) => (b > a ? `${a}–${String(b).slice(-2)}` : `${a}`);
+    const items = [...spans.map((x) => ({ y: x.a, top: y2(x.a), html: `<i class="vtl-dot ${x.lane}${x.neb ? " neb" : ""}${x.soft ? " soft" : ""}"></i>${logo(x.neb ? NEB : x.eraLogo || x.team)}<span class="vtl-t">${esc(x.label)}</span><small>${yrTxt(x.a, x.b)}</small>`,
+        title: `${x.label} (${x.a}${x.b > x.a ? "–" + x.b : ""})${x.soft ? ", offseason / practice squad" : ""}${x.fromNote ? " (from my research notes)" : x.pfa ? " (year from Pro Football Archives)" : ""}` })),
+      ...marks.map((m) => ({ y: m.y, top: y2(m.y + 0.5) - 10, html: `<i class="vtl-dot m ${m.kind}"></i><span class="vtl-t">${esc(m.label)}${m.sub ? ` <em>${esc(m.sub)}</em>` : ""}</span><small>${m.y}</small>`, title: m.full || "" }))]
+      .sort((a, b) => a.top - b.top || a.y - b.y);
+    const LH = Math.min(22, TH / Math.max(1, items.length));
+    items.forEach((it, k) => { it.top = Math.max(0, it.top, k ? items[k - 1].top + LH : 0); });
+    for (let k = items.length - 1; k >= 0; k--) items[k].top = Math.min(items[k].top, (k === items.length - 1 ? TH : items[k + 1].top) - LH);
+    const ticks = Array.from({ length: n + 1 }, (_, k) => lo + k).filter((y) => y % step === 0 && y < lo + n);
+    if (!ticks.length || y2(ticks[0]) >= 26) ticks.unshift(lo);
+    return `<section class="vtl" aria-label="Career timeline"><div class="st-k">Career timeline</div>
+      <div class="vtl-body" style="height:${TH}px;--lh:${LH}px">
+        <div class="vtl-years">${ticks.map((y) => `<span style="top:${y2(y)}px">${y}</span>`).join("")}</div>
+        <div class="vtl-bars" style="width:${barsW}px">${spans.map((x) => `<i class="vtl-bar ${x.lane}${x.neb ? " neb" : ""}${x.soft ? " soft" : ""}" style="left:${x.x}px;top:${y2(x.a)}px;height:${Math.max(4, y2(x.b + 1) - y2(x.a) - 2)}px"></i>`).join("")}
+          ${marks.map((m) => `<i class="vtl-mk ${m.kind}" style="top:${y2(m.y + 0.5) - 5}px"></i>`).join("")}</div>
+        <div class="vtl-labels">${items.map((it) => `<div class="vtl-l" style="top:${it.top}px"${it.title ? ` title="${esc(it.title)}"` : ""}>${it.html}</div>`).join("")}</div>
+      </div>
+      ${undated.length ? `<p class="vtl-und">Also with ${undated.map((t) => `<a href="#/nfl-teams/${t.slug}">${esc(t.name)}</a>`).join(", ")} (year not in my notes)</p>` : ""}
+      <p class="note">${credit}</p></section>`;
   }
   // Bars too short for their name are widened just enough to hold it (the start year stays true; a bar at the far right is nudged left), then stacked by pixel overlap so bars never collide.
   function tlFit(sec) {
@@ -2188,7 +2251,7 @@
       const tcdbHTML = (() => { const T = DATA.site.tcdb || {}, pid = (T.players || {})[slug]; if (!pid) return "";
               const fill = (u) => u.replace("{pid}", pid).replace("{name}", encodeURIComponent(info.name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, ""))).replace("{member}", encodeURIComponent(T.member || ""));
               return `<div class="tcdb-row">${T.collectionUrl ? `<a class="btn tcdb" href="${esc(fill(T.collectionUrl))}" target="_blank" rel="noopener">View my full ${esc(info.name)} collection on TCDb ↗</a>` : ""}${T.tradeUrl ? `<a class="btn tcdb trade" href="${esc(fill(T.tradeUrl))}" target="_blank" rel="noopener">View my ${esc(info.name)} cards for trade ↗</a>` : ""}</div>`; })();
-      const timelineHTML = (football || sport === "basketball" || sport === "baseball") && !info.card ? careerTimeline({ pfaCareer: football && !!TEAMCAREERS[slug], info: { ...info, playingCollege: useWiki || !myFinal ? (sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && /nebraska/i.test(r[1])) : [] },
+      const tlArgs = (football || sport === "basketball" || sport === "baseball") && !info.card ? { pfaCareer: football && !!TEAMCAREERS[slug], info: { ...info, playingCollege: useWiki || !myFinal ? (sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && /nebraska/i.test(r[1])) : [] },
           schools: schools.filter(([n]) => (/nebraska/i.test(n) ? useWiki && !chkNeb : !chkAlso)).concat(alsoSchools.filter(([n]) => chkAlso || !schools.some(([m]) => m === n))), careerLines: baseballCareer(mergeClubs([...sec["Career history"] || [], ...sec["Playing"] || [], ...(football ? [] : sec["Teams"] || [])])).filter((r) => r.length === 1 || (football && r.length === 2 && /^\d{4}/.test(r[0]) && !/nebraska/i.test(r[1]))).map((r) => (r.length === 1 ? r[0] : `${r[1].replace(/\s*\n[\s\S]*/, "").trim()} (${r[0]})`))
             .concat((sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && !/nebraska/i.test(r[1])).map(([y, t]) => `${t.trim()} (${y})`))
             // Older pages list a plain "Football" table of [years, team]: playing stops come first, coaching rows follow (marked "(line)", "(assistant)" or after one).
@@ -2197,7 +2260,8 @@
             // Basketball: Wikipedia's career history rows are [years, team]; "→" marks a G League assignment (drawn as a lighter bar).
             .concat(football ? [] : [...(sec["Career history"] || []), ...(sec["Playing"] || [])].filter((r) => r.length === 2 && /\d{4}/.test(r[0])).map(([y, t]) => `${t.replace(/^→/, "").trim()} (${y.replace(/\s*[;\n]\s*/g, ", ")})${/^→/.test(t) ? "*" : ""}`)),
           noteTeams: NFLTEAMS_LIST && football ? (() => { const idx = teamIndex(NFLTEAMS_LIST); return NFLTEAMS_LIST.flatMap((t) => (idx[t.slug] || []).filter((e) => e.x.slug === slug).map((e) => ({ t, yrs: e.yrs, pfa: e.pfa }))); })() : [],
-          neb: nebStr, mlb: sport === "baseball", draft: (pick(football ? "NFL draft" : "NBA draft") || [])[1] || (football && TEAMDRAFTS[slug]) || "", draftLabel: football ? "NFL draft" : "NBA draft", note: (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug); return l && (l.notes || {})[row.name]; })(), hof: football ? hof : null, pro: football ? pro : null }) : "";
+          neb: nebStr, mlb: sport === "baseball", draft: (pick(football ? "NFL draft" : "NBA draft") || [])[1] || (football && TEAMDRAFTS[slug]) || "", draftLabel: football ? "NFL draft" : "NBA draft", note: (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug); return l && (l.notes || {})[row.name]; })(), hof: football ? hof : null, pro: football ? pro : null } : null;
+      const timelineHTML = tlArgs ? careerTimeline(tlArgs) : "";
       const photoHTML = !hero && fanDayOf(slug) ? `<div class="pl-ph fd-hero">${fanDayCrop(fanDayOf(slug), info.name)}</div><small>${esc(fdLabel(fanDayOf(slug).c))}</small>` : hero ? `<button type="button" class="pl-ph${scans.includes(hero) ? "" : " cd"}" ${scans.includes(hero) ? `data-scan="${esc(info.name)}" data-sport="${sport}" data-k="${Math.max(0, scans.indexOf(hero))}"` : `data-i="${hero.i}"`}><img alt="${esc(hero.name)}" src="${img(hero.id, hero.rk, 900)}" onload="fitFrame(this)"></button><small>${esc(hero.name)}</small>`
             : `<div class="pl-ph none"><span class="st ${info.have ? "have" : "need"}">${info.have ? "Have" : "Need"}</span><p>${info.have ? `${info.signed ? `Signed ${esc(info.signed.toLowerCase())}. ` : ""}Scan coming soon.` : "I'm still looking for this autograph. Can you help?"}</p>${info.have ? "" : contactHTML("I can help with this autograph", `${info.name} autograph`, `Hi Ian,\n\nI saw you're looking for a ${info.name} autograph. I might be able to help:\n\n`, info.name)}</div>`;
       const kickText = esc(titlePos(info.position || bbPos) || (football ? "Nebraska Cornhusker" : `Nebraska Cornhuskers ${info.sport}`));
@@ -2254,9 +2318,12 @@
         <div class="st-hero">
           <div class="pl-card">${photoHTML}</div>
           <div class="st-main">
-            <div class="kick">${kickText}</div>
-            <h1 class="st-name">${esc(info.name)}</h1>
-            <div class="st-sig">${signatureHTML(slug, info.name)}</div>
+            <div class="st-id">
+              <div class="kick">${kickText}</div>
+              <h1 class="st-name">${esc(info.name)}</h1>
+              <div class="st-sig">${signatureHTML(slug, info.name)}</div>
+            </div>
+            ${tlArgs ? careerTimeline({ ...tlArgs, vertical: true }) : ""}
           </div>
           <aside class="st-rail" aria-label="Honors and my collection">
             ${pro || hof || chof ? `<div class="st-k">Honors</div>${honorsHTML}` : ""}
@@ -2306,7 +2373,7 @@
         ${tailHTML}
       </div>`;
       state.list = scans;
-      if (STEADY.includes(slug)) steadyAfter(slug);
+      if (STEADY.includes(slug)) steadyAfter(slug, { scans, hero, name: info.name });
       else if (KEEP_Y != null) { KEEP_Y = null; scrollTo(0, 0); }
       // The photo itself becomes the watermarked copy (like the viewer's), so "Open image in new tab" or "Save image"
       // gets IANBADEER.COM too; the CSS mark shows until it's ready, then steps aside.
@@ -3480,8 +3547,9 @@
     g.strokeStyle = "rgba(255,255,255,.42)"; g.strokeText(word, x, y);
     g.fillStyle = "rgba(60,60,60,.40)"; g.fillText(word, x, y);
   }
-  function marked(id, rk) {
-    if (MARKED.has(id)) return MARKED.get(id);
+  function marked(id, rk, w = 1600) {
+    const key = w === 1600 ? id : `${id}@${w}`;
+    if (MARKED.has(key)) return MARKED.get(key);
     const p = new Promise((ok, no) => {
       const im = new Image(); im.crossOrigin = "anonymous";
       im.onload = () => {
@@ -3495,10 +3563,10 @@
         } catch (e) { no(e); }
       };
       im.onerror = () => no(new Error("image failed"));
-      im.src = img(id, rk, 1600);
+      im.src = img(id, rk, w);
     });
-    p.catch(() => MARKED.delete(id));
-    MARKED.set(id, p);
+    p.catch(() => MARKED.delete(key));
+    MARKED.set(key, p);
     return p;
   }
   // Both versions decoded and kept in memory, so swapping them in never blinks.
