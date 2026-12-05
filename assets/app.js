@@ -261,8 +261,8 @@
   /* ---------- Shared bits ---------- */
   // The Customs page has its own filters (all its cards are customs).
   // Extra filter chips for particular pages.
-  const INSCR = ["inscr", "Inscriptions"], BIBLE = ["bible", "Bible verses"], PAGE_FILTERS = { "husker-football": [INSCR], customs: [INSCR] };
-  // The Bible verses chip shows on every page except the Want List and the Detroit Lions (Ian, 2026-12-01).
+  const INSCR = ["inscr", "Inscriptions"], BIBLE = ["bible", "Bible Verses"], PAGE_FILTERS = { "husker-football": [INSCR], customs: [INSCR] };
+  // The Bible Verses chip shows on every page except the Want List and the Detroit Lions (Ian, 2026-12-01).
   const BIBLE_OFF = new Set(["want-list", "lions"]);
   const CUSTOM_FILTERS = [["auto", "Autographs"], ["relic", "Relics & Patches"], ["royals", "Royals"], ["huskers", "Huskers"], ["nonsport", "Non-Sport"]];
   // Kinds only some collections have: their chip shows only where the page has at least one such card.
@@ -354,11 +354,11 @@
     const ids = shared ? shared.split(".").filter(Boolean).slice(0, PICK_MAX) : PICKS;
     const byId = new Map([...CARDS, ...DUPES].filter(canPick).map((c) => [pickId(c), c]));
     const list = ids.map((id) => byId.get(id)).filter(Boolean), missing = ids.length - list.length;
-    setNav(""); setTitle(shared ? "Shared picks" : "My picks");
+    setNav(""); setTitle(shared ? "Shared Picks" : "My Picks");
     const url = absURL("#/picks/" + list.map(pickId).join("."));
     const body = `Hi Ian,\n\nI'm interested in these cards from your site:\n\n${list.map((c, k) => `${k + 1}. ${c.name}`).join("\n")}\n\nSee them all: ${url}\n\n`;
     $("#app").innerHTML = `<div class="wrap coll c-royal"><div style="grid-column:1/-1;min-width:0">
-      <div class="c-head"><div class="kick">${shared ? "Shared with you" : "Saved on this device"}</div><h1>${shared ? "Shared picks" : "My picks"}</h1>
+      <div class="c-head"><div class="kick">${shared ? "Shared with you" : "Saved on this device"}</div><h1>${shared ? "Shared Picks" : "My Picks"}</h1>
       <p>${list.length ? `${fmt(list.length)} card${list.length === 1 ? "" : "s"}${shared ? " someone picked from my collection" : ` (up to ${PICK_MAX}). Tap the star on any card to add or remove it`}.` : `No picks yet. Tap the ☆ on any card in my collection to add it here (up to ${PICK_MAX}).`}${missing ? ` ${missing} card${missing === 1 ? " is" : "s are"} no longer on the site.` : ""}</p></div>
       ${list.length ? `<div class="b-row picks-tools">${binderBtn()}
         <button type="button" class="btn" id="pk-share">Share these picks</button>
@@ -606,7 +606,7 @@
     if (!dlg) {
       document.body.insertAdjacentHTML("beforeend", `<dialog id="cform" class="cform" aria-labelledby="cform-h">
         <form method="dialog" novalidate>
-          <div class="cf-top"><h2 id="cform-h">Send me a message</h2><button type="button" class="cf-x" aria-label="Close">✕</button></div>
+          <div class="cf-top"><h2 id="cform-h">Send Me a Message</h2><button type="button" class="cf-x" aria-label="Close">✕</button></div>
           <label>Your name<input name="name" autocomplete="name" required></label>
           <label>Your email<input name="email" type="email" autocomplete="email" required></label>
           <label>Card or player<input name="about"></label>
@@ -663,11 +663,11 @@
     const pick = (part) => CARDS.find((c) => dye && c.si === SECTIONS.indexOf(dye) && c.name.toLowerCase().includes(part.toLowerCase()));
     const story = st && dye ? (st.highlights || []).map((h) => pick(h.card)).filter(Boolean).slice(0, 3) : [];
     return `<section class="start" aria-label="Start here">
-      <div class="go-card"><div class="go-logos"><img class="go-logo" alt="Kansas City Royals logo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Kansas_City_Royals_Primary_Logo.svg/120px-Kansas_City_Royals_Primary_Logo.svg.png" onerror="this.remove()"></div><h3>Royals fans</h3><p>Check out the Gordon and Dye Super Collections, or the Kansas City Royals Team Collection.</p>
+      <div class="go-card"><div class="go-logos"><img class="go-logo" alt="Kansas City Royals logo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Kansas_City_Royals_Primary_Logo.svg/120px-Kansas_City_Royals_Primary_Logo.svg.png" onerror="this.remove()"></div><h3>Royals Fans</h3><p>Check out the Gordon and Dye Super Collections, or the Kansas City Royals Team Collection.</p>
         <div class="go-links">${col("alex-gordon", "Alex Gordon")}${col("jermaine-dye", "Jermaine Dye")}${col("royals", "Kansas City Royals")}</div></div>
-      <div class="go-card"><div class="go-logos"><img class="go-logo" alt="Nebraska Cornhuskers logo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Nebraska_Cornhuskers_logo.svg/120px-Nebraska_Cornhuskers_logo.svg.png" onerror="this.remove()"></div><h3>Husker fans</h3><p>Dig into the history of NFL Huskers, check out the autographs, and see an epic Husker card collection.</p>
+      <div class="go-card"><div class="go-logos"><img class="go-logo" alt="Nebraska Cornhuskers logo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Nebraska_Cornhuskers_logo.svg/120px-Nebraska_Cornhuskers_logo.svg.png" onerror="this.remove()"></div><h3>Husker Fans</h3><p>Dig into the history of NFL Huskers, check out the autographs, and see an epic Husker card collection.</p>
         <div class="go-links">${go("#/checklist", "NFL Huskers Autograph List")}${go("#/nfl-huskers", "Husker Bios")}${col("husker-football", "Nebraska Football Cards &amp; Autos")}</div></div>
-      <div class="go-card"><div class="go-logos"><span class="go-logo tcdb-badge" aria-label="TCDb">TCDb</span><img class="go-logo" alt="YouTube logo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/120px-YouTube_full-color_icon_%282017%29.svg.png" onerror="this.remove()"></div><h3>Collectors &amp; traders</h3><p>Interviews, my TCDb how-to videos, the cards I'm still hunting, and my duplicates.</p>
+      <div class="go-card"><div class="go-logos"><span class="go-logo tcdb-badge" aria-label="TCDb">TCDb</span><img class="go-logo" alt="YouTube logo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/120px-YouTube_full-color_icon_%282017%29.svg.png" onerror="this.remove()"></div><h3>Collectors &amp; Traders</h3><p>Interviews, my TCDb how-to videos, the cards I'm still hunting, and my duplicates.</p>
         <div class="go-links">${(DATA.site.media?.items || []).length ? go("#/media", "Media &amp; interviews") : ""}${col("want-list", "Want List")}${DUPES.length ? go("#/duplicates", "Duplicates") : ""}${go("https://www.tcdb.com/Profile.cfm/DyeHardFan", "Trade with me on TCDb").replace("<a ", '<a class="go-tcdb" ').replace("→", "↗").replace("<a ", '<a target="_blank" rel="noopener" ')}</div></div>
       ${story.length ? `<a class="go-story" href="#/dye-career"><div class="go-fan">${story.map((c) => `<img loading="lazy" alt="" src="${img(c.id, c.rk, 240)}">`).join("")}</div>
         <div><span class="kick">Featured story</span><h3>${esc(st.title)}</h3><p>Jermaine's career from the Braves to World Series MVP, told through the best cards in my collection.</p><span class="go-more">Read the story →</span></div></a>` : ""}
@@ -788,13 +788,13 @@
       <div class="cl-feature">
         ${cardOfDay()}
         <div class="cl-feature-r">
-          <div class="sec-h"><h2>Newest additions</h2><a href="#/all">Browse everything →</a></div>
+          <div class="sec-h"><h2>Newest Additions</h2><a href="#/all">Browse everything →</a></div>
           <section class="mq" aria-label="Newest additions">
             <div class="mq-track" style="--dur:${newest.length * 4}s">${newest.map((c) => cardHTML(c)).join("")}<div class="mq-dup" aria-hidden="true">${newest.map((c) => cardHTML(c)).join("")}</div></div>
           </section>
         </div>
       </div>
-      <div class="sec-h"><h2>Progress &amp; stats</h2></div>
+      <div class="sec-h"><h2>Progress &amp; Stats</h2></div>
       <section class="stats" aria-label="Collection stats">
         <a class="stat link has-logo c-husker" id="stat-nfl" href="#/checklist" hidden><b><i class="sn"></i><img class="stat-logo" alt="" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Nebraska_Cornhuskers_logo.svg/120px-Nebraska_Cornhuskers_logo.svg.png" onerror="this.remove()"></b><span>NFL Husker Auto Chase →</span><div class="bar"><i style="width:0"></i></div></a>
         ${SECTIONS.filter((x) => x.progress).map((x) => `<a class="stat link has-logo ${x.slug === "alex-gordon" || x.slug === "jermaine-dye" ? "c-royal c-gold-bar" : "c-royal"}" href="#/c/${x.slug}"><b><i class="sn">${pctText(x)}</i><img class="stat-logo" alt="" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Kansas_City_Royals_Primary_Logo.svg/120px-Kansas_City_Royals_Primary_Logo.svg.png" onerror="this.remove()"></b><span>${esc(x.title)} Chase →</span><div class="bar"><i style="width:${parseFloat(pctText(x)) || 0}%"></i></div></a>`).join("")}
@@ -803,7 +803,7 @@
         <a class="stat link" href="#/letters"><b><img class="stat-ic" alt="" src="assets/letterman-icon.webp" width="76" height="36"></b><span>Letterman Sets →</span></a>
       </section>
       ${scanChart()}
-      <div class="sec-h"><h2>New here?</h2></div>
+      <div class="sec-h"><h2>New Here?</h2></div>
       ${startHere()}
       <section class="hero cl-about">
         <div>
@@ -971,8 +971,8 @@
     const tile = (p, k) => `<button type="button" class="ph-tile" data-photo="${k}" aria-label="${esc(p.caption)}">
       <img decoding="async" alt="" src="${img(p.id, p.rk, 500)}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ""} onload="this.classList.add('ok')"><span><em>${esc(p.short)}</em></span></button>`;
     // A still row of photos; one at a time fades out and another fades in (startPhotoRow).
-    const strip = PHOTOS.length ? `<h2 class="sub-h">With the players</h2><section class="ph-row" id="ph-row" aria-label="Photos with the players"></section>` : "";
-    return strip ? `<div class="players">${strip}<h2 class="sub-h">The cards</h2></div>` : "";
+    const strip = PHOTOS.length ? `<h2 class="sub-h">With the Players</h2><section class="ph-row" id="ph-row" aria-label="Photos with the players"></section>` : "";
+    return strip ? `<div class="players">${strip}<h2 class="sub-h">The Cards</h2></div>` : "";
   }
   // The Customs page's video(s): small, in the top right corner beside the page title (Ian, 2026-11-25).
   function customVideos() {
@@ -1581,7 +1581,7 @@
         <p>${fmt(list.length)} Nebraska Cornhuskers from my NFL lists spent time with the ${esc(t.name)}.${t.names.length > 1 ? ` Past team names count too: ${esc(t.names.slice(1).join(", "))}.` : ""}</p></div></div>
         ${[1, 2, 3].map((n) => { const g = list.filter((e) => e.tier === n); return g.length ? `<h2 class="more-h">${TIER[n]} · ${g.length}</h2><div class="pm-list">${g.map(card).join("")}</div>` : ""; }).join("")}
         ${list.length ? "" : `<p class="empty">No Huskers from my lists yet.</p>`}
-        ${mine.length ? `<h2 class="more-h tm-cards-h">My ${esc(t.name)} cards · ${fmt(mine.length)}</h2><div class="b-row">${binderBtn()}</div><div class="grid" id="grid">${mine.map((c) => cardHTML(c)).join("")}</div>` : ""}
+        ${mine.length ? `<h2 class="more-h tm-cards-h">My ${esc(t.name)} Cards · ${fmt(mine.length)}</h2><div class="b-row">${binderBtn()}</div><div class="grid" id="grid">${mine.map((c) => cardHTML(c)).join("")}</div>` : ""}
         ${(() => { const k = rows.findIndex((r) => r.t.slug === slug), tm = (r) => r && { href: "#/nfl-teams/" + r.t.slug, name: r.t.name };
           return navLinks(tm(rows[k - 1]), tm(rows[k + 1]), "Previous and next team", "team"); })()}
         ${t.logoPage ? `<p class="tm-credit">Logo: <a href="${esc(t.logoPage)}" target="_blank" rel="noopener">Wikipedia</a>. Team names and logos are trademarks of their teams.</p>` : ""}</div>`;
@@ -1670,7 +1670,7 @@
     const card = (x) => { const sc = x.have ? bestScan(x.name, x.sport) : null;
       return `<a class="pm" href="#/player/${x.slug}"><span class="pm-ph">${sc ? `<img alt="" loading="lazy" src="${img(sc.id, sc.rk, 160)}" onload="thumbFit(this)">` : ""}</span>
         <span class="pm-t"><b>${esc(x.name)}${hofMarks(x)}</b><small>${esc(pos(x) || x.league + " Husker")}${x.year ? ` · ${/^\d/.test(x.year) ? "Nebraska through " + esc(x.year) : "On the Nebraska roster"}` : ""}</small></span><span class="pm-go">→</span></a>`; };
-    return `<section class="more-huskers"><h2 class="more-h">More Huskers like ${esc(info.name)}</h2><div class="pm-list">${like.map(card).join("")}</div>${playerNav(slug, info)}</section>`;
+    return `<section class="more-huskers"><h2 class="more-h">More Huskers Like ${esc(info.name)}</h2><div class="pm-list">${like.map(card).join("")}</div>${playerNav(slug, info)}</section>`;
   }
   // Every year named in a Nebraska range ("2005–2009", "1936, 1938–1940", "1990-91"), in order.
   const yearsIn = (str) => { const out = new Set();
@@ -1696,7 +1696,7 @@
     const src = sport === "football" ? `From <a href="https://collegefootballdata.com/" target="_blank" rel="noopener">CollegeFootballData</a> and <a href="https://en.wikipedia.org/wiki/List_of_Nebraska_Cornhuskers_football_seasons" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA).`
       : sport === "basketball" ? `From <a href="https://collegebasketballdata.com/" target="_blank" rel="noopener">CollegeBasketballData</a>.`
       : `From <a href="https://en.wikipedia.org/wiki/List_of_Nebraska_Cornhuskers_baseball_seasons" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA).`;
-    return `<h3 class="st-k">The Huskers in his ${keys.length === 1 ? "season" : "seasons"}</h3><ol class="ss-list">${rows}</ol>${keys.length > 1 ? `<p class="ss-tot">Together <b>${rec(W, L, T)}</b></p>` : ""}<p class="note">${src}</p>`;
+    return `<h3 class="st-k">The Huskers in His ${keys.length === 1 ? "Season" : "Seasons"}</h3><ol class="ss-list">${rows}</ol>${keys.length > 1 ? `<p class="ss-tot">Together <b>${rec(W, L, T)}</b></p>` : ""}<p class="note">${src}</p>`;
   }
   function fillSeasons() {
     const el = $("#app .st-seas"); if (!el) return;
@@ -1723,7 +1723,7 @@
     const yr = (ys) => (ys.length > 1 ? `${ys[0]}–${String(ys[ys.length - 1]).slice(-2)}` : `${ys[0]}`);
     const row = ({ x, ys, sc }) => { const pos = (P.get(x.slug) || {}).position || "";
       return `<a class="pm" href="#/player/${x.slug}"><span class="pm-ph">${sc ? `<img alt="" loading="lazy" src="${img(sc.id, sc.rk, 160)}" onload="thumbFit(this)">` : ""}</span><span class="pm-t"><b>${esc(x.name)}${hofMarks(x)}</b><small>${pos ? `${esc(titlePos(pos))} · ` : ""}Nebraska ${yr(ys)}</small></span></a>`; };
-    return `<section class="st-mates"><h3 class="st-k">Teammates in my collection</h3><div class="pm-list">${mates.map(row).join("")}</div></section>`;
+    return `<section class="st-mates"><h3 class="st-k">Teammates in My Collection</h3><div class="pm-list">${mates.map(row).join("")}</div></section>`;
   }
   // After a steady page is drawn: the name shrinks to fit one line, the scroll position carries over from ← / →,
   // and the previous and next players' photos start loading so they appear at once.
@@ -1914,7 +1914,7 @@
     requestAnimationFrame(() => tlFit(document.querySelector(".tl-sec")));
     const gap = Math.max(2, Math.ceil(n / 6)), ms = marks.slice().sort((x, y) => x.y - y.y), mrows = rowsFor(ms, (x) => x.y, (x) => x.y + gap);
     const cap = mrows.length ? Math.max(...mrows) + 1 : 0;
-    return `<section class="wide-sec tl-sec"><h2>Career timeline</h2><div class="tl-scroll"><div class="tl" style="min-width:${n * 12 + 60}px">
+    return `<section class="wide-sec tl-sec"><h2>Career Timeline</h2><div class="tl-scroll"><div class="tl" style="min-width:${n * 12 + 60}px">
       <div class="tl-years">${Array.from({ length: n }, (_, k) => lo + k).filter((y) => y % step === 0 || (y === lo && (Math.ceil(lo / step) * step - lo) * 2 >= step)).map((y) => `<span style="left:${px(y)}%">${y}</span>`).join("")}</div>
       ${spans.some((x) => x.lane === "c") ? `<div class="tl-lane"><b class="tl-k">College</b><div class="tl-track">${bars("c")}</div></div>` : ""}
       ${spans.some((x) => x.lane === "p") ? `<div class="tl-lane"><b class="tl-k">Pro</b><div class="tl-track">${bars("p")}</div></div>` : ""}
@@ -2213,7 +2213,7 @@
       }).join("");
       // Baseball stat tables read from the backs of my cards (scripts/build_baseball_stats.py): minors, MLB, and any college table.
       const BB_GROUP = { College: "college", Minors: "minor", Independent: "minor", Majors: "pro", NFL: "pro", NBA: "pro", WNBA: "pro" };
-      const BB_LEVEL = { College: "College", Minors: "Minor league", Independent: "Independent league", Majors: "Major league", NFL: "NFL", NBA: "NBA", WNBA: "WNBA" };
+      const BB_LEVEL = { College: "College", Minors: "Minor League", Independent: "Independent League", Majors: "Major League", NFL: "NFL", NBA: "NBA", WNBA: "WNBA" };
       const bbList = football || !p || !p.baseballStats ? [] : p.baseballStats.tables.map((t) => {
         const isTot = (r) => /^(career|total)/i.test(r[0] || "") || /^(career|total)/i.test(r[1] || "") || /\btotals?\b/i.test(r[0] || "");
         // Professional tables (Majors) mark each column's best value (career high) in bold red; minors and college never do.
@@ -2252,24 +2252,24 @@
           const tot = isTot(r), alt = !tot && t.rows.length > 3 && di++ % 2 ? " alt" : "";
           return `<tr class="${tot ? "tot" : ""}${alt}">${r.map((v, j) => `<td${pro && !tot && best[j] !== undefined && num(v) === best[j] ? ' class="best"' : ""}>${esc(v)}</td>`).join("")}</tr>`;
         }).join("");
-        return { g: BB_GROUP[t.level] || "minor", h: `<section class="wide-sec"><h2>${esc(BB_LEVEL[t.level] || t.level)} stats</h2><div class="ct-wrap"><table class="ct"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="note">${esc(t.title || "")}. From the back of my card: ${esc(p.baseballStats.source)}.</p></section>` };
+        return { g: BB_GROUP[t.level] || "minor", h: `<section class="wide-sec"><h2>${esc(BB_LEVEL[t.level] || t.level)} Stats</h2><div class="ct-wrap"><table class="ct"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="note">${esc(t.title || "")}. From the back of my card: ${esc(p.baseballStats.source)}.</p></section>` };
       });
       // The University of Nebraska's season-by-season college tables for baseball and basketball (data/college-stats.json, built by
       // scripts/college_stats_from_files.py), with a Total row added up from the seasons. They replace Wikipedia's college table.
       const csList = football || !p || !p.collegeStats ? [] : p.collegeStats.tables.map((t) => {
         let di = 0;
         const body = t.rows.map((r) => { const tot = /^total/i.test(r[0] || ""), alt = !tot && t.rows.length > 3 && di++ % 2 ? " alt" : ""; return `<tr class="${tot ? "tot" : ""}${alt}">${r.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`; }).join("");
-        return `<section class="wide-sec"><h2>${esc(t.title)} stats</h2><div class="ct-wrap"><table class="ct"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="note">${t.head.includes("School") ? "Seasons at other schools are tagged with the school" : "Nebraska seasons only"}; averages, percentages and totals are calculated from the counts shown. A dash means the stat wasn't recorded.</p></section>`;
+        return `<section class="wide-sec"><h2>${esc(t.title)} Stats</h2><div class="ct-wrap"><table class="ct"><thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="note">${t.head.includes("School") ? "Seasons at other schools are tagged with the school" : "Nebraska seasons only"}; averages, percentages and totals are calculated from the counts shown. A dash means the stat wasn't recorded.</p></section>`;
       });
       // Reference images (e.g. a photo compilation) in a column on the right of the profile; tap to open larger.
       // Stats are one view with buttons: College, Minor league and Pro. Opens on College if there is any, else Pro, else Minor league.
       // Offensive linemen and long snappers have no college stat lines, so the box is left out (unless some stats exist); a player who also lists another position is not exempt.
       const oLine = football && (() => { const ps = String(info.position || (p && p.position) || (pick("Position") || [])[1] || "").replace(/\(.*?\)/g, "").split(/[,/;\n]/).filter((x) => x.trim()); return ps.length > 0 && ps.every((x) => /\b(center|guard|g|offensive (?:tackle|lineman|guard)|tackle|long snapper|snapper|lineman)\b/i.test(x) && !/defensive|nose/i.test(x)); })();
-      const collegeSec = (!football || oLine || (info.card && !collegeHTML)) && !wtables && !collegeHTML ? "" : `<section class="wide-sec"><h2>College stats</h2>${wtables ? `${wtables}<p class="note">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0.</p>` : collegeHTML ? `${collegeHTML}<p class="note">${p.collegeSource === "recordbook"
+      const collegeSec = (!football || oLine || (info.card && !collegeHTML)) && !wtables && !collegeHTML ? "" : `<section class="wide-sec"><h2>College Stats</h2>${wtables ? `${wtables}<p class="note">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0.</p>` : collegeHTML ? `${collegeHTML}<p class="note">${p.collegeSource === "recordbook"
               ? `Seasons he led Nebraska in a category, from the <a href="https://huskers.com/football-history-and-records" target="_blank" rel="noopener">Nebraska Football Record Book</a> (huskers.com). Full stats for this era aren't in my data source yet.`
               : p.collegeSource === "games" ? "From CollegeFootballData.com (season totals added up from game box scores)." : "From CollegeFootballData.com."}</p>`
             : `<p class="muted">Not available yet.</p>`}</section>`;
-      const pbSec = pbId ? `<section class="pb-sec"><h2>Pro stats</h2><div class="pb-wrap"><div class="proballers-widget-player-player-unit" data-proballers-player-id="${esc(String(pbId))}" data-proballers-locale="en" data-proballers-base-url="https://widgets.proballers.com"><a href="https://www.proballers.com/" target="_blank" rel="noopener">See stats on Proballers</a></div></div><p class="note">Stats widget from <a href="https://www.proballers.com/" target="_blank" rel="noopener">ProBallers</a>.</p><img alt="" width="1" height="1" class="pb-go" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="loadProballers()"></section>` : "";
+      const pbSec = pbId ? `<section class="pb-sec"><h2>Pro Stats</h2><div class="pb-wrap"><div class="proballers-widget-player-player-unit" data-proballers-player-id="${esc(String(pbId))}" data-proballers-locale="en" data-proballers-base-url="https://widgets.proballers.com"><a href="https://www.proballers.com/" target="_blank" rel="noopener">See stats on Proballers</a></div></div><p class="note">Stats widget from <a href="https://www.proballers.com/" target="_blank" rel="noopener">ProBallers</a>.</p><img alt="" width="1" height="1" class="pb-go" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="loadProballers()"></section>` : "";
       const sGroups = { college: [csList.length ? "" : collegeSec, ...csList, ...(csList.length ? [] : bbList.filter((x) => x.g === "college").map((x) => x.h))],  // a card-back College table only duplicates the University tables
         minor: bbList.filter((x) => x.g === "minor").map((x) => x.h), pro: bbList.filter((x) => x.g === "pro").map((x) => x.h) };
       // Baseball: the MLB club on each card-back season (abbreviation or nickname) is merged into the Wikipedia team lines,
@@ -2330,7 +2330,7 @@
       const kickText = esc(titlePos(info.position || bbPos) || (football ? "Nebraska Cornhusker" : `Nebraska Cornhuskers ${info.sport}`));
       const videoHTML = (() => { const v = ((DATA.site.playerExtras || {})[slug] || {}).video; return v && v.youtube ? `<figure class="vid pl-vid"><div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3${v.start ? `&start=${+v.start}` : ""}" title="${esc(v.title || "Video")}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${v.title ? `<figcaption>${esc(v.title)}</figcaption>` : ""}</figure>` : ""; })();
       const whyHTML = (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug), t = l && (l.notes || {})[row.name];
-              return t ? `<section class="why"><h2>Why he's on the ${esc((row.backLabel || "").replace(/ Huskers Autograph List$/, ""))} list</h2>${noteHTML(t)}</section>` : ""; })();
+              return t ? `<section class="why"><h2>Why He's on the ${esc((row.backLabel || "").replace(/ Huskers Autograph List$/, ""))} list</h2>${noteHTML(t)}</section>` : ""; })();
       const statKeyHTML = statKey && !pbId && !(p && p.baseballStats && p.baseballStats.tables.some((t) => /^(Majors|NFL|NBA|WNBA)$/.test(t.level))) ? `<section><h2>${esc(statKey.replace(/\s*\n.*$/s, "").replace(/\s+as of.*$/i, ""))}</h2><table class="kv">${sec[statKey].filter((r) => r.length === 2).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table></section>` : "";
       const cardStatsHTML = cardStats.map((st) => { const [h, ...rows] = st.rows;
         // One row (career totals): a simple list; first column is just the row's label. Several rows (seasons): a table.
@@ -2340,12 +2340,12 @@
         return `<section><h2>${esc(st.title || "Stats")} <span class="star" title="From my custom card">★</span></h2>${body}<p class="note">From my custom card.</p></section>`; }).join("");
       const tailHTML = `
         ${pc.length ? `<p class="pc-link"><a href="#/c/${SECTIONS[pcIdx].slug}">See all ${fmt(pc.length)} scans in my ${esc(SECTIONS[pcIdx].title)} collection →</a></p>` : ""}
-        ${scans.length > 1 ? `<h2 class="more-h">More of ${esc(info.name)} in my collection</h2><div class="grid small">${sortList(scans, "old").map((c) => cardHTML(c)).join("")}</div>` : ""}
+        ${scans.length > 1 ? `<h2 class="more-h">More of ${esc(info.name)} in My Collection</h2><div class="grid small">${sortList(scans, "old").map((c) => cardHTML(c)).join("")}</div>` : ""}
         ${(() => { const n = playerCards(info.name).length; return n ? `<p class="pc-link"><a href="#/player-cards/${esc(slug)}">See ${n === 1 ? "the 1 scan" : `all ${fmt(n)} scans`} of ${esc(info.name)} in my collection →</a></p>` : ""; })()}
         ${moreHuskers(slug, info, p) || playerNav(slug, info)}
         <p class="ck-plain"><a href="${/^(nfl-tier-|pro-football)/.test(info.listSlug || p?.list || "") ? "nfl-huskers" : "players"}/${esc(slug)}.html">Plain version of this page to share or cite →</a></p>
         <p class="credit">${w ? `Biography and facts adapted from <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.` : ""}${w && w.pfr && w.pfr !== statsLink ? ` Full pro stats at <a href="${esc(w.pfr)}" target="_blank" rel="noopener">Pro Football Reference</a>.` : ""} Autograph status from my collection records.</p>
-        <section class="fix-req"><h2>See something wrong?</h2><p>If anything on this page is incorrect or missing, let me know. Please include what should change and a link or source that shows it.</p>
+        <section class="fix-req"><h2>See Something Wrong?</h2><p>If anything on this page is incorrect or missing, let me know. Please include what should change and a link or source that shows it.</p>
           <button type="button" class="btn" data-mail data-subject="${esc(`Correction: ${info.name} (Husker Bios)`)}" data-body="${esc(`Hi Ian,\n\nI'd like to suggest a correction to this page:\n${absURL("#/player/" + slug)}\n\nWhat should change:\n\n\nSource or evidence (a link, book, newspaper article, media guide…):\n\n\nThanks!\n`)}">✉ Request a correction</button></section>`;
       // The badge box at the top right of a steady page (Ian, 2026-12-05): one fixed-size box that holds one to three badges, best first.
       // 1 Hall of Fame: Pro, College, Nebraska. 2 Honors from his Wikipedia awards list: All-Pro or MVP in any pro league, Pro Bowl or All-Star,
@@ -2501,8 +2501,8 @@
             : [statKeyHTML, cardStatsHTML, ...sGroups.minor, ...sGroups.pro, pbSec].filter(Boolean).join("")],
           ["cards", "Card Collection Stats", myCardsHTML],
           ["video", "Video", videoHTML + (watch ? `<div>${watch}</div>` : "")],
-          ["awards", "Awards", awards ? `<section class="st-awards"><h2>Awards and highlights</h2><ul class="plain">${awards}</ul></section>` : ""],
-          ["teams", "Teams", `${teams ? `<section><h2>Pro teams</h2><ul class="plain">${teams}</ul></section>` : ""}${coaching ? `<section><h2>Coaching career</h2><ul class="plain">${coaching}</ul></section>` : ""}`]];
+          ["awards", "Awards", awards ? `<section class="st-awards"><h2>Awards and Highlights</h2><ul class="plain">${awards}</ul></section>` : ""],
+          ["teams", "Teams", `${teams ? `<section><h2>Pro Teams</h2><ul class="plain">${teams}</ul></section>` : ""}${coaching ? `<section><h2>Coaching Career</h2><ul class="plain">${coaching}</ul></section>` : ""}`]];
         const on = TABS.some(([k]) => k === STEADY_TAB) ? STEADY_TAB : "bio";
         const tabBtns = TABS.map(([k, lb, html]) => `<button type="button" role="tab" class="st-tab${html ? "" : " off"}" id="st-t-${k}" data-tab="${k}" aria-controls="st-p-${k}" aria-selected="${k === on}">${lb}</button>`).join("");
         const panes = TABS.map(([k, lb, html]) => `<div class="st-pane" role="tabpanel" id="st-p-${k}" aria-labelledby="st-t-${k}"${k === on ? "" : " hidden"}>${html || `<p class="st-empty">No ${k === "bio" ? "biography" : lb.toLowerCase()} for ${esc(info.name)} yet.</p>`}</div>`).join("");
@@ -2630,7 +2630,7 @@
       <div class="kick">Player collection · Career story</div>
       <h1>${esc(st.title)}</h1>
       <div class="ds-intro">${(st.intro || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-      ${hi.length ? `<section class="ds-hi"><h2 class="sub-h">Favorite pieces</h2><div class="ds-hi-grid">${hi.map((h) => `<figure>${card(h.c)}<figcaption>${esc(h.cap)}</figcaption></figure>`).join("")}</div></section>` : ""}
+      ${hi.length ? `<section class="ds-hi"><h2 class="sub-h">Favorite Pieces</h2><div class="ds-hi-grid">${hi.map((h) => `<figure>${card(h.c)}<figcaption>${esc(h.cap)}</figcaption></figure>`).join("")}</div></section>` : ""}
       ${chapters}
       <p class="ds-end"><a href="#/c/${sec.slug}">Browse all ${fmt(mine.length)} scans of my Jermaine Dye cards →</a></p>
     </div>`;
@@ -2870,7 +2870,7 @@
     const m = new Map(); CARDS.forEach((c) => { if (!isOwnedScan(c) || !c.title) return; const n = plainTitle(c); if (n) m.set(n, (m.get(n) || 0) + 1); });
     const rows = [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])), max = rows.length ? rows[0][1] : 1;
     $("#app").innerHTML = `<div class="wrap stp"><a class="back" href="#/stats">← Scanned Collection Stats</a>
-      <div class="c-head"><div class="kick">Scanned Collection Stats</div><h1>Players by number of scans</h1><p>${fmt(rows.length)} players, most scans first. These are the cards scanned into the site, not every card I own. Tap a player to see his scans.</p></div>
+      <div class="c-head"><div class="kick">Scanned Collection Stats</div><h1>Players by Number of Scans</h1><p>${fmt(rows.length)} players, most scans first. These are the cards scanned into the site, not every card I own. Tap a player to see his scans.</p></div>
       <section class="st-box"><ol class="st-bars st-rank">${rows.map(([n, k], i) => `<li><a href="#/search/${encodeURIComponent("=" + n)}"><b><span class="st-r">${i + 1}</span>${esc(n)}</b><i style="--w:${(k / max) * 100}%"></i><em>${fmt(k)}</em></a></li>`).join("")}</ol></section></div>`;
   }
 
@@ -2897,7 +2897,7 @@
     setNav(""); setTitle("About & sharing");
     const linkify = (t) => esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, x, u) => `<a href="${u}" target="_blank" rel="noopener">${x}</a>`);
     const secs = ((DATA.site.sharing || {}).sections || []);
-    $("#app").innerHTML = `<div class="wrap about"><div class="c-head"><h1>About &amp; sharing</h1></div>
+    $("#app").innerHTML = `<div class="wrap about"><div class="c-head"><h1>About &amp; Sharing</h1></div>
       ${secs.map((s) => `<section class="about-sec"><h2>${esc(s.title)}</h2><p>${linkify(s.text)}</p></section>`).join("")}</div>`;
   }
   /* ---------- Collection stats (#/stats) ---------- */
@@ -2952,7 +2952,7 @@
     const NAMES = { bios: "Bio pages", timelines: "Complete timelines", logos: "Pro logos", proStats: "Pro stats", collegeStats: "College stats", signatures: "Neon signatures (of players with an autograph)", phoneOk: "Pages that fit a phone", dataChecks: "Players with no data warnings",
       rainbowScans: "Rainbow versions scanned", hof: "Hall of Fame players with a page", tcdb: "TCDb collection cards scanned", years: "Players with a year on every team", crawl: "Players in the sitemap", previews: "Pages with a complete link preview", setup: "Launch settings done", namesClean: "Card names without private notes", links: "Outside links that work" };
     const hist = D.history || [], last = hist[hist.length - 1], prev = hist[hist.length - 2];
-    const trend = `<section class="st-box"><h2>Progress over time</h2>${hist.length < 2 ? `<p class="muted">First snapshot is ${esc(last ? last.date : D.built)}. Each time the numbers are refreshed, this shows what moved.</p>` : ""}
+    const trend = `<section class="st-box"><h2>Progress Over Time</h2>${hist.length < 2 ? `<p class="muted">First snapshot is ${esc(last ? last.date : D.built)}. Each time the numbers are refreshed, this shows what moved.</p>` : ""}
       <ul class="tk-trend">${Object.entries(NAMES).filter(([k]) => last && last.m[k]).map(([k, l]) => { const [n, t] = last.m[k], pn = prev && prev.m[k] ? prev.m[k] : null, dl = pn ? n - pn[0] : null;
         return `<li><span>${esc(l)}</span><b>${pc(n, t)}%</b><em class="${dl > 0 ? "up" : dl < 0 ? "down" : ""}">${dl == null ? "new" : (dl > 0 ? "+" : "") + fmt(dl)}</em>${spark(hist.filter((h) => h.m[k]).map((h) => h.m[k][1] ? h.m[k][0] / h.m[k][1] : 0))}</li>`; }).join("")}</ul></section>`;
     // Overall score: the average completion of the measured items (signatures left out, they can't reach 100%).
@@ -2968,34 +2968,34 @@
       return `<section class="st-box"><h2>Hall of Fame</h2>${bar("Nebraska Football Hall of Fame players with a page", H.neb.got.length, H.neb.pl.length, "Coach inductees aren't counted.")}${hm(H.neb)}
         ${bar("College Football Hall of Fame players with a page", H.col.got.length, H.col.pl.length, "Player pages show this honor; lists don't have a College mark yet.")}${hm(H.col)}
         ${bar("Pro Football Hall of Fame players with a page", H.pro[0].length, H.pro[1].length)}</section>
-      <section class="st-box"><h2>Neon signatures</h2>${bar("Players with a neon signature", sigs.length, haveRows.length, "Of players I have an autograph from. Only complete, clean signatures qualify, so this won't reach 100%.")}
+      <section class="st-box"><h2>Neon Signatures</h2>${bar("Players with a neon signature", sigs.length, haveRows.length, "Of players I have an autograph from. Only complete, clean signatures qualify, so this won't reach 100%.")}
         ${sigOpen.length ? `<details class="tk-more"><summary>${fmt(sigOpen.length)} autograph players without one</summary><ul>${sigOpen.map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a></li>`).join("")}</ul></details>` : ""}</section>`; };
     $("#app").innerHTML = `<div class="wrap stp tk">
-      <div class="c-head"><div class="kick">Behind the scenes</div><h1>Site completeness</h1><p>What's finished and what's still missing across the player pages and rainbows. Player numbers were last counted ${esc(D.built || "")}; rainbows are live.</p></div>
+      <div class="c-head"><div class="kick">Behind the scenes</div><h1>Site Completeness</h1><p>What's finished and what's still missing across the player pages and rainbows. Player numbers were last counted ${esc(D.built || "")}; rainbows are live.</p></div>
       ${scoreBox}
       <section class="st-box"><h2>Rainbows</h2>
         ${bar("Versions scanned (of the versions I own)", rbS, rbS + rbU, `${fmt(rbU)} owned version${rbU === 1 ? "" : "s"} still have no scan`)}
         ${bar("Rainbows with every owned version scanned", rbFull, rb.length)}
         ${rbOpen.length ? `<details class="tk-more"><summary>${fmt(rbOpen.length)} rainbows with unscanned versions</summary><ul>${rbOpen.map((x) => `<li><a href="#/rainbow/${encodeURIComponent(cid(x.c))}">${esc(x.c.title)}</a> <em>${esc(x.c.sub.replace(/\s+#\S+$/, "").replace(PARALLEL_WORDS, "").trim())} · ${x.unscanned} to scan</em></li>`).join("")}</ul></details>` : ""}</section>
-      <section class="st-box"><h2>Bio pages</h2>${bar("Players with a bio", bios.filter(bioOk).length, bios.length, "Players on the NFL Tier 1–3, MLB and NBA lists, coach-only bios left out.")}${byList(bios, bioOk)}${names(bios.filter((r) => !r.bio))}</section>
-      <section class="st-box"><h2>Career timelines</h2>${bar("Complete timelines", all.filter(tlOk).length, all.length, "Complete = a Nebraska bar and, for players who went pro, every team has its years. College-only players need just the Nebraska bar.")}${byList(all, tlOk)}${names(all.filter((r) => !tlOk(r)), tlWhy)}</section>
-      <section class="st-box"><h2>Pro team logos on timelines</h2>${bar("Pro stops with a logo", logoHave, logoAll, "Minor league and non-NBA international teams aren't counted.")}
+      <section class="st-box"><h2>Bio Pages</h2>${bar("Players with a bio", bios.filter(bioOk).length, bios.length, "Players on the NFL Tier 1–3, MLB and NBA lists, coach-only bios left out.")}${byList(bios, bioOk)}${names(bios.filter((r) => !r.bio))}</section>
+      <section class="st-box"><h2>Career Timelines</h2>${bar("Complete timelines", all.filter(tlOk).length, all.length, "Complete = a Nebraska bar and, for players who went pro, every team has its years. College-only players need just the Nebraska bar.")}${byList(all, tlOk)}${names(all.filter((r) => !tlOk(r)), tlWhy)}</section>
+      <section class="st-box"><h2>Pro Team Logos on Timelines</h2>${bar("Pro stops with a logo", logoHave, logoAll, "Minor league and non-NBA international teams aren't counted.")}
         ${(() => { const lt = D.logoTeams || []; if (!lt.length) return ""; const cats = [...new Set(lt.map((x) => x.cat))].sort((a, b) => (a === "NFL" ? -1 : b === "NFL" ? 1 : a.localeCompare(b)));
           return cats.map((c) => { const g = lt.filter((x) => x.cat === c); return `<details class="tk-more"><summary>${fmt(g.length)} ${esc(c)} team${g.length === 1 ? "" : "s"} missing a logo</summary><ul>${g.map((x) => `<li>${esc(x.team)} <em>${x.n} player${x.n === 1 ? "" : "s"}</em></li>`).join("")}</ul></details>`; }).join(""); })()}</section>
-      <section class="st-box"><h2>Pro stats</h2>${bar("Players showing pro stats", stRows.filter((r) => r.proStats).length, stRows.length, "Left out: football players not on NFL Tier 1, offensive linemen, long snappers and players with no pro games.")}${sport(stRows, (r) => r.proStats)}${names(stRows.filter((r) => !r.proStats), (r) => r.pos)}</section>
-      <section class="st-box"><h2>College stats</h2>${bar("Players showing college stats", csRows.filter((r) => r.collegeStats).length, csRows.length, "Players whose final season was 1962 or later.")}${sport(csRows, (r) => r.collegeStats)}${names(csRows.filter((r) => !r.collegeStats), (r) => r.sport)}</section>
+      <section class="st-box"><h2>Pro Stats</h2>${bar("Players showing pro stats", stRows.filter((r) => r.proStats).length, stRows.length, "Left out: football players not on NFL Tier 1, offensive linemen, long snappers and players with no pro games.")}${sport(stRows, (r) => r.proStats)}${names(stRows.filter((r) => !r.proStats), (r) => r.pos)}</section>
+      <section class="st-box"><h2>College Stats</h2>${bar("Players showing college stats", csRows.filter((r) => r.collegeStats).length, csRows.length, "Players whose final season was 1962 or later.")}${sport(csRows, (r) => r.collegeStats)}${names(csRows.filter((r) => !r.collegeStats), (r) => r.sport)}</section>
       <div id="tk-hof">${(HOF && CHOF) ? extra() : ""}</div>
-      <section class="st-box"><h2>TCDb collection scanned</h2><div id="tk-tcdb"><p class="muted">Counting…</p></div></section>
-      <section class="st-box"><h2>Data checks</h2>${bar("Players with no warnings", all.length - dataChecks.length, all.length, "Wikipedia's Nebraska years versus my final year and the letter years.")}
+      <section class="st-box"><h2>TCDb Collection Scanned</h2><div id="tk-tcdb"><p class="muted">Counting…</p></div></section>
+      <section class="st-box"><h2>Data Checks</h2>${bar("Players with no warnings", all.length - dataChecks.length, all.length, "Wikipedia's Nebraska years versus my final year and the letter years.")}
         ${dataChecks.length ? `<details class="tk-more"><summary>${fmt(dataChecks.length)} year mismatches</summary><ul>${dataChecks.map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a> <em>${esc(r.check.join("; "))}</em></li>`).join("")}</ul></details>` : ""}
         ${stale.length ? `<details class="tk-more"><summary>${fmt(stale.length)} bios that may be out of date</summary><ul>${stale.map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a> <em>intro reads as current, last pro year is old</em></li>`).join("")}</ul></details>` : ""}</section>
-      <section class="st-box"><h2>Phone check</h2>${bar("Pages that fit a 390px screen", all.length + pgWide.length - wide.length - pgWide.filter(([, v]) => v).length, all.length + pgWide.length, "Player pages and the main site pages, measured when the numbers were last counted.")}
+      <section class="st-box"><h2>Phone Check</h2>${bar("Pages that fit a 390px screen", all.length + pgWide.length - wide.length - pgWide.filter(([, v]) => v).length, all.length + pgWide.length, "Player pages and the main site pages, measured when the numbers were last counted.")}
         ${wide.length + pgWide.filter(([, v]) => v).length ? `<details class="tk-more"><summary>${fmt(wide.length + pgWide.filter(([, v]) => v).length)} pages too wide</summary><ul>${pgWide.filter(([, v]) => v).map(([k, v]) => `<li><a href="#/${esc(k === "home" ? "" : k)}">${esc(k)}</a> <em>${v.px}px over · ${esc(v.el)}</em></li>`).join("")}${wide.map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a> <em>${r.wide.px}px over · ${esc(r.wide.el)}</em></li>`).join("")}</ul></details>` : ""}</section>
-      <section class="st-box"><h2>NFL team years</h2>${(() => { const yr = all.filter((r) => r.pro || (r.undatedTeams || []).length), no = yr.filter((r) => (r.undatedTeams || []).length), pfa = yr.reduce((n, r) => n + (r.pfaBars || 0), 0);
+      <section class="st-box"><h2>NFL Team Years</h2>${(() => { const yr = all.filter((r) => r.pro || (r.undatedTeams || []).length), no = yr.filter((r) => (r.undatedTeams || []).length), pfa = yr.reduce((n, r) => n + (r.pfaBars || 0), 0);
         return bar("Players with a year on every team", yr.length - no.length, yr.length, `${fmt(pfa)} team stops get their years from Pro Football Archives. The rest come from my notes or Wikipedia.`) + names(no, (r) => r.undatedTeams.join(", ")); })()}</section>
-      <section class="st-box"><h2>Players with no Wikipedia article</h2>${(() => { const nw = all.filter((r) => !r.bio); return bar("Players with no Wikipedia bio", nw.length, all.length, "These pages need a short huskers.com summary of their own.") + byList(all, (r) => !r.bio) + names(nw, (r) => r.list); })()}</section>
+      <section class="st-box"><h2>Players with No Wikipedia Article</h2>${(() => { const nw = all.filter((r) => !r.bio); return bar("Players with no Wikipedia bio", nw.length, all.length, "These pages need a short huskers.com summary of their own.") + byList(all, (r) => !r.bio) + names(nw, (r) => r.list); })()}</section>
       ${(() => { const L = D.launch; if (!L) return ""; const ck = (ok) => (ok ? "✓" : "○");
-        return `<section class="st-box"><h2>Launch readiness</h2>
+        return `<section class="st-box"><h2>Launch Readiness</h2>
           <ul class="tk-checks">${L.setup.map(([t, ok]) => `<li class="${ok ? "ok" : ""}"><i>${ck(ok)}</i>${esc(t)}</li>`).join("")}</ul>
           ${bar("Players with a crawlable page in the sitemap", L.crawl.inSitemap, L.crawl.total, "Plain pages for search engines, one per player.")}
           ${L.crawl.missingPage.length || L.crawl.missingSitemap.length ? `<details class="tk-more"><summary>${fmt(L.crawl.missingPage.length + L.crawl.missingSitemap.length)} missing</summary><ul>${L.crawl.missingPage.map((n) => `<li>${esc(n)} <em>no page</em></li>`).join("")}${L.crawl.missingSitemap.map((n) => `<li>${esc(n)} <em>not in sitemap</em></li>`).join("")}</ul></details>` : ""}
@@ -3006,14 +3006,14 @@
           ${L.names.examples.length ? `<details class="tk-more"><summary>${fmt(L.names.withNotes)} to clean up</summary><ul>${L.names.examples.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></details>` : ""}
           <p class="tk-line"><b>"Super Collection" wording:</b> ${L.wording.count ? `${fmt(L.wording.count)} spelled differently` : "spelled the same everywhere in the site files"}${(() => { const live = all.filter((r) => (r.badName || []).length); return live.length ? `; ${fmt(live.length)} player pages show a different spelling` : ""; })()}.</p>
           ${L.wording.problems.length ? `<details class="tk-more"><summary>Where</summary><ul>${L.wording.problems.map(([f, m, ln]) => `<li>${esc(f)}: <b>${esc(m)}</b> <em>${esc(ln)}</em></li>`).join("")}</ul></details>` : ""}</section>`; })()}
-      ${(() => { const K = D.links; if (!K) return ""; return `<section class="st-box"><h2>Outside links</h2>${bar("Links that work", K.ok, K.total - K.unchecked, `Checked ${esc(K.checked)}. ${fmt(K.unchecked)} more couldn't be checked (the site blocked the check or didn't answer). Pro Football Reference, Sports Reference and FootballDB are never requested.`)}
+      ${(() => { const K = D.links; if (!K) return ""; return `<section class="st-box"><h2>Outside Links</h2>${bar("Links that work", K.ok, K.total - K.unchecked, `Checked ${esc(K.checked)}. ${fmt(K.unchecked)} more couldn't be checked (the site blocked the check or didn't answer). Pro Football Reference, Sports Reference and FootballDB are never requested.`)}
           ${K.broken.length ? `<details class="tk-more" open><summary>${fmt(K.broken.length)} broken</summary><ul>${K.broken.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.where)}</a> <em>${esc(String(x.status))}</em></li>`).join("")}</ul></details>` : "<p class=\"muted\">No broken links found.</p>"}</section>`; })()}
       ${(() => { const A = D.a11y || {}, pgs = Object.keys(A); if (!pgs.length) return ""; const by = new Map(); pgs.forEach((p) => A[p].forEach((v) => { const e = by.get(v.id) || { ...v, n: 0, pages: [] }; e.n += v.n; e.pages.push(p); by.set(v.id, e); }));
         const ord = { critical: 0, serious: 1, moderate: 2, minor: 3 }, rows = [...by.values()].sort((a, b) => ord[a.impact] - ord[b.impact] || b.n - a.n);
         return `<section class="st-box"><h2>Accessibility</h2>${bar("Pages with no accessibility problems", pgs.filter((p) => !A[p].length).length, pgs.length, "Checked with axe on the main pages and every 30th player page, against the WCAG A and AA rules.")}
           ${rows.length ? `<details class="tk-more"><summary>${fmt(rows.length)} kinds of problem</summary><ul>${rows.map((v) => `<li><b>${esc(v.help)}</b> <em>${esc(v.impact)} · ${fmt(v.n)} spot${v.n === 1 ? "" : "s"} on ${v.pages.length} page${v.pages.length === 1 ? "" : "s"}</em></li>`).join("")}</ul></details>` : ""}</section>`; })()}
       ${(() => { const Pf = D.perf || {}, ks = Object.keys(Pf).filter((k) => !Pf[k].error); if (!ks.length) return ""; const mb = (n) => (n / 1048576).toFixed(1) + " MB", rows = ks.map((k) => ({ k, ...Pf[k] })).sort((a, b) => b.other + b.img - (a.other + a.img)).slice(0, 12), L = D.launch;
-        return `<section class="st-box"><h2>Page weight and speed</h2><p class="muted">Heaviest pages when last measured, on a fast connection: the site's own files, picture downloads, and time to settle.</p>
+        return `<section class="st-box"><h2>Page Weight and Speed</h2><p class="muted">Heaviest pages when last measured, on a fast connection: the site's own files, picture downloads, and time to settle.</p>
           <ul class="tk-w">${rows.map((x) => `<li><a href="#/${esc(x.k === "home" ? "" : x.k)}">${esc(x.k)}</a><span>${mb(x.other)} site · ${mb(x.img)} pictures (${fmt(x.imgs)}) · ${(x.ms / 1000).toFixed(1)}s</span></li>`).join("")}</ul>
           ${L && L.weight ? `<details class="tk-more"><summary>Biggest data files (compressed)</summary><ul>${L.weight.map((x) => `<li>${esc(x.file)} <em>${mb(x.gz)} sent · ${mb(x.bytes)} on disk</em></li>`).join("")}</ul></details>` : ""}</section>`; })()}
       ${trend}
@@ -3057,15 +3057,15 @@
         <a href="#/search/autos"><b>${fmt(has("auto"))}</b><span>autographs (${pct(has("auto")).toFixed(0)}%) →</span></a><a href="#/stats/players"><b>${fmt(players.size)}</b><span>players →</span></a>
         <a href="#/all?sort=old"><b>${years.length ? years[0] : "–"}</b><span>oldest card year →</span></a></div>
       ${scanChart(cards)}
-      <section class="st-box"><h2>Scans by card year</h2><div class="st-years">${yearCols}</div></section>
+      <section class="st-box"><h2>Scans by Card Year</h2><div class="st-years">${yearCols}</div></section>
       <div class="st-two">
-        <section class="st-box"><h2>What kind of card</h2><ul class="st-bars">${kinds.map(([l, n, h]) => bar(l, n, kmax, h)).join("")}</ul></section>
-        <section class="st-box"><h2>Print runs</h2><ul class="st-bars">${tiers.map(([l, n, h]) => bar(l, n, tmax, h)).join("")}</ul></section>
-        <section class="st-box"><h2>By collection</h2><ul class="st-bars">${secs.map(([x, n]) => bar(x.title, n, smax, "#/c/" + x.slug)).join("")}</ul></section>
+        <section class="st-box"><h2>What Kind of Card</h2><ul class="st-bars">${kinds.map(([l, n, h]) => bar(l, n, kmax, h)).join("")}</ul></section>
+        <section class="st-box"><h2>Print Runs</h2><ul class="st-bars">${tiers.map(([l, n, h]) => bar(l, n, tmax, h)).join("")}</ul></section>
+        <section class="st-box"><h2>By Collection</h2><ul class="st-bars">${secs.map(([x, n]) => bar(x.title, n, smax, "#/c/" + x.slug)).join("")}</ul></section>
         <section class="st-box"><h2>Most scans of one player <a class="st-more" href="#/stats/players">All ${fmt(players.size)} →</a></h2><ul class="st-bars">${top.map(([n, k]) => bar(n, k, pmax, "#/search/" + encodeURIComponent("=" + n))).join("")}</ul></section>
       </div>
       <section class="st-box best"><h2>🔥 Best of the Best</h2><p class="best-sub">1/1s, bat knobs, laundry tags, nameplates, buttons, SSPs and the best patches, rotating through.</p><div class="grid small best-grid" id="best"></div></section>
-      <section class="st-box"><h2>Biggest rainbows</h2><ol class="st-rb">${rainbows.map((l) => `<li><a href="#/rainbow/${encodeURIComponent(cid(l[0]))}"><b>${esc(l[0].title)}</b><span>${esc(l[0].sub.replace(/\s+#\S+$/, "").replace(PARALLEL_WORDS, "").trim())}</span><em>${l.length} versions scanned</em></a></li>`).join("")}</ol></section>
+      <section class="st-box"><h2>Biggest Rainbows</h2><ol class="st-rb">${rainbows.map((l) => `<li><a href="#/rainbow/${encodeURIComponent(cid(l[0]))}"><b>${esc(l[0].title)}</b><span>${esc(l[0].sub.replace(/\s+#\S+$/, "").replace(PARALLEL_WORDS, "").trim())}</span><em>${l.length} versions scanned</em></a></li>`).join("")}</ol></section>
     </div>`;
     bestShow(cards);
   }
@@ -3261,7 +3261,7 @@
           <div class="lt-rows">${letterRows(L, shown)}</div></section>`; }).join("")}</section>`;
     }).join("");
     $("#app").innerHTML = `<div class="wrap coll c-husker"><div style="grid-column:1/-1;min-width:0">
-      <div class="c-head"><div class="kick">Letterman sets</div><h1>All letterman sets</h1>
+      <div class="c-head"><div class="kick">Letterman sets</div><h1>All Letterman Sets</h1>
       <p>${fmt(sets.length)} sets, ${fmt(done)} complete, ${fmt(need)} letter${need === 1 ? "" : "s"} still needed. Grouped by player, newest first; tap a set's name for its page.</p></div>
       <div class="b-row">${binderBtn()}</div><div class="lt-words">${body}</div><p class="lt-tip">Tap a card for its details. "Need" boxes are letters I'm still looking for.</p></div></div>`;
     state.list = shown; state.binderItems = binder;
@@ -3424,7 +3424,7 @@
   }
   function notFound() {
     setTitle("Page not found");
-    $("#app").innerHTML = `<div class="wrap nf"><h1>That page isn't here</h1><p>It may have moved when the site was rebuilt. Try searching above, or:</p>
+    $("#app").innerHTML = `<div class="wrap nf"><h1>That Page Isn't Here</h1><p>It may have moved when the site was rebuilt. Try searching above, or:</p>
       <div class="go-links"><a href="#/">Home →</a><a href="#/random">Show me a random card →</a><a href="#/checklist">NFL Huskers Autograph List →</a><a href="#/media">Media &amp; interviews →</a></div></div>`;
   }
 
@@ -3894,7 +3894,7 @@
     backText().then((all) => {
       if (V.list[V.k] !== c || (!isPair(c) && !V.back)) return;
       const e = all[c.backId]; if (!e || !e.text) return;
-      box.innerHTML = `<div class="vt-in"><h2>Card back</h2>${textHTML(e.text)}<button type="button" class="btn vt-close">Close</button></div>`;
+      box.innerHTML = `<div class="vt-in"><h2>Card Back</h2>${textHTML(e.text)}<button type="button" class="btn vt-close">Close</button></div>`;
       btn.hidden = false; $(pair ? "#v-img2" : "#v-img").setAttribute("aria-describedby", "v-text");
     });
   }

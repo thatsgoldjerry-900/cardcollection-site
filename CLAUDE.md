@@ -57,6 +57,7 @@ at the start of any data or site task. Per-field detail (source file, writer scr
 - **Year checks (Ian, 2026-12-02):** when Wikipedia and Ian's checklist agree on a player's Nebraska end year, that is the end year. Letter years are not the full timeline, only the years a letter was earned: a letter year before the end year is normal and never a warning; flag it only when it is later than both Wikipedia's and the checklist's end year (scripts/build_tracker.py, Data checks). When Ian gives a confirmed timeline, also look up that player's warnings in the Data checks box and the other completeness checks, fix what is in the repo, and tell him about anything that needs his spreadsheet (the robot account is read-only).
 - **Email:** never write Ian's address in the page or repo as plain text (it's encoded in config and
   built on click).
+- **Capitalization (Ian, 2026-12-05):** every filter label, button, tab, heading and page title uses Title Case ("Bible Verses", "Card Collection Stats", "Career Timeline"); small words like of/and/the/in stay lowercase unless first ("1 of 1"). Check new labels before shipping.
 - **Wording:** "Super Collection" is two words everywhere. Ian likes consistency and uniformity.
 - Card-back transcriptions (data/card-text.json) are for custom cards only, and Ian checks them before
   they go live.
