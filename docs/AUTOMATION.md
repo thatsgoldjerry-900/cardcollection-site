@@ -16,7 +16,7 @@ workflows, or start a run by hand. Read this before changing any workflow or scr
 ## Secrets the workflows need
 
 - `GOOGLE_SERVICE_ACCOUNT_JSON`: read-only Google Drive access, used by `update-catalog.yml` and `refresh-players.yml`.
-- `CFBD_API_KEY`: College Football Data, used by `refresh-players.yml`. Without it, football stats are missing.
+- `CFBD_API_KEY`: College Football Data, used by `refresh-players.yml`. Without it, football stats are missing. The monthly call quota ran out on 2026-12-05: no CollegeFootballData or CollegeBasketballData calls until January 2027 (Ian).
 
 ## Rules these workflows follow (Ian's rules, see CLAUDE.md)
 

@@ -12,6 +12,8 @@ Where everything lives (pages, data files, config, scripts, how player data is b
 at the start of any data or site task. Per-field detail (source file, writer script, app.js lines) is the generated docs/FIELD-MAP.md.
 
 ## Ian's standing rules (don't undo these)
+- **API quota (Ian, 2026-12-05): don't call the CollegeFootballData or CollegeBasketballData APIs again until January 2027.** This month's call quota
+  ran out on 2026-12-05 (building data/nebraska-seasons.json). Until then, use `scripts/build_nebraska_seasons.py --wiki-only`, which skips both APIs.
 - **Researched player data is never rewritten automatically (Ian, 2026-11-30).** No workflow may overwrite data/players.json from scratch
   without a gate and a human review, and any change to data must keep every researched field that currently has a value. Hand-checked
   values live in their own files (data/letter-years.json, college-notes.json, baseball-stats.json, college-fills.json, team-years.json, hall-of-fame.json);
