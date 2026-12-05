@@ -2439,10 +2439,11 @@
       // Fixed photo box, one-line name, fixed signature space, an honors rail that is always there, six fact slots in a fixed order,
       // and the long content (bio, stats, video, awards, teams) in tabs that keep their place; the open tab carries over to the next player.
       const steadyHTML = () => {
-        const SLOTS = { football: ["Nebraska years", "NFL draft", "NFL games", "Born", "High school", "Height / weight"],
-          baseball: ["Nebraska years", "MLB draft", /debut$/i, /^Last .*appearance$/i, "Born", "Bats / throws"],
-          basketball: ["Nebraska years", "NBA draft", "Born", "High school", "Height / weight", "Also played at"] }[sport] || [];
-        const used = new Set(["Position"]), myYears = yearsIn(nebStr);
+        const SLOTS = { football: ["NFL draft", "NFL games", "Born", "High school", "Height / weight", "Nebraska letters"],
+          baseball: ["MLB draft", /debut$/i, /^Last .*appearance$/i, "Born", "Bats / throws", "Nebraska letters"],
+          basketball: ["NBA draft", "Born", "High school", "Height / weight", "Also played at", "Nebraska letters"] }[sport] || [];
+        // No "Nebraska years" box (Ian, 2026-12-05): the career timeline right below shows it.
+        const used = new Set(["Position", "Nebraska years", "Final season at Nebraska", "Nebraska roster"]), myYears = yearsIn(nebStr);
         const slots = SLOTS.map((k) => {
           const f = facts.find(([fk]) => (typeof k === "string" ? fk === k : k.test(fk)));
           if (f) { used.add(f[0]); return f; }
