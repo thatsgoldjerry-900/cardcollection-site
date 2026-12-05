@@ -2457,12 +2457,9 @@
         const proRows = [...(sec["Career history"] || []), ...(sec["Teams"] || []), ...(sec["Playing"] || [])].filter((r) => r.length && !/^\*/.test(r[0]) && !/nebraska/i.test(r.join(" ")));
         const tNames = [...new Set(proRows.map((r) => (r.length === 2 ? r[1] : r[0]).replace(/^→\s*/, "").replace(/\s*\n[\s\S]*$/, "").replace(/\s*\(.*$/, "").replace(/\*+$/, "").trim()).filter(Boolean))];
         const tYears = proRows.flatMap((r) => r.join(" ").match(/(?:19|20)\d{2}/g) || []).map(Number), lt = ((info.letters || {})[sport] || []).length;
-        const ys = scans.map((c) => +c.year).filter((y) => y > 1800 && y < 9999), nAu = scans.filter((c) => c.tags.has("auto")).length;
         const spare = [...extra.filter(([, v]) => !(v && v.html) && String(v || "").length <= 48),
           tNames.length ? [sport === "baseball" && sec["Teams"] ? "MLB teams" : "Pro teams", tNames.length <= 3 ? tNames.join(", ") : `${tNames.length} teams${tYears.length ? `, ${Math.min(...tYears)}–${Math.max(...tYears)}` : ""}`] : null,
-          lt ? ["Nebraska letters", String(lt)] : null,
-          scans.length ? ["Cards in my collection", `${scans.length}${nAu ? ` (${nAu} signed)` : ""}`] : null,
-          ys.length > 1 ? ["Oldest card I have", String(Math.min(...ys))] : null].filter(Boolean);
+          lt ? ["Nebraska letters", String(lt)] : null].filter(Boolean);
         slots.forEach((f, i) => { if (!(f[1] && String(f[1]).trim()) && spare.length) slots[i] = spare.shift(); });
         extra = extra.filter((f) => !slots.includes(f));
         const factHTML = ([k, v, star]) => `<div><dt>${esc(k)}${star ? ' <span class="star" title="From my custom card">★</span>' : ""}</dt><dd${v === "—" ? ' class="no"' : v && !v.html ? ` title="${esc(v)}"` : ""}>${v && v.html ? v.html : esc(v)}</dd></div>`;
