@@ -2453,7 +2453,17 @@
           if (k === "Nebraska years") { const fin = facts.find(([fk]) => /^(Final season at Nebraska|Nebraska roster)$/.test(fk)); if (fin) { used.add(fin[0]); return ["Nebraska years", `${fin[1]} (final season)`]; } }
           return [typeof k === "string" ? k : /debut/.test(k.source) ? "MLB debut" : "Last MLB appearance", ""];
         });
-        const extra = facts.filter(([k]) => !used.has(k));
+        let extra = facts.filter(([k]) => !used.has(k));
+        // An empty slot (no draft, no high school…) takes another fact instead of a dash (Ian, 2026-12-05): a leftover fact first,
+        // then his pro teams (names when three or fewer, else how many and the years), then his Nebraska letters.
+        const proRows = [...(sec["Career history"] || []), ...(sec["Teams"] || []), ...(sec["Playing"] || [])].filter((r) => r.length && !/^\*/.test(r[0]) && !/nebraska/i.test(r.join(" ")));
+        const tNames = [...new Set(proRows.map((r) => (r.length === 2 ? r[1] : r[0]).replace(/^→\s*/, "").replace(/\s*\n[\s\S]*$/, "").replace(/\s*\(.*$/, "").replace(/\*+$/, "").trim()).filter(Boolean))];
+        const tYears = proRows.flatMap((r) => r.join(" ").match(/(?:19|20)\d{2}/g) || []).map(Number), lt = ((info.letters || {})[sport] || []).length;
+        const spare = [...extra,
+          tNames.length ? [sport === "baseball" && sec["Teams"] ? "MLB teams" : "Pro teams", tNames.length <= 3 ? tNames.join(", ") : `${tNames.length} teams${tYears.length ? `, ${Math.min(...tYears)}–${Math.max(...tYears)}` : ""}`] : null,
+          lt ? ["Nebraska letters", String(lt)] : null].filter(Boolean);
+        slots.forEach((f, i) => { if (!(f[1] && String(f[1]).trim()) && spare.length) slots[i] = spare.shift(); });
+        extra = extra.filter((f) => !slots.includes(f));
         const factHTML = ([k, v, star]) => `<div><dt>${esc(k)}${star ? ' <span class="star" title="From my custom card">★</span>' : ""}</dt><dd${v === "—" ? ' class="no"' : ""}>${v && v.html ? v.html : esc(v)}</dd></div>`;
         const about = ((DATA.site.playerExtras || {})[slug] || {}).about;
         const watch = playerMedia(slug).map((m) => `<a class="statlink watch" href="${esc(m.url)}" target="_blank" rel="noopener">▶ Watch: ${esc(m.title)} ↗</a>`).join("");
