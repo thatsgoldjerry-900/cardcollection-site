@@ -2465,15 +2465,15 @@
         const factHTML = ([k, v, star]) => `<div><dt>${esc(k)}${star ? ' <span class="star" title="From my custom card">★</span>' : ""}</dt><dd${v === "—" ? ' class="no"' : v && !v.html ? ` title="${esc(v)}"` : ""}>${v && v.html ? v.html : esc(v)}</dd></div>`;
         const about = ((DATA.site.playerExtras || {})[slug] || {}).about;
         const watch = playerMedia(slug).map((m) => `<a class="statlink watch" href="${esc(m.url)}" target="_blank" rel="noopener">▶ Watch: ${esc(m.title)} ↗</a>`).join("");
-        // My cards (Ian, 2026-12-05): his spreadsheet's counts for this player (Inventory Stats, Husker Rankings tabs), not the scans.
+        // Card Stats tab (Ian, 2026-12-05): his spreadsheet's counts for this player (Inventory Stats, Husker Rankings tabs), not the scans.
         const rk = (RANK[sport] || []).find((r) => norm(r.name) === norm(info.name));
-        const myCardsHTML = rk && (rk.total || rk.owned) ? `<section class="st-mycards"><h2>My cards of ${esc(info.name)}</h2><dl class="facts">${[["Total Cards", rk.total], ["Total Chase Cards (Excludes 1/1s)", rk.chase], ["Cards Owned", rk.owned], ["Chase %", rk.pct]].filter(([, v]) => v !== "").map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>` : "";
+        const myCardsHTML = rk && (rk.total || rk.owned) ? `<section class="st-mycards"><div class="st-bdgs st-cbdgs">${[["Total Cards", rk.total], ["Total Chase Cards (Excludes 1/1s)", rk.chase], ["Cards Owned", rk.owned], ["Chase %", rk.pct]].filter(([, v]) => v !== "").map(([k, v]) => `<div class="st-bdg nstat"><div class="st-bt"><span class="st-bk">${esc(k)}</span><b>${esc(v)}</b></div></div>`).join("")}</div></section>` : "";
         const TABS = [
           ["bio", "Bio", `<div class="st-bio"><div class="st-bio-main">${refs.length ? `<div class="st-refs">${refs.map((r) => `<button type="button" class="pl-ref" data-ref="${esc(r.id)}" data-ref-name="${esc(info.name)}" aria-label="Open ${esc(r.name)}"><img alt="${esc(r.name)}" loading="lazy" src="${img(r.id, r.rk, 900)}"></button>`).join("")}</div>` : ""}${about ? `<p class="pl-about">${esc(about)}</p>` : ""}${whyHTML}${extra.length ? `<dl class="facts st-extra">${extra.map(factHTML).join("")}</dl>` : ""}${ianBio ? `<div class="bio ian">${textHTML(ianBio)}<p class="note">★ From my custom card, written by me.</p></div>` : ""}${w && w.intro ? `<div class="bio">${w.intro.split("\n\n").map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : !about && !whyHTML && !extra.length && !ianBio ? `<p class="muted">No biography for ${esc(info.name)} yet.</p>` : ""}</div>
             <aside class="st-aside"><section class="st-seas" hidden data-sport="${sport}" data-years="${esc(JSON.stringify(myYears))}"></section>${teammatesHTML(slug, sport, myYears)}</aside></div>`],
-          ["college", "College stats", sGroups.college.filter(Boolean).join("")],
-          ["pro", "Pro stats", [statKeyHTML, cardStatsHTML, ...sGroups.minor, ...sGroups.pro, pbSec].filter(Boolean).join("")],
-          ["cards", "My cards", myCardsHTML],
+          ["college", "College Stats", sGroups.college.filter(Boolean).join("")],
+          ["pro", "Pro Stats", [statKeyHTML, cardStatsHTML, ...sGroups.minor, ...sGroups.pro, pbSec].filter(Boolean).join("")],
+          ["cards", "Card Stats", myCardsHTML],
           ["video", "Video", videoHTML + (watch ? `<div>${watch}</div>` : "")],
           ["awards", "Awards", awards ? `<section class="st-awards"><h2>Awards and highlights</h2><ul class="plain">${awards}</ul></section>` : ""],
           ["teams", "Teams", `${teams ? `<section><h2>Pro teams</h2><ul class="plain">${teams}</ul></section>` : ""}${coaching ? `<section><h2>Coaching career</h2><ul class="plain">${coaching}</ul></section>` : ""}`]];
