@@ -2085,8 +2085,12 @@
       // Active players' first heading is their team, with the position as its first line; retired players' isn't.
       const [firstKey, firstSec = []] = Object.entries(sec)[0] || [];
       const looksLikePos = (t) => t && !/[:\d]/.test(t) && t.length < 60;
-      const bbPos = football ? "" : (firstKey && !/debut|statistics|teams|appearance/i.test(firstKey) && firstSec[0] && firstSec[0].length === 1 && looksLikePos(firstSec[0][0]) ? firstSec[0][0]
+      const bbPos0 = football ? "" : (firstKey && !/debut|statistics|teams|appearance/i.test(firstKey) && firstSec[0] && firstSec[0].length === 1 && looksLikePos(firstSec[0][0]) ? firstSec[0][0]
         : (((w && w.facts) || []).find((r) => r.length === 1 && looksLikePos(r[0])) || [""])[0]);
+      // A coach or manager's infobox says only "Coach" (Cody Asche, Ian 2026-12-05): his playing positions come from the intro's first sentence instead, in the order it names them.
+      const bbPos = !football && /^(?:assistant |associate |bench |hitting |pitching |base |first base |third base )?(?:coach|manager|scout|instructor|coordinator|director)\b/i.test(bbPos0)
+        ? [...new Set(((((w && w.intro) || "").split(/(?<=\.)\s/)[0]).match(/\b(?:first|second|third) baseman|shortstop|catcher|pitcher|(?:left|center|right) fielder|outfielder|infielder|designated hitter/gi) || []).map((x) => x.toLowerCase()))].map((x, i) => (i ? x : x)).join(" / ") || bbPos0
+        : bbPos0;
       const debut = Object.entries(sec).find(([k]) => /debut$/i.test(k));
       // The College line can list several schools, e.g. "LSU (2019–2021)Nebraska (2022)".
       const schools = [...((pick("College") || [])[1] || "").matchAll(/([^()\n]+?)\s*\(([^)]*)\)/g)].map((m) => [m[1].trim(), m[2].trim()]);
