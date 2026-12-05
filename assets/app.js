@@ -1773,7 +1773,7 @@
         const old = box.querySelector("img.on") || box.querySelector("img"), nu = document.createElement("img");
         nu.alt = c.name; nu.src = u.marked; nu.className = "ok rot";
         box.appendChild(nu); box.classList.add("baked");
-        requestAnimationFrame(() => requestAnimationFrame(() => { nu.classList.add("on"); old.classList.add("out"); box.classList.remove("pulse"); void box.offsetWidth; box.classList.add("pulse"); }));
+        requestAnimationFrame(() => requestAnimationFrame(() => { nu.classList.add("on"); old.classList.remove("on"); old.classList.add("out"); box.classList.remove("pulse"); void box.offsetWidth; box.classList.add("pulse"); }));
         setTimeout(() => old.remove(), 1400);
         at = k; box.dataset.k = String(Math.max(0, scans.indexOf(c))); label(k);
       }).catch(() => { at = (at + 1) % order.length; }).finally(() => { busy = false; setTimeout(step, 5000); });
