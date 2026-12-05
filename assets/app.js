@@ -1782,6 +1782,13 @@
   }
   // Steady pages: a tab stays open from player to player (for the visit).
   document.addEventListener("click", (e) => {
+    const lv = e.target.closest && e.target.closest(".st-lvb"); if (lv) {
+      const box = lv.closest(".st-pane");
+      box.querySelectorAll(".st-lvb").forEach((x) => x.setAttribute("aria-pressed", String(x === lv)));
+      box.querySelectorAll(".st-lvp").forEach((x) => { x.hidden = x.dataset.lv !== lv.dataset.lv; });
+      scrollHints();
+      return;
+    }
     const b = e.target.closest && e.target.closest(".st-tab"); if (b) {
       STEADY_TAB = b.dataset.tab; try { sessionStorage.setItem("stTab", STEADY_TAB); } catch (err) {}
       document.querySelectorAll("#app .st-tab").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
@@ -2487,7 +2494,9 @@
           ["bio", "Bio", `<div class="st-bio"><div class="st-bio-main">${refs.length ? `<div class="st-refs">${refs.map((r) => `<button type="button" class="pl-ref" data-ref="${esc(r.id)}" data-ref-name="${esc(info.name)}" aria-label="Open ${esc(r.name)}"><img alt="${esc(r.name)}" loading="lazy" src="${img(r.id, r.rk, 900)}"></button>`).join("")}</div>` : ""}${about ? `<p class="pl-about">${esc(about)}</p>` : ""}${whyHTML}${extra.length ? `<dl class="facts st-extra">${extra.map(factHTML).join("")}</dl>` : ""}${ianBio ? `<div class="bio ian">${textHTML(ianBio)}<p class="note">★ From my custom card, written by me.</p></div>` : ""}${w && w.intro ? `<div class="bio">${w.intro.split("\n\n").map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : !about && !whyHTML && !extra.length && !ianBio ? `<p class="muted">No biography for ${esc(info.name)} yet.</p>` : ""}</div>
             <aside class="st-aside"><section class="st-seas" hidden data-sport="${sport}" data-years="${esc(JSON.stringify(myYears))}"></section>${teammatesHTML(slug, sport, myYears)}</aside></div>`],
           ["college", "College Stats", sGroups.college.filter(Boolean).join("")],
-          ["pro", "Pro Stats", [statKeyHTML, cardStatsHTML, ...sGroups.minor, ...sGroups.pro, pbSec].filter(Boolean).join("")],
+          ["pro", "Pro Stats", (sGroups.minor.length && sGroups.pro.length)
+            ? `<div class="st-lvl" role="group" aria-label="Pro stats level"><button type="button" class="st-lvb" data-lv="major" aria-pressed="true">Major League Stats</button><button type="button" class="st-lvb" data-lv="minor" aria-pressed="false">Minor League Stats</button></div><div class="st-lvp" data-lv="major">${[statKeyHTML, cardStatsHTML, ...sGroups.pro, pbSec].filter(Boolean).join("")}</div><div class="st-lvp" data-lv="minor" hidden>${sGroups.minor.join("")}</div>`
+            : [statKeyHTML, cardStatsHTML, ...sGroups.minor, ...sGroups.pro, pbSec].filter(Boolean).join("")],
           ["cards", "Card Collection Stats", myCardsHTML],
           ["video", "Video", videoHTML + (watch ? `<div>${watch}</div>` : "")],
           ["awards", "Awards", awards ? `<section class="st-awards"><h2>Awards and highlights</h2><ul class="plain">${awards}</ul></section>` : ""],

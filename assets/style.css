@@ -1882,3 +1882,7 @@ a.st-bdg:hover{border-color:var(--acc)}
 .pl-steady .pl-ph.fd-hero{background:transparent;box-shadow:none;padding:0}
 
 .st-cdesc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);max-width:900px;color:#9ca3af;font-size:13.5px;line-height:1.55}.st-cdesc p{margin:0 0 10px}.st-cdesc b{color:#fff}
+/* Pro Stats: Major / Minor League toggle (Ian, 2026-12-05) */
+.st-lvl{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.st-lvb{font:inherit;font-weight:600;font-size:14px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--mu);cursor:pointer}
+.st-lvb:hover{color:var(--fg)}.st-lvb[aria-pressed="true"]{color:#fff;background:var(--panel-2);border-color:#e0283f}
