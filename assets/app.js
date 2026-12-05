@@ -2389,7 +2389,7 @@
           const logo = (a.r === 38 || a.r === 40) && (CONFLOGO.find(([re]) => re.test(a.t)) || [])[1];
           hon.push({ c: "aw", ic: icOf(a), logo, ...(val ? { k: a.t, b: val, s: a.n > 1 ? a.yrs : "" } : { k: CAT[a.r] || "Honor", b: a.t }) });
         });
-        if (hon.length) return { head: "Honors", items: hon.slice(0, 3) };
+        if (hon.length >= 3) return { head: "Honors", items: hon.slice(0, 3) };   // one or two honors are filled up to three with stat badges below (Ian, 2026-12-05)
         // 3 Notable stats.
         const num = (v) => parseFloat(String(v).replace(/[,%]/g, "").replace(/^\./, "0.")) || 0;
         const nf = (x) => (Number.isInteger(x) ? fmt(x) : String(Math.round(x * 10) / 10));
@@ -2423,6 +2423,13 @@
           st = sec[statKey].filter((r) => r.length === 2 && /\d/.test(r[1]) && !/average|rating|percent|per |games/i.test(r[0])).slice(0, 2).map(([k, v]) => stat(k, v, lg));
         }
         if (!st.length && football && +(info.games || info.nflGames) > 0) st = [stat("NFL games", +(info.games || info.nflGames), "Pro career")];
+        if (hon.length) {   // honors first, then notable stats to make three: his stats at Nebraska, then his pro career, then NFL games
+          const need = 3 - hon.length, have = new Set(st.map((x) => x.k)), more = [...st];
+          if (statKey && more.length < need) sec[statKey].filter((r) => r.length === 2 && /\d/.test(r[1]) && !/average|rating|percent|per |games/i.test(r[0]) && !have.has(r[0])).slice(0, need - more.length)
+            .forEach(([k, v]) => more.push(stat(k, v, /MLB/.test(statKey) ? "MLB career" : /NBA/.test(statKey) ? "NBA career" : /CFL/.test(statKey) ? "CFL career" : /AFL/.test(statKey) ? "AFL career" : "NFL career")));
+          if (football && more.length < need && +(info.games || info.nflGames) > 0 && !more.some((x) => /games/i.test(x.k))) more.push(stat("NFL games", +(info.games || info.nflGames), "Pro career"));
+          return { head: "Honors", items: [...hon, ...more.slice(0, need).map((x) => ({ ...x, s: x.s || x.sc }))] };
+        }
         if (st.length) { const sc = st[0].sc, one = st.every((x) => x.sc === sc);
           return { head: one ? `Notable stats · ${sc}` : "Notable stats", items: st.map((x) => ({ ...x, s: x.s || (one ? "" : x.sc) })) }; }
         const lt = ((info.letters || {})[sport] || []).length;

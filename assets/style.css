@@ -1758,6 +1758,7 @@ a.st-bdg:hover{border-color:var(--acc)}
   filter:drop-shadow(0 -1px 0 rgba(255,255,255,.5)) drop-shadow(0 2px 0 rgba(0,0,0,.9)) drop-shadow(0 0 16px rgba(224,40,63,.35))}
 .st-bdg.nstat .st-bk,.st-bdg.yrs .st-bk{order:2;font:700 13px var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:#c9d0d9}
 .st-bdg.nstat small,.st-bdg.yrs small{order:3}
+.st-bdgs.n3 .nstat b{font-size:44px}.st-bdgs.n3 .nstat .st-bt{gap:2px}
 .st-bdgs.n1 .nstat b{font-size:104px}.st-bdgs.n1 .yrs b{font-size:64px}
 /* Hall of Fame badges are the same cards as everywhere else, sized to share the box evenly. */
 .st-bdgs>*{box-sizing:border-box}.st-bdgs>.hof{flex:1 1 0;min-height:0;margin:0}
@@ -1861,3 +1862,4 @@ a.st-bdg:hover{border-color:var(--acc)}
 .pl-steady .pl-ph.pulse{animation:st-pulse 1.6s ease-out}
 @keyframes st-pulse{0%{box-shadow:0 0 0 1px var(--line),0 0 0 0 rgba(224,40,63,0)}35%{box-shadow:0 0 0 1px rgba(224,40,63,.85),0 0 42px 6px rgba(224,40,63,.45)}100%{box-shadow:0 0 0 1px var(--line),0 30px 50px -30px rgba(0,0,0,.9)}}
 @media (prefers-reduced-motion:reduce){.pl-steady .pl-ph img{transition:none}.pl-steady .pl-ph.pulse{animation:none}}
+@media (max-width:1100px){.st-bdgs.n3 .nstat b{font-size:36px}}
