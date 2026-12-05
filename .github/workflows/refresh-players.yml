@@ -14,7 +14,24 @@ on:
 permissions:
   contents: read
 jobs:
+  # Paused until January 2027 (Ian, 2026-12-05): this month's CollegeFootballData call quota is used up. Scheduled runs skip
+  # until then and resume by themselves; a run started by hand still goes ahead. Remove this job once it's past.
+  when:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.d.outputs.go }}
+    steps:
+      - id: d
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%Y%m)" -lt 202701 ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            echo "Skipped: the weekly refresh is paused until January 2027 (API quota)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
   refresh:
+    needs: when
+    if: needs.when.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
