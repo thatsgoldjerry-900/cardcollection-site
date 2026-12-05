@@ -1856,8 +1856,8 @@ a.st-bdg:hover{border-color:var(--acc)}
 /* The photo box turns through his cards: a crossfade with a scarlet glow around the box (effects around the card, never on it). */
 .pl-steady .pl-ph img{position:absolute;inset:0;transition:opacity .9s ease}
 .pl-steady .pl-ph img.rot{opacity:0}
-.pl-steady .pl-ph img.rot.on{opacity:1}
-.pl-steady .pl-ph img.out{opacity:0}
+.pl-steady .pl-ph img.rot.on{opacity:1;transition:opacity .6s ease .5s}   /* the new card waits for the old one to clear, so it never shows through the new card's empty edges (Ian, 2026-12-05) */
+.pl-steady .pl-ph img.out{opacity:0;transition:opacity .5s ease}
 .pl-steady .pl-ph.pulse{animation:st-pulse 1.6s ease-out}
 @keyframes st-pulse{0%{box-shadow:0 0 0 1px var(--line),0 0 0 0 rgba(224,40,63,0)}35%{box-shadow:0 0 0 1px rgba(224,40,63,.85),0 0 42px 6px rgba(224,40,63,.45)}100%{box-shadow:0 0 0 1px var(--line),0 30px 50px -30px rgba(0,0,0,.9)}}
 @media (prefers-reduced-motion:reduce){.pl-steady .pl-ph img{transition:none}.pl-steady .pl-ph.pulse{animation:none}}
