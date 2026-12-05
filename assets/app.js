@@ -1303,7 +1303,7 @@
     if (!HOF) need.push(fetch("data/hall-of-fame.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => ((HOF = d.members || []), (CHOF = d.college || []), (PROHOF = d.pro || {}), (PROHOFURL = d.proPaths || {}))));
     if (!PLAYERS) need.push(fetch("data/players.json").then((r) => (r.ok ? r.json() : { players: [] })).catch(() => ({ players: [] })).then((d) => (PLAYERS = withCardBios(d))));
     if (!need.length) return then();
-    $("#app").innerHTML = `<p class="loading">Loading…</p>`;
+    if (!$("#sk")) $("#app").innerHTML = `<p class="loading">Loading…</p>`;   // first load: keep the page outline from index.html
     Promise.all(need).then(then).catch(() => ($("#app").innerHTML = `<p class="empty">This page isn't available yet.</p>`));
   }
   // The home page stat and search's player matches only need the autograph lists, not the (larger) player info.
@@ -3484,7 +3484,7 @@
     const h = decodeURIComponent(path).split("/");
     const [a, b, c] = h;
     if (a && !CARDS_READY) {   // every page except the home page shows cards: the full list loads first
-      $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>';
+      if (!$("#sk")) $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>';   // first load: keep the page outline from index.html
       return void loadCards().then(route, () => { $("#app").innerHTML = '<p class="empty">The card list didn\'t load. Refresh the page to try again.</p>'; });
     }
     const key = a === "c" ? "c/" + b : a;

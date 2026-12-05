@@ -554,6 +554,13 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .sk-title{width:min(420px,80%);height:44px;margin:34px 0 14px}.sk-line{width:min(640px,95%);height:14px;margin-bottom:10px}.sk-line.short{width:min(400px,70%)}
 .sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:24px 0 60px}
 @media (max-width:800px){.sk-featw{width:min(230px,70%)}}
+/* Player page outline (first load of a /player/ address): photo, name, badge box, the facts strip. */
+.sk-pl{display:grid;grid-template-columns:300px minmax(0,1fr) 300px;gap:40px;height:470px;margin:83px 0 22px}
+.sk-ph{border-radius:12px}.sk-box{height:300px}
+.sk-mid{display:flex;flex-direction:column;align-items:center;justify-content:center}.sk-mid .sk-title{width:min(460px,90%);height:80px;margin:0 0 16px}
+.sk-facts{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:34px}.sk-facts .sk-b{height:64px}
+@media (max-width:1100px){.sk-pl{grid-template-columns:240px minmax(0,1fr) 240px;gap:28px;height:400px}}
+@media (max-width:820px){.sk-pl{grid-template-columns:1fr;height:auto;gap:18px}.sk-ph{width:min(300px,80%);aspect-ratio:5/7;justify-self:center}.sk-box{display:none}.sk-facts{grid-template-columns:repeat(2,1fr)}}
 .nav:empty{min-height:33px}
 /* Data saver: green when on, grey when off (remembered on this device). Header button on wide screens, slim bar on phones. */
 .top [data-saver]{flex:none;height:40px;display:inline-flex;align-items:center;gap:7px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--mu);font:600 13px var(--f-b);cursor:pointer;white-space:nowrap}

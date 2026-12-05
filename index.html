@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <link rel="preload" href="data/site.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
-<link rel="stylesheet" href="assets/style.min.css?v=20261205s12">
+<link rel="stylesheet" href="assets/style.min.css?v=20261205s13">
 </head>
 <body>
 <div class="page-bg" aria-hidden="true"><i class="pb-lit"></i></div>
@@ -74,8 +74,15 @@
   <div class="band"><div class="sec-h"><h2>Newest additions</h2></div><div class="sk-row"><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span></div></div>
 </div>
 <script>
-  // Not the home page: show a plain page outline instead of the home layout.
-  if (!/^#?\/?$/.test(location.hash)) document.getElementById("sk").innerHTML = '<span class="sk-b sk-title"></span><span class="sk-b sk-line"></span><span class="sk-b sk-line short"></span><div class="sk-grid"><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span></div>';
+  // Not the home page: show a plain page outline instead of the home layout (pages have real addresses, e.g. /player/rex-burkhead/,
+  // and old #/ links still arrive): a player outline on player pages, a title and a grid of cards elsewhere.
+  (function () {
+    var b = location.pathname.indexOf("/cardcollection-site/") === 0 ? "/cardcollection-site/" : "/";
+    var rel = location.pathname.slice(b.length).replace(/(^|\/)index\.html$/, "") || location.hash.replace(/^#?\/?/, "");
+    if (!rel) return;
+    if (/^player\//.test(rel)) return void (document.getElementById("sk").innerHTML = '<div class="sk-pl"><span class="sk-b sk-ph"></span><div class="sk-mid"><span class="sk-b sk-title"></span><span class="sk-b sk-line short"></span></div><span class="sk-b sk-box"></span></div><div class="sk-facts"><span class="sk-b"></span><span class="sk-b"></span><span class="sk-b"></span><span class="sk-b"></span><span class="sk-b"></span><span class="sk-b"></span></div><span class="sk-b sk-line"></span><span class="sk-b sk-line"></span><span class="sk-b sk-line short"></span>');
+    document.getElementById("sk").innerHTML = '<span class="sk-b sk-title"></span><span class="sk-b sk-line"></span><span class="sk-b sk-line short"></span><div class="sk-grid"><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span></div>';
+  })();
 </script>
 </main>
 <footer class="foot" id="foot"></footer>
@@ -106,7 +113,7 @@
   <section class="v-text" id="v-text" hidden aria-label="Card back text"></section>
   <div class="v-meta" id="v-meta"></div>
 </div>
-<script src="assets/app.min.js?v=20261205s12" defer></script>
+<script src="assets/app.min.js?v=20261205s13" defer></script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
 </html>
