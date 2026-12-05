@@ -1871,3 +1871,10 @@ a.st-bdg:hover{border-color:var(--acc)}
 .st-cbdgs .st-bdg.hi{background:radial-gradient(ellipse at 50% 40%,rgba(64,126,236,.18),transparent 70%),var(--panel)}
 .st-cbdgs .st-bdg.hi b{background:linear-gradient(180deg,#ffffff 0%,#dce9ff 32%,#5f93ea 50%,#e9f1ff 64%,#7ba6f0 100%);-webkit-background-clip:text;background-clip:text;
   filter:drop-shadow(0 -1px 0 rgba(255,255,255,.5)) drop-shadow(0 2px 0 rgba(0,0,0,.9)) drop-shadow(0 0 16px rgba(64,126,236,.5))}
+/* Player photo box (Ian, 2026-12-05): no panel behind the card. The card sits centered in the fixed box (so the page below doesn't move)
+   and the line around it, including the red pulse, hugs the card itself, so a horizontal card has no different-colored bars above and below. */
+.pl-steady .pl-ph:not(.none):not(.fd-hero){background:transparent;box-shadow:none}
+.pl-steady .pl-ph:not(.none):not(.fd-hero) img{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:100%;max-width:100%;border-radius:6px;box-shadow:0 0 0 1px var(--line),0 30px 50px -30px rgba(0,0,0,.9)}
+.pl-steady .pl-ph:not(.none):not(.fd-hero) img.limg{width:100%;height:auto;max-height:100%}
+.pl-steady .pl-ph.pulse{animation:none}
+.pl-steady .pl-ph.pulse img.on{animation:st-pulse 1.6s ease-out}

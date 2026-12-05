@@ -124,7 +124,7 @@
   }
 
   // A landscape card (e.g. a horizontal patch auto) gets a landscape frame instead of a tall, mostly empty one.
-  window.fitFrame = (im) => { im.classList.add("ok"); if (im.naturalWidth > im.naturalHeight * 1.1) im.parentNode.classList.add("land"); };
+  window.fitFrame = (im) => { im.classList.add("ok"); if (im.naturalWidth > im.naturalHeight * 1.1) { im.parentNode.classList.add("land"); im.classList.add("limg"); } };
 
   /* ---------- Addresses: real paths (/player/ricky-simmons/) instead of #/player/ricky-simmons ----------
      The app still thinks in "#/…" routes (HASH() gives the current one); toURL() turns one into a real address under
@@ -1771,7 +1771,7 @@
       marked(c.id, c.rk, 900).then((u) => { const im = new Image(); im.src = u.marked; return im.decode().catch(() => {}).then(() => u); }).then((u) => {
         if (!box.isConnected) return;
         const old = box.querySelector("img.on") || box.querySelector("img"), nu = document.createElement("img");
-        nu.alt = c.name; nu.src = u.marked; nu.className = "ok rot";
+        nu.alt = c.name; nu.className = "ok rot"; nu.onload = () => { if (nu.naturalWidth > nu.naturalHeight * 1.1) nu.classList.add("limg"); }; nu.src = u.marked; if (nu.complete && nu.naturalWidth > nu.naturalHeight * 1.1) nu.classList.add("limg");
         box.appendChild(nu); box.classList.add("baked");
         requestAnimationFrame(() => requestAnimationFrame(() => { nu.classList.add("on"); old.classList.remove("on"); old.classList.add("out"); box.classList.remove("pulse"); void box.offsetWidth; box.classList.add("pulse"); }));
         setTimeout(() => old.remove(), 1400);
