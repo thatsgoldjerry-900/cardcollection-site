@@ -1756,10 +1756,15 @@ a.st-bdg:hover{border-color:var(--acc)}
 .st-bdgs>*{box-sizing:border-box}.st-bdgs>.hof{flex:1 1 0;min-height:0;margin:0}
 .st-bdgs.n3>.hof span,.st-bdgs.n3>.hof a{display:none}.st-bdgs.n3>.hof .hof-ic{width:44px;height:44px}.st-bdgs.n3>.hof .hof-ic svg{width:24px;height:24px}.st-bdgs.n3>.hof b{font-size:16px}
 .st-bdgs.n1>.hof{flex-direction:column;justify-content:center;text-align:center}.st-bdgs.n1>.hof .hof-ic{width:72px;height:72px}.st-bdgs.n1>.hof .hof-ic svg{width:38px;height:38px}.st-bdgs.n1>.hof b{font-size:26px}
-.st-bdg.aw .st-bic.ic-trophy svg{width:30px;height:30px}.st-bdgs.n1 .st-bdg.aw .st-bic.ic-trophy svg{width:42px;height:42px}
-.st-bdg.aw .st-bic.ic-trophy{color:#1b2230;background:radial-gradient(circle at 35% 30%,#ffffff,#b4bdc8 70%)}
-.st-bdg.aw .st-bic.ic-logo,.st-bic.ic-logo{background:#fff}.st-bic img{width:30px;height:30px;object-fit:contain}.st-bdgs.n1 .st-bic img{width:42px;height:42px}
-.st-bdg.aw{border-color:rgba(224,40,63,.45)}.st-bdg.aw .st-bic{background:rgba(224,40,63,.16);color:#ff5a6e}
+/* Honors: the Hall of Fame card in silver (Ian, 2026-12-05): a silver coin (or the NFL shield / Nebraska N on white), the award as the heading, the year below. */
+.hof.plq{background:linear-gradient(135deg,rgba(205,214,226,.2),rgba(120,130,145,.05) 60%),var(--panel);border-color:rgba(205,214,226,.42)}
+.hof.plq::after{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.13) 45%,transparent 60%)}
+.hof.plq .hof-ic{color:#1b2230;background:radial-gradient(circle at 35% 30%,#ffffff,#b7c0cb 62%,#7c8794)}
+.hof.plq .hof-ic.ic-logo{background:#fff}
+.hof.plq .hof-ic img{width:32px;height:32px;object-fit:contain}
+.hof.plq .hof-k{color:#d3dbe5}
+.hof.plq small{display:block;font:500 12px var(--f-m);color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-bdgs.n1>.hof.plq .hof-ic img{width:46px;height:46px}
 .st-rail .tcdb-row{margin:0;flex-direction:column;align-items:stretch}
 .st-refs{display:flex;gap:12px;flex-wrap:wrap}.st-refs .pl-ref{width:180px}.st-refs .pl-ref img{max-height:180px;object-fit:cover}
 .st-facts{grid-template-columns:repeat(6,minmax(0,1fr));margin:28px 0 0}
