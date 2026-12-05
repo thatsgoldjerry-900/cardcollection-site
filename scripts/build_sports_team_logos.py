@@ -64,6 +64,10 @@ MANUAL = {
     "Cleveland Indians": {"logo": CM + "e/ee/Cleveland_Indians_primary_logo.svg/250px-Cleveland_Indians_primary_logo.svg.png", "page": "https://en.wikipedia.org/wiki/2018_Cleveland_Indians_season"},
     "Washington Senators": {"logo": CM + "8/8d/Washington_Senators_Primary_Logo_1957-1960.png/250px-Washington_Senators_Primary_Logo_1957-1960.png", "page": "https://en.wikipedia.org/wiki/Washington_Senators_(1901%E2%80%931960)"},
     "Houston Colt .45s": {"logo": "assets/logos/houston-colt-45s.webp", "page": "https://en.wikipedia.org/wiki/Houston_Astros"},
+    # Ian's picks, 2026-12-05 (basketball clubs with no Wikipedia logo of that era).
+    "New Orleans Jazz": {"logo": "assets/logos/new-orleans-jazz.webp", "page": "https://en.wikipedia.org/wiki/New_Orleans_Jazz"},
+    "New Jersey Nets": {"logo": "assets/logos/new-jersey-nets.webp", "page": "https://en.wikipedia.org/wiki/Brooklyn_Nets"},
+    "LA Clippers": {"logo": "assets/logos/la-clippers.webp", "page": "https://en.wikipedia.org/wiki/Los_Angeles_Clippers"},
 }
 
 def clean(s):

@@ -172,14 +172,6 @@
  },
  "clubs": {
   "teams": {
-   "Vancouver Grizzlies": {
-    "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/Vancouver_Grizzlies_logo.svg/250px-Vancouver_Grizzlies_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://en.wikipedia.org/wiki/Vancouver_Grizzlies"
-   },
-   "Washington Senators": {
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Washington_Senators_Primary_Logo_1957-1960.png/250px-Washington_Senators_Primary_Logo_1957-1960.png",
-    "page": "https://en.wikipedia.org/wiki/Washington_Senators_(1901%E2%80%931960)"
-   },
    "Arizona Diamondbacks": {
     "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Arizona_Diamondbacks_logo_teal.svg/250px-Arizona_Diamondbacks_logo_teal.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://en.wikipedia.org/wiki/Arizona_Diamondbacks"
@@ -224,6 +216,10 @@
     "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Cincinnati_Reds_Logo.svg/250px-Cincinnati_Reds_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://en.wikipedia.org/wiki/Cincinnati_Reds"
    },
+   "Cleveland Indians": {
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Cleveland_Indians_primary_logo.svg/250px-Cleveland_Indians_primary_logo.svg.png",
+    "page": "https://en.wikipedia.org/wiki/2018_Cleveland_Indians_season"
+   },
    "Colorado Rockies": {
     "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c0/Colorado_Rockies_full_logo.svg/250px-Colorado_Rockies_full_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://en.wikipedia.org/wiki/Colorado_Rockies"
@@ -248,6 +244,10 @@
     "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Houston-Astros-Logo.svg/250px-Houston-Astros-Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://en.wikipedia.org/wiki/Houston_Astros"
    },
+   "Houston Colt .45s": {
+    "logo": "assets/logos/houston-colt-45s.webp",
+    "page": "https://en.wikipedia.org/wiki/Houston_Astros"
+   },
    "Houston Rockets": {
     "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/28/Houston_Rockets.svg/250px-Houston_Rockets.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://en.wikipedia.org/wiki/Houston_Rockets"
@@ -263,6 +263,10 @@
    "Kansas City Royals": {
     "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Kansas_City_Royals_Primary_Logo.svg/250px-Kansas_City_Royals_Primary_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://en.wikipedia.org/wiki/Kansas_City_Royals"
+   },
+   "LA Clippers": {
+    "logo": "assets/logos/la-clippers.webp",
+    "page": "https://en.wikipedia.org/wiki/Los_Angeles_Clippers"
    },
    "Los Angeles Angels": {
     "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Los_Angeles_Angels_of_Anaheim.svg/250px-Los_Angeles_Angels_of_Anaheim.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -296,8 +300,12 @@
     "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/32/Montreal_Expos_Logo.svg/250px-Montreal_Expos_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://en.wikipedia.org/wiki/Montreal_Expos"
    },
+   "New Jersey Nets": {
+    "logo": "assets/logos/new-jersey-nets.webp",
+    "page": "https://en.wikipedia.org/wiki/Brooklyn_Nets"
+   },
    "New Orleans Jazz": {
-    "logo": null,
+    "logo": "assets/logos/new-orleans-jazz.webp",
     "page": "https://en.wikipedia.org/wiki/New_Orleans_Jazz"
    },
    "New Orleans Pelicans": {
@@ -396,21 +404,21 @@
     "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/77/Utah_Jazz_logo_2025.svg/250px-Utah_Jazz_logo_2025.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://en.wikipedia.org/wiki/Utah_Jazz"
    },
+   "Vancouver Grizzlies": {
+    "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1e/Vancouver_Grizzlies_logo.svg/250px-Vancouver_Grizzlies_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Vancouver_Grizzlies"
+   },
    "Washington Nationals": {
     "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Washington_Nationals_logo.svg/250px-Washington_Nationals_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://en.wikipedia.org/wiki/Washington_Nationals"
    },
+   "Washington Senators": {
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Washington_Senators_Primary_Logo_1957-1960.png/250px-Washington_Senators_Primary_Logo_1957-1960.png",
+    "page": "https://en.wikipedia.org/wiki/Washington_Senators_(1901%E2%80%931960)"
+   },
    "Washington Wizards": {
     "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/02/Washington_Wizards_logo.svg/250px-Washington_Wizards_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://en.wikipedia.org/wiki/Washington_Wizards"
-   },
-   "Cleveland Indians": {
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Cleveland_Indians_primary_logo.svg/250px-Cleveland_Indians_primary_logo.svg.png",
-    "page": "https://en.wikipedia.org/wiki/2018_Cleveland_Indians_season"
-   },
-   "Houston Colt .45s": {
-    "logo": "assets/logos/houston-colt-45s.webp",
-    "page": "https://en.wikipedia.org/wiki/Houston_Astros"
    }
   },
   "players": {
