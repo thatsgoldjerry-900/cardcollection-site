@@ -131,3 +131,5 @@ NODE_PATH="$(npm root -g)" node scripts/site_check.js http://127.0.0.1:8123/
 If `app.js` or `style.css` changed: `scripts/minify_assets.sh`, bump `?v=` in `index.html`. If a player field or data file changed:
 `python3 scripts/field_map.py`. Commit and push straight to `main` (never a `claude/*` branch). Pages that need the private lists
 (checklists, team pages, player timelines) can't render locally without them: fetch them as described in the README, never commit them.
+
+**My cards tab (Ian, 2026-12-05):** `data/lists/inventory-rankings.json` (private, built by `scripts/build_lists.py` layout `rankings`, config `inventory-rankings` in `config/private-lists.json`) holds per-player card counts from the Husker Football, Baseball and Basketball Rankings tabs of Inventory Stats (name, total cards, chase cards without 1/1s, cards owned, chase %). `assets/app.js` (`RANK`, `myCardsHTML`) shows them in the player page's "My cards" tab, matched by name within the sport.

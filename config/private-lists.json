@@ -57,6 +57,21 @@
       "_note": "Only these two summary tables from Inventory Stats are published."
     },
     {
+      "name": "inventory-rankings",
+      "fileIds": [
+        "1qWGeseluNOJab5QU5tZaa2Zn0R-pVMqT",
+        "1_n5uK9ybaw6IQW7seP4185TqrSlhrCNS"
+      ],
+      "tab": "Husker Football Rankings",
+      "layout": "rankings",
+      "tabs": {
+        "football": {"tab": "Husker Football Rankings", "firstRow": 8, "name": "B", "total": "D", "chase": "G", "owned": "AX", "pct": "I"},
+        "baseball": {"tab": "Husker Baseball Rankings", "firstRow": 5, "name": "B", "total": "E", "chase": "G", "owned": "D", "pct": "J"},
+        "basketball": {"tab": "Husker Basketball Rankings", "firstRow": 5, "name": "B", "total": "E", "chase": "G", "owned": "D", "pct": "J"}
+      },
+      "_note": "Ian, 2026-12-05: per-player card counts for the My cards tab on player pages. Only player name, total cards, chase cards (excluding 1/1s), cards owned and chase % are published, from the Husker Football, Baseball and Basketball Rankings tabs of Inventory Stats."
+    },
+    {
       "name": "master-2",
       "fileId": "1qWGeseluNOJab5QU5tZaa2Zn0R-pVMqT",
       "tab": "",

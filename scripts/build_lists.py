@@ -7,7 +7,7 @@ printed to the log, because logs on a public repository are visible to anyone.
 
 Local test without Google:  python3 scripts/build_lists.py --local path/to/master.xlsx
 """
-import io, json, os, sys
+import io, json, os, re, sys
 import openpyxl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -202,6 +202,25 @@ def extract_ranges(xlsx_bytes, spec):
     return {"tables": out}
 
 
+def extract_rankings(xlsx_bytes, spec):
+    """Per-player card counts from the Husker ranking tabs (Ian, 2026-12-05): name, total cards, chase cards, cards owned, chase %.
+    Only those five columns are published, from the first row down until the names stop."""
+    wb = openpyxl.load_workbook(io.BytesIO(xlsx_bytes), data_only=True)
+    out = {}
+    for sport, t in spec["tabs"].items():
+        ws, rows, blank = wb[t["tab"]], [], 0
+        r = t["firstRow"]
+        while blank < 3 and r < t["firstRow"] + 2000:
+            name = cell_text(ws[f'{t["name"]}{r}'].value).strip()
+            r += 1
+            if not name: blank += 1; continue
+            blank = 0
+            if re.match(r"(?i)^(totals?|grand total)\b", name): continue
+            rows.append({"name": name, **{k: fmt_cell(ws[f'{t[k]}{r - 1}']) for k in ("total", "chase", "owned", "pct")}})
+        out[sport] = rows
+    return {"players": out}
+
+
 def has_tab(xlsx_bytes, tab):
     return tab in openpyxl.load_workbook(io.BytesIO(xlsx_bytes), read_only=True).sheetnames
 
@@ -237,20 +256,23 @@ def main():
         else:
             if spec["fileId"] not in cache: cache[spec["fileId"]] = download(spec["fileId"], creds)
             data = cache[spec["fileId"]]
-        if not spec.get("columns") and spec.get("layout") not in ("side-by-side", "ranges"):
+        if not spec.get("columns") and spec.get("layout") not in ("side-by-side", "ranges", "rankings"):
             # Access check only: confirm the file opens. Report counts, never names or values.
             wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
             print(f'Access check "{spec["name"]}": opened OK, {len(wb.sheetnames)} tab(s). No columns chosen yet, nothing published.')
             continue
         result = (extract_side_by_side(data, spec) if spec.get("layout") == "side-by-side"
-                  else extract_ranges(data, spec) if spec.get("layout") == "ranges" else extract(data, spec))
+                  else extract_ranges(data, spec) if spec.get("layout") == "ranges"
+                  else extract_rankings(data, spec) if spec.get("layout") == "rankings" else extract(data, spec))
         if STRUCT: json.dump(STRUCT, open(os.path.join(ROOT, "data", "lists-structure.json"), "w"), indent=1)
         path = os.path.join(OUT_DIR, spec["name"] + ".json")
         old = open(path).read() if os.path.exists(path) else None
         new = json.dumps(result, ensure_ascii=False, indent=0)
         if new != old:
             open(path, "w").write(new)
-        if "tables" in result:
+        if "players" in result:
+            print(f'List "{spec["name"]}": ' + ", ".join(f"{k} {len(v)} players" for k, v in result["players"].items()) + ".")
+        elif "tables" in result:
             print(f'List "{spec["name"]}": {len(result["tables"])} tables, {sum(len(t) for t in result["tables"].values())} rows.')
         elif "lists" in result:
             n = sum(len(g["rows"]) for l in result["lists"] for g in l["groups"])
