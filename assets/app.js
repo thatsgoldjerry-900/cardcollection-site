@@ -1672,11 +1672,39 @@
         <span class="pm-t"><b>${esc(x.name)}${hofMarks(x)}</b><small>${esc(pos(x) || x.league + " Husker")}${x.year ? ` · ${/^\d/.test(x.year) ? "Nebraska through " + esc(x.year) : "On the Nebraska roster"}` : ""}</small></span><span class="pm-go">→</span></a>`; };
     return `<section class="more-huskers"><h2 class="more-h">More Huskers like ${esc(info.name)}</h2><div class="pm-list">${like.map(card).join("")}</div>${playerNav(slug, info)}</section>`;
   }
+  // After a steady page is drawn: the name shrinks to fit one line, the scroll position carries over from ← / →,
+  // and the previous and next players' photos start loading so they appear at once.
+  function steadyAfter(slug) {
+    const h = $("#app .st-name");
+    const fit = () => { if (!h || !h.isConnected) return; h.style.fontSize = ""; let f = parseFloat(getComputedStyle(h).fontSize);
+      while (h.scrollWidth > h.clientWidth + 1 && f > 30) { f -= 2; h.style.fontSize = f + "px"; } };
+    fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if (KEEP_Y != null) { scrollTo(0, KEEP_Y); KEEP_Y = null; }
+    document.querySelectorAll("#app .st-bar .pl-nav a").forEach((a) => {
+      const x = allPlayers().find((q) => "#/player/" + q.slug === a.getAttribute("href")); if (!x || !x.have) return;
+      const sc = bestScan(x.name, x.sport || "football"); if (sc) new Image().src = img(sc.id, sc.rk, 900);
+    });
+  }
+  // Steady pages: a tab stays open from player to player (for the visit).
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".st-tab"); if (b) {
+      STEADY_TAB = b.dataset.tab; try { sessionStorage.setItem("stTab", STEADY_TAB); } catch (err) {}
+      document.querySelectorAll("#app .st-tab").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+      document.querySelectorAll("#app .st-pane").forEach((x) => { x.hidden = x.id !== "st-p-" + STEADY_TAB; });
+      return;
+    }
+    const a = e.target.closest && e.target.closest(".pl-steady .st-bar .pl-nav a"); if (a) KEEP_Y = scrollY;
+  });
   // Previous / next player, in the order of the list you opened him from (as sorted and filtered there:
   // a checklist, Husker Bios or a team page); otherwise his own list's order. The ← and → keys follow it too.
   const navLinks = (prev, next, label, what) => `<nav class="pl-nav" aria-label="${label}">${prev ? `<a data-dir="prev" href="${prev.href}" title="Previous ${what} (← key)">← ${esc(prev.name)}</a>` : "<span></span>"}${next ? `<a data-dir="next" href="${next.href}" title="Next ${what} (→ key)">${esc(next.name)} →</a>` : ""}</nav>`;
+  // Steady player-page layout, on trial for these players (Ian, 2026-12-05): while on trial, ← / → go round these five.
+  const STEADY = ["ndamukong-suh", "john-bullock", "emmett-johnson", "adam-stern", "rex-burkhead"];
+  let STEADY_TAB = "bio"; try { STEADY_TAB = sessionStorage.getItem("stTab") || "bio"; } catch (e) {}
+  let KEEP_Y = null;   // scroll position kept when ← / → goes from one steady page to the next
   function playerNav(slug, info) {
-    const seq = PSEQ && PSEQ.includes(slug) ? PSEQ : allPlayers().filter((x) => x.listSlug === info.listSlug).map((x) => x.slug);
+    const seq = STEADY.includes(slug) ? [STEADY[STEADY.length - 1], ...STEADY, STEADY[0]].slice(STEADY.indexOf(slug), STEADY.indexOf(slug) + 3)
+      : PSEQ && PSEQ.includes(slug) ? PSEQ : allPlayers().filter((x) => x.listSlug === info.listSlug).map((x) => x.slug);
     const at = seq.indexOf(slug); if (at < 0) return "";
     const who = (s) => { if (!s) return null; const x = allPlayers().find((q) => q.slug === s) || (PLAYERS.players || []).find((q) => q.slug === s); return x ? { href: "#/player/" + s, name: x.name } : null; };
     return navLinks(who(seq[at - 1]), who(seq[at + 1]), "Previous and next player", "player");
@@ -2160,28 +2188,7 @@
       const tcdbHTML = (() => { const T = DATA.site.tcdb || {}, pid = (T.players || {})[slug]; if (!pid) return "";
               const fill = (u) => u.replace("{pid}", pid).replace("{name}", encodeURIComponent(info.name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, ""))).replace("{member}", encodeURIComponent(T.member || ""));
               return `<div class="tcdb-row">${T.collectionUrl ? `<a class="btn tcdb" href="${esc(fill(T.collectionUrl))}" target="_blank" rel="noopener">View my full ${esc(info.name)} collection on TCDb ↗</a>` : ""}${T.tradeUrl ? `<a class="btn tcdb trade" href="${esc(fill(T.tradeUrl))}" target="_blank" rel="noopener">View my ${esc(info.name)} cards for trade ↗</a>` : ""}</div>`; })();
-      $("#app").innerHTML = `<div class="wrap pl c-husker">
-        <a class="back" href="${back}">← ${esc(backLabel)}</a>
-        <div class="pl-top${refs.length || pro || hof || chof ? " has-refs" : ""}">
-          <div class="pl-card">${!hero && fanDayOf(slug) ? `<div class="pl-ph fd-hero">${fanDayCrop(fanDayOf(slug), info.name)}</div><small>${esc(fdLabel(fanDayOf(slug).c))}</small>` : hero ? `<button type="button" class="pl-ph${scans.includes(hero) ? "" : " cd"}" ${scans.includes(hero) ? `data-scan="${esc(info.name)}" data-sport="${sport}" data-k="${Math.max(0, scans.indexOf(hero))}"` : `data-i="${hero.i}"`}><img alt="${esc(hero.name)}" src="${img(hero.id, hero.rk, 900)}" onload="fitFrame(this)"></button><small>${esc(hero.name)}</small>`
-            : `<div class="pl-ph none"><span class="st ${info.have ? "have" : "need"}">${info.have ? "Have" : "Need"}</span><p>${info.have ? `${info.signed ? `Signed ${esc(info.signed.toLowerCase())}. ` : ""}Scan coming soon.` : "I'm still looking for this autograph. Can you help?"}</p>${info.have ? "" : contactHTML("I can help with this autograph", `${info.name} autograph`, `Hi Ian,\n\nI saw you're looking for a ${info.name} autograph. I might be able to help:\n\n`, info.name)}</div>`}${tcdbHTML}</div>
-          <div class="pl-main">
-            <div class="kick">${esc(titlePos(info.position || bbPos) || (football ? "Nebraska Cornhusker" : `Nebraska Cornhuskers ${info.sport}`))}</div>
-            <div class="pl-name"><h1>${esc(info.name)}</h1>${signatureHTML(slug, info.name)}</div>
-            <div class="pl-badges">${info.have ? "" : `<span class="st need">Need</span>`}${info.have && info.signed ? `<span class="pill">Signed ${esc(info.signed.toLowerCase())}</span>` : ""}</div>
-            ${statsLink ? `<a class="statlink" href="${esc(statsLink)}" target="_blank" rel="noopener">Career stats at ${esc(siteName(statsLink))} ↗</a>` : ""}
-            ${((DATA.site.playerExtras || {})[slug] || {}).about ? `<p class="pl-about">${esc(DATA.site.playerExtras[slug].about)}</p>` : ""}
-            ${(() => { const v = ((DATA.site.playerExtras || {})[slug] || {}).video; return v && v.youtube ? `<figure class="vid pl-vid"><div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3${v.start ? `&start=${+v.start}` : ""}" title="${esc(v.title || "Video")}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${v.title ? `<figcaption>${esc(v.title)}</figcaption>` : ""}</figure>` : ""; })()}
-            ${playerMedia(slug).map((m) => `<a class="statlink watch" href="${esc(m.url)}" target="_blank" rel="noopener">▶ Watch: ${esc(m.title)} ↗</a>`).join("")}
-            ${(() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug), t = l && (l.notes || {})[row.name];
-              return t ? `<section class="why"><h2>Why he's on the ${esc((row.backLabel || "").replace(/ Huskers Autograph List$/, ""))} list</h2>${noteHTML(t)}</section>` : ""; })()}
-            <dl class="facts">${facts.map(([k, v, star]) => `<div><dt>${esc(k)}${star ? ' <span class="star" title="From my custom card">★</span>' : ""}</dt><dd>${v && v.html ? v.html : esc(v)}</dd></div>`).join("")}</dl>
-            ${ianBio ? `<div class="bio ian">${textHTML(ianBio)}<p class="note">★ From my custom card, written by me.</p></div>` : ""}
-            ${w && w.intro ? `<div class="bio">${w.intro.split("\n\n").map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : info.card ? "" : `<p class="muted">${p && p.checked ? "No biography available for this player yet." : "Biography coming soon."}</p>`}
-          </div>
-          ${refHTML}
-        </div>
-        ${(football || sport === "basketball" || sport === "baseball") && !info.card ? careerTimeline({ pfaCareer: football && !!TEAMCAREERS[slug], info: { ...info, playingCollege: useWiki || !myFinal ? (sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && /nebraska/i.test(r[1])) : [] },
+      const timelineHTML = (football || sport === "basketball" || sport === "baseball") && !info.card ? careerTimeline({ pfaCareer: football && !!TEAMCAREERS[slug], info: { ...info, playingCollege: useWiki || !myFinal ? (sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && /nebraska/i.test(r[1])) : [] },
           schools: schools.filter(([n]) => (/nebraska/i.test(n) ? useWiki && !chkNeb : !chkAlso)).concat(alsoSchools.filter(([n]) => chkAlso || !schools.some(([m]) => m === n))), careerLines: baseballCareer(mergeClubs([...sec["Career history"] || [], ...sec["Playing"] || [], ...(football ? [] : sec["Teams"] || [])])).filter((r) => r.length === 1 || (football && r.length === 2 && /^\d{4}/.test(r[0]) && !/nebraska/i.test(r[1]))).map((r) => (r.length === 1 ? r[0] : `${r[1].replace(/\s*\n[\s\S]*/, "").trim()} (${r[0]})`))
             .concat((sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && !/nebraska/i.test(r[1])).map(([y, t]) => `${t.trim()} (${y})`))
             // Older pages list a plain "Football" table of [years, team]: playing stops come first, coaching rows follow (marked "(line)", "(assistant)" or after one).
@@ -2190,22 +2197,21 @@
             // Basketball: Wikipedia's career history rows are [years, team]; "→" marks a G League assignment (drawn as a lighter bar).
             .concat(football ? [] : [...(sec["Career history"] || []), ...(sec["Playing"] || [])].filter((r) => r.length === 2 && /\d{4}/.test(r[0])).map(([y, t]) => `${t.replace(/^→/, "").trim()} (${y.replace(/\s*[;\n]\s*/g, ", ")})${/^→/.test(t) ? "*" : ""}`)),
           noteTeams: NFLTEAMS_LIST && football ? (() => { const idx = teamIndex(NFLTEAMS_LIST); return NFLTEAMS_LIST.flatMap((t) => (idx[t.slug] || []).filter((e) => e.x.slug === slug).map((e) => ({ t, yrs: e.yrs, pfa: e.pfa }))); })() : [],
-          neb: nebStr, mlb: sport === "baseball", draft: (pick(football ? "NFL draft" : "NBA draft") || [])[1] || (football && TEAMDRAFTS[slug]) || "", draftLabel: football ? "NFL draft" : "NBA draft", note: (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug); return l && (l.notes || {})[row.name]; })(), hof: football ? hof : null, pro: football ? pro : null }) : ""}
-        <div class="pl-grid">
-
-          ${statKey && !pbId && !(p && p.baseballStats && p.baseballStats.tables.some((t) => /^(Majors|NFL|NBA|WNBA)$/.test(t.level))) ? `<section><h2>${esc(statKey.replace(/\s*\n.*$/s, "").replace(/\s+as of.*$/i, ""))}</h2><table class="kv">${sec[statKey].filter((r) => r.length === 2).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table></section>` : ""}
-          ${cardStats.map((st) => { const [h, ...rows] = st.rows;
-            // One row (career totals): a simple list; first column is just the row's label. Several rows (seasons): a table.
-            const body = rows.length === 1
-              ? `<table class="kv"><tbody>${h.map((k, n) => (n === 0 && h.length > 2 ? "" : `<tr><th>${esc(k)}</th><td>${esc(rows[0][n] ?? "")}</td></tr>`)).join("")}</tbody></table>`
-              : `<div class="vt-tbl"><table><thead><tr>${h.map((k) => `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-            return `<section><h2>${esc(st.title || "Stats")} <span class="star" title="From my custom card">★</span></h2>${body}<p class="note">From my custom card.</p></section>`; }).join("")}
-          ${statTabs}
-          ${pbSec}
-          ${coaching ? `<section><h2>Coaching career</h2><ul class="plain">${coaching}</ul></section>` : ""}
-          ${teams ? `<section><h2>Pro teams</h2><ul class="plain">${teams}</ul></section>` : ""}
-          ${awards ? `<section><h2>Awards and highlights</h2><ul class="plain">${awards}</ul></section>` : ""}
-        </div>
+          neb: nebStr, mlb: sport === "baseball", draft: (pick(football ? "NFL draft" : "NBA draft") || [])[1] || (football && TEAMDRAFTS[slug]) || "", draftLabel: football ? "NFL draft" : "NBA draft", note: (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug); return l && (l.notes || {})[row.name]; })(), hof: football ? hof : null, pro: football ? pro : null }) : "";
+      const photoHTML = !hero && fanDayOf(slug) ? `<div class="pl-ph fd-hero">${fanDayCrop(fanDayOf(slug), info.name)}</div><small>${esc(fdLabel(fanDayOf(slug).c))}</small>` : hero ? `<button type="button" class="pl-ph${scans.includes(hero) ? "" : " cd"}" ${scans.includes(hero) ? `data-scan="${esc(info.name)}" data-sport="${sport}" data-k="${Math.max(0, scans.indexOf(hero))}"` : `data-i="${hero.i}"`}><img alt="${esc(hero.name)}" src="${img(hero.id, hero.rk, 900)}" onload="fitFrame(this)"></button><small>${esc(hero.name)}</small>`
+            : `<div class="pl-ph none"><span class="st ${info.have ? "have" : "need"}">${info.have ? "Have" : "Need"}</span><p>${info.have ? `${info.signed ? `Signed ${esc(info.signed.toLowerCase())}. ` : ""}Scan coming soon.` : "I'm still looking for this autograph. Can you help?"}</p>${info.have ? "" : contactHTML("I can help with this autograph", `${info.name} autograph`, `Hi Ian,\n\nI saw you're looking for a ${info.name} autograph. I might be able to help:\n\n`, info.name)}</div>`;
+      const kickText = esc(titlePos(info.position || bbPos) || (football ? "Nebraska Cornhusker" : `Nebraska Cornhuskers ${info.sport}`));
+      const videoHTML = (() => { const v = ((DATA.site.playerExtras || {})[slug] || {}).video; return v && v.youtube ? `<figure class="vid pl-vid"><div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3${v.start ? `&start=${+v.start}` : ""}" title="${esc(v.title || "Video")}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${v.title ? `<figcaption>${esc(v.title)}</figcaption>` : ""}</figure>` : ""; })();
+      const whyHTML = (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug), t = l && (l.notes || {})[row.name];
+              return t ? `<section class="why"><h2>Why he's on the ${esc((row.backLabel || "").replace(/ Huskers Autograph List$/, ""))} list</h2>${noteHTML(t)}</section>` : ""; })();
+      const statKeyHTML = statKey && !pbId && !(p && p.baseballStats && p.baseballStats.tables.some((t) => /^(Majors|NFL|NBA|WNBA)$/.test(t.level))) ? `<section><h2>${esc(statKey.replace(/\s*\n.*$/s, "").replace(/\s+as of.*$/i, ""))}</h2><table class="kv">${sec[statKey].filter((r) => r.length === 2).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table></section>` : "";
+      const cardStatsHTML = cardStats.map((st) => { const [h, ...rows] = st.rows;
+        // One row (career totals): a simple list; first column is just the row's label. Several rows (seasons): a table.
+        const body = rows.length === 1
+          ? `<table class="kv"><tbody>${h.map((k, n) => (n === 0 && h.length > 2 ? "" : `<tr><th>${esc(k)}</th><td>${esc(rows[0][n] ?? "")}</td></tr>`)).join("")}</tbody></table>`
+          : `<div class="vt-tbl"><table><thead><tr>${h.map((k) => `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        return `<section><h2>${esc(st.title || "Stats")} <span class="star" title="From my custom card">★</span></h2>${body}<p class="note">From my custom card.</p></section>`; }).join("");
+      const tailHTML = `
         ${pc.length ? `<p class="pc-link"><a href="#/c/${SECTIONS[pcIdx].slug}">See all ${fmt(pc.length)} scans in my ${esc(SECTIONS[pcIdx].title)} collection →</a></p>` : ""}
         ${scans.length > 1 ? `<h2 class="more-h">More of ${esc(info.name)} in my collection</h2><div class="grid small">${sortList(scans, "old").map((c) => cardHTML(c)).join("")}</div>` : ""}
         ${(() => { const n = playerCards(info.name).length; return n ? `<p class="pc-link"><a href="#/player-cards/${esc(slug)}">See ${n === 1 ? "the 1 scan" : `all ${fmt(n)} scans`} of ${esc(info.name)} in my collection →</a></p>` : ""; })()}
@@ -2213,9 +2219,96 @@
         <p class="ck-plain"><a href="${/^(nfl-tier-|pro-football)/.test(info.listSlug || p?.list || "") ? "nfl-huskers" : "players"}/${esc(slug)}.html">Plain version of this page to share or cite →</a></p>
         <p class="credit">${w ? `Biography and facts adapted from <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.` : ""}${w && w.pfr && w.pfr !== statsLink ? ` Full pro stats at <a href="${esc(w.pfr)}" target="_blank" rel="noopener">Pro Football Reference</a>.` : ""} Autograph status from my collection records.</p>
         <section class="fix-req"><h2>See something wrong?</h2><p>If anything on this page is incorrect or missing, let me know. Please include what should change and a link or source that shows it.</p>
-          <button type="button" class="btn" data-mail data-subject="${esc(`Correction: ${info.name} (Husker Bios)`)}" data-body="${esc(`Hi Ian,\n\nI'd like to suggest a correction to this page:\n${absURL("#/player/" + slug)}\n\nWhat should change:\n\n\nSource or evidence (a link, book, newspaper article, media guide…):\n\n\nThanks!\n`)}">✉ Request a correction</button></section>
+          <button type="button" class="btn" data-mail data-subject="${esc(`Correction: ${info.name} (Husker Bios)`)}" data-body="${esc(`Hi Ian,\n\nI'd like to suggest a correction to this page:\n${absURL("#/player/" + slug)}\n\nWhat should change:\n\n\nSource or evidence (a link, book, newspaper article, media guide…):\n\n\nThanks!\n`)}">✉ Request a correction</button></section>`;
+      // Steady layout (trial on STEADY players, Ian 2026-12-05): every player page has the same frame, so ← / → doesn't make the page jump.
+      // Fixed photo box, one-line name, fixed signature space, an honors rail that is always there, six fact slots in a fixed order,
+      // and the long content (bio, stats, video, awards, teams) in tabs that keep their place; the open tab carries over to the next player.
+      const steadyHTML = () => {
+        const SLOTS = { football: ["Nebraska years", "NFL draft", "NFL games", "Born", "High school", "Height / weight"],
+          baseball: ["Nebraska years", "MLB draft", /debut$/i, /^Last .*appearance$/i, "Born", "Bats / throws"],
+          basketball: ["Nebraska years", "NBA draft", "Born", "High school", "Height / weight", "Also played at"] }[sport] || [];
+        const used = new Set(["Position"]);
+        const slots = SLOTS.map((k) => {
+          const f = facts.find(([fk]) => (typeof k === "string" ? fk === k : k.test(fk)));
+          if (f) { used.add(f[0]); return f; }
+          if (k === "Nebraska years") { const fin = facts.find(([fk]) => /^(Final season at Nebraska|Nebraska roster)$/.test(fk)); if (fin) { used.add(fin[0]); return ["Nebraska years", `${fin[1]} (final season)`]; } }
+          return [typeof k === "string" ? k : /debut/.test(k.source) ? "MLB debut" : "Last MLB appearance", ""];
+        });
+        const extra = facts.filter(([k]) => !used.has(k));
+        const factHTML = ([k, v, star]) => `<div><dt>${esc(k)}${star ? ' <span class="star" title="From my custom card">★</span>' : ""}</dt><dd${v === "—" ? ' class="no"' : ""}>${v && v.html ? v.html : esc(v)}</dd></div>`;
+        const about = ((DATA.site.playerExtras || {})[slug] || {}).about;
+        const watch = playerMedia(slug).map((m) => `<a class="statlink watch" href="${esc(m.url)}" target="_blank" rel="noopener">▶ Watch: ${esc(m.title)} ↗</a>`).join("");
+        const TABS = [
+          ["bio", "Bio", `${about ? `<p class="pl-about">${esc(about)}</p>` : ""}${whyHTML}${extra.length ? `<dl class="facts st-extra">${extra.map(factHTML).join("")}</dl>` : ""}${ianBio ? `<div class="bio ian">${textHTML(ianBio)}<p class="note">★ From my custom card, written by me.</p></div>` : ""}${w && w.intro ? `<div class="bio">${w.intro.split("\n\n").map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}`],
+          ["college", "College stats", sGroups.college.filter(Boolean).join("")],
+          ["pro", "Pro stats", [statKeyHTML, cardStatsHTML, ...sGroups.minor, ...sGroups.pro, pbSec].filter(Boolean).join("")],
+          ["video", "Video", videoHTML + (watch ? `<div>${watch}</div>` : "")],
+          ["awards", "Awards", awards ? `<section class="st-awards"><h2>Awards and highlights</h2><ul class="plain">${awards}</ul></section>` : ""],
+          ["teams", "Teams", `${teams ? `<section><h2>Pro teams</h2><ul class="plain">${teams}</ul></section>` : ""}${coaching ? `<section><h2>Coaching career</h2><ul class="plain">${coaching}</ul></section>` : ""}`]];
+        const on = TABS.some(([k]) => k === STEADY_TAB) ? STEADY_TAB : "bio";
+        const tabBtns = TABS.map(([k, lb, html]) => `<button type="button" role="tab" class="st-tab${html ? "" : " off"}" id="st-t-${k}" data-tab="${k}" aria-controls="st-p-${k}" aria-selected="${k === on}">${lb}</button>`).join("");
+        const panes = TABS.map(([k, lb, html]) => `<div class="st-pane" role="tabpanel" id="st-p-${k}" aria-labelledby="st-t-${k}"${k === on ? "" : " hidden"}>${html || `<p class="st-empty">No ${k === "bio" ? "biography" : lb.toLowerCase()} for ${esc(info.name)} yet.</p>`}</div>`).join("");
+        const nav = playerNav(slug, info);
+        return `<div class="wrap pl c-husker pl-steady">
+        <div class="st-bar"><a class="back" href="${back}">← ${esc(backLabel)}</a>${nav}</div>
+        <div class="st-hero">
+          <div class="pl-card">${photoHTML}</div>
+          <div class="st-main">
+            <div class="kick">${kickText}</div>
+            <h1 class="st-name">${esc(info.name)}</h1>
+            <div class="st-sig">${signatureHTML(slug, info.name)}</div>
+            <div class="st-links">${statsLink ? `<a class="statlink" href="${esc(statsLink)}" target="_blank" rel="noopener">Career stats at ${esc(siteName(statsLink))} ↗</a>` : ""}</div>
+          </div>
+          <aside class="st-rail" aria-label="Honors and my collection">
+            ${pro || hof || chof ? `<div class="st-k">Honors</div>${honorsHTML}` : ""}
+            ${refs.map((r) => `<button type="button" class="pl-ref" data-ref="${esc(r.id)}" data-ref-name="${esc(info.name)}" aria-label="Open ${esc(r.name)}"><img alt="${esc(r.name)}" loading="lazy" src="${img(r.id, r.rk, 900)}"></button>`).join("")}
+            <div class="st-mine"><div class="st-k">In my collection</div>
+              <div class="pl-badges">${info.have ? (info.signed ? `<span class="pill">Signed ${esc(info.signed.toLowerCase())}</span>` : `<span class="st have">Have</span>`) : `<span class="st need">Need</span>`}</div>
+              ${tcdbHTML}</div>
+          </aside>
+        </div>
+        <dl class="facts st-facts">${slots.map(([k, v, star]) => factHTML([k, v && String(v).trim() ? v : "—", star])).join("")}</dl>
+        ${timelineHTML}
+        <div class="st-tabs" role="tablist" aria-label="${esc(info.name)}: details">${tabBtns}</div>
+        <div class="pl-grid st-panel">${panes}</div>
+        ${tailHTML.replace(/<section class="more-huskers">/, '<section class="more-huskers st-more">')}
+      </div>`;
+      };
+      $("#app").innerHTML = STEADY.includes(slug) ? steadyHTML() : `<div class="wrap pl c-husker">
+        <a class="back" href="${back}">← ${esc(backLabel)}</a>
+        <div class="pl-top${refs.length || pro || hof || chof ? " has-refs" : ""}">
+          <div class="pl-card">${photoHTML}${tcdbHTML}</div>
+          <div class="pl-main">
+            <div class="kick">${kickText}</div>
+            <div class="pl-name"><h1>${esc(info.name)}</h1>${signatureHTML(slug, info.name)}</div>
+            <div class="pl-badges">${info.have ? "" : `<span class="st need">Need</span>`}${info.have && info.signed ? `<span class="pill">Signed ${esc(info.signed.toLowerCase())}</span>` : ""}</div>
+            ${statsLink ? `<a class="statlink" href="${esc(statsLink)}" target="_blank" rel="noopener">Career stats at ${esc(siteName(statsLink))} ↗</a>` : ""}
+            ${((DATA.site.playerExtras || {})[slug] || {}).about ? `<p class="pl-about">${esc(DATA.site.playerExtras[slug].about)}</p>` : ""}
+            ${videoHTML}
+            ${playerMedia(slug).map((m) => `<a class="statlink watch" href="${esc(m.url)}" target="_blank" rel="noopener">▶ Watch: ${esc(m.title)} ↗</a>`).join("")}
+            ${whyHTML}
+            <dl class="facts">${facts.map(([k, v, star]) => `<div><dt>${esc(k)}${star ? ' <span class="star" title="From my custom card">★</span>' : ""}</dt><dd>${v && v.html ? v.html : esc(v)}</dd></div>`).join("")}</dl>
+            ${ianBio ? `<div class="bio ian">${textHTML(ianBio)}<p class="note">★ From my custom card, written by me.</p></div>` : ""}
+            ${w && w.intro ? `<div class="bio">${w.intro.split("\n\n").map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : info.card ? "" : `<p class="muted">${p && p.checked ? "No biography available for this player yet." : "Biography coming soon."}</p>`}
+          </div>
+          ${refHTML}
+        </div>
+        ${timelineHTML}
+        <div class="pl-grid">
+
+          ${statKeyHTML}
+          ${cardStatsHTML}
+          ${statTabs}
+          ${pbSec}
+          ${coaching ? `<section><h2>Coaching career</h2><ul class="plain">${coaching}</ul></section>` : ""}
+          ${teams ? `<section><h2>Pro teams</h2><ul class="plain">${teams}</ul></section>` : ""}
+          ${awards ? `<section><h2>Awards and highlights</h2><ul class="plain">${awards}</ul></section>` : ""}
+        </div>
+        ${tailHTML}
       </div>`;
       state.list = scans;
+      if (STEADY.includes(slug)) steadyAfter(slug);
+      else if (KEEP_Y != null) { KEEP_Y = null; scrollTo(0, 0); }
       // The photo itself becomes the watermarked copy (like the viewer's), so "Open image in new tab" or "Save image"
       // gets IANBADEER.COM too; the CSS mark shows until it's ready, then steps aside.
       const heroIm = hero && $(".pl-card .pl-ph:not(.fd-hero) img");
@@ -3193,7 +3286,8 @@
     }
     else notFound();
     pageBg(a);
-    window.scrollTo(0, 0);
+    if (a !== "player") KEEP_Y = null;
+    if (KEEP_Y == null) window.scrollTo(0, 0);
     track();
   }
   /* ---------- Page backgrounds (Ian, 2026-11-25; color theme in place of the photos): stadium lights in one team color per page. Royals blue on Alex Gordon, Jermaine Dye and Royals pages (not the Nebraska chase pages like Cracked Ice), Honolulu blue on the Lions page, Husker red on
@@ -3297,7 +3391,7 @@
     const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (!/^#\/(player|nfl-teams)\/[^/?]/.test(HASH())) return;
     const a = $(`#app .pl-nav a[data-dir="${e.key === "ArrowLeft" ? "prev" : "next"}"]`); if (!a) return;
-    e.preventDefault(); a.click();
+    e.preventDefault(); if ($("#app .pl-steady")) KEEP_Y = scrollY; a.click();
   });
 
   /* ---------- Viewer ---------- */
