@@ -1881,4 +1881,4 @@ a.st-bdg:hover{border-color:var(--acc)}
 /* A Fan Day sheet in the photo box: no panel around it either; the sheet's own white frame is the card's edge. */
 .pl-steady .pl-ph.fd-hero{background:transparent;box-shadow:none;padding:0}
 
-.st-cdesc{margin-top:18px;max-width:900px;color:var(--muted,#c9c4bb);font-size:15px;line-height:1.55}.st-cdesc p{margin:0 0 10px}.st-cdesc b{color:var(--text,#fff)}
+.st-cdesc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);max-width:900px;color:#9ca3af;font-size:13.5px;line-height:1.55}.st-cdesc p{margin:0 0 10px}.st-cdesc b{color:#fff}
