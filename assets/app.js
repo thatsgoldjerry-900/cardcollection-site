@@ -2257,7 +2257,6 @@
             <div class="kick">${kickText}</div>
             <h1 class="st-name">${esc(info.name)}</h1>
             <div class="st-sig">${signatureHTML(slug, info.name)}</div>
-            <div class="st-links">${statsLink ? `<a class="statlink" href="${esc(statsLink)}" target="_blank" rel="noopener">Career stats at ${esc(siteName(statsLink))} ↗</a>` : ""}</div>
           </div>
           <aside class="st-rail" aria-label="Honors and my collection">
             ${pro || hof || chof ? `<div class="st-k">Honors</div>${honorsHTML}` : ""}
@@ -2269,7 +2268,7 @@
         </div>
         <dl class="facts st-facts">${slots.map(([k, v, star]) => factHTML([k, v && String(v).trim() ? v : "—", star])).join("")}</dl>
         ${timelineHTML}
-        <div class="st-tabs" role="tablist" aria-label="${esc(info.name)}: details">${tabBtns}</div>
+        <div class="st-tabrow"><div class="st-tabs" role="tablist" aria-label="${esc(info.name)}: details">${tabBtns}</div>${statsLink ? `<a class="st-statlink" href="${esc(statsLink)}" target="_blank" rel="noopener">Career stats at ${esc(siteName(statsLink))} ↗</a>` : ""}</div>
         <div class="pl-grid st-panel">${panes}</div>
         ${tailHTML.replace(/<section class="more-huskers">/, '<section class="more-huskers st-more">')}
       </div>`;
