@@ -3864,7 +3864,7 @@
     const rbOwn = rb.length + rbHave.length;
     if (INS[c.id]) { const v = INS[c.id]; $("#v-more").insertAdjacentHTML("afterbegin", `<blockquote class="ins-verse"><b>Inscribed: ${esc(v.ref)}</b> ${esc(v.text)} <small>${esc(v.translation || "BSB")}, public domain</small></blockquote>`); }
     if (rbOwn > 1 || (rb.length && rbNeed)) $("#v-more").insertAdjacentHTML("afterbegin", `<a class="btn rb-btn" href="#/rainbow/${encodeURIComponent(cid(c))}">🌈 View rainbow (${rbNeed ? `${rbOwn} of ${rbOwn + rbNeed}` : rbOwn})</a>`);
-    $("#v-meta").innerHTML = `${badges(c)}<span>${esc(sec.title)} · ${esc(sec.groups[c.gi].label)}</span><span>·</span><span>${V.random ? "Random card" : `${V.k + 1} of ${fmt(V.list.length)}`}</span><span>·</span><span style="font-family:var(--f-m)">${esc(c.name)}</span>`;
+    $("#v-meta").innerHTML = `${badges(c)}<span>${V.random ? "Random card" : `${V.k + 1} of ${fmt(V.list.length)}`}</span><span>·</span><span style="font-family:var(--f-m)">${esc(c.name)}</span>`;
     navState();
   }
   /* Card back text: transcriptions of custom card backs (data/card-text.json, keyed by Drive file ID),
