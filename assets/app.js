@@ -2244,13 +2244,16 @@
       };
       const refs = refsFor(info.name);
       // Hall of Fame honors sit in the right-hand column (with any reference images), not as wide cards in the middle.
-      const honorsHTML = `${pro ? `<a class="hof pro hof-link" href="https://www.profootballhof.com/players/${encodeURIComponent((PROHOFURL[slug] || slug))}" target="_blank" rel="noopener" aria-label="${esc(info.name)} at the Pro Football Hall of Fame"><div class="hof-ic">${HOF_ICON}</div><div><div class="hof-k">Pro Football Hall of Fame</div>
-              <b>${pro >= new Date().getFullYear() ? "Class of" : "Inducted"} ${esc(String(pro))}</b><span>Canton, Ohio</span></div></a>` : ""}
-            ${chof ? `<a class="hof hof-link" href="${esc(chof.url || "https://www.cfbhall.com/inductees/")}" target="_blank" rel="noopener" aria-label="${esc(info.name)} at the College Football Hall of Fame"><div class="hof-ic">${HOF_ICON}</div><div><div class="hof-k">College Football Hall of Fame</div>
-              <b>Class of ${esc(String(chof.class))}</b>${chof.role ? `<span>Inducted as a coach</span>` : ""}<span>Atlanta, Georgia</span></div></a>` : ""}
-            ${hof ? `<section class="hof"><div class="hof-ic">${HOF_ICON}</div><div><div class="hof-k">Nebraska Football Hall of Fame</div>
+      const hofProH = pro ? `<a class="hof pro hof-link" href="https://www.profootballhof.com/players/${encodeURIComponent((PROHOFURL[slug] || slug))}" target="_blank" rel="noopener" aria-label="${esc(info.name)} at the Pro Football Hall of Fame"><div class="hof-ic">${HOF_ICON}</div><div><div class="hof-k">Pro Football Hall of Fame</div>
+              <b>${pro >= new Date().getFullYear() ? "Class of" : "Inducted"} ${esc(String(pro))}</b><span>Canton, Ohio</span></div></a>` : "";
+      const hofColH = chof ? `<a class="hof hof-link" href="${esc(chof.url || "https://www.cfbhall.com/inductees/")}" target="_blank" rel="noopener" aria-label="${esc(info.name)} at the College Football Hall of Fame"><div class="hof-ic">${HOF_ICON}</div><div><div class="hof-k">College Football Hall of Fame</div>
+              <b>Class of ${esc(String(chof.class))}</b>${chof.role ? `<span>Inducted as a coach</span>` : ""}<span>Atlanta, Georgia</span></div></a>` : "";
+      const hofNebH = hof ? `<section class="hof"><div class="hof-ic">${HOF_ICON}</div><div><div class="hof-k">Nebraska Football Hall of Fame</div>
               <b>Class of ${esc(String(hof.class))}</b>${hof.role ? `<span>${esc(hof.role === "Coach" ? "Inducted as a coach" : hof.role)}</span>` : ""}
-              <a href="https://huskers.com/nebraska-football-hall-of-fame" target="_blank" rel="noopener">Full Hall of Fame at huskers.com ↗</a></div></section>` : ""}`;
+              <a href="https://huskers.com/nebraska-football-hall-of-fame" target="_blank" rel="noopener">Full Hall of Fame at huskers.com ↗</a></div></section>` : "";
+      const honorsHTML = `${hofProH}
+            ${hofColH}
+            ${hofNebH}`;
       const refHTML = refs.length || pro || hof || chof ? `<aside class="pl-refs" aria-label="Honors and reference images">${honorsHTML}${refs.map((r) => `<button type="button" class="pl-ref" data-ref="${esc(r.id)}" data-ref-name="${esc(info.name)}" aria-label="Open ${esc(r.name)}">
         <img alt="${esc(r.name)}" loading="lazy" src="${img(r.id, r.rk, 900)}"></button>`).join("")}</aside>` : "";
       const tcdbHTML = (() => { const T = DATA.site.tcdb || {}, pid = (T.players || {})[slug]; if (!pid) return "";
@@ -2297,9 +2300,7 @@
       // No honors: 3 notable stats (Nebraska first, then pro, then NFL games). Nothing else: 4 his Nebraska years.
       const heroBadges = () => {
         const hon = [];
-        if (pro) hon.push({ c: "hof", k: "Pro Football Hall of Fame", b: `${pro >= new Date().getFullYear() ? "Class of" : "Inducted"} ${pro}`, href: `https://www.profootballhof.com/players/${encodeURIComponent(PROHOFURL[slug] || slug)}` });
-        if (chof) hon.push({ c: "hof", k: "College Football Hall of Fame", b: `Class of ${chof.class}`, s: chof.role ? "Inducted as a coach" : "", href: chof.url || "https://www.cfbhall.com/inductees/" });
-        if (hof) hon.push({ c: "hof", k: "Nebraska Football Hall of Fame", b: `Class of ${hof.class}`, s: hof.role ? (hof.role === "Coach" ? "Inducted as a coach" : hof.role) : "", href: "https://huskers.com/nebraska-football-hall-of-fame" });
+        [hofProH, hofColH, hofNebH].filter(Boolean).forEach((raw) => hon.push({ raw }));   // the Hall of Fame cards, as they look elsewhere
         const CONF = /^(?:Consensus |Unanimous |(?:First|Second|Third)-team |The Sporting News )?(?:All-)?(?:Big (?:Eight|Ten|12|Seven|Six)|Pac-\d+|SEC|ACC|AAC|MVFC|MVC|Mountain West|Sun Belt|MAC|Conference USA)\b/i;
         const RULES = [
           [60, /^(?:Super Bowl|NFL|World Series|NBA) champion/i],
@@ -2322,7 +2323,10 @@
           const rule = RULES.find(([, re, ok]) => re.test(t) && (!ok || ok(t))); const r = rule ? rule[0] : 0;
           return { r, g: grade(t), n: m ? +m[1] : 1, i, t, yrs, kind: kindOf(t) };
         }).filter((a) => a.r).sort((a, b) => a.r - b.r || a.g - b.g || b.n - a.n || a.i - b.i).filter((a) => !seen.has(a.kind) && seen.add(a.kind));
-        aw.forEach((a) => hon.push({ c: "aw", n: a.n > 1 ? `${a.n}×` : "", b: a.t, s: a.yrs }));
+        // Icon: the trophy for a championship, the NFL shield for NFL honors, the Nebraska N for Nebraska team honors, else a medal.
+        const icOf = (a) => (/^Super Bowl champion/i.test(a.t) ? "lombardi" : /^World Series champion/i.test(a.t) ? "ws" : /^NBA champion/i.test(a.t) ? "nba" : /national champion/i.test(a.t) ? "natl"
+          : a.r === 50 ? "neb" : /^NFL champion/i.test(a.t) || (/All-Pro|Pro Bowl|^NFL |Super Bowl MVP|PFWA|All-Decade/i.test(a.t) && !/UFL|CFL|AFL|Arena/i.test(a.t)) ? "nfl" : "aw");
+        aw.forEach((a) => hon.push({ c: "aw", ic: icOf(a), n: a.n > 1 ? `${a.n}×` : "", b: a.t, s: a.yrs }));
         if (hon.length) return { head: "Honors", items: hon.slice(0, 3) };
         // 3 Notable stats.
         const num = (v) => parseFloat(String(v).replace(/[,%]/g, "").replace(/^\./, "0.")) || 0;
@@ -2391,10 +2395,18 @@
         const panes = TABS.map(([k, lb, html]) => `<div class="st-pane" role="tabpanel" id="st-p-${k}" aria-labelledby="st-t-${k}"${k === on ? "" : " hidden"}>${html || `<p class="st-empty">No ${k === "bio" ? "biography" : lb.toLowerCase()} for ${esc(info.name)} yet.</p>`}</div>`).join("");
         const nav = playerNav(slug, info);
         const bdg = heroBadges();
-        const BIC = { hof: HOF_ICON, aw: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>`,
+        const TRO = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, LOGO = (u, alt) => `<img alt="${alt}" src="${u}" onerror="this.replaceWith(document.createTextNode('★'))">`;
+        const BIC = {
+          lombardi: TRO(`<ellipse cx="13" cy="6.2" rx="2.9" ry="4.6" transform="rotate(35 13 6.2)"/><path d="M11.4 7.6l1.9 1.3M10.6 11.2 10 19.5h4l-.6-7.6M7.5 19.5h9V22h-9z"/>`),
+          ws: TRO(`<path d="M5.5 14 4.5 4.5M8.7 14 8.2 3.5M12 14V3M15.3 14l.5-10.5M18.5 14l1-9.5M4.5 4.5l2 .6-1.8 1M8.2 3.5l2 .6-1.8 1M12 3l2 .6-1.8 1M15.8 3.5l2 .6-1.8 1M19.5 4.5l2 .6-1.8 1"/><ellipse cx="12" cy="14.5" rx="7.5" ry="1.6"/><path d="M8 16.2 9 20h6l1-3.8M6.5 20h11V22h-11z"/>`),
+          nba: TRO(`<circle cx="12" cy="4.8" r="2.8"/><path d="M9.2 4.8h5.6M12 2v5.6M7.5 8.5h9l-1.6 3.5H9.1zM9.6 9.5l1 2.5M14.4 9.5l-1 2.5M10.5 12 9.8 19.5h4.4l-.7-7.5M7.5 19.5h9V22h-9z"/>`),
+          natl: TRO(`<path d="M12 2c2.6 2.6 3.1 7.4 0 13-3.1-5.6-2.6-10.4 0-13zM12 4.5v8M10.4 7h3.2M10.4 9.5h3.2M10.3 15h3.4l.9 4.5H9.4zM7.5 19.5h9V22h-9z"/>`),
+          nfl: LOGO("https://upload.wikimedia.org/wikipedia/en/thumb/a/a2/National_Football_League_logo.svg/120px-National_Football_League_logo.svg.png", "NFL"),
+          neb: LOGO("https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Nebraska_Cornhuskers_logo.svg/120px-Nebraska_Cornhuskers_logo.svg.png", "Nebraska"),
+          aw: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>`,
           stat: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>`, yrs: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>` };
-        const badgeHTML = (x) => { const tag = x.href ? "a" : "div";
-          return `<${tag} class="st-bdg ${x.c}"${x.href ? ` href="${esc(x.href)}" target="_blank" rel="noopener"` : ""}><i class="st-bic">${BIC[x.c]}</i><div class="st-bt">${x.k ? `<span class="st-bk">${esc(x.k)}</span>` : ""}<b>${x.n ? `<em>${esc(x.n)}</em> ` : ""}${esc(x.b)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</div></${tag}>`; };
+        const badgeHTML = (x) => { if (x.raw) return x.raw; const tag = x.href ? "a" : "div", ic = x.ic || x.c;
+          return `<${tag} class="st-bdg ${x.c}"${x.href ? ` href="${esc(x.href)}" target="_blank" rel="noopener"` : ""}><i class="st-bic ic-${ic}${/^(lombardi|ws|nba|natl)$/.test(ic) ? " ic-trophy" : /^(nfl|neb)$/.test(ic) ? " ic-logo" : ""}">${BIC[ic]}</i><div class="st-bt">${x.k ? `<span class="st-bk">${esc(x.k)}</span>` : ""}<b>${x.n ? `<em>${esc(x.n)}</em> ` : ""}${esc(x.b)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</div></${tag}>`; };
         return `<div class="wrap pl c-husker pl-steady">
         <div class="st-bar"><a class="back" href="${back}">← ${esc(backLabel)}</a>${nav}</div>
         <div class="st-hero">
