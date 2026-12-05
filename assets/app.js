@@ -86,9 +86,9 @@
     // An inscribed autograph: Ian adds the word "inscription" to the file name. (Plural "Inscriptions" is a set name, e.g.
     // Score Inscriptions, so only the singular word counts.)
     if (/\binscription\b/i.test(name)) out.tags.add("inscr");
-    // A Bible verse inscription: the file name says "Bible Verse", "Bile Verse" or BV (e.g. "Bible Verse Inscription Autograph Custom").
-    // "BV" (Ian's tag code) and "Bile Verse" (a common typo) count too (Ian, 2026-12-05).
-    if (/\b(?:bible|bile)\s+verses?\b/i.test(name) || /\bBV\b/.test(name)) out.tags.add("bible");
+    // A Bible verse inscription: the file name says "Bible Verse" or BV (e.g. "Bible Verse Inscription Autograph Custom").
+    // "BV" (Ian's tag code) counts too (Ian, 2026-12-05).
+    if (/\bbible\s+verses?\b/i.test(name) || /\bBV\b/.test(name)) out.tags.add("bible");
     // "RC" inside a card number (#BTL-RC, #SS-RC = Roger Craig's initials) isn't a rookie card.
     if (RX.rc.test(name.replace(/#\S+/g, " "))) out.tags.add("rc");
     if (codes && !codes.full) { if (codes.rc) out.tags.add("rc"); if (codes.sp) out.tags.add("sp"); }
