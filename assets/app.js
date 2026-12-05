@@ -2239,7 +2239,9 @@
           return pro ? "max" : null;
         };
         const best = {};
-        if (pro) t.head.forEach((h, j) => {
+        // No career bests when the player has two seasons or fewer (Ian, 2026-12-05); seasons = distinct years, so a traded season's team rows count once.
+        const seasons = new Set(t.rows.filter((r) => !isTot(r)).map((r) => String(r[0]).trim())).size;
+        if (pro && seasons > 2) t.head.forEach((h, j) => {
           const mode = j < 2 ? null : modeFor(h);
           if (!mode) return;
           const vals = t.rows.filter((r) => !isTot(r)).map((r) => num(r[j])).filter((x) => !isNaN(x));
