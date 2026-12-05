@@ -1863,11 +1863,11 @@ a.st-bdg:hover{border-color:var(--acc)}
 @keyframes st-pulse{0%{box-shadow:0 0 0 1px var(--line),0 0 0 0 rgba(224,40,63,0)}35%{box-shadow:0 0 0 1px rgba(224,40,63,.85),0 0 42px 6px rgba(224,40,63,.45)}100%{box-shadow:0 0 0 1px var(--line),0 30px 50px -30px rgba(0,0,0,.9)}}
 @media (prefers-reduced-motion:reduce){.pl-steady .pl-ph img{transition:none}.pl-steady .pl-ph.pulse{animation:none}}
 @media (max-width:1100px){.st-bdgs.n3 .nstat b{font-size:36px}}
-/* Card Stats tab (Ian, 2026-12-05): four stat badges in a row, two by two on a phone */
+/* Card Collection Stats tab (Ian, 2026-12-05): four stat badges in a row, two by two on a phone */
 .st-cbdgs{height:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .st-cbdgs .st-bdg{min-height:170px}.st-cbdgs .st-bdg b{font-size:60px}
 @media (max-width:760px){.st-cbdgs{grid-template-columns:repeat(2,1fr)}.st-cbdgs .st-bdg{min-height:140px}.st-cbdgs .st-bdg b{font-size:48px}}
-/* Card Stats: the collected count and Chase % in blue, with the same chrome, shadow and glow as the other badges (Ian, 2026-12-05) */
+/* Card Collection Stats: the collected count and Chase % in blue, with the same chrome, shadow and glow as the other badges (Ian, 2026-12-05) */
 .st-cbdgs .st-bdg.hi{background:radial-gradient(ellipse at 50% 40%,rgba(64,126,236,.18),transparent 70%),var(--panel)}
 .st-cbdgs .st-bdg.hi b{background:linear-gradient(180deg,#ffffff 0%,#dce9ff 32%,#5f93ea 50%,#e9f1ff 64%,#7ba6f0 100%);-webkit-background-clip:text;background-clip:text;
   filter:drop-shadow(0 -1px 0 rgba(255,255,255,.5)) drop-shadow(0 2px 0 rgba(0,0,0,.9)) drop-shadow(0 0 16px rgba(64,126,236,.5))}
@@ -1880,3 +1880,5 @@ a.st-bdg:hover{border-color:var(--acc)}
 .pl-steady .pl-ph.pulse img.on{animation:st-pulse 1.6s ease-out}
 /* A Fan Day sheet in the photo box: no panel around it either; the sheet's own white frame is the card's edge. */
 .pl-steady .pl-ph.fd-hero{background:transparent;box-shadow:none;padding:0}
+
+.st-cdesc{margin-top:18px;max-width:900px;color:var(--muted,#c9c4bb);font-size:15px;line-height:1.55}.st-cdesc p{margin:0 0 10px}.st-cdesc b{color:var(--text,#fff)}
