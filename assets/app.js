@@ -1731,7 +1731,7 @@
   // a checklist, Husker Bios or a team page); otherwise his own list's order. The ← and → keys follow it too.
   const navLinks = (prev, next, label, what) => `<nav class="pl-nav" aria-label="${label}">${prev ? `<a data-dir="prev" href="${prev.href}" title="Previous ${what} (← key)">← ${esc(prev.name)}</a>` : "<span></span>"}${next ? `<a data-dir="next" href="${next.href}" title="Next ${what} (→ key)">${esc(next.name)} →</a>` : ""}</nav>`;
   // Steady player-page layout, on trial for these players (Ian, 2026-12-05): while on trial, ← / → go round these five.
-  const STEADY = ["ndamukong-suh", "john-bullock", "emmett-johnson", "adam-stern", "rex-burkhead"];
+  const STEADY = ["ndamukong-suh", "john-bullock", "emmett-johnson", "adam-stern", "rex-burkhead", "tony-farmer"];
   let STEADY_TAB = "bio"; try { STEADY_TAB = sessionStorage.getItem("stTab") || "bio"; } catch (e) {}
   let KEEP_Y = null;   // scroll position kept when ← / → goes from one steady page to the next
   function playerNav(slug, info) {
@@ -1855,18 +1855,21 @@
   // The same timeline standing up (steady player pages, wide screens; Ian 2026-12-05): years run down the left, earliest at the top,
   // each stop is a bar down its years, and its team sits to the right. Labels that would overlap are nudged apart.
   function vTimeline({ spans, marks, undated, lo, n, logo, NEB, credit }) {
-    const TH = 380, y2 = (y) => ((y - lo) / n) * TH, step = n > 30 ? 10 : n > 14 ? 5 : n > 8 ? 2 : 1;
+    // At least 22px a line: a long career makes a taller timeline instead of labels piled on top of each other.
+    const TH = Math.max(380, (spans.length + marks.length) * 24), y2 = (y) => ((y - lo) / n) * TH, step = n > 30 ? 10 : n > 14 ? 5 : n > 8 ? 2 : 1;
     const cols = (lane) => { const it = spans.filter((x) => x.lane === lane).sort((x, y) => x.a - y.a), ends = [];
       it.forEach((x) => { let r = ends.findIndex((e) => e < x.a); if (r < 0) r = ends.length; ends[r] = x.b; x.col = r; }); return ends.length; };
     const cN = cols("c"), pN = cols("p");
-    spans.forEach((x) => { x.x = (x.lane === "c" ? x.col : cN + x.col) * 14; });
-    const barsW = (cN + pN) * 14;
+    // Many stops at once (a journeyman's career): thinner bars, closer together, so the team names keep their room.
+    const CW = cN + pN > 3 ? 8 : 14, BW = cN + pN > 3 ? 6 : 10;
+    spans.forEach((x) => { x.x = (x.lane === "c" ? x.col : cN + x.col) * CW; });
+    const barsW = (cN + pN) * CW;
     const yrTxt = (a, b) => (b > a ? `${a}–${String(b).slice(-2)}` : `${a}`);
     const items = [...spans.map((x) => ({ y: x.a, top: y2(x.a), html: `<i class="vtl-dot ${x.lane}${x.neb ? " neb" : ""}${x.soft ? " soft" : ""}"></i>${logo(x.neb ? NEB : x.eraLogo || x.team)}<span class="vtl-t">${esc(x.label)}</span><small>${yrTxt(x.a, x.b)}</small>`,
         title: `${x.label} (${x.a}${x.b > x.a ? "–" + x.b : ""})${x.soft ? ", offseason / practice squad" : ""}${x.fromNote ? " (from my research notes)" : x.pfa ? " (year from Pro Football Archives)" : ""}` })),
       ...marks.map((m) => ({ y: m.y, top: y2(m.y + 0.5) - 10, html: `<i class="vtl-dot m ${m.kind}"></i><span class="vtl-t">${esc(m.label)}${m.sub ? ` <em>${esc(m.sub)}</em>` : ""}</span><small>${m.y}</small>`, title: m.full || "" }))]
       .sort((a, b) => a.top - b.top || a.y - b.y);
-    const LH = Math.min(22, TH / Math.max(1, items.length));
+    const LH = 22;
     items.forEach((it, k) => { it.top = Math.max(0, it.top, k ? items[k - 1].top + LH : 0); });
     for (let k = items.length - 1; k >= 0; k--) items[k].top = Math.min(items[k].top, (k === items.length - 1 ? TH : items[k + 1].top) - LH);
     const ticks = Array.from({ length: n + 1 }, (_, k) => lo + k).filter((y) => y % step === 0 && y < lo + n);
@@ -1874,7 +1877,7 @@
     return `<section class="vtl" aria-label="Career timeline"><div class="st-k">Career timeline</div>
       <div class="vtl-body" style="height:${TH}px;--lh:${LH}px">
         <div class="vtl-years">${ticks.map((y) => `<span style="top:${y2(y)}px">${y}</span>`).join("")}</div>
-        <div class="vtl-bars" style="width:${barsW}px">${spans.map((x) => `<i class="vtl-bar ${x.lane}${x.neb ? " neb" : ""}${x.soft ? " soft" : ""}" style="left:${x.x}px;top:${y2(x.a)}px;height:${Math.max(4, y2(x.b + 1) - y2(x.a) - 2)}px"></i>`).join("")}
+        <div class="vtl-bars" style="width:${barsW}px">${spans.map((x) => `<i class="vtl-bar ${x.lane}${x.neb ? " neb" : ""}${x.soft ? " soft" : ""}" style="left:${x.x}px;width:${BW}px;top:${y2(x.a)}px;height:${Math.max(4, y2(x.b + 1) - y2(x.a) - 2)}px"></i>`).join("")}
           ${marks.map((m) => `<i class="vtl-mk ${m.kind}" style="top:${y2(m.y + 0.5) - 5}px"></i>`).join("")}</div>
         <div class="vtl-labels">${items.map((it) => `<div class="vtl-l" style="top:${it.top}px"${it.title ? ` title="${esc(it.title)}"` : ""}>${it.html}</div>`).join("")}</div>
       </div>
@@ -2284,6 +2287,75 @@
         <p class="credit">${w ? `Biography and facts adapted from <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.` : ""}${w && w.pfr && w.pfr !== statsLink ? ` Full pro stats at <a href="${esc(w.pfr)}" target="_blank" rel="noopener">Pro Football Reference</a>.` : ""} Autograph status from my collection records.</p>
         <section class="fix-req"><h2>See something wrong?</h2><p>If anything on this page is incorrect or missing, let me know. Please include what should change and a link or source that shows it.</p>
           <button type="button" class="btn" data-mail data-subject="${esc(`Correction: ${info.name} (Husker Bios)`)}" data-body="${esc(`Hi Ian,\n\nI'd like to suggest a correction to this page:\n${absURL("#/player/" + slug)}\n\nWhat should change:\n\n\nSource or evidence (a link, book, newspaper article, media guide…):\n\n\nThanks!\n`)}">✉ Request a correction</button></section>`;
+      // The badge box at the top right of a steady page (Ian, 2026-12-05): one fixed-size box that holds one to three badges, best first.
+      // 1 Hall of Fame: Pro, College, Nebraska. 2 Honors from his Wikipedia awards list: All-Pro or MVP in any pro league, Pro Bowl or All-Star,
+      // All-American (national college awards such as the Heisman or Outland just ahead of it), all-conference (conference awards just ahead),
+      // Nebraska team honors. One badge per kind of honor; championships, stat titles and team halls of fame aren't badges.
+      // No honors: 3 notable stats (Nebraska first, then pro, then NFL games). Nothing else: 4 his Nebraska years.
+      const heroBadges = () => {
+        const hon = [];
+        if (pro) hon.push({ c: "hof", k: "Pro Football Hall of Fame", b: `${pro >= new Date().getFullYear() ? "Class of" : "Inducted"} ${pro}`, href: `https://www.profootballhof.com/players/${encodeURIComponent(PROHOFURL[slug] || slug)}` });
+        if (chof) hon.push({ c: "hof", k: "College Football Hall of Fame", b: `Class of ${chof.class}`, s: chof.role ? "Inducted as a coach" : "", href: chof.url || "https://www.cfbhall.com/inductees/" });
+        if (hof) hon.push({ c: "hof", k: "Nebraska Football Hall of Fame", b: `Class of ${hof.class}`, s: hof.role ? (hof.role === "Coach" ? "Inducted as a coach" : hof.role) : "", href: "https://huskers.com/nebraska-football-hall-of-fame" });
+        const CONF = /^(?:Consensus |Unanimous |(?:First|Second|Third)-team |The Sporting News )?(?:All-)?(?:Big (?:Eight|Ten|12|Seven|Six)|Pac-\d+|SEC|ACC|AAC|MVFC|MVC|Mountain West|Sun Belt|MAC|Conference USA)\b/i;
+        const RULES = [
+          [0, /coach|hall of fame|champion|leader\b|all-rookie|freshman|greatest|all-time (?!all-american)|newcomer|NFL Alumni|protectors/i],
+          [10, /\bAll-Pro\b|^(?:(?:First|Second)-team |\d+x )?All-(?:AFL|UFL|Arena)\b(?! All-Star)|All-Decade|(?<!\bBowl )\bMVP\b|Super Bowl MVP|Most Valuable Player/i],
+          [0, /Bowl MVP/i],
+          [20, /Pro Bowl|All-Star\b|Rookie of the Year|Gold Glove/i],
+          [38, /of the Year/i, (t) => CONF.test(t)],
+          [25, /Heisman|Outland|Lombardi|Nagurski|Bednarik|Butkus|Rimington|Draddy|Campbell Trophy|Maxwell|Walter Camp|O'Brien|Doak Walker|Biletnikoff|Groza|Ray Guy|Thorpe|Lott|Unitas|Willis Trophy|Parker Trophy|Vlade|Player of the Year|Lineman of the Year/i],
+          [30, /All-American/i],
+          [40, CONF],
+          [50, /Guy Chamberlin|Tom Novak|Cornhuskers.*retired|Nebraska .*(?:Award|Trophy)/i]];
+        const grade = (t) => (/unanimous/i.test(t) ? 0 : /consensus/i.test(t) ? 1 : /first-team/i.test(t) ? 2 : /second-team/i.test(t) ? 4 : /third-team/i.test(t) ? 5 : 3);
+        const kindOf = (t) => (/All-American/i.test(t) ? "aa" : /\bAll-Pro\b|All-(?:AFL|UFL|Arena)\b/i.test(t) ? "ap" : /MVP|Most Valuable/i.test(t) ? "mvp" : /Pro Bowl/i.test(t) ? "pb" : /All-Star/i.test(t) ? "as" : CONF.test(t) && !/of the Year/i.test(t) ? "conf" : t.toLowerCase());
+        const awardRows = ["Awards and highlights", "Career highlights and awards", "Career highlights", "Accomplishments and honors", "Awards"].flatMap((k) => sec[k] || []).map((r) => r.join(" ").replace(/\s*\n\s*/g, " ").trim());
+        const seen = new Set(), aw = awardRows.map((line, i) => {
+          const m = line.match(/^(\d+)\s*[×x]\s*/), yrs = (line.match(/\(([^)]*)\)\s*$/) || [])[1] || "";
+          const t = line.replace(/^(\d+)\s*[×x]\s*/, "").replace(/\s*\([^)]*\)\s*$/, "").replace(/^first-team/, "First-team").trim();
+          const rule = RULES.find(([, re, ok]) => re.test(t) && (!ok || ok(t))); const r = rule ? rule[0] : 0;
+          return { r, g: grade(t), n: m ? +m[1] : 1, i, t, yrs, kind: kindOf(t) };
+        }).filter((a) => a.r).sort((a, b) => a.r - b.r || a.g - b.g || b.n - a.n || a.i - b.i).filter((a) => !seen.has(a.kind) && seen.add(a.kind));
+        aw.forEach((a) => hon.push({ c: "aw", n: a.n > 1 ? `${a.n}×` : "", b: a.t, s: a.yrs }));
+        if (hon.length) return { head: "Honors", items: hon.slice(0, 3) };
+        // 3 Notable stats.
+        const num = (v) => parseFloat(String(v).replace(/[,%]/g, "").replace(/^\./, "0.")) || 0;
+        const nf = (x) => (Number.isInteger(x) ? fmt(x) : String(Math.round(x * 10) / 10));
+        const stat = (k, v, b) => ({ c: "stat", k, b: typeof v === "number" ? nf(v) : String(v), s: b });
+        let st = [];
+        if (football && college) {
+          const T = {}; Object.values(college).forEach((yr) => Object.entries(yr || {}).forEach(([cat, o]) => { const t = T[cat] || (T[cat] = {}); Object.entries(o || {}).forEach(([k, v]) => { t[k] = (t[k] || 0) + num(v); }); }));
+          const g = (cat, k) => (T[cat] || {})[k] || 0, pos = String(info.position || (p && p.position) || "").toLowerCase(), NEBS = "At Nebraska";
+          const C = {
+            pass: g("passing", "YDS") >= 300 && [g("passing", "YDS") * 0.6, [stat("Passing yards", g("passing", "YDS"), NEBS), g("passing", "TD") && stat("Passing touchdowns", g("passing", "TD"), NEBS)]],
+            rush: g("rushing", "YDS") >= 200 && [g("rushing", "YDS"), [stat("Rushing yards", g("rushing", "YDS"), NEBS), g("rushing", "TD") && stat("Rushing touchdowns", g("rushing", "TD"), NEBS)]],
+            rec: g("receiving", "YDS") >= 200 && [g("receiving", "YDS"), [stat("Receiving yards", g("receiving", "YDS"), NEBS), g("receiving", "TD") ? stat("Receiving touchdowns", g("receiving", "TD"), NEBS) : stat("Receptions", g("receiving", "REC"), NEBS)]],
+            def: (g("defensive", "TOT") >= 25 || g("defensive", "SACKS") >= 3 || g("interceptions", "INT") >= 3) && [g("defensive", "TOT") * 12, [stat("Tackles", g("defensive", "TOT"), NEBS),
+              g("defensive", "SACKS") >= 3 ? stat("Sacks", g("defensive", "SACKS"), NEBS) : g("interceptions", "INT") >= 2 ? stat("Interceptions", g("interceptions", "INT"), NEBS) : g("defensive", "TFL") >= 3 ? stat("Tackles for loss", g("defensive", "TFL"), NEBS) : g("defensive", "PD") >= 3 ? stat("Passes defended", g("defensive", "PD"), NEBS) : null]],
+            kick: g("kicking", "FGM") >= 5 && [g("kicking", "PTS") * 5, [stat("Field goals", g("kicking", "FGM"), NEBS), stat("Points", g("kicking", "PTS"), NEBS)]],
+            ret: g("kickReturns", "YDS") + g("puntReturns", "YDS") >= 400 && [(g("kickReturns", "YDS") + g("puntReturns", "YDS")) * 0.8, [stat("Return yards", g("kickReturns", "YDS") + g("puntReturns", "YDS"), NEBS)]] };
+          const hint = /quarterback/.test(pos) ? "pass" : /running back|fullback|halfback|tailback|\bback\b/.test(pos) ? "rush" : /receiver|tight end|wingback|split end/.test(pos) ? "rec" : DEF.test(pos) ? "def" : /kicker|punter/.test(pos) ? "kick" : "";
+          const best = (hint && C[hint]) || Object.values(C).filter(Boolean).sort((a, b) => b[0] - a[0])[0];
+          if (best) st = best[1].filter(Boolean);
+        }
+        const tot = !football && p && p.collegeStats && p.collegeStats.tables.map((t) => ({ h: t.head, r: t.rows.find((r) => /^total/i.test(r[0] || "")) || (t.rows.length === 1 ? t.rows[0] : null) })).find((t) => t.r);
+        if (!st.length && tot) {
+          const v = (k) => { const j = tot.h.indexOf(k); return j < 0 ? "" : tot.r[j]; }, NEBS = "At Nebraska";
+          if (sport === "basketball" && v("PTS")) st = [stat("Points", num(v("PTS")), v("PPG") ? `${v("PPG")} a game at Nebraska` : NEBS), num(v("AST")) > num(v("REB")) ? stat("Assists", num(v("AST")), NEBS) : v("REB") && stat("Rebounds", num(v("REB")), v("RPG") ? `${v("RPG")} a game at Nebraska` : NEBS)];
+          else if (v("ERA")) st = [stat("Wins", num(v("W")), NEBS), stat("ERA", v("ERA"), NEBS)];
+          else if (v("AVG")) st = [stat("Batting average", v("AVG"), NEBS), num(v("HR")) >= 10 ? stat("Home runs", num(v("HR")), NEBS) : stat("Runs batted in", num(v("RBI")), NEBS)];
+          st = st.filter((x) => x && x.b && x.b !== "0");
+        }
+        if (!st.length && statKey) {
+          const lg = /MLB/.test(statKey) ? "MLB career" : /NBA/.test(statKey) ? "NBA career" : /CFL/.test(statKey) ? "CFL career" : /AFL/.test(statKey) ? "AFL career" : "NFL career";
+          st = sec[statKey].filter((r) => r.length === 2 && /\d/.test(r[1]) && !/average|rating|percent|per |games/i.test(r[0])).slice(0, 2).map(([k, v]) => stat(k, v, lg));
+        }
+        if (!st.length && football && +(info.games || info.nflGames) > 0) st = [stat("NFL games", +(info.games || info.nflGames), "Pro career")];
+        if (st.length) return { head: "Notable stats", items: st };
+        const lt = ((info.letters || {})[sport] || []).length;
+        return { head: "At Nebraska", items: [{ c: "yrs", k: "Nebraska years", b: nebStr || (myFinal && myFinal !== "Active" ? `Final season ${myFinal}` : "Cornhusker"), s: lt ? `${lt}× letterman` : "" }] };
+      };
       // Steady layout (trial on STEADY players, Ian 2026-12-05): every player page has the same frame, so ← / → doesn't make the page jump.
       // Fixed photo box, one-line name, fixed signature space, an honors rail that is always there, six fact slots in a fixed order,
       // and the long content (bio, stats, video, awards, teams) in tabs that keep their place; the open tab carries over to the next player.
@@ -2303,7 +2375,7 @@
         const about = ((DATA.site.playerExtras || {})[slug] || {}).about;
         const watch = playerMedia(slug).map((m) => `<a class="statlink watch" href="${esc(m.url)}" target="_blank" rel="noopener">▶ Watch: ${esc(m.title)} ↗</a>`).join("");
         const TABS = [
-          ["bio", "Bio", `${about ? `<p class="pl-about">${esc(about)}</p>` : ""}${whyHTML}${extra.length ? `<dl class="facts st-extra">${extra.map(factHTML).join("")}</dl>` : ""}${ianBio ? `<div class="bio ian">${textHTML(ianBio)}<p class="note">★ From my custom card, written by me.</p></div>` : ""}${w && w.intro ? `<div class="bio">${w.intro.split("\n\n").map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}`],
+          ["bio", "Bio", `${refs.length ? `<div class="st-refs">${refs.map((r) => `<button type="button" class="pl-ref" data-ref="${esc(r.id)}" data-ref-name="${esc(info.name)}" aria-label="Open ${esc(r.name)}"><img alt="${esc(r.name)}" loading="lazy" src="${img(r.id, r.rk, 900)}"></button>`).join("")}</div>` : ""}${about ? `<p class="pl-about">${esc(about)}</p>` : ""}${whyHTML}${extra.length ? `<dl class="facts st-extra">${extra.map(factHTML).join("")}</dl>` : ""}${ianBio ? `<div class="bio ian">${textHTML(ianBio)}<p class="note">★ From my custom card, written by me.</p></div>` : ""}${w && w.intro ? `<div class="bio">${w.intro.split("\n\n").map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}`],
           ["college", "College stats", sGroups.college.filter(Boolean).join("")],
           ["pro", "Pro stats", [statKeyHTML, cardStatsHTML, ...sGroups.minor, ...sGroups.pro, pbSec].filter(Boolean).join("")],
           ["video", "Video", videoHTML + (watch ? `<div>${watch}</div>` : "")],
@@ -2313,31 +2385,36 @@
         const tabBtns = TABS.map(([k, lb, html]) => `<button type="button" role="tab" class="st-tab${html ? "" : " off"}" id="st-t-${k}" data-tab="${k}" aria-controls="st-p-${k}" aria-selected="${k === on}">${lb}</button>`).join("");
         const panes = TABS.map(([k, lb, html]) => `<div class="st-pane" role="tabpanel" id="st-p-${k}" aria-labelledby="st-t-${k}"${k === on ? "" : " hidden"}>${html || `<p class="st-empty">No ${k === "bio" ? "biography" : lb.toLowerCase()} for ${esc(info.name)} yet.</p>`}</div>`).join("");
         const nav = playerNav(slug, info);
+        const bdg = heroBadges();
+        const BIC = { hof: HOF_ICON, aw: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>`,
+          stat: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>`, yrs: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>` };
+        const badgeHTML = (x) => { const tag = x.href ? "a" : "div";
+          return `<${tag} class="st-bdg ${x.c}"${x.href ? ` href="${esc(x.href)}" target="_blank" rel="noopener"` : ""}><i class="st-bic">${BIC[x.c]}</i><div class="st-bt">${x.k ? `<span class="st-bk">${esc(x.k)}</span>` : ""}<b>${x.n ? `<em>${esc(x.n)}</em> ` : ""}${esc(x.b)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</div></${tag}>`; };
         return `<div class="wrap pl c-husker pl-steady">
         <div class="st-bar"><a class="back" href="${back}">← ${esc(backLabel)}</a>${nav}</div>
         <div class="st-hero">
           <div class="pl-card">${photoHTML}</div>
           <div class="st-main">
-            <div class="st-id">
-              <div class="kick">${kickText}</div>
-              <h1 class="st-name">${esc(info.name)}</h1>
-              <div class="st-sig">${signatureHTML(slug, info.name)}</div>
-            </div>
-            ${tlArgs ? careerTimeline({ ...tlArgs, vertical: true }) : ""}
+            <div class="kick">${kickText}</div>
+            <h1 class="st-name">${esc(info.name)}</h1>
+            <div class="st-sig">${signatureHTML(slug, info.name)}</div>
           </div>
-          <aside class="st-rail" aria-label="Honors and my collection">
-            ${pro || hof || chof ? `<div class="st-k">Honors</div>${honorsHTML}` : ""}
-            ${refs.map((r) => `<button type="button" class="pl-ref" data-ref="${esc(r.id)}" data-ref-name="${esc(info.name)}" aria-label="Open ${esc(r.name)}"><img alt="${esc(r.name)}" loading="lazy" src="${img(r.id, r.rk, 900)}"></button>`).join("")}
-            <div class="st-mine"><div class="st-k">In my collection</div>
-              <div class="pl-badges">${info.have ? (info.signed ? `<span class="pill">Signed ${esc(info.signed.toLowerCase())}</span>` : `<span class="st have">Have</span>`) : `<span class="st need">Need</span>`}</div>
-              ${tcdbHTML}</div>
+          <aside class="st-rail" aria-label="${esc(bdg.head)}">
+            <div class="st-k">${esc(bdg.head)}</div>
+            <div class="st-bdgs n${bdg.items.length}">${bdg.items.map(badgeHTML).join("")}</div>
+            ${tcdbHTML}
           </aside>
         </div>
         <dl class="facts st-facts">${slots.map(([k, v, star]) => factHTML([k, v && String(v).trim() ? v : "—", star])).join("")}</dl>
-        ${timelineHTML}
-        <div class="st-tabrow"><div class="st-tabs" role="tablist" aria-label="${esc(info.name)}: details">${tabBtns}</div>${statsLink ? `<a class="st-statlink" href="${esc(statsLink)}" target="_blank" rel="noopener">Career stats at ${esc(siteName(statsLink))} ↗</a>` : ""}</div>
-        <div class="pl-grid st-panel">${panes}</div>
-        ${tailHTML.replace(/<section class="more-huskers">/, '<section class="more-huskers st-more">')}
+        <div class="st-body">
+          <aside class="st-side">${tlArgs ? careerTimeline({ ...tlArgs, vertical: true }) : ""}</aside>
+          <div class="st-content">
+            ${timelineHTML}
+            <div class="st-tabrow"><div class="st-tabs" role="tablist" aria-label="${esc(info.name)}: details">${tabBtns}</div>${statsLink ? `<a class="st-statlink" href="${esc(statsLink)}" target="_blank" rel="noopener">Career stats at ${esc(siteName(statsLink))} ↗</a>` : ""}</div>
+            <div class="pl-grid st-panel">${panes}</div>
+          </div>
+        </div>
+        ${tailHTML.replace(/<section class="more-huskers">/, '<section class="more-huskers st-mh">')}
       </div>`;
       };
       $("#app").innerHTML = STEADY.includes(slug) ? steadyHTML() : `<div class="wrap pl c-husker">
