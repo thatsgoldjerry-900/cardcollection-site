@@ -63,7 +63,7 @@ Claude: bring this list up when Ian says he is ready to publish or switch the do
   98 of 156 team names have one (was 63). Still none for ~49 teams, mostly early NFL clubs (Canton Bulldogs, Frankford Yellow
   Jackets), NFL Europe and 1980s USFL teams whose Wikipedia names are shared by later teams; ~9 entries aren't team names
   ("Los Angeles", "Oklahoma State"). Could be finished later with hand-picked Wikipedia pages per team.
-- [ ] **Neon signatures: 228 live.** Automatic searching costs too many tokens for what it finds (Ian, 2026-11-23): stopped after
+- [ ] **Neon signatures: 229 live.** Automatic searching costs too many tokens for what it finds (Ian, 2026-11-23): stopped after
   168 of the 253 Tier 1 players without one (85 unchecked). Add more only from signatures Ian cleans up and sends, or cards he
   names. Exception, 2026-12-04 overnight run (Ian's go-ahead): 108 added from Fan Day sheets and autos on clean white
   backgrounds (index cards, Fan Day pages, white signature strips), each one rendered and checked; busy backgrounds skipped. Standard: clean version (fill holes/streaks, keep the pen's stroke width, no card design or extra words; jersey # or
@@ -196,3 +196,4 @@ Claude: bring this list up when Ian says he is ready to publish or switch the do
 - [x] (done 2026-11-20: 113 backs, reviewed by Ian) Transcribe the custom card backs (89 customs have a back scan) into `data/card-text.json`: the full text for
   "Read the back", plus the player, new facts and new stats for the player page's "From my custom card" section.
   Only facts/stats the player page doesn't already show. Ian checks them before they go live.
+  2026-12-06 to revisit (Ian): Carlos Davis neon signature. Cleaned image is rebuilt from the Team Tandems card; the tops of his two tall strokes are redrawn (hidden by the red jersey), the thin stroke is joined by hand, and the "C" curve and loop meet inside the jersey with a small gap. Ian said parts were missed on the first try; redo again when better detection or a clearer scan is available.
