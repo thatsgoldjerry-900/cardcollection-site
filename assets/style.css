@@ -1899,3 +1899,11 @@ a.st-bdg:hover{border-color:var(--acc)}
 .st-clip{padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .st-clip a{display:block}
 .st-clip img{display:block;width:100%;height:auto;border-radius:8px}
+/* Landscape thumbnails (Husker Bios rows, teammate lists): custom autograph crops can be very wide, so the frame keeps the picture's
+   shape but is capped in width (--M) and shrinks in height to match; the picture shows whole. --ar is set by thumbFit / fdThumb. */
+.hub-ph.land,.pm-ph.land{--H:100.8px;--M:132px;--w:min(var(--M),calc(var(--H) * var(--ar,1.4)));aspect-ratio:auto!important;width:var(--w);height:calc(var(--w) / var(--ar,1.4));max-width:100%}
+.pm-ph.land{--H:56px;--M:80px}
+.hub-ph .fd-th,.pm-ph .fd-th{--H:100.8px;--M:132px;--w:min(var(--M),calc(var(--H) * var(--ar,1.4)));aspect-ratio:auto!important;width:var(--w);height:calc(var(--w) / var(--ar,1.4))}
+.pm-ph .fd-th{--H:56px;--M:80px}
+.hub-ph.land.fd,.pm-ph.land.fd{width:auto;height:auto;min-height:0}
+@media(max-width:760px){.hub-ph.land,.hub-ph .fd-th{--M:120px}}

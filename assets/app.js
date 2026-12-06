@@ -2003,7 +2003,7 @@
   function fdThumb(slug, size) {
     const f = fanDayOf(slug); if (!f) return "";
     const { g, c } = f, [x, y, w, h] = g.box, pos = (v, s) => (s >= 1 ? 0 : (v / (1 - s)) * 100);
-    return `<span class="fd-crop fd-th" style="aspect-ratio:${((w * (g.ar || 1.3)) / h).toFixed(3)};background-image:url('${img(c.id, c.rk, size || 1200)}');background-size:${(100 / w).toFixed(2)}% ${(100 / h).toFixed(2)}%;background-position:${pos(x, w).toFixed(2)}% ${pos(y, h).toFixed(2)}%"></span>`;
+    return `<span class="fd-crop fd-th" style="--ar:${((w * (g.ar || 1.3)) / h).toFixed(3)};aspect-ratio:${((w * (g.ar || 1.3)) / h).toFixed(3)};background-image:url('${img(c.id, c.rk, size || 1200)}');background-size:${(100 / w).toFixed(2)}% ${(100 / h).toFixed(2)}%;background-position:${pos(x, w).toFixed(2)}% ${pos(y, h).toFixed(2)}%"></span>`;
   }
   // The scan a small player preview shows: a Fan Day autograph replaces a scan that is not an autograph (tier above 7), as on the hub and the bio page.
   const pmScan = (p, sport = p.sport) => { const sc0 = p.have ? bestScan(p.name, sport) : null; return sc0 && fanDayOf(p.slug) && playerPhotoTier(sc0, p.name) > 7 ? null : sc0; };
@@ -2923,7 +2923,7 @@
     const sc = document.createElement("script"); sc.src = "https://widgets.proballers.com/dist/player-player-unit-widget-v1.0.js"; sc.onload = go; document.head.appendChild(sc);
   };
   window.thumbFit = (im) => { const w = im.naturalWidth, h = im.naturalHeight, f = im.parentNode;
-    if (w > h * 1.05) { f.classList.add("land"); f.style.aspectRatio = `${w} / ${h}`; } im.classList.add("ok"); };
+    if (w > h * 1.05) { f.classList.add("land"); f.style.aspectRatio = `${w} / ${h}`; f.style.setProperty("--ar", (w / h).toFixed(3)); } im.classList.add("ok"); };   // the frame's size comes from --ar in CSS, capped in width (custom crops can be very wide)
   // List-page fan: a horizontal card stays upright in a frame of its own shape (no bars, nothing trimmed), made wider
   // than the upright cards so it shows at a similar size.
   window.fanFit = (im, src = im) => {
