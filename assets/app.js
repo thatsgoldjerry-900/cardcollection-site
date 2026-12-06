@@ -2497,13 +2497,28 @@
         const proRows = [...(sec["Career history"] || []), ...(sec["Teams"] || []), ...(sec["Playing"] || [])].filter((r) => r.length && !/^\*/.test(r[0]) && !/nebraska/i.test(r.join(" ")));
         const tNames = [...new Set(proRows.map((r) => (r.length === 2 ? r[1] : r[0]).replace(/^→\s*/, "").replace(/\s*\n[\s\S]*$/, "").replace(/\s*\(.*$/, "").replace(/\*+$/, "").trim()).filter(Boolean))];
         const tYears = proRows.flatMap((r) => r.join(" ").match(/(?:19|20)\d{2}/g) || []).map(Number), lt = ((info.letters || {})[sport] || []).length;
-        const spare = [...extra.filter(([, v]) => !(v && v.html) && String(v || "").length <= 48),
+        const spare = [...extra.filter(([k, v, star]) => !(v && v.html) && (String(v || "").length <= 48 || (star && /^honors$/i.test(k) && String(v).length <= 90))),
           tNames.length ? [sport === "baseball" && sec["Teams"] ? "MLB teams" : "Pro teams", tNames.length <= 3 ? tNames.join(", ") : `${tNames.length} teams${tYears.length ? `, ${Math.min(...tYears)}–${Math.max(...tYears)}` : ""}`] : null,
           lt ? ["Nebraska letters", String(lt)] : null].filter(Boolean);
         slots.forEach((f, i) => { if (!(f[1] && String(f[1]).trim()) && spare.length) slots[i] = spare.shift(); });
+        { const h = slots.findIndex((f) => f[2] && /^honors$/i.test(f[0])); if (h >= 0) slots.push(...slots.splice(h, 1)); }   // a card's honors box sits last, as the sixth box
         // The sixth slot is only a place for a spare fact: with none left it is dropped, never shown as an empty box or a repeat.
         for (let i = slots.length - 1; i >= 0; i--) if (slots[i][0] === "__spare") slots.splice(i, 1);
         extra = extra.filter((f) => !slots.includes(f));
+        // What's left from my custom cards goes to the tab it belongs in, not the bio (Ian, 2026-12-06): honors and halls of fame join the
+        // Awards list (each once, ★), career stat lines open the College or Pro stats tab, head coach years join Coaching Career and other
+        // teams join Pro Teams. Anything else stays in the bio.
+        const STAR = ' <span class="star" title="From my custom card">★</span>', isHon = (k) => /^(honors|halls? of fame)$/i.test(k);
+        const have = new Set((awards.match(/<li>[\s\S]*?<\/li>/g) || []).map((x) => norm(x.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&"))));
+        const honX = [...new Set(mine.flatMap((e) => (e.facts || []).filter((r) => r.length === 2 && isHon(r[0])).flatMap((r) => String(r[1]).split(/\s*[,;]\s+(?![^()]*\))/)).map((x) => x.trim()).filter(Boolean)))]
+          .filter((x, i, all) => { const n = norm(x), within = (m) => ` ${m} `.includes(` ${n} `);   // already listed (e.g. "Second-Team All-Big 12" vs Wikipedia's "(1998)"), or part of a fuller honor on the same card
+            return ![...have].some(within) && !all.some((y, j) => j !== i && norm(y) !== n && within(norm(y))); });
+        const statX = extra.filter(([k]) => /stat/i.test(k)), coachX = extra.filter(([k]) => /^head coach$/i.test(k)), teamX = extra.filter(([k]) => /^(other teams\/leagues|nfl)$/i.test(k));
+        extra = extra.filter(([k]) => !isHon(k) && !/stat/i.test(k) && !/^(head coach|other teams\/leagues|nfl)$/i.test(k));
+        const statSec = (rows) => rows.map(([k, v]) => `<section><h2>${esc(k)}${STAR}</h2><p>${esc(v)}</p><p class="note">From my custom card.</p></section>`).join("");
+        const awardsAll = awards + honX.map((x) => `<li>${esc(x)}${STAR}</li>`).join("");
+        const teamsAll = teams + teamX.flatMap(([, v]) => String(v).split(/\s*;\s*/)).filter(Boolean).map((x) => `<li>${esc(x)}${STAR}</li>`).join("");
+        const coachingAll = coaching + coachX.map(([, v]) => `<li>Head coach (${esc(v)})${STAR}</li>`).join("");
         const factHTML = ([k, v, star]) => `<div><dt>${esc(k)}${star ? ' <span class="star" title="From my custom card">★</span>' : ""}</dt><dd${v === "—" ? ' class="no"' : v && !v.html ? ` title="${esc(v)}"` : ""}>${v && v.html ? v.html : esc(v)}</dd></div>`;
         const about = ((DATA.site.playerExtras || {})[slug] || {}).about;
         const watch = playerMedia(slug).map((m) => `<a class="statlink watch" href="${esc(m.url)}" target="_blank" rel="noopener">▶ Watch: ${esc(m.title)} ↗</a>`).join("");
@@ -2513,14 +2528,14 @@
         const TABS = [
           ["bio", "Bio", `<div class="st-bio"><div class="st-bio-main">${refs.length ? `<div class="st-refs">${refs.map((r) => `<button type="button" class="pl-ref" data-ref="${esc(r.id)}" data-ref-name="${esc(info.name)}" aria-label="Open ${esc(r.name)}"><img alt="${esc(r.name)}" loading="lazy" src="${img(r.id, r.rk, 900)}"></button>`).join("")}</div>` : ""}${about ? `<p class="pl-about">${esc(about)}</p>` : ""}${whyHTML}${extra.length ? `<dl class="facts st-extra">${extra.map(factHTML).join("")}</dl>` : ""}${ianBio ? `<div class="bio ian">${textHTML(ianBio)}<p class="note">★ From my custom card, written by me.</p></div>` : ""}${w && w.intro ? `<div class="bio">${w.intro.split("\n\n").map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : !about && !whyHTML && !extra.length && !ianBio ? `<p class="muted">No biography for ${esc(info.name)} yet.</p>` : ""}</div>
             <aside class="st-aside"><section class="st-seas" hidden data-sport="${sport}" data-years="${esc(JSON.stringify(myYears))}"></section>${teammatesHTML(slug, sport, myYears)}</aside></div>`],
-          ["college", "College Stats", sGroups.college.filter(Boolean).join("")],
+          ["college", "College Stats", sGroups.college.filter(Boolean).join("") + statSec(statX.filter(([k]) => !/\b(NFL|MLB|NBA)\b/i.test(k)))],
           ["pro", "Pro Stats", (sGroups.minor.length && sGroups.pro.length)
-            ? `<div class="st-lvl" role="group" aria-label="Pro stats level"><button type="button" class="st-lvb" data-lv="major" aria-pressed="true">Major League Stats</button><button type="button" class="st-lvb" data-lv="minor" aria-pressed="false">Minor League Stats</button></div><div class="st-lvp" data-lv="major">${[statKeyHTML, cardStatsHTML, ...sGroups.pro, pbSec].filter(Boolean).join("")}</div><div class="st-lvp" data-lv="minor" hidden>${sGroups.minor.join("")}</div>`
-            : [statKeyHTML, cardStatsHTML, ...sGroups.minor, ...sGroups.pro, pbSec].filter(Boolean).join("")],
+            ? `<div class="st-lvl" role="group" aria-label="Pro stats level"><button type="button" class="st-lvb" data-lv="major" aria-pressed="true">Major League Stats</button><button type="button" class="st-lvb" data-lv="minor" aria-pressed="false">Minor League Stats</button></div><div class="st-lvp" data-lv="major">${[statKeyHTML, cardStatsHTML, ...sGroups.pro, pbSec, statSec(statX.filter(([k]) => /\b(NFL|MLB|NBA)\b/i.test(k)))].filter(Boolean).join("")}</div><div class="st-lvp" data-lv="minor" hidden>${sGroups.minor.join("")}</div>`
+            : [statKeyHTML, cardStatsHTML, ...sGroups.minor, ...sGroups.pro, pbSec, statSec(statX.filter(([k]) => /\b(NFL|MLB|NBA)\b/i.test(k)))].filter(Boolean).join("")],
           ["cards", "Card Collection Stats", myCardsHTML],
           ["video", "Video", videoHTML + (watch ? `<div>${watch}</div>` : "")],
-          ["awards", "Awards", awards ? `<section class="st-awards"><h2>Awards and Highlights</h2><ul class="plain">${awards}</ul></section>` : ""],
-          ["teams", "Teams", `${teams ? `<section><h2>Pro Teams</h2><ul class="plain">${teams}</ul></section>` : ""}${coaching ? `<section><h2>Coaching Career</h2><ul class="plain">${coaching}</ul></section>` : ""}`]];
+          ["awards", "Awards", awardsAll ? `<section class="st-awards"><h2>Awards and Highlights</h2><ul class="plain">${awardsAll}</ul></section>` : ""],
+          ["teams", "Teams", `${teamsAll ? `<section><h2>Pro Teams</h2><ul class="plain">${teamsAll}</ul></section>` : ""}${coachingAll ? `<section><h2>Coaching Career</h2><ul class="plain">${coachingAll}</ul></section>` : ""}`]];
         const on = TABS.some(([k]) => k === STEADY_TAB) ? STEADY_TAB : "bio";
         const tabBtns = TABS.map(([k, lb, html]) => `<button type="button" role="tab" class="st-tab${html ? "" : " off"}" id="st-t-${k}" data-tab="${k}" aria-controls="st-p-${k}" aria-selected="${k === on}">${lb}</button>`).join("");
         const panes = TABS.map(([k, lb, html]) => `<div class="st-pane" role="tabpanel" id="st-p-${k}" aria-labelledby="st-t-${k}"${k === on ? "" : " hidden"}>${html || `<p class="st-empty">No ${k === "bio" ? "biography" : lb.toLowerCase()} for ${esc(info.name)} yet.</p>`}</div>`).join("");
