@@ -1569,7 +1569,7 @@
       const t = teams.find((q) => q.slug === slug); if (!t) return notFound();
       setTitle(`Huskers on the ${t.name}`);
       const list = idx[slug].slice().sort((a, b) => a.tier - b.tier || (parseInt(b.yrs) || +b.x.year || 0) - (parseInt(a.yrs) || +a.x.year || 0) || a.x.name.localeCompare(b.x.name));
-      const card = (e) => { const sc = e.x.have ? bestScan(e.x.name, "football") : null;
+      const card = (e) => { const sc = pmScan(e.x, "football");
         return `<a class="pm" href="#/player/${e.x.slug}">${e.x.have ? pmPh(sc, e.x.slug) : `<span class="pm-ph pm-need" title="No autograph yet: I need one"><b>Need<br>auto</b></span>`}
           <span class="pm-t"><b>${esc(e.x.name)}${hofMarks(e.x)}</b>${e.yrs ? `<small>${esc(e.yrs)}${e.pfa ? ` <span class="src" title="Year from Pro Football Archives">· Pro Football Archives</span>` : ""}</small>` : ""}</span><span class="pm-go">→</span></a>`; };
       // My cards of this team: scans filed in a Drive folder named for the team (any of its names, e.g. St. Louis Rams), oldest first.
@@ -1668,8 +1668,8 @@
     const like = list.filter((x) => x.slug !== slug)
       .map((x) => ({ x, sameGroup: mine && group(pos(x)) === mine, gap: Math.abs((+x.year || 0) - yr) }))
       .sort((a, b) => (b.sameGroup - a.sameGroup) || (a.gap - b.gap)).slice(0, 6).map((o) => o.x);
-    const card = (x) => { const sc = x.have ? bestScan(x.name, x.sport) : null;
-      return `<a class="pm" href="#/player/${x.slug}"><span class="pm-ph">${sc ? `<img alt="" loading="lazy" src="${img(sc.id, sc.rk, 160)}" onload="thumbFit(this)">` : ""}</span>
+    const card = (x) => { const sc = pmScan(x);
+      return `<a class="pm" href="#/player/${x.slug}">${pmPh(sc, x.slug)}
         <span class="pm-t"><b>${esc(x.name)}${hofMarks(x)}</b><small>${esc(pos(x) || x.league + " Husker")}${x.year ? ` · ${/^\d/.test(x.year) ? "Nebraska through " + esc(x.year) : "On the Nebraska roster"}` : ""}</small></span><span class="pm-go">→</span></a>`; };
     return `<section class="more-huskers"><h2 class="more-h">More Huskers Like ${esc(info.name)}</h2><div class="pm-list">${like.map(card).join("")}</div>${playerNav(slug, info)}</section>`;
   }
@@ -1718,12 +1718,12 @@
       return ys; };
     const mates = allPlayers().filter((x) => x.sport === sport && x.have && x.slug !== slug)
       .map((x) => { const ys = span(x); return { x, ys, n: ys.filter((y) => mine.has(y)).length }; }).filter((o) => o.n)
-      .map((o) => ({ ...o, sc: bestScan(o.x.name, o.x.sport) }))
+      .map((o) => ({ ...o, sc: pmScan(o.x) }))
       .sort((a, b) => b.n - a.n || (!!(HOF && hofFor(b.x)) - !!(HOF && hofFor(a.x))) || (!!b.sc - !!a.sc) || a.x.name.localeCompare(b.x.name)).slice(0, 6);
     if (!mates.length) return "";
     const yr = (ys) => (ys.length > 1 ? `${ys[0]}–${String(ys[ys.length - 1]).slice(-2)}` : `${ys[0]}`);
     const row = ({ x, ys, sc }) => { const pos = (P.get(x.slug) || {}).position || "";
-      return `<a class="pm" href="#/player/${x.slug}"><span class="pm-ph">${sc ? `<img alt="" loading="lazy" src="${img(sc.id, sc.rk, 160)}" onload="thumbFit(this)">` : ""}</span><span class="pm-t"><b>${esc(x.name)}${hofMarks(x)}</b><small>${pos ? `${esc(titlePos(pos))} · ` : ""}Nebraska ${yr(ys)}</small></span></a>`; };
+      return `<a class="pm" href="#/player/${x.slug}">${pmPh(sc, x.slug)}<span class="pm-t"><b>${esc(x.name)}${hofMarks(x)}</b><small>${pos ? `${esc(titlePos(pos))} · ` : ""}Nebraska ${yr(ys)}</small></span></a>`; };
     return `<section class="st-mates"><h3 class="st-k">Teammates in My Collection</h3><div class="pm-list">${mates.map(row).join("")}</div></section>`;
   }
   // After a steady page is drawn: the name shrinks to fit one line, the scroll position carries over from ← / →,
@@ -1990,6 +1990,8 @@
     const { g, c } = f, [x, y, w, h] = g.box, pos = (v, s) => (s >= 1 ? 0 : (v / (1 - s)) * 100);
     return `<span class="fd-crop fd-th" style="aspect-ratio:${((w * (g.ar || 1.3)) / h).toFixed(3)};background-image:url('${img(c.id, c.rk, size || 1200)}');background-size:${(100 / w).toFixed(2)}% ${(100 / h).toFixed(2)}%;background-position:${pos(x, w).toFixed(2)}% ${pos(y, h).toFixed(2)}%"></span>`;
   }
+  // The scan a small player preview shows: a Fan Day autograph replaces a scan that is not an autograph (tier above 7), as on the hub and the bio page.
+  const pmScan = (p, sport = p.sport) => { const sc0 = p.have ? bestScan(p.name, sport) : null; return sc0 && fanDayOf(p.slug) && playerPhotoTier(sc0, p.name) > 7 ? null : sc0; };
   const pmPh = (sc, slug) => { const fd = !sc && fdThumb(slug);
     return fd ? `<span class="pm-ph land fd">${fd}</span>` : `<span class="pm-ph">${sc ? `<img alt="" loading="lazy" src="${img(sc.id, sc.rk, 160)}" onload="thumbFit(this)">` : ""}</span>`; };
   const fdLabel = (c) => (c.name.match(/^\d{4}\s+Husker Fan Day/i) || [c.name])[0];
