@@ -3319,16 +3319,46 @@
       "t": 105
     },
     "le-kevin-smith": {
-      "id": "1MmXGPS5OX1h4NBcT3co2l1h0jU7hBj4y",
+      "src": "assets/signatures/le-kevin-smith.webp",
       "box": [
-        0.146,
-        0.2793,
-        0.448,
-        0.5024
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.6949,
+      "ar": 1.5049,
       "ink": "black",
-      "t": 105
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "zack-bowman": {
+      "src": "assets/signatures/zack-bowman.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.1923,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "carl-nicks": {
+      "src": "assets/signatures/carl-nicks.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.2533,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "nick-gates": {
       "id": "1Gsu0sLA_t3R-QqJigDDNhkmBhExYJtYL",
