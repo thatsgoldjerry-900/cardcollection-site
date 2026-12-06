@@ -1896,3 +1896,6 @@ a.st-bdg:hover{border-color:var(--acc)}
 #rb-confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9000}
 /* Slim top bar on phones: the "This Page / Whole Site" choice opens across the full width of the bar, not just under the narrow search box (Ian, 2026-12-06). */
 @media (max-width:860px){.mbar .search{position:static}.mbar .scope{left:8px;right:8px;top:calc(100% + 6px)}}
+.st-clip{padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.st-clip a{display:block}
+.st-clip img{display:block;width:100%;height:auto;border-radius:8px}

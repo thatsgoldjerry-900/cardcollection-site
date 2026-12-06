@@ -518,6 +518,11 @@
     },
     "dave-mcdonald": {
       "noCollege": true,
+      "clipping": {
+        "img": "assets/clippings/dave-mcdonald-1963.webp",
+        "href": "https://nebnewspapers.unl.edu/lccn/sn96080312/1963-10-09/ed-1/seq-4/#words=Dave+McDonald",
+        "alt": "The Daily Nebraskan, Wednesday, Oct. 9, 1963: a clipping about Dave McDonald, All-University blocking back, who leaves after the first semester to play professional baseball"
+      },
       "about": "McDonald attended the University of Nebraska, but signed a professional baseball contract with New York Yankees during his Freshman year. This contract likely prevented him from competing collegiately for the Huskers. He ran a packed schedule, alternating between minor league baseball, his studies, and multiple intramural/fraternity sports at UNL including Baseball, Basketball, and Football."
     },
     "ricky-simmons": {
