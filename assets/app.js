@@ -516,6 +516,7 @@
   }
   function openDD(at) {
     const btn = at || $("#dd-btn"), m = $("#" + (btn.dataset.menu || "dd-menu"));
+    if (m.querySelector('a[href="#/nfl-huskers"]')) warmHub();
     closeDD();
     const b = btn.getBoundingClientRect();
     m.hidden = false;
@@ -525,10 +526,12 @@
     if (btn.classList.contains("dd-btn")) btn.setAttribute("aria-expanded", "true");
   }
   function closeDD() {
-    document.querySelectorAll(".dd-menu").forEach((m) => { m.hidden = true; });
+    document.querySelectorAll(".dd-menu").forEach((m) => { m.hidden = true; m.querySelectorAll("a.tap").forEach((a) => a.classList.remove("tap")); });
     document.querySelectorAll(".dd-btn").forEach((b) => b.setAttribute("aria-expanded", "false"));
   }
-  document.addEventListener("click", (e) => { if (!e.target.closest(".dd-menu")) closeDD(); else if (e.target.closest("a")) closeDD(); });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".dd-menu")) closeDD(); else if (e.target.closest("a")) { const a = e.target.closest("a"); a.classList.add("tap"); setTimeout(closeDD, 160); } });
+  // Husker Bios is a big page: begin its downloads the moment a finger lands on the link, or the menu opens.
+  document.addEventListener("pointerdown", (e) => { const a = e.target.closest && e.target.closest('.dd-menu a[href="#/nfl-huskers"]'); if (a) warmHub(); }, { passive: true });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.querySelector(".dd-menu:not([hidden])")) { closeDD(); $("#dd-btn").focus(); } });
   addEventListener("scroll", closeDD, { passive: true }); addEventListener("resize", closeDD);
   $("#nav").addEventListener("scroll", closeDD, { passive: true });
@@ -1298,11 +1301,20 @@
   // Small Hall of Fame marks after a name in player lists: bronze for Canton, gold for Nebraska.
   const hofMarks = (x) => (PROHOF[x.slug] ? `<i class="hof-mk pro" title="Pro Football Hall of Fame">${HOF_ICON}</i>` : "")
     + (HOF && hofFor(x) ? `<i class="hof-mk" title="Nebraska Football Hall of Fame">${HOF_ICON}</i>` : "");
-  function loadHub(then) {
+  let HUBNEED = null;
+  function hubNeed() {
+    if (HUBNEED) return HUBNEED;
     const need = [];
     if (!CHECK) need.push(fetch("data/lists/husker-pros.json").then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => (CHECK = d)));
     if (!HOF) need.push(fetch("data/hall-of-fame.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => ((HOF = d.members || []), (CHOF = d.college || []), (PROHOF = d.pro || {}), (PROHOFURL = d.proPaths || {}))));
     if (!PLAYERS) need.push(fetch("data/players.json").then((r) => (r.ok ? r.json() : { players: [] })).catch(() => ({ players: [] })).then((d) => (PLAYERS = withCardBios(d))));
+    if (need.length) { HUBNEED = need; Promise.all(need).then(() => { HUBNEED = null; }, () => { HUBNEED = null; }); }
+    return need;
+  }
+  // Start the Husker Bios downloads early (when the Nebraska menu opens or a finger lands on its link), so the page is ready by the time the tap completes.
+  const warmHub = () => { try { hubNeed(); } catch (e) {} };
+  function loadHub(then) {
+    const need = hubNeed();
     if (!need.length) return then();
     if (!$("#sk")) $("#app").innerHTML = `<p class="loading">Loading…</p>`;   // first load: keep the page outline from index.html
     Promise.all(need).then(then).catch(() => ($("#app").innerHTML = `<p class="empty">This page isn't available yet.</p>`));
