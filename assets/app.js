@@ -1302,19 +1302,20 @@
   const hofMarks = (x) => (PROHOF[x.slug] ? `<i class="hof-mk pro" title="Pro Football Hall of Fame">${HOF_ICON}</i>` : "")
     + (HOF && hofFor(x) ? `<i class="hof-mk" title="Nebraska Football Hall of Fame">${HOF_ICON}</i>` : "");
   let HUBNEED = null;
-  function hubNeed() {
-    if (HUBNEED) return HUBNEED;
+  function hubNeed(light) {
+    if (HUBNEED && !light) return HUBNEED;
     const need = [];
     if (!CHECK) need.push(fetch("data/lists/husker-pros.json").then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => (CHECK = d)));
     if (!HOF) need.push(fetch("data/hall-of-fame.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => ((HOF = d.members || []), (CHOF = d.college || []), (PROHOF = d.pro || {}), (PROHOFURL = d.proPaths || {}))));
-    if (!PLAYERS) need.push(fetch("data/players.json").then((r) => (r.ok ? r.json() : { players: [] })).catch(() => ({ players: [] })).then((d) => (PLAYERS = withCardBios(d))));
-    if (need.length) { HUBNEED = need; Promise.all(need).then(() => { HUBNEED = null; }, () => { HUBNEED = null; }); }
+    if (!PLAYERS && !light) need.push(fetch("data/players.json").then((r) => (r.ok ? r.json() : { players: [] })).catch(() => ({ players: [] })).then((d) => (PLAYERS = withCardBios(d))));
+    if (need.length && !light) { HUBNEED = need; Promise.all(need).then(() => { HUBNEED = null; }, () => { HUBNEED = null; }); }
     return need;
   }
   // Start the Husker Bios downloads early (when the Nebraska menu opens or a finger lands on its link), so the page is ready by the time the tap completes.
-  const warmHub = () => { try { hubNeed(); } catch (e) {} };
-  function loadHub(then) {
-    const need = hubNeed();
+  const warmHub = () => { try { hubNeed(true); } catch (e) {} };
+  // light: the Husker Bios list needs only the autograph list and the Hall of Fame; the big player file (1.2 MB) loads after the list is on screen.
+  function loadHub(then, light) {
+    const need = hubNeed(light);
     if (!need.length) return then();
     if (!$("#sk")) $("#app").innerHTML = `<p class="loading">Loading…</p>`;   // first load: keep the page outline from index.html
     Promise.all(need).then(then).catch(() => ($("#app").innerHTML = `<p class="empty">This page isn't available yet.</p>`));
@@ -1605,7 +1606,7 @@
     setNav("nfl-huskers"); setTitle("Husker Bios");
     loadHub(() => {
       // Every bio: NFL Tier 1, 2 and 3, MLB, NBA, and the Huskers I've made custom cards of (config cardPlayers).
-      const wiki = new Set((PLAYERS.players || []).filter((p) => p.wiki).map((p) => p.slug)), sigs = DATA.site.signatures || {};
+      const wiki = new Set(((PLAYERS && PLAYERS.players) || []).filter((p) => p.wiki).map((p) => p.slug)), sigs = DATA.site.signatures || {};
       const GROUP = { "nfl-tier-1-huskers": "nfl", "nfl-tier-2-huskers": "pro", "pro-football-huskers": "pro", "baseball-mlb": "mlb", "basketball-nba": "nba", "college-huskers": "college" };
       const all = allPlayers().map((p) => ({ ...p, page: wiki.has(p.slug), group: GROUP[p.listSlug] || "more", sig: !!sigs[p.slug] }));
       const have = all.filter((p) => p.have).length, nsig = all.filter((p) => p.sig).length;
@@ -1641,7 +1642,9 @@
       $("#hub-q").addEventListener("input", (e) => { HUB.q = e.target.value.trim(); apply(); });
       $("#hub-sort").addEventListener("change", (e) => { HUB.sort = e.target.value; apply(); });
       apply(); hubIO.observe($("#hub-more"));
-    });
+      // The player file is only for nickname matching in the search box (and the next page): load it now that the list is showing.
+      if (!PLAYERS) fetch("data/players.json").then((r) => (r.ok ? r.json() : null)).then((d) => { if (!d || PLAYERS) return; PLAYERS = withCardBios(d); ALIAS_CACHE.clear(); if (HUB.q && $("#hub-list")) apply(); }).catch(() => {});
+    }, true);
   }
   function hubMore() {
     const list = $("#hub-list"); if (!list) return;
