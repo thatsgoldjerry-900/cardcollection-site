@@ -50,10 +50,13 @@ const ok = (msg) => console.log("ok   " + msg);
   for (let i = 0; i < 80 && tested < 3; i++) {
     await page.evaluate((k) => document.querySelectorAll(".cd[data-i]")[k]?.click(), i);
     await page.waitForTimeout(150);
-    const btn = await page.$("#v-more a.rb-btn");
-    if (!btn) { await page.evaluate(() => document.getElementById("v-close").click()); continue; }
-    const label = (await btn.textContent()).trim();
-    await btn.click();
+    // Read and click inside the page in one step: the viewer can redraw between a lookup and a click.
+    const label = await page.evaluate(() => {
+      const b = document.querySelector("#v-more a.rb-btn");
+      if (!b) return null;
+      const t = b.textContent.trim(); b.click(); return t;
+    });
+    if (label === null) { await page.evaluate(() => document.getElementById("v-close")?.click()); continue; }
     await page.waitForTimeout(700);
     const viewerOpen = await page.evaluate(() => !document.getElementById("viewer").hidden);
     const shown = await page.evaluate(() => document.getElementById("app").innerText.slice(0, 200));

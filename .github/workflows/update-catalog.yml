@@ -74,7 +74,13 @@ jobs:
             git config user.email "noreply@anthropic.com"
             git add data/
             git commit -m "Update card list and stats from Google Drive"
-            git push
+            # Someone may have pushed to main while this build ran: take their commits first, then retry.
+            for try in 1 2 3 4; do
+              git push && break
+              git pull --rebase origin main || git rebase --abort
+              sleep $((try * 5))
+            done || true
+            # If every try lost the race, the next run rebuilds the same data, so don't fail the job (and send an email) for it.
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
