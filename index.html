@@ -62,16 +62,24 @@
   <button type="button" class="mb-b mb-saver" data-saver aria-pressed="false" aria-label="Data saver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V14M9 19V10M14 19V6M19 19V12"/></svg></button>
 </nav>
 <main id="app" tabindex="-1">
-<div class="wrap sk" id="sk" role="status" aria-busy="true">
+<div class="wrap-tiles" id="sk" role="status" aria-busy="true">
 <span class="sr">Loading the collection</span>
-  <section class="hero">
-    <div>
-      <h1>Alex Gordon &amp; Jermaine Dye <em>super collector</em></h1>
-    </div>
-    <figure class="hero-ph"><img alt="Alex Gordon (left) and Ian Badeer (right) in Nebraska gear" width="1024" height="1024" src="assets/hero.webp" srcset="assets/hero-560.webp 560w, assets/hero.webp 1024w" sizes="(max-width: 800px) 320px, 560px"></figure>
-  </section>
-  <section class="stats"><div class="stat"><span class="sk-b sk-num"></span><span class="sk-b sk-lbl"></span></div><div class="stat"><span class="sk-b sk-num"></span><span class="sk-b sk-lbl"></span></div><div class="stat"><span class="sk-b sk-num"></span><span class="sk-b sk-lbl"></span></div><div class="stat"><span class="sk-b sk-num"></span><span class="sk-b sk-lbl"></span></div><div class="stat"><span class="sk-b sk-num"></span><span class="sk-b sk-lbl"></span></div></section>
-  <div class="band"><div class="sec-h"><h2>Newest Additions</h2></div><div class="sk-row"><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span></div></div>
+      <a class="tile-full tile-cards" href="#/cards" style="--tile-bg:#0b0d10;--tile-fg:#ffffff">
+        <div class="tile-copy"><h1>The Cards</h1>
+          <p>Legends remembered through cardboard treasures</p></div>
+        <img class="tile-bg" width="3400" height="1818" src="assets/home-cards.jpg?v=2" alt="">
+      </a>
+      <a class="tile-full tile-players" href="#/nfl-huskers" style="--tile-bg:#e0283f;--tile-fg:#fff8e7">
+        <div class="tile-copy"><p class="tile-k">Husker pro history</p><h1>The Players</h1>
+          <p>Nebraska players who went on to the NFL, MLB, NBA and beyond.</p></div>
+        <img class="tile-bg" width="2752" height="1536" src="assets/home-players.jpg?v=2" alt="Illustrative artwork of a vintage football player (not a real person)">
+        <span class="tile-tag">Illustrative</span>
+      </a>
+      <a class="tile-full tile-chase" href="#/checklist" style="--tile-bg:#c9a46a;--tile-fg:#2a1a08">
+        <div class="tile-copy"><h1>The Chase</h1>
+          <p>One autograph of every Husker to play in the NFL</p></div>
+        <img class="tile-bg" width="3400" height="2261" src="assets/home-chase.jpg?v=2" alt="">
+      </a>
 </div>
 <script>
   // Not the home page: show a plain page outline instead of the home layout (pages have real addresses, e.g. /player/rex-burkhead/,
@@ -80,6 +88,7 @@
     var b = location.pathname.indexOf("/cardcollection-site/") === 0 ? "/cardcollection-site/" : "/";
     var rel = location.pathname.slice(b.length).replace(/(^|\/)index\.html$/, "") || location.hash.replace(/^#?\/?/, "");
     if (!rel) return;
+    document.getElementById("sk").className = "wrap sk";
     if (/^player\//.test(rel)) return void (document.getElementById("sk").innerHTML = '<div class="sk-pl"><span class="sk-b sk-ph"></span><div class="sk-mid"><span class="sk-b sk-title"></span><span class="sk-b sk-line short"></span></div><span class="sk-b sk-box"></span></div><div class="sk-facts"><span class="sk-b"></span><span class="sk-b"></span><span class="sk-b"></span><span class="sk-b"></span><span class="sk-b"></span><span class="sk-b"></span></div><span class="sk-b sk-line"></span><span class="sk-b sk-line"></span><span class="sk-b sk-line short"></span>');
     document.getElementById("sk").innerHTML = '<span class="sk-b sk-title"></span><span class="sk-b sk-line"></span><span class="sk-b sk-line short"></span><div class="sk-grid"><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span><span class="sk-b sk-card"></span></div>';
   })();
@@ -113,7 +122,7 @@
   <section class="v-text" id="v-text" hidden aria-label="Card back text"></section>
   <div class="v-meta" id="v-meta"></div>
 </div>
-<script src="assets/app.min.js?v=20261206s49" defer></script>
+<script src="assets/app.min.js?v=20261206s50" defer></script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
 </html>
