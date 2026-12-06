@@ -1285,7 +1285,11 @@
   let PLAYERS = null;
   // Bios for the custom-card pages (config cardPlayers) are kept in their own list in players.json; the pages use both.
   const withCardBios = (d) => ({ ...d, players: [...(d.players || []), ...(d.cardPlayers || [])] });
-  const HUB = { q: "", show: "all", sort: "scans", shown: 0, rows: [] };
+  // Husker Bios buttons (Ian, 2026-12-06): NFL Tier 1 is the default; "All Football" is every football player (coaches have their own button).
+  const HUB_CHIPS = [["t1", "NFL Tier 1"], ["t2", "NFL Tier 2"], ["fb", "All Football"], ["mlb", "MLB"], ["nba", "NBA"], ["coach", "Husker Coaches"], ["all", "Everyone"]];
+  const HUB_SETS = { all: () => true, t1: (p) => p.listSlug === "nfl-tier-1-huskers", t2: (p) => p.listSlug === "nfl-tier-2-huskers", fb: (p) => p.sport === "football" && !p.coach,
+    mlb: (p) => p.group === "mlb", nba: (p) => p.group === "nba", coach: (p) => p.coach };
+  const HUB = { q: "", show: "t1", sort: "scans", shown: 0, rows: [] };
   // Nebraska Football Hall of Fame (data/hall-of-fame.json, from huskers.com). A player matches on his name
   // (nicknames, Jr. and punctuation aside) and, for players, Nebraska years that line up with his.
   let HOF = null, HOFN = null, CHOF = null, CHOFN = null, PROHOF = {}, PROHOFURL = {};
@@ -1618,14 +1622,15 @@
       // Every bio: NFL Tier 1, 2 and 3, MLB, NBA, and the Huskers I've made custom cards of (config cardPlayers).
       const wiki = new Set(((PLAYERS && PLAYERS.players) || []).filter((p) => p.wiki).map((p) => p.slug)), sigs = DATA.site.signatures || {};
       const GROUP = { "nfl-tier-1-huskers": "nfl", "nfl-tier-2-huskers": "pro", "pro-football-huskers": "pro", "baseball-mlb": "mlb", "basketball-nba": "nba", "college-huskers": "college" };
-      const all = allPlayers().map((p) => ({ ...p, page: wiki.has(p.slug), group: GROUP[p.listSlug] || "more", sig: !!sigs[p.slug] }));
+      // Huskers only (Ian, 2026-12-06): people whose custom-card pages sit outside Nebraska football (Brewer Hicklen, Jermaine Dye) stay off this list; their own pages still work.
+      const all = allPlayers().filter((p) => !(p.card && p.sport !== "football")).map((p) => ({ ...p, page: wiki.has(p.slug), group: GROUP[p.listSlug] || "more", sig: !!sigs[p.slug], coach: !!p.card && /coach/i.test(p.position || "") }));
       const have = all.filter((p) => p.have).length, nsig = all.filter((p) => p.sig).length;
       $("#app").innerHTML = `<div class="wrap hub c-husker">
         <div class="c-head"><div class="kick">Nebraska Cornhuskers</div><div class="c-title"><h1>Husker Bios</h1><div class="c-logos" id="c-logos"></div></div>
           <p>A page for every Nebraska Cornhusker who made the pros, every college Husker I'm tracking, plus a few more I've made custom cards of. Each one tells his story: his Nebraska and pro careers, stats, Hall of Fame honors, a career timeline, my own write-ups from custom cards, and the cards and autographs I have of him.</p>
           <div class="hub-stats"><span><b>${fmt(all.length)}</b> bios</span><span><b>${fmt(nsig)}</b> neon signatures</span></div></div>
         <div class="tools">
-          <div class="chips" role="group" aria-label="Show">${[["all", "Everyone"], ["nfl", "NFL"], ["pro", "Other pro football"], ["college", "College only"], ["mlb", "MLB"], ["nba", "NBA"], ["more", "More Huskers"], ["sig", "Neon signatures"]].filter(([k]) => k === "all" || k === "sig" || all.some((p) => p.group === k)).map(([k, t]) => `<button type="button" class="chip" data-show="${k}" aria-pressed="${HUB.show === k}">${t}</button>`).join("")}</div>
+          <div class="chips" role="group" aria-label="Show">${HUB_CHIPS.map(([k, t]) => `<button type="button" class="chip" data-show="${k}" aria-pressed="${HUB.show === k}">${t}</button>`).join("")}</div>
           <div class="tools-r"><label class="sr" for="hub-q">Find a player</label><input id="hub-q" class="ck-q" type="search" placeholder="Find a player" value="${esc(HUB.q)}">
             <label class="sr" for="hub-sort">Sort</label><select id="hub-sort">${[["scans", "With autographs first"], ["new", "Newest first"], ["old", "Oldest first"], ["most", "Most NFL games"], ["fewest", "Fewest NFL games"], ["az", "A–Z"]].map(([k, t]) => `<option value="${k}"${HUB.sort === k ? " selected" : ""}>${t}</option>`).join("")}</select>
             <span class="count" id="hub-count"></span></div>
@@ -1634,7 +1639,7 @@
       drawLogos("husker-football");
       const apply = () => {
         let q = HUB.q; HUB.fixed = null;
-        const shownBy = (p) => HUB.show === "all" || (HUB.show === "sig" ? p.sig : p.group === HUB.show);
+        const shownBy = HUB_SETS[HUB.show] || HUB_SETS.all;
         const hits = (qq) => all.filter((p) => shownBy(p) && (!qq || playerMatch(p.name, qq)));
         HUB.rows = hits(q);
         if (q && !HUB.rows.length) { const f = fixPlayerQuery(q, all.map((p) => p.name), (f) => hits(f).length > 0); if (f) { HUB.fixed = f; HUB.rows = hits(f); } }
