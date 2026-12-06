@@ -1867,7 +1867,8 @@
     });
   }
   /* ---------- Career timeline (player pages): college and pro stops as bars, events as marks, left to right ---------- */
-  const EVENT_WORDS = [[/\bsigned\b/i, "Signed"], [/\bdrafted\b/i, "Drafted"], [/\b(released|cut)\b/i, "Released"], [/\bwaived\b/i, "Waived"], [/\bclaimed\b/i, "Claimed"],
+  // No "Released" / "Waived" marks (Ian, 2026-12-06): cuts are not milestones, and they sat before the team bar of the same year.
+  const EVENT_WORDS = [[/\bsigned\b/i, "Signed"], [/\bdrafted\b/i, "Drafted"], [/\bclaimed\b/i, "Claimed"],
     [/\btraded\b/i, "Traded"], [/practice squad/i, "Practice squad"], [/active roster/i, "Active roster"], [/injured reserve|\bIR\b/, "Injured reserve"], [/preseason/i, "Preseason"], [/\bretired\b/i, "Retired"]];
   const titlePos = (t) => String(t || "").replace(/(^|[\s/(-])([a-z])/g, (m, a, b) => a + b.toUpperCase());   // "Left fielder" → "Left Fielder"
   function careerTimeline({ pfaCareer, info, schools, careerLines, draft, draftLabel = "NFL draft", note, hof, pro, neb, noteTeams = [], mlb = false, vertical = false }) {
@@ -1905,7 +1906,7 @@
     });
     const d = /undrafted/i.test(String(draft || "")) ? null : String(draft || "").match(/((?:19|20)\d{2})\s*[:/]?\s*(.*)/);
     if (d) marks.push({ y: +d[1], label: draftLabel, sub: d[2].replace(/(\d+)(?:st|nd|rd|th) round,?\s*/i, "Rd $1, ").replace(/(\d+)(?:st|nd|rd|th) overall pick/i, "#$1").replace(/,\s*$/, ""), kind: "d" });
-    // Dated moments from my research notes ("Released by the Broncos on 8/24/94"), one per sentence.
+    // Dated moments from my research notes ("Signed by the Broncos on 8/24/94"), one per sentence.
     if (note && TEAMIDX_NICK) {
       note.split(/(?<=[.!?])\s+|\n+/).forEach((sent) => {
         const ym = [...sent.matchAll(YEAR_RE)][0]; if (!ym) return;
