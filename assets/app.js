@@ -1039,7 +1039,7 @@
   }
   // Card backs stay out of a player's photo box (Ian, 2026-12-05) unless the back shows the autograph: Star Pics, Pro Line portraits
   // and Kent Wells' Elete card. A back is its own file whose name ends in "Back" (optionally followed by "(Hand Signed by ...)").
-  const isPlainBack = (c) => /\bback\s*(?:\([^)]*\))?\s*$/i.test(c.name) && !/star pics|pro line|\belete\b/i.test(c.name);
+  const isPlainBack = (c) => /\bback\s*(?:\([^)]*\))?\s*$/i.test(c.name) && !/star pics|pro line|\belete\b|\(\s*hand signed by\b/i.test(c.name);   // a back signed by someone ("(Hand Signed by Tyrone Fahie)") is the autograph itself
   // One page per published list. #/checklist (no suffix) stays the NFL page so old links keep working.
   const CK_PAGES = [
     { path: "", slug: "nfl-tier-1-huskers", label: "NFL Tier 1 Huskers Autograph List", blurb: "One autograph of every Husker who played in at least one NFL game." },
@@ -1332,9 +1332,9 @@
     || new RegExp(`^\\d{4}(?:-\\d{2})?\\s+${norm(name).split(" ").map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[^#]*?")}[^#]*?\\b(?:signed\\s+)?(?:cut\\s+)?autograph`, "i").test(c.name));
   function bestScan(name, sport = "football") {
     // A Husker with his own collection (Alex Gordon): its Nebraska cards count too, so a Nebraska autograph filed there
-    // beats an unsigned card in the Nebraska folder.
+    // beats an unsigned card in the Nebraska folder. Its autographs count even without "Nebraska" in the name (Jermaine Dye).
     const own = SECTIONS.findIndex((x) => !x.customs && norm(x.title) === norm(name));
-    const all = [...scansFor(name, sport), ...(own < 0 ? [] : CARDS.filter((c) => c.si === own && /\b(?:nebraska|(?:corn)?huskers?)\b/i.test(c.name)))];
+    const all = [...scansFor(name, sport), ...(own < 0 ? [] : CARDS.filter((c) => c.si === own && (/\b(?:nebraska|(?:corn)?huskers?)\b/i.test(c.name) || c.tags.has("auto"))))];
     const tier = (c) => playerPhotoTier(c, name), better = (a, b) => { const k = a.findIndex((v, i) => v !== b[i]); return k >= 0 && a[k]; };
     // Within a tier: him alone (not a group card or program page), then a picture of him (not a cut or index card).
     const rank = (c) => { const t = tier(c); return [...TIERS.map((_, k) => t === k), !multiPlayer(c, name), !noPicture(c, name)]; };
