@@ -2915,7 +2915,9 @@
   // Player-list thumbnails: a horizontal card gets a horizontal frame of its own shape (same height, wider), shown whole.
   // ProBallers Player Unit widget: load its script once, then draw every widget on the page (the SPA adds pages after load).
   window.loadProballers = () => {
-    const go = () => { try { window.PbPlayerPlayerUnitWidget && window.PbPlayerPlayerUnitWidget.render(); } catch (e) {} };
+    // The widget's own render() runs once per page load (it sets rendered = true and returns early after that), so a second NBA player
+    // reached without a reload never drew. After the first draw, call renderWidgets() directly (it also skips re-adding the font and CSS).
+    const go = () => { try { const W = window.PbPlayerPlayerUnitWidget; if (!W) return; if (W.rendered) W.renderWidgets(); else W.render(); } catch (e) {} };
     if (window.PbPlayerPlayerUnitWidget) return go();
     if (window.__pbLoading) return; window.__pbLoading = true;
     const sc = document.createElement("script"); sc.src = "https://widgets.proballers.com/dist/player-player-unit-widget-v1.0.js"; sc.onload = go; document.head.appendChild(sc);
