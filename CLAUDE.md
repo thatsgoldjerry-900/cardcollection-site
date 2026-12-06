@@ -44,6 +44,17 @@ at the start of any data or site task. Per-field detail (source file, writer scr
   sign on black, Ian's request (display only, files untouched).
   Only complete, clean signatures: nothing cut off, no broken loops or streaky ink, no word inscriptions (a jersey # or nickname is fine).
   Check stroke thickness on every cleaned signature (Ian, 2026-12-06): a stroke must not jump between thick and thin; it should keep a pen-like even width and change gradually, or it stops looking like a real signature. Compare the cleaned image to the scan before shipping.
+  **Neon signature workflow (Ian, 2026-12-06; follow it for every new or redone signature):**
+  1. Assess and trace first. Zoom the scan (3x on the signature area) and read the pen path before extracting. Automatic thresholding is only a first
+     guess: on busy backgrounds (holographic foil, dark jerseys, printed text touching the ink) it breaks loops and leaves gaps (Zack Bowman). When it
+     does, trace the centerline by hand from the zoom as a smoothed (Catmull-Rom) polyline drawn at a constant pen width, then overlay it on the scan
+     and nudge it until it sits on the ink.
+  2. Cleanup review, in this order, on every signature: (a) fill gaps and pocks inside strokes; (b) close loops the scan breaks or hides;
+     (c) even thickness along the whole signature (see the stroke-thickness rule below); (d) tidy extras: remove anything that is not on the card
+     (specks, foil or printed text, border or wordmark bits, fragments of a neighboring signature, hand-drawn tags or flourishes you added). A jersey number
+     or nickname that is really signed is fine; if it comes out blobby, leave it out and tell Ian.
+  3. Compare the result to the scan (overlay or side by side), then render the neon panel at its real size (a thin stroke can look gappy once
+     downscaled; thicken it) before pushing, and tell Ian anything you drew by hand.
   A signature entry must be in config/site.json, in data/catalog.json AND in data/site.json (the page reads site.json): after patching the catalog run `python3 scripts/split_catalog.py`, then open the player page and see the sign draw (Ian, 2026-12-06: 13 signatures were missing from site.json and never showed).
   The neon versions are clean representations: filling holes, gaps and streaks, or redrawing a stroke hidden by the card, is fine
   (Ian). Cleaned images live in assets/signatures/; the card scans themselves are never changed.
