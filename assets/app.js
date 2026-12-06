@@ -2030,7 +2030,7 @@
   const fdLabel = (c) => (c.name.match(/^\d{4}\s+Husker Fan Day/i) || [c.name])[0];
   function signatureHTML(slug, name) {
     const g = (DATA.site.signatures || {})[slug]; if (!g || !g.box) return "";
-    const c = CARDS.find((x) => x.id === g.id); if (!c) return "";
+    const c = CARDS.find((x) => x.id === g.id) || (g.src ? {} : null); if (!c) return "";   // a cleaned image (src) needs no card id
     const [, , w, h] = g.box, ar = g.ar || 0.7;
     requestAnimationFrame(() => drawNeon(slug, c, g));
     return `<div class="sig-panel" role="img" aria-label="${esc(name)}'s signature">

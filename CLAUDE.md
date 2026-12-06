@@ -44,6 +44,7 @@ at the start of any data or site task. Per-field detail (source file, writer scr
   sign on black, Ian's request (display only, files untouched).
   Only complete, clean signatures: nothing cut off, no broken loops or streaky ink, no word inscriptions (a jersey # or nickname is fine).
   Check stroke thickness on every cleaned signature (Ian, 2026-12-06): a stroke must not jump between thick and thin; it should keep a pen-like even width and change gradually, or it stops looking like a real signature. Compare the cleaned image to the scan before shipping.
+  A signature entry must be in config/site.json, in data/catalog.json AND in data/site.json (the page reads site.json): after patching the catalog run `python3 scripts/split_catalog.py`, then open the player page and see the sign draw (Ian, 2026-12-06: 13 signatures were missing from site.json and never showed).
   The neon versions are clean representations: filling holes, gaps and streaks, or redrawing a stroke hidden by the card, is fine
   (Ian). Cleaned images live in assets/signatures/; the card scans themselves are never changed.
   In binder view only, graded cards are cropped on screen to show the card without its slab (Ian's request; files untouched),
