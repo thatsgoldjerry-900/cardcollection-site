@@ -2671,16 +2671,6 @@
       ],
       "ar": 1.6667
     },
-    "fabian-washington": {
-      "id": "1l2S2gbUPJLMBdY19m912Ze05rt3CI-NS",
-      "box": [
-        0.179,
-        0.6458,
-        0.3539,
-        0.1633
-      ],
-      "ar": 0.7153
-    },
     "bill-barnett": {
       "id": "1jQ22LH54s7DPOo84wY6FlsSKAE9YgnVf",
       "box": [
@@ -3355,6 +3345,104 @@
         1
       ],
       "ar": 1.2533,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "sam-koch": {
+      "src": "assets/signatures/sam-koch.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 0.8954,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "trevor-johnson": {
+      "src": "assets/signatures/trevor-johnson.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.3958,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "josh-brown": {
+      "src": "assets/signatures/josh-brown.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.7439,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "cory-ross": {
+      "src": "assets/signatures/cory-ross.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.148,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "fabian-washington": {
+      "src": "assets/signatures/fabian-washington.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.7589,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "chris-kelsay": {
+      "src": "assets/signatures/chris-kelsay.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.4789,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "dejuan-groce": {
+      "src": "assets/signatures/dejuan-groce.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.5846,
       "ink": "black",
       "t": 120,
       "grow": 0,
@@ -4592,21 +4680,6 @@
         0.2091
       ],
       "ar": 0.7099,
-      "ink": "blue",
-      "t": 30,
-      "w": 1600,
-      "grow": 1,
-      "minArea": 0.0003
-    },
-    "dejuan-groce": {
-      "id": "1BCLpdUWpRDO8UyyVI53OIbrKnt3SEFVY",
-      "box": [
-        0.0035,
-        0.7424,
-        0.5245,
-        0.2489
-      ],
-      "ar": 0.7153,
       "ink": "blue",
       "t": 30,
       "w": 1600,
