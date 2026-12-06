@@ -53,7 +53,20 @@ at the start of any data or site task. Per-field detail (source file, writer scr
      (c) even thickness along the whole signature (see the stroke-thickness rule below); (d) tidy extras: remove anything that is not on the card
      (specks, foil or printed text, border or wordmark bits, fragments of a neighboring signature, hand-drawn tags or flourishes you added). A jersey number
      or nickname that is really signed is fine; if it comes out blobby, leave it out and tell Ian.
-  3. Compare the result to the scan (overlay or side by side), then render the neon panel at its real size (a thin stroke can look gappy once
+  3. Gates before pushing (added 2026-12-06 after Sam Koch came out poorly even though the mask "looked fine"; a black-and-white mask judged from memory is not a review):
+     (a) Stroke inventory: on the gridded 3x zoom, list every stroke, loop, crossing, tick and terminal of the signature BEFORE extracting, noting each ink color
+         (black, blue-black, purple all count). After extracting, overlay the mask contour on the scan and tick off every item; hunt for ink the mask missed
+         (a "missed ink" overlay: ink-colored scan pixels outside the mask, painted magenta, ignoring background) and for mask where there is no ink.
+     (b) Never delete regions with hand-drawn rectangles where the signature crosses a busy area (helmet, shoe, stripe): that truncates real strokes. Remove
+         background by color/size, or trace through the area, and check that every stroke runs to its true end.
+     (c) Run `python3 scripts/sig_check.py assets/signatures/<slug>.webp`. It reports stroke width spread (even pen width), width as drawn in the 130px panel (THIN
+         = hairline that looks broken; thicken or dilate until it is not), stray specks and ragged edges. Fix every flag or explain it to Ian.
+     (d) Look at the neon panel at its real size AND blown up, next to the scan, not only the mask. Judge as Ian will: complete, even, clean, and not thinner or
+         heavier than the other signatures on the site.
+     (e) If the first extraction fails any gate, switch to tracing (step 1) instead of tuning thresholds again. For a hard scan (ink over dark stripes or
+         photos, several ink colors, foil), ask Ian up front for a level-adjusted copy (he supplied one for Sam Koch and it extracted far better).
+     (f) Show Ian a scan | result comparison for hard ones when finishing, and say which gates it passed.
+  4. Compare the result to the scan (overlay or side by side), then render the neon panel at its real size (a thin stroke can look gappy once
      downscaled; thicken it) before pushing, and tell Ian anything you drew by hand.
   A signature entry must be in config/site.json, in data/catalog.json AND in data/site.json (the page reads site.json): after patching the catalog run `python3 scripts/split_catalog.py`, then open the player page and see the sign draw (Ian, 2026-12-06: 13 signatures were missing from site.json and never showed).
   The neon versions are clean representations: filling holes, gaps and streaks, or redrawing a stroke hidden by the card, is fine
