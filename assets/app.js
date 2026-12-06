@@ -2536,6 +2536,7 @@
           ["video", "Video", videoHTML + (watch ? `<div>${watch}</div>` : "")],
           ["awards", "Awards", awardsAll ? `<section class="st-awards"><h2>Awards and Highlights</h2><ul class="plain">${awardsAll}</ul></section>` : ""],
           ["teams", "Teams", `${teamsAll ? `<section><h2>Pro Teams</h2><ul class="plain">${teamsAll}</ul></section>` : ""}${coachingAll ? `<section><h2>Coaching Career</h2><ul class="plain">${coachingAll}</ul></section>` : ""}`]];
+        if (((DATA.site.playerExtras || {})[slug] || {}).noCollege) TABS.splice(TABS.findIndex(([k]) => k === "college"), 1);   // never competed in college (Dave McDonald): no College Stats tab
         const on = TABS.some(([k]) => k === STEADY_TAB) ? STEADY_TAB : "bio";
         const tabBtns = TABS.map(([k, lb, html]) => `<button type="button" role="tab" class="st-tab${html ? "" : " off"}" id="st-t-${k}" data-tab="${k}" aria-controls="st-p-${k}" aria-selected="${k === on}">${lb}</button>`).join("");
         const panes = TABS.map(([k, lb, html]) => `<div class="st-pane" role="tabpanel" id="st-p-${k}" aria-labelledby="st-t-${k}"${k === on ? "" : " hidden"}>${html || `<p class="st-empty">No ${k === "bio" ? "biography" : lb.toLowerCase()} for ${esc(info.name)} yet.</p>`}</div>`).join("");
