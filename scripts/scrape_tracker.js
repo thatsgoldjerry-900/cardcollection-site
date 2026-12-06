@@ -15,6 +15,7 @@ async function grab(pg, p) {
     const fact = (k) => { const el = [...document.querySelectorAll("dt,.fact-k,.pf-k,b,th,td")].find((e) => e.innerText.trim().toLowerCase() === k.toLowerCase()); const n = el && (el.nextElementSibling || el.parentElement.nextElementSibling); return n ? n.innerText.trim() : ""; };
     return { h2, tl: h2.some((h) => /career timeline/i.test(h)), c: bars("c"), p: bars("p"), neb: !!document.querySelector(".tl-bar.neb"), undated: !!document.querySelector(".tl-undated"), undatedTeams: [...document.querySelectorAll(".tl-undated .tl-team")].map((e) => e.innerText.trim()),
       badName: [...new Set((document.body.innerText.match(/super[- ]?collections?/gi) || []).filter((m) => !/^Super Collections?$/.test(m)))],
+      soon: (() => { const m = document.body.innerText.match(/(?:Signed ([^.\n]*)\. )?Scan coming soon/i); return m ? (m[1] || "signed").toLowerCase() : ""; })(),   // a player marked Have whose page says "Scan coming soon" (and what he signed)
       position: fact("Position"), games: fact("NFL games"), text: (document.querySelector("main,#app,body") || document.body).innerText.length };
   });
   r.wide = await phoneOverflow(pg);

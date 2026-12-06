@@ -65,7 +65,7 @@ for p in P:
         'logoMiss': sorted({b['t'].split(' (')[0].strip() for b in pb if not b['logo']}), 'logoHave': sum(1 for b in pb if b['logo']), 'logoBars': len(pb),
         'games': g, 'proStats': proStatsShown, 'collegeStats': collegeStatsShown,
         'undatedTeams': pg.get('undatedTeams', []), 'pfaBars': sum(1 for x in pg.get('p', []) if x.get('pfa')), 'badName': pg.get('badName', []),
-        'have': bool(p.get('have')), 'wide': pg.get('wide'),
+        'have': bool(p.get('have')), 'soon': pg.get('soon', ''), 'wide': pg.get('wide'),
         'check': (lambda wl, fin_, lt: [x for x in (
             (f'Wikipedia says Nebraska ended {wl[0]}, my final year is {fin_}' if wl[0] and fin_ and wl[0] != fin_ else ''),
             (f'letter years end {lt}, past Wikipedia ({wl[0]}) and my final year ({fin_ or "none"})' if wl[0] and lt and lt > wl[0] and (not fin_ or lt > fin_) else ''),   # a letter year before the end year is normal: letters are not the full timeline
@@ -101,6 +101,7 @@ metrics = {
     'logos': [sum(r['logoHave'] for r in pl_), sum(r['logoBars'] for r in pl_)],
     'proStats': [sum(r['proStats'] for r in pl_ if not r['proStatsExempt']), sum(1 for r in pl_ if not r['proStatsExempt'])],
     'collegeStats': [sum(r['collegeStats'] for r in pl_ if r['final'] >= 1962 and not r['oline']), sum(1 for r in pl_ if r['final'] >= 1962 and not r['oline'])],
+    'scans': [sum(r['have'] and not r['soon'] for r in pl_), sum(r['have'] for r in pl_)],
     'signatures': [SIGS, sum(r['have'] for r in pl_)],
     'phoneOk': [len(pl_) + len(T.get('_pages') or {}) - sum(1 for r in pl_ if r['wide']) - len(pages), len(pl_) + len(T.get('_pages') or {})],
     'dataChecks': [len(pl_) - sum(1 for r in pl_ if r['check']), len(pl_)],
