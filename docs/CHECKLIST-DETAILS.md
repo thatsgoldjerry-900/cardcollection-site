@@ -63,11 +63,12 @@ Claude: bring this list up when Ian says he is ready to publish or switch the do
   98 of 156 team names have one (was 63). Still none for ~49 teams, mostly early NFL clubs (Canton Bulldogs, Frankford Yellow
   Jackets), NFL Europe and 1980s USFL teams whose Wikipedia names are shared by later teams; ~9 entries aren't team names
   ("Los Angeles", "Oklahoma State"). Could be finished later with hand-picked Wikipedia pages per team.
-- [ ] **Neon signatures: 216 live.** Automatic searching costs too many tokens for what it finds (Ian, 2026-11-23): stopped after
+- [ ] **Neon signatures: 222 live.** Automatic searching costs too many tokens for what it finds (Ian, 2026-11-23): stopped after
   168 of the 253 Tier 1 players without one (85 unchecked). Add more only from signatures Ian cleans up and sends, or cards he
   names. Exception, 2026-12-04 overnight run (Ian's go-ahead): 108 added from Fan Day sheets and autos on clean white
   backgrounds (index cards, Fan Day pages, white signature strips), each one rendered and checked; busy backgrounds skipped. Standard: clean version (fill holes/streaks, keep the pen's stroke width, no card design or extra words; jersey # or
   nickname OK), saved in assets/signatures/ and set in config "signatures" with "src". Don't over-thicken (Adduci looked blobby).
+  2026-12-06 basketball batch (Ian's request): 6 added (Eric Johnson, Roby, Banton, McVeigh, Piatkowski, Tony Farmer). Not clean enough from the scans I have, so skipped: Stu Lantz (faint ink on a slabbed photo), Dave Hoppen and Rich King (black ink merges with dark card art), Mikki Moore (over a busy jersey), Erick Strickland (crosses the printed "Autographics" word and the ball). Need a better scan or a clean image from Ian.
 - [x] **Wikipedia bios (and college stats) for the card-only bios** (done 2026-11-22, run from Claude's machine; Wikipedia
   answered again). scripts/build_players.py now also reads config/site.json `cardPlayers` (same sports filters) and saves them as
   `cardPlayers` in data/players.json; the page shows the bio under Ian's write-up, plus a Coaching career list for coaches.
