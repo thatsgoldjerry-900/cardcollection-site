@@ -2461,7 +2461,7 @@
             ret: g("kickReturns", "YDS") + g("puntReturns", "YDS") >= 400 && [(g("kickReturns", "YDS") + g("puntReturns", "YDS")) * 0.8, [stat("Return yards", g("kickReturns", "YDS") + g("puntReturns", "YDS"), NEBS)]] };
           const hint = /quarterback/.test(pos) ? "pass" : /running back|fullback|halfback|tailback|\bback\b/.test(pos) ? "rush" : /receiver|tight end|wingback|split end/.test(pos) ? "rec" : DEF.test(pos) ? "def" : /kicker|punter/.test(pos) ? "kick" : "";
           const best = (hint && C[hint]) || Object.values(C).filter(Boolean).sort((a, b) => b[0] - a[0])[0];
-          if (best) st = best[1].filter(Boolean);
+          if (best) st = best[1].filter((x) => x && x.b !== "0");   // a stat the source never recorded reads 0: leave it out (Jean-Baptiste had no tackle numbers, Ian 2026-12-06)
         }
         const tot = !football && p && p.collegeStats && p.collegeStats.tables.map((t) => ({ h: t.head, r: t.rows.find((r) => /^total/i.test(r[0] || "")) || (t.rows.length === 1 ? t.rows[0] : null) })).find((t) => t.r);
         if (!st.length && tot) {
