@@ -2165,7 +2165,7 @@
         const b = best.get(kind(k)); if (!b || String(v).length > String(b[1]).length) best.set(kind(k), [k, v, true]); }));
       facts.push(...best.values());
       const cardStats = mine.map((e) => e.stats).filter((st) => st && (st.rows || []).length > 1);
-      const ianBio = [...new Set(mine.map((e) => e.story).filter(Boolean))].join("\n\n");
+      const ianBio = [...new Set(mine.flatMap((e) => String(e.story || "").split(/\n\n+/)).map((t) => t.trim()).filter((t) => t && !/^This custom art card is designed as an homage/i.test(t)))].join("\n\n");   // each paragraph once; the card-design line stays on the card back only (Ian, 2026-12-06)
       const statKey = Object.keys(sec).find((k) => /statistics/i.test(k));
       // A list section, in whichever name this sport's infobox uses; "2022–2024 | Team" rows read as "Team (2022–2024)".
       const list = (...ks) => { const k = ks.find((x) => sec[x] && sec[x].length); return k ? sec[k].map((r) => `<li>${esc((r.length === 2 ? `${r[1].replace(/^→\s*/, "↳ ")} (${r[0]})` : r[0]).replace(/\s*\n\s*/g, " · "))}</li>`).join("") : ""; };
