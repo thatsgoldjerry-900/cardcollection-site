@@ -5141,7 +5141,12 @@
     "carlos-davis": {"src": "assets/signatures/carlos-davis.webp", "box": [0, 0, 1, 1], "ar": 1.6729, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "khalil-davis": {"src": "assets/signatures/khalil-davis.webp", "box": [0, 0, 1, 1], "ar": 2.2041, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "joshua-kalu": {"src": "assets/signatures/joshua-kalu.webp", "box": [0, 0, 1, 1], "ar": 0.8696, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
-    "daimion-stafford": {"src": "assets/signatures/daimion-stafford.webp", "box": [0, 0, 1, 1], "ar": 2.9286, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002}
+    "daimion-stafford": {"src": "assets/signatures/daimion-stafford.webp", "box": [0, 0, 1, 1], "ar": 2.9286, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "aaron-green": {"src": "assets/signatures/aaron-green.webp", "box": [0, 0, 1, 1], "ar": 2.2549, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "dejon-gomes": {"src": "assets/signatures/dejon-gomes.webp", "box": [0, 0, 1, 1], "ar": 1.0179, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "ricky-henry": {"src": "assets/signatures/ricky-henry.webp", "box": [0, 0, 1, 1], "ar": 0.8304, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "keith-williams": {"src": "assets/signatures/keith-williams.webp", "box": [0, 0, 1, 1], "ar": 2.8312, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "lydon-murtha": {"src": "assets/signatures/lydon-murtha.webp", "box": [0, 0, 1, 1], "ar": 0.9823, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002}
   },
   "fanDay": {
     "_help": "Fan Day sheets (multi-signed, one box per player with his name printed under it): each player's box, cropped on screen only, on his page. id = the sheet's Drive image ID; box = [left, top, width, height] as fractions; ar = sheet width / height.",
