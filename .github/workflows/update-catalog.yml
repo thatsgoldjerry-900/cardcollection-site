@@ -1,8 +1,9 @@
-# Rebuilds the card list from Google Drive once a night (2am Central, Ian 2026-12-06) and publishes the site to GitHub Pages.
+# Publishes the site to GitHub Pages. Pushes to main only publish what is in the repo (they never read the Drive folders and never commit).
+# The Drive re-read (new/renamed/changed images) and the data commit run only when Ian says he changed something in Drive or his spreadsheet
+# and a run is started by hand ("Run workflow", or `gh api` workflow dispatch) (Ian, 2026-12-06). There is no timer.
+# The private lists are still read on every publish: they are never saved in the repo, so the live site needs them each time.
 name: Update cards and publish
 on:
-  schedule:
-    - cron: "7 8 * * *"        # 08:07 UTC = 2:07am Central (3:07am in summer time)
   workflow_dispatch:         # "Run workflow" for an instant update
     inputs:
       allow_card_drop:
@@ -27,11 +28,13 @@ jobs:
         run: pip install --quiet openpyxl google-auth requests
       - name: Keep the current card list for the safety check
         run: cp data/catalog.json "$RUNNER_TEMP/catalog-before.json"
-      - name: Read Drive folders
+      - name: Read Drive folders (by-hand runs only)
+        if: github.event_name != 'push'
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: python3 scripts/build_catalog.py
       - name: Safety check (the card list didn't lose cards by accident)
+        if: github.event_name != 'push'
         env:
           ALLOW_CARD_DROP: ${{ inputs.allow_card_drop && '1' || '' }}
         run: python3 scripts/catalog_gate.py "$RUNNER_TEMP/catalog-before.json" data/catalog.json >> "$GITHUB_STEP_SUMMARY"
@@ -67,7 +70,8 @@ jobs:
           NODE_PATH=$PWD/node_modules node scripts/scrape_tracker.js
           python3 scripts/build_tracker.py
           kill %1 || true
-      - name: Save the updated card list
+      - name: Save the updated card list (by-hand runs only)
+        if: github.event_name != 'push'
         run: |
           if ! git diff --quiet data/; then
             git config user.name "catalog-bot"
