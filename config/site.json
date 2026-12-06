@@ -5144,7 +5144,7 @@
     "daimion-stafford": {"src": "assets/signatures/daimion-stafford.webp", "box": [0, 0, 1, 1], "ar": 2.9286, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "aaron-green": {"src": "assets/signatures/aaron-green.webp", "box": [0, 0, 1, 1], "ar": 2.2549, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "dejon-gomes": {"src": "assets/signatures/dejon-gomes.webp", "box": [0, 0, 1, 1], "ar": 1.0179, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
-    "ricky-henry": {"src": "assets/signatures/ricky-henry.webp", "box": [0, 0, 1, 1], "ar": 0.8304, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "ricky-henry": {"src": "assets/signatures/ricky-henry.webp", "box": [0, 0, 1, 1], "ar": 0.8073, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "keith-williams": {"src": "assets/signatures/keith-williams.webp", "box": [0, 0, 1, 1], "ar": 2.8312, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "lydon-murtha": {"src": "assets/signatures/lydon-murtha.webp", "box": [0, 0, 1, 1], "ar": 0.9823, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002}
   },
