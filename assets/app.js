@@ -2424,7 +2424,11 @@
         // 3 Notable stats.
         const num = (v) => parseFloat(String(v).replace(/[,%]/g, "").replace(/^\./, "0.")) || 0;
         const nf = (x) => (Number.isInteger(x) ? fmt(x) : String(Math.round(x * 10) / 10));
-        const stat = (k, v, sc, sub) => ({ c: "nstat", k, b: typeof v === "number" ? nf(v) : String(v), sc, s: sub || "" });
+        // A stat of exactly 1 uses the singular label (Home Run, not Home Runs).
+        const SING = [[/\bruns batted\b/i, "run batted"], [/\bpasses\b/i, "pass"], [/\btackles\b/i, "tackle"], [/\bgames\b/i, "game"], [/\binnings\b/i, "inning"],
+          [/\b(yards|touchdowns|runs|goals|bases|walks|hits|wins|sacks|interceptions|receptions|assists|rebounds|steals|blocks|strikeouts|saves|points|losses|doubles|triples|homers)\b/i, null]];
+        const one = (k) => { let o = String(k); for (const [re, to] of SING) { const m = o.match(re); if (!m) continue; const w = m[0], r = to || (/^losses$/i.test(w) ? w.slice(0, -2) : w.slice(0, -1)); o = o.replace(re, w[0] === w[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r); break; } return o; };
+        const stat = (k, v, sc, sub) => ({ c: "nstat", k: (typeof v === "number" ? v : parseFloat(String(v).replace(/,/g, ""))) === 1 && /^\d+$/.test(String(v)) ? one(k) : k, b: typeof v === "number" ? nf(v) : String(v), sc, s: sub || "" });
         let st = [];
         if (football && college) {
           const T = {}; Object.values(college).forEach((yr) => Object.entries(yr || {}).forEach(([cat, o]) => { const t = T[cat] || (T[cat] = {}); Object.entries(o || {}).forEach(([k, v]) => { t[k] = (t[k] || 0) + num(v); }); }));
