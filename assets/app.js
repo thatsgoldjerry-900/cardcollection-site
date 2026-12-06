@@ -3334,26 +3334,44 @@
     const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; document.body.appendChild(cv);
     const g = cv.getContext("2d"); g.scale(dpr, dpr);
-    const n = Math.round(Math.min(260, Math.max(120, W / 5))), t0 = performance.now(), LIFE = 7500;
-    // Pieces start in a band above the top edge, spread across the full width, and fall past the bottom.
+    const n = Math.round(Math.min(300, Math.max(150, W / 4))), t0 = performance.now();
+    // Pieces start in a band above the top edge, spread across the full width, and fall to the bottom of the screen, where they stack into a pile.
     const bits = Array.from({ length: n }, (_, k) => ({
-      x: Math.random() * W, y: -20 - Math.random() * H * 0.9, w: 6 + Math.random() * 7, h: 9 + Math.random() * 9,
-      hue: (k / n) * 360 + Math.random() * 20, vy: 90 + Math.random() * 130, sway: 20 + Math.random() * 40, ph: Math.random() * 6.28,
-      sp: 2 + Math.random() * 4, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 8 }));
-    let last = t0, raf = 0;
+      x: Math.random() * W, y: -20 - Math.random() * H * 0.6, w: 6 + Math.random() * 7, h: 9 + Math.random() * 9,
+      hue: (k / n) * 360 + Math.random() * 20, vy: 140 + Math.random() * 160, sway: 20 + Math.random() * 40, ph: Math.random() * 6.28,
+      sp: 2 + Math.random() * 4, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 8, on: true }));
+    // The pile: a height for every 3px column, and a layer that holds the landed pieces.
+    const COL = 3, hm = new Float32Array(Math.ceil(W / COL) + 2), pile = document.createElement("canvas");
+    pile.width = W * dpr; pile.height = H * dpr; const pg = pile.getContext("2d"); pg.scale(dpr, dpr);
+    let last = t0, raf = 0, fading = false;
     const stop = () => { cancelAnimationFrame(raf); cv.remove(); };
     addEventListener("hashchange", stop, { once: true });
+    const land = (b, x) => {
+      const c0 = Math.max(0, Math.floor((x - b.w / 2) / COL)), c1 = Math.min(hm.length - 1, Math.floor((x + b.w / 2) / COL));
+      let top = 0; for (let c = c0; c <= c1; c++) top = Math.max(top, hm[c]);
+      for (let c = c0; c <= c1; c++) hm[c] = top + 2.6;
+      const y = H - top - 1.4; b.on = false;
+      pg.save(); pg.translate(x, y); pg.rotate((Math.random() - 0.5) * 0.5); pg.scale(1, 0.28 + Math.random() * 0.12);
+      pg.fillStyle = `hsl(${b.hue} 95% 58%)`; pg.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); pg.restore();
+    };
     const frame = (now) => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      g.clearRect(0, 0, W, H); let alive = 0;
+      g.clearRect(0, 0, W, H); g.drawImage(pile, 0, 0, W, H); let falling = 0;
       bits.forEach((b) => {
+        if (!b.on) return;
         b.y += b.vy * dt; b.rot += b.vr * dt; b.ph += b.sp * dt;
-        const x = b.x + Math.sin(b.ph) * b.sway; if (b.y < H + 20) alive++;
-        if (b.y < -20 || b.y > H + 20) return;
+        const x = Math.max(0, Math.min(W, b.x + Math.sin(b.ph) * b.sway)), col = Math.min(hm.length - 1, Math.floor(x / COL));
+        if (b.y + 3 >= H - hm[col] - 1.4) return land(b, x);
+        falling++;
+        if (b.y < -20) return;
         g.save(); g.translate(x, b.y); g.rotate(b.rot); g.scale(1, Math.cos(b.ph * 1.3));   // tumbling
         g.fillStyle = `hsl(${b.hue} 95% 58%)`; g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); g.restore();
       });
-      if (alive && now - t0 < LIFE + 4000) raf = requestAnimationFrame(frame); else stop();
+      if (!falling && !fading) {   // everything has landed: hold the pile a moment, then let it fade slowly
+        fading = true; setTimeout(() => { cv.style.transition = "opacity 4s ease-in"; cv.style.opacity = "0"; setTimeout(stop, 4200); }, 1500);
+      }
+      if (!fading || cv.style.opacity !== "0") raf = requestAnimationFrame(frame);
+      if (now - t0 > 16000 && !fading) bits.forEach((b) => b.on && land(b, b.x));   // safety: never wait forever
     };
     raf = requestAnimationFrame(frame);
   }
