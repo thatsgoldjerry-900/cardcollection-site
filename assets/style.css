@@ -1801,14 +1801,15 @@ a.st-bdg:hover{border-color:var(--acc)}
 .st-awards{grid-column:1/-1}.st-awards ul{columns:3 240px;column-gap:40px}
 .st-empty{margin:0;padding:60px 20px;text-align:center;color:var(--mu);border:1px dashed var(--line);border-radius:12px}
 .st-mh{margin-top:40px}
-@media (min-width:1101px){.pl-steady .tl-sec{display:none}}
-@media (max-width:1100px){.st-body{display:block;margin-top:0}.st-side{display:none}.st-bdgs{height:250px}.st-bdgs .nstat b{font-size:56px}.st-bdgs.n1 .nstat b{font-size:80px}.st-bdgs.n1 .yrs b{font-size:48px}.st-bdgs.n1 b{font-size:24px}.st-bdgs.n2 b{font-size:19px}.st-bdgs.n3 b{font-size:15px}.st-bdgs.n3 .st-bic{display:none}
+/* The vertical timeline replaces the horizontal one at every width (phones included). */
+.pl-steady .tl-sec{display:none}
+@media (max-width:1100px){.st-body{display:block;margin-top:0}.st-side{margin:24px 0 0}.st-side .vtl-box{max-height:none;overflow:visible;margin-top:12px}.st-bdgs{height:250px}.st-bdgs .nstat b{font-size:56px}.st-bdgs.n1 .nstat b{font-size:80px}.st-bdgs.n1 .yrs b{font-size:48px}.st-bdgs.n1 b{font-size:24px}.st-bdgs.n2 b{font-size:19px}.st-bdgs.n3 b{font-size:15px}.st-bdgs.n3 .st-bic{display:none}
   .st-hero{grid-template-columns:240px minmax(0,1fr) 240px;gap:28px;height:400px}.st-sig{height:110px}
   .st-facts{grid-template-columns:repeat(3,minmax(0,1fr))}.st-facts div{height:88px}}
 @media (max-width:820px){.st-hero{grid-template-columns:1fr;grid-template-rows:none;height:auto;gap:18px}.pl-steady .pl-card{max-width:300px}.st-sig{flex:none;height:120px}.st-tabrow{flex-wrap:wrap}.st-tabs{flex-basis:100%}.st-statlink{order:-1;padding:10px 0 0}
   .st-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-steady .st-bar{flex-wrap:wrap}.pl-steady .st-bar .pl-nav{width:100%}
   .pl-steady .st-bar .pl-nav a,.pl-steady .st-bar .pl-nav span{width:auto;flex:1;min-width:0}.st-sig:empty{display:none}
-  .st-name{height:auto;line-height:1.1}.st-bdgs{height:auto}.st-bdg,.st-bdgs>.hof{flex:none;min-height:78px}.st-bdgs.n1 .st-bdg{min-height:150px}.st-bdgs.n3 .st-bic{display:grid}}
+  .st-name{height:auto;line-height:1.1}.st-bdgs{height:auto}.st-bdg,.st-bdgs>.hof{flex:none;min-height:78px}.st-bdgs.n1 .st-bdg{min-height:150px}.st-bdgs.n3 .st-bdg:not(.nstat):not(.yrs) .st-bic{display:grid}.pl-steady .pl-card{margin-inline:auto;width:100%}}
 /* Bio tab: the bio on the left; how Nebraska did in his seasons and his teammates in my collection on the right. */
 .st-bio{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
 .st-bio-main{min-width:0;display:flex;flex-direction:column;gap:16px}
