@@ -1483,7 +1483,7 @@
   // ("Released by the Broncos on 8/24/94", "the Raiders in '92"), else the nearest one before it
   // ("Released 8/17/88 after the Bears"), stopping at another team's name. A line can also start with the year
   // ("04 - Chiefs (Preseason)"). Two-digit years are 19xx or 20xx.
-  const YEAR_RE = /\b\d{1,2}[/.-]\d{1,2}[/.-](\d{4}|\d{2})\b|['’](\d{2})\b|\b((?:19|20)\d{2})\b|^[ \t]*(\d{2})[ \t]*[-–—][ \t]/gm;
+  const YEAR_RE = /(?:^|[^\d/])\d{1,2}[/.-]\d{1,2}[/.-](\d{4}|\d{2})\b|['’](\d{2})\b|\b((?:19|20)\d{2})\b|^[ \t]*(\d{2})[ \t]*[-–—][ \t]/gm;
   function noteYear(note, i, e, nick) {
     const cut = (str) => { const k = str.search(/[.!?](\s|$)|\n/); return k < 0 ? str.length : k; };
     const startS = Math.max(note.lastIndexOf("\n", i) + 1, ...[...note.slice(0, i).matchAll(/[.!?]\s/g)].map((x) => x.index + 2));
