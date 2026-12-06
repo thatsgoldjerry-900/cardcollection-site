@@ -85,12 +85,6 @@
           "label": "2020–Present"
         }
       ],
-      "extraLinks": [
-        {
-          "label": "Gordon cards for trade (TCDb)",
-          "url": "https://www.tcdb.com/Profile.cfm/DyeHardFan"
-        }
-      ],
       "driveFolderName": "Alex Gordon",
       "freshUploadDate": "2025-01-01",
       "_help": "Read from the Drive folder named 'Alex Gordon' (found by name); groups are year ranges from the year at the start of each file name (\"maxYear\"). Scans in its 'Duplicates' subfolder go to the Duplicates page. freshUploadDate: renamed re-uploads the robot can't match aren't shown as NEW (remove once the re-upload is done)."
@@ -4830,7 +4824,7 @@
         0.1848,
         0.6779,
         0.6091,
-        0.1566
+        0.18
       ],
       "ar": 0.7099,
       "ink": "blue",
