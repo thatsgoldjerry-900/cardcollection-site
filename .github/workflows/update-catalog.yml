@@ -1,8 +1,8 @@
-# Rebuilds the card list from Google Drive every 6 hours and publishes the site to GitHub Pages.
+# Rebuilds the card list from Google Drive once a night (2am Central, Ian 2026-12-06) and publishes the site to GitHub Pages.
 name: Update cards and publish
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "7 8 * * *"        # 08:07 UTC = 2:07am Central (3:07am in summer time)
   workflow_dispatch:         # "Run workflow" for an instant update
     inputs:
       allow_card_drop:
