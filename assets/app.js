@@ -1021,7 +1021,7 @@
   const norm = (t) => String(t).toLowerCase().replace(/\b([a-z])\.(?=[a-z](?:\.|\b))/g, "$1").replace(/["“”][^"“”]*["“”]/g, " ").replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
   // A player's scans come only from their own sport's Nebraska section, so two Huskers with the
   // same name in different sports (e.g. Eric Johnson, football and basketball) never share cards.
-  const scanIndex = {};
+  const scanIndex = {}, scanWords = {}, scanMemo = {};
   const SPORT_OF_LIST = { "nfl-tier-1-huskers": "football", "nfl-tier-2-huskers": "football", "pro-football-huskers": "football", "baseball-mlb": "baseball", "basketball-nba": "basketball", "college-huskers": "football" };
   function scansFor(name, sport = "football") {
     if (!scanIndex[sport]) {
@@ -1031,11 +1031,19 @@
       const who = (c) => { const m = c.name.match(/\(\s*hand signed by ([^)]+)\)/i); return m ? m[1] : c.name; };
       // Plus the customs-only Drive folders ("Customs"): a custom of him shows on his page wherever Ian files it.
       scanIndex[sport] = si < 0 ? [] : CARDS.filter((c) => c.si === si || (SECTIONS[c.si].customs && SECTIONS[si].slug.startsWith("husker-"))).map((c) => [" " + norm(who(c)) + " ", c]);
+      // Word index: a name can only be in a card's text if its first word is one of that card's words, so look up that word's cards
+      // instead of testing every card for every player (the Husker Bios list asks for hundreds of players at once).
+      const W = new Map(); scanIndex[sport].forEach((e, k) => new Set(e[0].trim().split(" ")).forEach((w) => { const a = W.get(w); if (a) a.push(k); else W.set(w, [k]); }));
+      scanWords[sport] = W; scanMemo[sport] = new Map();
     }
     const n = norm(name); if (n.split(" ").length < 2) return [];
     // Cards filed under another name for him (config/site.json "playerAliases": "Les McDonald" → "Lester McDonald").
     const ns = [n, ...(((DATA && DATA.site.playerAliases) || {})[name] || []).map(norm)];
-    return scanIndex[sport].filter(([t]) => ns.some((x) => t.includes(" " + x + " "))).map(([, c]) => c).filter((c) => !isPlainBack(c));
+    const key = ns.join("|"), memo = scanMemo[sport]; if (memo.has(key)) return memo.get(key).slice();
+    const E = scanIndex[sport], W = scanWords[sport], ids = new Set();
+    ns.forEach((x) => (W.get(x.split(" ")[0]) || []).forEach((k) => { if (E[k][0].includes(" " + x + " ")) ids.add(k); }));
+    const out = [...ids].sort((a, b) => a - b).map((k) => E[k][1]).filter((c) => !isPlainBack(c));
+    memo.set(key, out); return out.slice();
   }
   // Card backs stay out of a player's photo box (Ian, 2026-12-05) unless the back shows the autograph: Star Pics, Pro Line portraits
   // and Kent Wells' Elete card. A back is its own file whose name ends in "Back" (optionally followed by "(Hand Signed by ...)").
@@ -1388,14 +1396,16 @@
     const m = x.match(/^(.*?)\s+((?:19|20)\d{2}.*)$/), nick = (m ? m[1] : x).trim(), names = Object.keys(teams || {}), y = m ? +m[2].slice(0, 4) : 0;
     const full = (y && eraClub(nick, y)) || names.find((t) => t === nick) || names.find((t) => t.endsWith(" " + nick)) || nick;
     return { nick, full, key: ERA_LOGO[full] || full, yrs: m ? m[2].replace(/(\d)\s*-\s*(\d)/g, "$1–$2") : "" }; });
-  let PNAMES = null;
+  let PNAMES = null, PSET = null, PMAX = 2;
   function multiPlayer(c, name) {
     // A list of signers: "Program Page 15 - Randy Florell, Derrie Nelson, Dan Pensick, Bill Barnett".
     if (/[A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)+\s*,\s*[A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)+/.test(c.name.replace(/\b(?:AU|MEM|MANU|RC|SSP|SP|SN\d+|PR\d+)\b,?/g, ""))) return true;
     if (/\b(dual|duos?|trios?|triple|quad|quads|tandem|combos?|pairings|teammates|and (?:\w+ )?others)\b/i.test(c.name.replace(/triple threads/i, ""))) return true;
-    if (!PNAMES) PNAMES = [...new Set((CHECK ? allPlayers() : []).map((p) => norm(p.name)).filter((n) => n.split(" ").length > 1))];
-    const t = " " + norm(c.name) + " ", me = norm(name);
-    return PNAMES.some((n) => n !== me && t.includes(" " + n + " ") && !me.includes(n));
+    if (!PNAMES) { PNAMES = [...new Set((CHECK ? allPlayers() : []).map((p) => norm(p.name)).filter((n) => n.split(" ").length > 1))]; PSET = new Set(PNAMES); PMAX = Math.max(2, ...PNAMES.map((n) => n.split(" ").length)); }
+    // Is another player's full name a run of words in this card's name? Look up each run of words instead of testing every player name.
+    const me = norm(name), ws = norm(c.name).split(" ");
+    for (let i = 0; i < ws.length; i++) for (let L = 2, ph = ws[i]; L <= PMAX && i + L <= ws.length; L++) { ph += " " + ws[i + L - 1]; if (PSET.has(ph) && ph !== me && !me.includes(ph)) return true; }
+    return false;
   }
   // Player pages for every name on the NFL, MLB and NBA lists. Slugs match scripts/build_players.py:
   // a name already used by an earlier list gets "-baseball" or "-basketball" added.
