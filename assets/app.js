@@ -2001,10 +2001,12 @@
       <span class="fd-crop" style="aspect-ratio:${((w * (g.ar || 1.3)) / h).toFixed(3)};background-image:url('${img(c.id, c.rk, 1600)}');background-size:${(100 / w).toFixed(2)}% ${(100 / h).toFixed(2)}%;background-position:${pos(x, w).toFixed(2)}% ${pos(y, h).toFixed(2)}%"></span></button>`;
   }
   // A small Fan Day crop for list thumbnails (team pages, Husker Bios), where a player has no card scan of his own.
+  // The sheet is loaded only when its row scrolls into view (data-bg, see fdLazy below), and only as wide as the crop needs:
+  // the crop is at most ~150px wide on screen, so the sheet needs about 2 x 150 / (the crop's width as a fraction of the sheet) pixels.
   function fdThumb(slug, size) {
     const f = fanDayOf(slug); if (!f) return "";
     const { g, c } = f, [x, y, w, h] = g.box, pos = (v, s) => (s >= 1 ? 0 : (v / (1 - s)) * 100);
-    return `<span class="fd-crop fd-th" style="--ar:${((w * (g.ar || 1.3)) / h).toFixed(3)};aspect-ratio:${((w * (g.ar || 1.3)) / h).toFixed(3)};background-image:url('${img(c.id, c.rk, size || 1200)}');background-size:${(100 / w).toFixed(2)}% ${(100 / h).toFixed(2)}%;background-position:${pos(x, w).toFixed(2)}% ${pos(y, h).toFixed(2)}%"></span>`;
+    return `<span class="fd-crop fd-th" style="--ar:${((w * (g.ar || 1.3)) / h).toFixed(3)};aspect-ratio:${((w * (g.ar || 1.3)) / h).toFixed(3)};background-size:${(100 / w).toFixed(2)}% ${(100 / h).toFixed(2)}%;background-position:${pos(x, w).toFixed(2)}% ${pos(y, h).toFixed(2)}%" data-bg="${esc(img(c.id, c.rk, size || Math.min(1600, Math.max(400, Math.ceil(300 / w / 100) * 100))))}"></span>`;
   }
   // The scan a small player preview shows: a Fan Day autograph replaces a scan that is not an autograph (tier above 7), as on the hub and the bio page.
   const pmScan = (p, sport = p.sport) => { const sc0 = p.have ? bestScan(p.name, sport) : null; return sc0 && fanDayOf(p.slug) && playerPhotoTier(sc0, p.name) > 7 ? null : sc0; };
@@ -2923,6 +2925,10 @@
     if (window.__pbLoading) return; window.__pbLoading = true;
     const sc = document.createElement("script"); sc.src = "https://widgets.proballers.com/dist/player-player-unit-widget-v1.0.js"; sc.onload = go; document.head.appendChild(sc);
   };
+  const fdLazy = (() => { const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); const u = e.target.dataset.bg; if (u) e.target.style.backgroundImage = `url('${u}')`; }), { rootMargin: "300px" }) : null;
+    const scan = (n) => { if (n.nodeType !== 1) return; (n.matches && n.matches("[data-bg]") ? [n] : []).concat([...n.querySelectorAll("[data-bg]")]).forEach((el) => { if (io) io.observe(el); else el.style.backgroundImage = `url('${el.dataset.bg}')`; }); };
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(scan))).observe(document.documentElement, { childList: true, subtree: true });
+    return scan; })();
   window.thumbFit = (im) => { const w = im.naturalWidth, h = im.naturalHeight, f = im.parentNode;
     if (w > h * 1.05) { f.classList.add("land"); f.style.aspectRatio = `${w} / ${h}`; f.style.setProperty("--ar", (w / h).toFixed(3)); } im.classList.add("ok"); };   // the frame's size comes from --ar in CSS, capped in width (custom crops can be very wide)
   // List-page fan: a horizontal card stays upright in a frame of its own shape (no bars, nothing trimmed), made wider
