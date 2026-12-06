@@ -65,6 +65,9 @@ at the start of any data or site task. Per-field detail (source file, writer scr
          heavier than the other signatures on the site.
      (e) If the first extraction fails any gate, switch to tracing (step 1) instead of tuning thresholds again. For a hard scan (ink over dark stripes or
          photos, several ink colors, foil), ask Ian up front for a level-adjusted copy (he supplied one for Sam Koch and it extracted far better).
+         Hand-drawing strokes from coordinates is a last resort (Ian, 2026-12-06: it reinvented Koch's S, "am", K and 4): first try an ink-color mask on the
+         level-adjusted copy (dark in R and G, so black, blue-black and purple all count; drop shoe/stripe bits by whole component, never by rectangle), then fill
+         small gaps with the purple mask, close and smooth. Overlay the contour on the scan before shipping; only trace where the scan truly hides the ink.
      (f) Show Ian a scan | result comparison for hard ones when finishing, and say which gates it passed.
   4. Compare the result to the scan (overlay or side by side), then render the neon panel at its real size (a thin stroke can look gappy once
      downscaled; thicken it) before pushing, and tell Ian anything you drew by hand.
