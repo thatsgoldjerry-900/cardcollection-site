@@ -1892,3 +1892,5 @@ a.st-bdg:hover{border-color:var(--acc)}
 .v-mid b a::after{content:"";position:absolute;inset:-6px -4px;z-index:1}
 .v-mid:has(b a){cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:rgba(224,40,63,.18)}
 .v-mid:has(b a):active{background:rgba(255,255,255,.08)}
+
+#rb-confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9000}

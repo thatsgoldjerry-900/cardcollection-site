@@ -3327,8 +3327,39 @@
   }
   /* A glowing rainbow arcs up behind the cards for a finished rainbow (display only; skipped for reduced motion). */
   const RB_CELEB = new Set();
+  let rbTurn = 0;   // the button alternates: the glowing rainbow, then falling rainbow confetti (Ian, 2026-12-06)
+  function confetti() {
+    const old = document.getElementById("rb-confetti"); if (old) old.remove();
+    const cv = document.createElement("canvas"); cv.id = "rb-confetti"; cv.setAttribute("aria-hidden", "true");
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; document.body.appendChild(cv);
+    const g = cv.getContext("2d"); g.scale(dpr, dpr);
+    const n = Math.round(Math.min(260, Math.max(120, W / 5))), t0 = performance.now(), LIFE = 7500;
+    // Pieces start in a band above the top edge, spread across the full width, and fall past the bottom.
+    const bits = Array.from({ length: n }, (_, k) => ({
+      x: Math.random() * W, y: -20 - Math.random() * H * 0.9, w: 6 + Math.random() * 7, h: 9 + Math.random() * 9,
+      hue: (k / n) * 360 + Math.random() * 20, vy: 90 + Math.random() * 130, sway: 20 + Math.random() * 40, ph: Math.random() * 6.28,
+      sp: 2 + Math.random() * 4, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 8 }));
+    let last = t0, raf = 0;
+    const stop = () => { cancelAnimationFrame(raf); cv.remove(); };
+    addEventListener("hashchange", stop, { once: true });
+    const frame = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      g.clearRect(0, 0, W, H); let alive = 0;
+      bits.forEach((b) => {
+        b.y += b.vy * dt; b.rot += b.vr * dt; b.ph += b.sp * dt;
+        const x = b.x + Math.sin(b.ph) * b.sway; if (b.y < H + 20) alive++;
+        if (b.y < -20 || b.y > H + 20) return;
+        g.save(); g.translate(x, b.y); g.rotate(b.rot); g.scale(1, Math.cos(b.ph * 1.3));   // tumbling
+        g.fillStyle = `hsl(${b.hue} 95% 58%)`; g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); g.restore();
+      });
+      if (alive && now - t0 < LIFE + 4000) raf = requestAnimationFrame(frame); else stop();
+    };
+    raf = requestAnimationFrame(frame);
+  }
   function celebrate() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (rbTurn++ % 2) return confetti();
     const old = document.getElementById("rb-glow"); if (old) old.remove();
     const el = document.createElement("div"); el.id = "rb-glow"; el.setAttribute("aria-hidden", "true");
     document.body.appendChild(el); setTimeout(() => el.remove(), 9400);
