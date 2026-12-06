@@ -5137,7 +5137,8 @@
     "dicaprio-bootle": {"id": "1W5FlvF2mwCb_-4GNheZLh319aBMZJhpk", "box": [0.1663, 0.6645, 0.6254, 0.2136], "ar": 0.7133, "ink": "red", "t": 60, "minArea": 0.0008, "w": 1600},
     "carlos-davis": {"src": "assets/signatures/carlos-davis.webp", "box": [0, 0, 1, 1], "ar": 1.7647, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "khalil-davis": {"src": "assets/signatures/khalil-davis.webp", "box": [0, 0, 1, 1], "ar": 2.2041, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
-    "joshua-kalu": {"src": "assets/signatures/joshua-kalu.webp", "box": [0, 0, 1, 1], "ar": 0.8696, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002}
+    "joshua-kalu": {"src": "assets/signatures/joshua-kalu.webp", "box": [0, 0, 1, 1], "ar": 0.8696, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "daimion-stafford": {"src": "assets/signatures/daimion-stafford.webp", "box": [0, 0, 1, 1], "ar": 2.9286, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002}
   },
   "fanDay": {
     "_help": "Fan Day sheets (multi-signed, one box per player with his name printed under it): each player's box, cropped on screen only, on his page. id = the sheet's Drive image ID; box = [left, top, width, height] as fractions; ar = sheet width / height.",

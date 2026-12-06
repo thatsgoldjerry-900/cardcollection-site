@@ -63,7 +63,7 @@ Claude: bring this list up when Ian says he is ready to publish or switch the do
   98 of 156 team names have one (was 63). Still none for ~49 teams, mostly early NFL clubs (Canton Bulldogs, Frankford Yellow
   Jackets), NFL Europe and 1980s USFL teams whose Wikipedia names are shared by later teams; ~9 entries aren't team names
   ("Los Angeles", "Oklahoma State"). Could be finished later with hand-picked Wikipedia pages per team.
-- [ ] **Neon signatures: 229 live.** Automatic searching costs too many tokens for what it finds (Ian, 2026-11-23): stopped after
+- [ ] **Neon signatures: 230 live.** Automatic searching costs too many tokens for what it finds (Ian, 2026-11-23): stopped after
   168 of the 253 Tier 1 players without one (85 unchecked). Add more only from signatures Ian cleans up and sends, or cards he
   names. Exception, 2026-12-04 overnight run (Ian's go-ahead): 108 added from Fan Day sheets and autos on clean white
   backgrounds (index cards, Fan Day pages, white signature strips), each one rendered and checked; busy backgrounds skipped. Standard: clean version (fill holes/streaks, keep the pen's stroke width, no card design or extra words; jersey # or
