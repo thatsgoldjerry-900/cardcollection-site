@@ -1,9 +1,11 @@
 # Publishes the site to GitHub Pages. Pushes to main only publish what is in the repo (they never read the Drive folders and never commit).
-# The Drive re-read (new/renamed/changed images) and the data commit run only when Ian says he changed something in Drive or his spreadsheet
-# and a run is started by hand ("Run workflow", or `gh api` workflow dispatch) (Ian, 2026-12-06). There is no timer.
+# The Drive re-read (new/renamed/changed images) and the data commit run once a night at 2am Central (Ian, 2026-12-06), and whenever Ian says he
+# changed something in Drive or his spreadsheet and a run is started by hand ("Run workflow", or `gh api` workflow dispatch).
 # The private lists are still read on every publish: they are never saved in the repo, so the live site needs them each time.
 name: Update cards and publish
 on:
+  schedule:
+    - cron: "7 8 * * *"        # 08:07 UTC = 2:07am Central (3:07am in summer time)
   workflow_dispatch:         # "Run workflow" for an instant update
     inputs:
       allow_card_drop:

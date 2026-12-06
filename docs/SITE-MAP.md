@@ -115,7 +115,7 @@ Where each fact on a player page comes from: the table "What a player's bio page
 
 ## Workflows (`.github/workflows/`, details in `docs/AUTOMATION.md`)
 
-- `update-catalog.yml`: pushes to `main` only publish (private lists are re-read, Drive and the data commit are skipped). The Drive re-read runs by hand only, when Ian says he changed Drive or the spreadsheet: Drive → catalog → lists → static pages → deploy.
+- `update-catalog.yml`: pushes to `main` only publish (private lists are re-read, Drive and the data commit are skipped). The Drive re-read runs nightly at 2am Central and by hand when Ian says Drive or the spreadsheet changed: Drive → catalog → lists → static pages → deploy.
 - `refresh-players.yml`: Mondays: 25 players (15 active pros, 10 oldest checks) refreshed, gates run, artifact only, nothing committed.
 - `qa-review.yml`: privacy check, drift check, browser smoke test on every site change.
 - `perf-budget.yml`: minified files current and under budget. `dead-links.yml`: Tuesdays, link check.
