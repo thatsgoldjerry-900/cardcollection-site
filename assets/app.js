@@ -1653,7 +1653,7 @@
       const sc0 = p.have ? bestScan(p.name, p.sport) : null, sc = sc0 && fanDayOf(p.slug) && playerPhotoTier(sc0, p.name) > 7 ? null : sc0;
       const nm = `<a class="hub-name" href="#/player/${p.slug}">${hl(p.name, HUB.fixed || HUB.q)}${hofMarks(p)}</a>`;
       return `<li class="hub-row ${p.have ? "have" : "need"}">
-        ${sc ? `<button type="button" class="hub-ph" data-scan="${esc(p.name)}" data-sport="${p.sport || "football"}" data-k="${Math.max(0, scansFor(p.name, p.sport).indexOf(sc))}" aria-label="View ${esc(p.name)}'s autograph"><img loading="lazy" alt="" src="${img(sc.id, sc.rk, 240)}" onload="thumbFit(this)"></button>`
+        ${sc ? `<button type="button" class="hub-ph" data-scan="${esc(p.name)}" data-sport="${p.sport || "football"}" data-k="${Math.max(0, scansFor(p.name, p.sport).indexOf(sc))}" aria-label="View ${esc(p.name)}'s autograph"><img loading="lazy" alt="" src="${img(sc.id, sc.rk, 180)}" onload="thumbFit(this)"></button>`
              : fanDayOf(p.slug) ? `<button type="button" class="hub-ph land fd" data-i="${fanDayOf(p.slug).c.i}" aria-label="View ${esc(p.name)}'s autograph on ${esc(fanDayOf(p.slug).c.name)}">${fdThumb(p.slug)}</button>`
              : `<div class="hub-ph none">${p.have ? esc(p.signed || "Signed") : "Need"}</div>`}
         <div class="hub-info">${nm}<div class="hub-meta">${esc({ nfl: "NFL", pro: "Pro football", college: "College", mlb: "MLB", nba: "NBA", more: p.tagline || (p.position ? "Nebraska · " + p.position : "Nebraska") }[p.group])}${p.year ? ` · ${/^\d/.test(p.year) ? "Nebraska through " + esc(p.year) : "On the Nebraska roster"}` : ""}${p.games ? ` · ${esc(p.games)} NFL game${parseInt(p.games) === 1 ? "" : "s"}` : ""}${p.group === "nfl" && p.notes ? ` · ${esc(p.notes)}` : ""}</div>
