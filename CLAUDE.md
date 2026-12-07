@@ -69,6 +69,10 @@ at the start of any data or site task. Per-field detail (source file, writer scr
          level-adjusted copy (dark in R and G, so black, blue-black and purple all count; drop shoe/stripe bits by whole component, never by rectangle), then fill
          small gaps with the purple mask, close and smooth. Overlay the contour on the scan before shipping; only trace where the scan truly hides the ink.
      (f) Show Ian a scan | result comparison for hard ones when finishing, and say which gates it passed.
+     (g) Show every signature in the chat as soon as it is pushed (Ian, 2026-12-07), so he can review it without opening the site. For each one, in the
+         same reply as the push, run `python3 scripts/sig_preview.py assets/signatures/<slug>.webp <out>.png <scan-crop>.png` (scan | red neon on black,
+         plus the panel at its real 130px height) and send it with SendUserFile (display "render"), one image per signature, naming the card used.
+         Do this for redos and fixes too, not only new signatures. It approximates the site's sign (shape, completeness, pen weight), not the exact glow.
   4. Compare the result to the scan (overlay or side by side), then render the neon panel at its real size (a thin stroke can look gappy once
      downscaled; thicken it) before pushing, and tell Ian anything you drew by hand.
   A signature entry must be in config/site.json, in data/catalog.json AND in data/site.json (the page reads site.json): after patching the catalog run `python3 scripts/split_catalog.py`, then open the player page and see the sign draw (Ian, 2026-12-06: 13 signatures were missing from site.json and never showed).
