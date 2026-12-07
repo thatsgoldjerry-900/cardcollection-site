@@ -1930,6 +1930,13 @@
         if (v.length && !spans.some((x) => x.lane === "p" && x.label === label)) spans.push({ lane: "p", a: Math.min(...v), b: Math.max(...v), label, fromNote: true });
       }
     }
+    // "Also played in the XFL in 2020", "went to play in the CFL in 1955-1956": the league as the stop.
+    if (note && !mlb) {
+      for (const m of note.matchAll(/\b(?:in|with)\s+the\s+(XFL|USFL|UFL|CFL|AFL|AAFC|WFL|NFL Europe|Arena Football League|IFL|FXFL|AAF)\s+in\s+((?:19|20)\d{2})(?:\s*[-–]\s*((?:19|20)?\d{2}))?/g)) {
+        const a = +m[2], b = m[3] ? (m[3].length === 2 ? Math.floor(a / 100) * 100 + +m[3] : +m[3]) : a;
+        if (!spans.some((x) => x.lane === "p" && x.label.endsWith(`(${m[1]})`) && x.a === a) && !spans.some((x) => x.lane === "p" && x.label === m[1] && x.a === a)) spans.push({ lane: "p", a, b, label: m[1], fromNote: true });
+      }
+    }
     const d = /undrafted/i.test(String(draft || "")) ? null : String(draft || "").match(/((?:19|20)\d{2})\s*[:/]?\s*(.*)/);
     if (d) marks.push({ y: +d[1], label: draftLabel, sub: d[2].replace(/(\d+)(?:st|nd|rd|th) round,?\s*/i, "Rd $1, ").replace(/(\d+)(?:st|nd|rd|th) overall pick/i, "#$1").replace(/,\s*$/, ""), kind: "d" });
     // Dated moments from my research notes ("Signed by the Broncos on 8/24/94"), one per sentence.
