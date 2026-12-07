@@ -3378,6 +3378,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "turner-gill": {
+      "src": "assets/signatures/turner-gill.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.3422,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "carlos-polk": {
       "src": "assets/signatures/carlos-polk.webp",
       "box": [
