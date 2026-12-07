@@ -3392,6 +3392,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "correll-buckhalter": {
+      "src": "assets/signatures/correll-buckhalter.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.2479,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "carlos-polk": {
       "src": "assets/signatures/carlos-polk.webp",
       "box": [
