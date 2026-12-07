@@ -90,6 +90,13 @@ for s, stops in TL.items():
     for e in stops:
         if not (isinstance(e.get("label"), str) and isinstance(e.get("a"), int) and isinstance(e.get("b"), int) and e["a"] <= e["b"]): bad("leagues: bad stop", s)
 
+# data/pfa-bio.json (scripts/pfa_bio.py): every slug is a known player with a Pro Football Archives url.
+if os.path.exists(os.path.join(ROOT, "data", "pfa-bio.json")):
+    _known = {p["slug"] for p in players}
+    for _s, _v in load("data", "pfa-bio.json").get("players", {}).items():
+        if _s not in _known: bad("pfa-bio: unknown player", _s)
+        elif not str(_v.get("url", "")).startswith(("https://www.profootballarchives.com/", "https://profootballarchives.com/")): bad("pfa-bio: no PFA url", _s)
+
 print(f"checked {len(players)} players: letters {sum(1 for p in players if p.get('letters'))}, rosterYears {len(R)}, "
       f"collegeNote {len(N)}, baseballStats {len(B)}, college fills {len(F)}, collegeStats {len(CS)}")
 for n in notes: print("note:", n)

@@ -1485,13 +1485,15 @@
   // Rams; "*" marks an offseason or practice-squad stint) and from the teams named in my research notes.
   let NFLTEAMS = null, TEAMIDX = null, NFLTEAMS_LIST = null;
   // Team years from Pro Football Archives, for teams my notes name without a year (data/team-years.json).
-  let TEAMYEARS = {}, TEAMLEAGUES = {}, TEAMCAREERS = {}, TEAMDRAFTS = {}, TEAMLOGOS = {};   // TEAMLOGOS: logos by team name of the time (data/logos.json, "era")
+  let TEAMYEARS = {}, TEAMLEAGUES = {}, TEAMCAREERS = {}, TEAMDRAFTS = {}, TEAMLOGOS = {}, PFABIO = {};   // TEAMLOGOS: logos by team name of the time (data/logos.json, "era")
   // MLB club logos for the player timelines (data/logos.json "clubs": teams, alias = career-table name → club key).
   let SPORTLOGOS = {};
   const sportLogosData = () => logosFile().then((d) => (SPORTLOGOS = d.clubs || {}));
   const nflTeamData = () => NFLTEAMS || (NFLTEAMS = Promise.all([
     fetch("data/nfl-teams.json").then((r) => (r.ok ? r.json() : { teams: [] })).then((d) => d.teams || []).catch(() => []),
     fetch("data/team-years.json").then((r) => (r.ok ? r.json() : {})).then((d) => { TEAMYEARS = d.players || {}; TEAMCAREERS = d.careers || {}; TEAMLEAGUES = d.leagues || {}; TEAMDRAFTS = d.drafts || {}; }).catch(() => {}),
+    // Born / height / weight / position / high school from each player's Pro Football Archives page (data/pfa-bio.json); only fills what the bio lacks.
+    fetch("data/pfa-bio.json").then((r) => (r.ok ? r.json() : {})).then((d) => { PFABIO = d.players || {}; }).catch(() => {}),
     logosFile().then((d) => (TEAMLOGOS = (d.era || {}).byName || {}))]).then(([t]) => t));
   // The year a research note gives for a team: the nearest date after the team's name in that sentence
   // ("Released by the Broncos on 8/24/94", "the Raiders in '92"), else the nearest one before it
@@ -2179,17 +2181,18 @@
       const alsoHtml = alsoNote && Object.keys(alsoLinks).length ? { html: alsoNote.split(/,\s*(?![^()]*\))/).map((part) => { const n = Object.keys(alsoLinks).find((k) => part.startsWith(k)); return n ? `<a href="${esc(alsoLinks[n])}" target="_blank" rel="noopener">${esc(n)}</a>${esc(part.slice(n.length))}` : esc(part); }).join(", ") } : "";
       // ProBallers id: the spreadsheet's ProBallers column (config/private-lists.json proballersRange), else config/site.json proballers.ids.
       const pbId = (DATA.site.proballers?.ids || {})[slug] || (((CHECK.lists.find((x) => x.slug === (row && row.listSlug)) || {}).proballers || {})[(row && row.name) || info.name]);
-      const facts = [["Position", titlePos(info.position || (pick("Position") || [])[1] || bbPos)], [myFinal === "Active" ? "Nebraska roster" : "Final season at Nebraska", !nebLast && myFinal ? (myFinal === "Active" ? "Current" : myFinal) : ""],
+      const pfa = PFABIO[slug] ? { ...PFABIO[slug], hs: PFABIO[slug]["High School"] } : {};
+      const facts = [["Position", titlePos(info.position || (pick("Position") || [])[1] || bbPos || pfa.Position)], [myFinal === "Active" ? "Nebraska roster" : "Final season at Nebraska", !nebLast && myFinal ? (myFinal === "Active" ? "Current" : myFinal) : ""],
         ["Nebraska years", nebStr],
         // A player who lettered in another sport too (multiSport in data/letter-aliases.json): a timeline for each.
         ...Object.entries(info.letters || {}).filter(([sp]) => sp !== sport).map(([sp, ys]) => [`Nebraska ${sp} years`, yearRanges([...new Set(ys)].sort((x, y) => x - y))]),
         // No "Also played at" box (Ian, 2026-12-05): the career timeline already shows those schools.
-        ["NFL draft", (pick("NFL draft") || [])[1] || (football && TEAMDRAFTS[slug]) || ""], ["NBA draft", (pick("NBA draft") || [])[1]], ["MLB draft", (pick("MLB draft") || [])[1]],
+        ["NFL draft", (pick("NFL draft") || [])[1] || (football && TEAMDRAFTS[slug]) || (football && pfa.Draft) || ""], ["NBA draft", (pick("NBA draft") || [])[1]], ["MLB draft", (pick("MLB draft") || [])[1]],
         [debut ? debut[0] : "", debut ? (debut[1][0] || [])[0] : ""],
-        ["NFL games", football ? info.games || info.nflGames : ""], ["Born", (pick("Born") || [])[1] || line(/^Born:\s*/)],
+        ["NFL games", football ? info.games || info.nflGames : ""], ["Born", (pick("Born") || [])[1] || line(/^Born:\s*/) || pfa.Born], ["Died", (pick("Died") || [])[1] || pfa.Died],
         ["Bats / throws", line(/^(?=Bat(?:s|ted):)/).replace(/Bat(?:s|ted):\s*/, "").replace(/\s*Thr(?:ows|ew):\s*/, " / ")],
         ...Object.entries(sec).filter(([k]) => /^Last .*appearance$/i.test(k)).map(([k, v]) => [k, (v[0] || [])[0]]),
-        ["High school", (pick("High school") || [])[1]], ["Height / weight", [(pick("Listed height") || [])[1], (pick("Listed weight") || [])[1]].filter(Boolean).join(" · ")]]
+        ["High school", (pick("High school") || [])[1] || pfa.hs], ["Height / weight", [(pick("Listed height") || [])[1], (pick("Listed weight") || [])[1]].filter(Boolean).join(" · ") || [pfa.Height && pfa.Height.replace(/^(\d+)-(\d+)$/, "$1 ft $2 in"), pfa.Weight && /^\d+$/.test(pfa.Weight) ? pfa.Weight + " lb" : ""].filter(Boolean).join(" · ")]]
         .filter(([k, v]) => v && String(v).trim() && !(/draft$/i.test(k) && /undrafted/i.test(String(v))));   // no "undrafted" box (Ian, 2026-12-04)
       // What Ian's custom card backs add (data/card-text.json, "player": this page): facts join the facts grid,
       // stats get a box next to the other stats, and his write-up leads the bio. Marked ★ so sources stay clear.
