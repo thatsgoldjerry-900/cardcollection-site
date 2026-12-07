@@ -3406,6 +3406,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "ricky-simmons": {
+      "src": "assets/signatures/ricky-simmons.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.6406,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "carlos-polk": {
       "src": "assets/signatures/carlos-polk.webp",
       "box": [
