@@ -82,6 +82,14 @@ for s, e in CS.items():
 for p in players:
     if p.get("collegeStats") and p["slug"] not in CS: bad("collegeStats not in source", p["slug"])
 
+# team-years.json "leagues": hand-checked other-league stops, each {label, a, b} for a known player
+TL = load("data", "team-years.json").get("leagues", {})
+slugs = {p["slug"] for p in players}
+for s, stops in TL.items():
+    if s not in slugs: bad("leagues: slug has no player record", s)
+    for e in stops:
+        if not (isinstance(e.get("label"), str) and isinstance(e.get("a"), int) and isinstance(e.get("b"), int) and e["a"] <= e["b"]): bad("leagues: bad stop", s)
+
 print(f"checked {len(players)} players: letters {sum(1 for p in players if p.get('letters'))}, rosterYears {len(R)}, "
       f"collegeNote {len(N)}, baseballStats {len(B)}, college fills {len(F)}, collegeStats {len(CS)}")
 for n in notes: print("note:", n)

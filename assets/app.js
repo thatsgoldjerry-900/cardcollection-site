@@ -1485,13 +1485,13 @@
   // Rams; "*" marks an offseason or practice-squad stint) and from the teams named in my research notes.
   let NFLTEAMS = null, TEAMIDX = null, NFLTEAMS_LIST = null;
   // Team years from Pro Football Archives, for teams my notes name without a year (data/team-years.json).
-  let TEAMYEARS = {}, TEAMCAREERS = {}, TEAMDRAFTS = {}, TEAMLOGOS = {};   // TEAMLOGOS: logos by team name of the time (data/logos.json, "era")
+  let TEAMYEARS = {}, TEAMLEAGUES = {}, TEAMCAREERS = {}, TEAMDRAFTS = {}, TEAMLOGOS = {};   // TEAMLOGOS: logos by team name of the time (data/logos.json, "era")
   // MLB club logos for the player timelines (data/logos.json "clubs": teams, alias = career-table name → club key).
   let SPORTLOGOS = {};
   const sportLogosData = () => logosFile().then((d) => (SPORTLOGOS = d.clubs || {}));
   const nflTeamData = () => NFLTEAMS || (NFLTEAMS = Promise.all([
     fetch("data/nfl-teams.json").then((r) => (r.ok ? r.json() : { teams: [] })).then((d) => d.teams || []).catch(() => []),
-    fetch("data/team-years.json").then((r) => (r.ok ? r.json() : {})).then((d) => { TEAMYEARS = d.players || {}; TEAMCAREERS = d.careers || {}; TEAMDRAFTS = d.drafts || {}; }).catch(() => {}),
+    fetch("data/team-years.json").then((r) => (r.ok ? r.json() : {})).then((d) => { TEAMYEARS = d.players || {}; TEAMCAREERS = d.careers || {}; TEAMLEAGUES = d.leagues || {}; TEAMDRAFTS = d.drafts || {}; }).catch(() => {}),
     logosFile().then((d) => (TEAMLOGOS = (d.era || {}).byName || {}))]).then(([t]) => t));
   // The year a research note gives for a team: the nearest date after the team's name in that sentence
   // ("Released by the Broncos on 8/24/94", "the Raiders in '92"), else the nearest one before it
@@ -1888,7 +1888,7 @@
   const EVENT_WORDS = [[/\bsigned\b/i, "Signed"], [/\bdrafted\b/i, "Drafted"], [/\bclaimed\b/i, "Claimed"],
     [/\btraded\b/i, "Traded"], [/practice squad/i, "Practice squad"], [/active roster/i, "Active roster"], [/injured reserve|\bIR\b/, "Injured reserve"], [/preseason/i, "Preseason"], [/\bretired\b/i, "Retired"]];
   const titlePos = (t) => String(t || "").replace(/(^|[\s/(-])([a-z])/g, (m, a, b) => a + b.toUpperCase());   // "Left fielder" → "Left Fielder"
-  function careerTimeline({ pfaCareer, info, schools, careerLines, draft, draftLabel = "NFL draft", note, hof, pro, neb, noteTeams = [], mlb = false, vertical = false }) {
+  function careerTimeline({ pfaCareer, info, schools, careerLines, draft, draftLabel = "NFL draft", note, hof, pro, neb, noteTeams = [], mlb = false, vertical = false, leagues = [] }) {
     const NOW = new Date().getFullYear(), spans = [], marks = [], undated = [];
     // NFL team for a career-history name ("St. Louis Rams" → the Rams), for its logo.
     const teamOf = (name) => (NFLTEAMS_LIST || []).find((t) => t.names.some((n) => name.toLowerCase().startsWith(n.toLowerCase())));
@@ -1936,6 +1936,10 @@
         const a = +m[2], b = m[3] ? (m[3].length === 2 ? Math.floor(a / 100) * 100 + +m[3] : +m[3]) : a;
         if (!spans.some((x) => x.lane === "p" && x.label.endsWith(`(${m[1]})`) && x.a === a) && !spans.some((x) => x.lane === "p" && x.label === m[1] && x.a === a)) spans.push({ lane: "p", a, b, label: m[1], fromNote: true });
       }
+    }
+    // Hand-checked league stops for players whose notes give no years (data/team-years.json "leagues"); a stop the note already gives wins.
+    for (const L of leagues || []) {
+      if (!spans.some((x) => x.lane === "p" && x.label === L.label)) spans.push({ lane: "p", a: L.a, b: L.b, label: L.label, fromNote: true });
     }
     const d = /undrafted/i.test(String(draft || "")) ? null : String(draft || "").match(/((?:19|20)\d{2})\s*[:/]?\s*(.*)/);
     if (d) marks.push({ y: +d[1], label: draftLabel, sub: d[2].replace(/(\d+)(?:st|nd|rd|th) round,?\s*/i, "Rd $1, ").replace(/(\d+)(?:st|nd|rd|th) overall pick/i, "#$1").replace(/,\s*$/, ""), kind: "d" });
@@ -2368,7 +2372,7 @@
       const tcdbHTML = (() => { const T = DATA.site.tcdb || {}, pid = (T.players || {})[slug]; if (!pid) return "";
               const fill = (u) => u.replace("{pid}", pid).replace("{name}", encodeURIComponent(info.name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, ""))).replace("{member}", encodeURIComponent(T.member || ""));
               return `<div class="tcdb-row">${T.collectionUrl ? `<a class="btn tcdb" href="${esc(fill(T.collectionUrl))}" target="_blank" rel="noopener">View my full ${esc(info.name)} collection on TCDb ↗</a>` : ""}${T.tradeUrl ? `<a class="btn tcdb trade" href="${esc(fill(T.tradeUrl))}" target="_blank" rel="noopener">View my ${esc(info.name)} cards for trade ↗</a>` : ""}</div>`; })();
-      const tlArgs = (football || sport === "basketball" || sport === "baseball") && !info.card ? { pfaCareer: football && !!TEAMCAREERS[slug], info: { ...info, playingCollege: useWiki || !myFinal ? (sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && /nebraska/i.test(r[1])) : [] },
+      const tlArgs = (football || sport === "basketball" || sport === "baseball") && !info.card ? { pfaCareer: football && !!TEAMCAREERS[slug], leagues: TEAMLEAGUES[slug] || [], info: { ...info, playingCollege: useWiki || !myFinal ? (sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && /nebraska/i.test(r[1])) : [] },
           schools: schools.filter(([n]) => (/nebraska/i.test(n) ? useWiki && !chkNeb : !chkAlso)).concat(alsoSchools.filter(([n]) => chkAlso || !schools.some(([m]) => m === n))), careerLines: baseballCareer(mergeClubs([...sec["Career history"] || [], ...sec["Playing"] || [], ...(football ? [] : sec["Teams"] || [])])).filter((r) => r.length === 1 || (football && r.length === 2 && /^\d{4}/.test(r[0]) && !/nebraska/i.test(r[1]))).map((r) => (r.length === 1 ? r[0] : `${r[1].replace(/\s*\n[\s\S]*/, "").trim()} (${r[0]})`))
             .concat((sec["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0]) && !/nebraska/i.test(r[1])).map(([y, t]) => `${t.trim()} (${y})`))
             // Older pages list a plain "Football" table of [years, team]: playing stops come first, coaching rows follow (marked "(line)", "(assistant)" or after one).
