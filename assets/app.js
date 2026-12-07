@@ -209,7 +209,7 @@
   function setCards(json) {
     if (CARDS_READY) return;
     // Not on the site: sold cards and second/third copies. Customs always stay (numbered customs are separate commissions). scripts/build_catalog.py leaves them out too.
-    json.cards = json.cards.filter((c) => !/\bsold\b|\bgifted to\b/i.test(c[2]) && !(/\s\(?(?:2nd|3rd|\d+th)\)?(?:\s+back)?\s*(?:\([^)]*\))?\s*$/i.test(c[2]) && !/\bcustom\b/i.test(c[2])));
+    json.cards = json.cards.filter((c) => !/\bsold\b|\bgifted to\b/i.test(c[2]) && !(/\s\(?(?:2nd|3rd|\d+th)\)?(?:\s+back)?(?:\s+(?:PSA|BGS|SGC|CGC|BVG|CSG|HGA)\s*[\d.]+)?\s*(?:\([^)]*\))?\s*$/i.test(c[2]) && !/\bcustom\b/i.test(c[2])));
     const mk = (c, i) => {
       const [id, rk, name, si, gi, added, backId, backRk, team = "", fromBase = 0] = c;
       const p = parse(name);
