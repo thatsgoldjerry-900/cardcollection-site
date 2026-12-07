@@ -1921,6 +1921,15 @@
       if (v.length) spans.push({ lane: "p", a: Math.min(...v), b: Math.max(...v), label: t.name, team: t, soft: /offseason|practice/i.test(ys), fromNote: !pfa, pfa });
       else if (!undated.includes(t)) undated.push(t);
     });
+    // Other leagues named in my notes as "St. Louis (XFL) 2023", "Houston (USFL) 2023–24", "Montreal Alouettes (CFL) 2019, 2021": one bar per stop.
+    if (note && !mlb) {
+      const LG = "XFL|USFL|UFL|CFL|AFL|AAFC|WFL|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL";
+      for (const m of note.matchAll(new RegExp(`((?:[A-Z][\\w.'’-]*\\s+){0,3}[A-Z][\\w.'’-]*)\\s*\\((${LG})\\)\\s*,?\\s*((?:(?:19|20)\\d{2}(?:\\s*[-–]\\s*(?:19|20)?\\d{2})?(?:\\s*,\\s*)?)+)`, "g"))) {
+        const v = [...m[3].matchAll(/((?:19|20)\d{2})(?:\s*[-–]\s*((?:19|20)?\d{2}))?/g)].flatMap((q) => { const a = +q[1], b = q[2] ? (q[2].length === 2 ? Math.floor(a / 100) * 100 + +q[2] : +q[2]) : a; return [a, b]; });
+        const label = `${m[1].trim()} (${m[2]})`;
+        if (v.length && !spans.some((x) => x.lane === "p" && x.label === label)) spans.push({ lane: "p", a: Math.min(...v), b: Math.max(...v), label, fromNote: true });
+      }
+    }
     const d = /undrafted/i.test(String(draft || "")) ? null : String(draft || "").match(/((?:19|20)\d{2})\s*[:/]?\s*(.*)/);
     if (d) marks.push({ y: +d[1], label: draftLabel, sub: d[2].replace(/(\d+)(?:st|nd|rd|th) round,?\s*/i, "Rd $1, ").replace(/(\d+)(?:st|nd|rd|th) overall pick/i, "#$1").replace(/,\s*$/, ""), kind: "d" });
     // Dated moments from my research notes ("Signed by the Broncos on 8/24/94"), one per sentence.
