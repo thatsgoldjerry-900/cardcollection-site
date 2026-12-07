@@ -5335,7 +5335,7 @@
     "keith-williams": {"src": "assets/signatures/keith-williams.webp", "box": [0, 0, 1, 1], "ar": 2.8312, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "lydon-murtha": {"src": "assets/signatures/lydon-murtha.webp", "box": [0, 0, 1, 1], "ar": 0.9823, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "daniel-bullocks": {"src": "assets/signatures/daniel-bullocks.webp", "box": [0, 0, 1, 1], "ar": 2.2317, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
-    "johnny-mitchell": {"src": "assets/signatures/johnny-mitchell.webp", "box": [0, 0, 1, 1], "ar": 0.8, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "johnny-mitchell": {"src": "assets/signatures/johnny-mitchell.webp", "box": [0, 0, 1, 1], "ar": 0.7939, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "stewart-bradley": {"src": "assets/signatures/stewart-bradley.webp", "box": [0, 0, 1, 1], "ar": 1.484, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002}
   },
   "fanDay": {
