@@ -706,7 +706,9 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 @media (prefers-reduced-motion:reduce){#app.slide-in,.viewer.back-in{animation:none}}
 
 /* Huskers by NFL Team: each team's logo and colors */
-.tm-tile{border-top:4px solid var(--tc1);position:relative}
+.tm-tile{position:relative;background:var(--tc1);border-color:var(--tc1);border-bottom:4px solid var(--tc2);color:var(--tct,#fff)}
+.tm-tile:hover{border-color:var(--tc2)}
+.tm-tile span{color:inherit;opacity:.85}
 .tm-logo{width:40px;height:40px;object-fit:contain;float:right;margin:0 0 4px 8px;background:#fff;border-radius:8px;padding:4px}
 .tm-team .tm-banner{display:flex;align-items:center;gap:18px;padding:18px;margin-bottom:18px;border-radius:14px;border-bottom:4px solid var(--tc2);
   background:linear-gradient(135deg,var(--tc1),color-mix(in srgb,var(--tc1) 55%,#05070a))}

@@ -1550,7 +1550,7 @@
   // A team's colors for its page: --tc1/--tc2 for the banner, --tca a readable accent on the dark site.
   const lum = (h) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
   const teamVars = (t) => { const [a, b] = t.colors || ["#3b6fd8", "#9aa4b2"]; const acc = [a, b].filter((x) => lum(x) > 0.08 && lum(x) < 0.9).sort((x, y) => lum(y) - lum(x))[0] || "#c9d1db";
-    return `--tc1:${a};--tc2:${b};--tca:${acc}`; };
+    return `--tc1:${a};--tc2:${b};--tca:${acc};--tct:${lum(a) > 0.4 ? "#10141a" : "#fff"}`; };
   /* Team logos on the team collection pages (Wikipedia, data/logos.json "site"). Jermaine Dye's page shows his four teams' logos;
      picking one in his Team menu (or tapping its logo) leaves just that logo, and the page takes that team's colors (style.css team-*). */
   const SECTION_LOGO = { "husker-football": "nebraska", "husker-baseball": "nebraska", "husker-basketball": "nebraska", "husker-other": "nebraska", royals: "royals", lions: "lions" };
