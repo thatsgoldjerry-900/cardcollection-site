@@ -52,6 +52,10 @@ jobs:
           # The lists are rebuilt every run and published, never saved in the repo (data/lists is in .gitignore).
           # If they didn't build, stop here so the site keeps its last good version.
           test -s data/lists/husker-pros.json && test -s data/lists/inventory-stats.json
+      - name: Timeline audit (names only, never note text; by-hand runs)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python3 scripts/audit_note_stints.py >> "$GITHUB_STEP_SUMMARY"
       - name: Plain list and player pages + sitemap (crawlable, built from the lists above)
         run: python3 scripts/build_static_pages.py
       - name: Real page addresses (a page for each collection, player and list, with its own link preview)
