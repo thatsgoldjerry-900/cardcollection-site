@@ -1618,6 +1618,8 @@
 
   function hub() {
     setNav("nfl-huskers"); setTitle("Husker Bios");
+    // Phones have no filter buttons (Ian, 2026-12-07), so they start on Everyone and the search box looks at every bio.
+    if (matchMedia("(max-width:860px)").matches) HUB.show = "all";
     loadHub(() => {
       // Every bio: NFL Tier 1, 2 and 3, MLB, NBA, and the Huskers I've made custom cards of (config cardPlayers).
       const wiki = new Set(((PLAYERS && PLAYERS.players) || []).filter((p) => p.wiki).map((p) => p.slug)), sigs = DATA.site.signatures || {};
