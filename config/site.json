@@ -3350,6 +3350,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "bobby-newcombe": {
+      "src": "assets/signatures/bobby-newcombe.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.4173,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "carlos-polk": {
       "src": "assets/signatures/carlos-polk.webp",
       "box": [
