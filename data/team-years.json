@@ -1,5 +1,5 @@
 {
- "_help": "NFL team years from Pro Football Archives for players whose research note names the team without a year (scripts/pfa_team_years.py). Used only where the note gives no year; shown as from Pro Football Archives. The \"careers\" block lists whole NFL careers (\"Team (years)\", \"*\" = camp, practice squad or injured reserve only) for players Wikipedia has no career for; PFA player pages, the 2026-12-04 sweep. The \"drafts\" block gives the NFL draft line (\"1944: 15th round, 148th overall pick, Green Bay Packers\") for players with no Wikipedia article; Wikipedia's line wins where there is one. The \"leagues\" block lists other-league stops (CFL, AAF, XFL...) for players whose notes give no years, as {label, a, b}; hand-checked (Westerkamp: Husker Corner, Wikipedia, 2026-12-07); shown on the career timeline only when the note gives no stop of its own.",
+ "_help": "NFL team years from Pro Football Archives for players whose research note names the team without a year (scripts/pfa_team_years.py). Used only where the note gives no year; shown as from Pro Football Archives. The \"careers\" block lists whole NFL careers (\"Team (years)\", \"*\" = camp, practice squad or injured reserve only) for players Wikipedia has no career for; PFA player pages, the 2026-12-04 sweep. The \"drafts\" block gives the NFL draft line (\"1944: 15th round, 148th overall pick, Green Bay Packers\") for players with no Wikipedia article; Wikipedia's line wins where there is one. The \"leagues\" block lists other-league stops (CFL, AAF, XFL...) for players whose notes give no years, as {label, a, b}; hand-checked (Westerkamp: Husker Corner, Wikipedia, 2026-12-07; Mathis: nflhuskers.com All-Time list); shown on the career timeline only when the note gives no stop of its own.",
  "source": "https://www.profootballarchives.com/",
  "players": {
   "tony-jeter": {
@@ -274,6 +274,13 @@
     "label": "DC Defenders (XFL)",
     "a": 2019,
     "b": 2020
+   }
+  ],
+  "chris-mathis": [
+   {
+    "label": "St. Louis/Kansas City Blues (AFL)",
+    "a": 1934,
+    "b": 1934
    }
   ]
  }
