@@ -31,6 +31,8 @@ for p in players:
     link = (lists.get(p['list'], {}).get('links') or {}).get(p['name'], '')
     if 'profootballarchives.com/players/' in link:
         todo.append((p['slug'], link))
+if (ROOT/'data/pfa-find.json').exists():
+    todo += list(json.load(open(ROOT/'data/pfa-find.json')).items())
 only = set(sys.argv[1:])
 n = 0
 for slug, link in todo:

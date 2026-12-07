@@ -1485,7 +1485,7 @@
   // Rams; "*" marks an offseason or practice-squad stint) and from the teams named in my research notes.
   let NFLTEAMS = null, TEAMIDX = null, NFLTEAMS_LIST = null;
   // Team years from Pro Football Archives, for teams my notes name without a year (data/team-years.json).
-  let TEAMYEARS = {}, TEAMLEAGUES = {}, TEAMCAREERS = {}, TEAMDRAFTS = {}, TEAMLOGOS = {}, PFABIO = {};   // TEAMLOGOS: logos by team name of the time (data/logos.json, "era")
+  let TEAMYEARS = {}, TEAMLEAGUES = {}, TEAMCAREERS = {}, TEAMDRAFTS = {}, TEAMLOGOS = {}, PFABIO = {}, HUSKBIO = {};   // TEAMLOGOS: logos by team name of the time (data/logos.json, "era")
   // MLB club logos for the player timelines (data/logos.json "clubs": teams, alias = career-table name → club key).
   let SPORTLOGOS = {};
   const sportLogosData = () => logosFile().then((d) => (SPORTLOGOS = d.clubs || {}));
@@ -1494,6 +1494,7 @@
     fetch("data/team-years.json").then((r) => (r.ok ? r.json() : {})).then((d) => { TEAMYEARS = d.players || {}; TEAMCAREERS = d.careers || {}; TEAMLEAGUES = d.leagues || {}; TEAMDRAFTS = d.drafts || {}; }).catch(() => {}),
     // Born / height / weight / position / high school from each player's Pro Football Archives page (data/pfa-bio.json); only fills what the bio lacks.
     fetch("data/pfa-bio.json").then((r) => (r.ok ? r.json() : {})).then((d) => { PFABIO = d.players || {}; }).catch(() => {}),
+    fetch("data/huskers-bio.json").then((r) => (r.ok ? r.json() : {})).then((d) => { HUSKBIO = d.players || {}; }).catch(() => {}),
     logosFile().then((d) => (TEAMLOGOS = (d.era || {}).byName || {}))]).then(([t]) => t));
   // The year a research note gives for a team: the nearest date after the team's name in that sentence
   // ("Released by the Broncos on 8/24/94", "the Raiders in '92"), else the nearest one before it
@@ -2181,7 +2182,10 @@
       const alsoHtml = alsoNote && Object.keys(alsoLinks).length ? { html: alsoNote.split(/,\s*(?![^()]*\))/).map((part) => { const n = Object.keys(alsoLinks).find((k) => part.startsWith(k)); return n ? `<a href="${esc(alsoLinks[n])}" target="_blank" rel="noopener">${esc(n)}</a>${esc(part.slice(n.length))}` : esc(part); }).join(", ") } : "";
       // ProBallers id: the spreadsheet's ProBallers column (config/private-lists.json proballersRange), else config/site.json proballers.ids.
       const pbId = (DATA.site.proballers?.ids || {})[slug] || (((CHECK.lists.find((x) => x.slug === (row && row.listSlug)) || {}).proballers || {})[(row && row.name) || info.name]);
-      const pfa = PFABIO[slug] ? { ...PFABIO[slug], hs: PFABIO[slug]["High School"] } : {};
+      const hb = HUSKBIO[slug] || {};   // huskers.com roster page (data/huskers-bio.json): last fallback, blanks only
+      const hbHome = (hb.Hometown || "").replace(/\s*\/.*$/, "");
+      const pfa0 = PFABIO[slug] ? { ...PFABIO[slug], hs: PFABIO[slug]["High School"] } : {};
+      const pfa = { ...pfa0, Position: pfa0.Position || hb.Position, Height: pfa0.Height || hb.Height, Weight: pfa0.Weight || (hb.Weight || "").replace(/\s*lbs?\.?$/i, ""), Born: pfa0.Born || hb.Born };
       const facts = [["Position", titlePos(info.position || (pick("Position") || [])[1] || bbPos || pfa.Position)], [myFinal === "Active" ? "Nebraska roster" : "Final season at Nebraska", !nebLast && myFinal ? (myFinal === "Active" ? "Current" : myFinal) : ""],
         ["Nebraska years", nebStr],
         // A player who lettered in another sport too (multiSport in data/letter-aliases.json): a timeline for each.

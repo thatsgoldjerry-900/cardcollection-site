@@ -90,6 +90,12 @@ for s, stops in TL.items():
     for e in stops:
         if not (isinstance(e.get("label"), str) and isinstance(e.get("a"), int) and isinstance(e.get("b"), int) and e["a"] <= e["b"]): bad("leagues: bad stop", s)
 
+# data/huskers-bio.json (scripts/huskers_bio.py): every slug is a known player with a huskers.com url.
+if os.path.exists(os.path.join(ROOT, "data", "huskers-bio.json")):
+    _known = {p["slug"] for p in load("data", "players.json")["players"]}
+    for _s, _v in load("data", "huskers-bio.json").get("players", {}).items():
+        if _s not in _known: bad("huskers-bio: unknown player", _s)
+        elif "huskers.com/" not in str(_v.get("url", "")): bad("huskers-bio: no huskers.com url", _s)
 # data/pfa-bio.json (scripts/pfa_bio.py): every slug is a known player with a Pro Football Archives url.
 if os.path.exists(os.path.join(ROOT, "data", "pfa-bio.json")):
     _known = {p["slug"] for p in players}
