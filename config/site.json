@@ -5382,9 +5382,9 @@
     "tierre-green": {"id": "1En_OsQZ4rKhkNh00bfEixz9jVDRHIefa", "src": "assets/signatures/tierre-green.webp", "box": [0, 0, 1, 1], "ar": 1.5473, "ink": "black", "t": 120, "minArea": 0.0002},
     "carel-stith": {"id": "1IY-YDDot8Rb5PV_80jlw8gH7dnb3VAl1", "src": "assets/signatures/carel-stith.webp", "box": [0, 0, 1, 1], "ar": 2.4339, "ink": "black", "t": 120, "minArea": 0.0002},
     "fred-shirey": {"id": "1Um_iP83cADU-a_QCRCFWEZDQ6MYuAdkI", "src": "assets/signatures/fred-shirey.webp", "box": [0, 0, 1, 1], "ar": 2.9298, "ink": "black", "t": 120, "minArea": 0.0002},
-    "dan-schneiss": {"id": "1llZmoyUSgbss_3s1JMC_nWhIZexdpIA-", "src": "assets/signatures/dan-schneiss.webp", "box": [0, 0, 1, 1], "ar": 2.8606, "ink": "black", "t": 120, "minArea": 0.0002},
+    "dan-schneiss": {"id": "1llZmoyUSgbss_3s1JMC_nWhIZexdpIA-", "src": "assets/signatures/dan-schneiss.webp", "box": [0, 0, 1, 1], "ar": 2.8059, "ink": "black", "t": 120, "minArea": 0.0002},
     "royal-kahler": {"id": "1nbdNfjEC-G0U9p1l87WIp64ubXjR0rNI", "src": "assets/signatures/royal-kahler.webp", "box": [0, 0, 1, 1], "ar": 4.2642, "ink": "black", "t": 120, "minArea": 0.0002},
-    "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0079, "ink": "black", "t": 120, "minArea": 0.0002}
+    "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
     "_help": "Fan Day sheets (multi-signed, one box per player with his name printed under it): each player's box, cropped on screen only, on his page. id = the sheet's Drive image ID; box = [left, top, width, height] as fractions; ar = sheet width / height.",
