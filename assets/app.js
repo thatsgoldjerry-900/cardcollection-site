@@ -1485,7 +1485,7 @@
   // Rams; "*" marks an offseason or practice-squad stint) and from the teams named in my research notes.
   let NFLTEAMS = null, TEAMIDX = null, NFLTEAMS_LIST = null;
   // Team years from Pro Football Archives, for teams my notes name without a year (data/team-years.json).
-  let NFLDEFUNCT = [], NOTNFL = [], TEAMYEARS = {}, TEAMLEAGUES = {}, TEAMCAREERS = {}, TEAMDRAFTS = {}, TEAMLOGOS = {}, PFABIO = {}, HUSKBIO = {};   // TEAMLOGOS: logos by team name of the time (data/logos.json, "era")
+  let NFLDEFUNCT = [], NOTNFL = [], TEAMYEARS = {}, TEAMLEAGUES = {}, TEAMCAREERS = {}, TEAMDRAFTS = {}, TEAMLOGOS = {}, TEAMLOGOSYR = {}, PFABIO = {}, HUSKBIO = {};   // TEAMLOGOS: logos by team name of the time (data/logos.json, "era")
   // MLB club logos for the player timelines (data/logos.json "clubs": teams, alias = career-table name → club key).
   let SPORTLOGOS = {};
   const sportLogosData = () => logosFile().then((d) => (SPORTLOGOS = d.clubs || {}));
@@ -1495,7 +1495,7 @@
     // Born / height / weight / position / high school from each player's Pro Football Archives page (data/pfa-bio.json); only fills what the bio lacks.
     fetch("data/pfa-bio.json").then((r) => (r.ok ? r.json() : {})).then((d) => { PFABIO = d.players || {}; }).catch(() => {}),
     fetch("data/huskers-bio.json").then((r) => (r.ok ? r.json() : {})).then((d) => { HUSKBIO = d.players || {}; }).catch(() => {}),
-    logosFile().then((d) => (TEAMLOGOS = (d.era || {}).byName || {}))]).then(([t]) => t));
+    logosFile().then((d) => (TEAMLOGOS = (d.era || {}).byName || {}, TEAMLOGOSYR = (d.era || {}).byYear || {}))]).then(([t]) => t));
   // The year a research note gives for a team: the nearest date after the team's name in that sentence
   // ("Released by the Broncos on 8/24/94", "the Raiders in '92"), else the nearest one before it
   // ("Released 8/17/88 after the Bears"), stopping at another team's name. A line can also start with the year
@@ -1918,6 +1918,8 @@
       // MLB clubs use their club logo (data/logos.json "clubs"), matched by the career-table name; other teams use the NFL era logo.
       const nm = x.label.replace(/\*$/, "").trim();
       if (mlb) { const L = ((SPORTLOGOS.teams || {})[(SPORTLOGOS.alias || {})[nm] || ERA_LOGO[nm] || nm] || {}); if (L.logo) x.eraLogo = { logo: L.logo }; }
+      else if (TEAMLOGOSYR[nm] || TEAMLOGOSYR[nm.replace(/\*$/, "")]) { const E = TEAMLOGOSYR[nm] || TEAMLOGOSYR[nm.replace(/\*$/, "")];   // sportslogos.net: the logo in use in the span's first year, else the nearest era
+        const hit = E.find((e) => x.a >= e[0] && x.a <= e[1]) || E.slice().sort((p, q) => Math.min(Math.abs(x.a - p[0]), Math.abs(x.a - p[1])) - Math.min(Math.abs(x.a - q[0]), Math.abs(x.a - q[1])))[0]; x.eraLogo = { logo: hit[2] }; }
       else if (TEAMLOGOS[nm]) x.eraLogo = { logo: TEAMLOGOS[nm] }; });
     // Teams from my research notes (as on Huskers by NFL Team): a bar when the note gives a year, otherwise listed below.
     noteTeams.forEach(({ t, yrs: ys, pfa }) => {

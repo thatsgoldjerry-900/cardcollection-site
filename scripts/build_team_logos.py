@@ -102,7 +102,7 @@ def logo_for(name):
 # Names tried before the infobox-logo lookup existed get one more try.
 if cache.get("v", 1) < 2:
     cache["tried"] = []; cache["v"] = 2
-todo = sorted(n for n in names if n not in cache["byName"] and n not in cache["tried"])
+todo = sorted(n for n in names if n not in cache["byName"] and n not in cache["tried"] and n not in cache.get("byYear", {}))
 print(f"{len(names)} team names; {len(todo)} to look up", file=sys.stderr)
 found = 0
 for n in todo:
