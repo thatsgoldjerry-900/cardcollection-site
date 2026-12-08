@@ -1485,12 +1485,12 @@
   // Rams; "*" marks an offseason or practice-squad stint) and from the teams named in my research notes.
   let NFLTEAMS = null, TEAMIDX = null, NFLTEAMS_LIST = null;
   // Team years from Pro Football Archives, for teams my notes name without a year (data/team-years.json).
-  let TEAMYEARS = {}, TEAMLEAGUES = {}, TEAMCAREERS = {}, TEAMDRAFTS = {}, TEAMLOGOS = {}, PFABIO = {}, HUSKBIO = {};   // TEAMLOGOS: logos by team name of the time (data/logos.json, "era")
+  let NFLDEFUNCT = [], TEAMYEARS = {}, TEAMLEAGUES = {}, TEAMCAREERS = {}, TEAMDRAFTS = {}, TEAMLOGOS = {}, PFABIO = {}, HUSKBIO = {};   // TEAMLOGOS: logos by team name of the time (data/logos.json, "era")
   // MLB club logos for the player timelines (data/logos.json "clubs": teams, alias = career-table name → club key).
   let SPORTLOGOS = {};
   const sportLogosData = () => logosFile().then((d) => (SPORTLOGOS = d.clubs || {}));
   const nflTeamData = () => NFLTEAMS || (NFLTEAMS = Promise.all([
-    fetch("data/nfl-teams.json").then((r) => (r.ok ? r.json() : { teams: [] })).then((d) => d.teams || []).catch(() => []),
+    fetch("data/nfl-teams.json").then((r) => (r.ok ? r.json() : { teams: [] })).then((d) => { NFLDEFUNCT = (d.defunct || []).map((n) => n.toLowerCase()); return d.teams || []; }).catch(() => []),
     fetch("data/team-years.json").then((r) => (r.ok ? r.json() : {})).then((d) => { TEAMYEARS = d.players || {}; TEAMCAREERS = d.careers || {}; TEAMLEAGUES = d.leagues || {}; TEAMDRAFTS = d.drafts || {}; }).catch(() => {}),
     // Born / height / weight / position / high school from each player's Pro Football Archives page (data/pfa-bio.json); only fills what the bio lacks.
     fetch("data/pfa-bio.json").then((r) => (r.ok ? r.json() : {})).then((d) => { PFABIO = d.players || {}; }).catch(() => {}),
@@ -1945,7 +1945,12 @@
       if (!spans.some((x) => x.lane === "p" && x.label === L.label)) spans.push({ lane: "p", a: L.a, b: L.b, label: L.label, fromNote: true });
     }
     // Non-NFL leagues (AFL, UFL, XFL, CFL, USFL...) get their own color (Ian, 2026-12-08): a football pro stop with no NFL team behind it.
-    if (!mlb) spans.forEach((x) => { if (x.lane === "p" && !x.team) x.lg = true; });
+    if (!mlb) spans.forEach((x) => {
+      if (x.lane !== "p" || x.team) return;
+      // A defunct early-NFL franchise (nfl-teams.json "defunct") is an NFL stop unless the label names another league: "St. Louis Gunners (AFL)".
+      const nm = x.label.replace(/\*$/, "").trim().toLowerCase(), tag = (nm.match(/\(([^)]*)\)\s*$/) || [])[1];
+      x.lg = !(tag ? /^nfl$/i.test(tag) : NFLDEFUNCT.some((t) => nm.startsWith(t)));
+    });
     const d = /undrafted/i.test(String(draft || "")) ? null : String(draft || "").match(/((?:19|20)\d{2})\s*[:/]?\s*(.*)/);
     if (d) marks.push({ y: +d[1], label: draftLabel, sub: d[2].replace(/(\d+)(?:st|nd|rd|th) round,?\s*/i, "Rd $1, ").replace(/(\d+)(?:st|nd|rd|th) overall pick/i, "#$1").replace(/,\s*$/, ""), kind: "d" });
     // Dated moments from my research notes ("Signed by the Broncos on 8/24/94"), one per sentence.
