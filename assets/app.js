@@ -1905,6 +1905,8 @@
     if (nebV.length) spans.push({ lane: "c", a: Math.min(...nebV), b: Math.max(...nebV), label: "Nebraska", neb: true });
     schools.forEach(([n, y]) => { if (nebV.length && /nebraska/i.test(n)) return; const v = yrs(y); if (v.length) spans.push({ lane: "c", a: v[0], b: v[v.length - 1], label: n, neb: /nebraska/i.test(n) }); });
     (info.playingCollege || []).forEach(([y, n]) => { if (nebV.length && /nebraska/i.test(n)) return; const v = yrs(y); if (v.length && !spans.some((x) => x.lane === "c" && x.label === n)) spans.push({ lane: "c", a: v[0], b: v[v.length - 1], label: n, neb: /nebraska/i.test(n) }); });
+    // A school with no readable name would draw as an empty grey bar (Ian, 2026-12-08, Carl Peterson): drop it.
+    for (let i = spans.length - 1; i >= 0; i--) if (spans[i].lane === "c" && !String(spans[i].label || "").replace(/[\s\u200b-\u200f\u00a0\ufeff]/g, "")) spans.splice(i, 1);
     if (!spans.some((x) => x.neb) && +(info.year || info.finalYear)) marks.push({ y: +(info.year || info.finalYear), label: "Final Nebraska season", kind: "c" });
     // Pro stops from Wikipedia ("Detroit Lions (2001–2014)", "*" = offseason / practice squad).
     careerLines.forEach((e) => {
