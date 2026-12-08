@@ -3296,18 +3296,7 @@
       "ar": 1.6611,
       "ink": "red"
     },
-    "zach-sterup": {
-      "id": "1xZV8PgWM7sXgU_EdJ3FYJg0HSU_PJ99Q",
-      "box": [
-        0.1272,
-        0.1767,
-        0.6115,
-        0.5417
-      ],
-      "ar": 1.6393,
-      "ink": "black",
-      "t": 105
-    },
+    "zach-sterup": {"id": "1xZV8PgWM7sXgU_EdJ3FYJg0HSU_PJ99Q", "src": "assets/signatures/zach-sterup.webp", "box": [0, 0, 1, 1], "ar": 1.7808, "ink": "black", "t": 120, "minArea": 0.0002},
     "le-kevin-smith": {
       "src": "assets/signatures/le-kevin-smith.webp",
       "box": [
