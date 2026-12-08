@@ -1,5 +1,5 @@
 {
- "_help": "The 32 NFL franchises with their past names, for Huskers by NFL Team. \"names\": full team names as Wikipedia writes them (career history); \"nick\": the nickname as it appears in Ian's notes (\"Released by the Broncos\"). A past name counts toward today's franchise (St. Louis Rams -> Los Angeles Rams). \"defunct\": early NFL franchises that no longer exist (1920-1952), by the name PFA and Wikipedia use; the career timeline colors a stop with one of these like any NFL team (only other leagues get the teal bar). A stop labeled with another league in parentheses, such as \"(AFL)\" or \"(AAFC)\", is never counted as NFL.",
+ "_help": "The 32 NFL franchises with their past names, for Huskers by NFL Team. \"names\": full team names as Wikipedia writes them (career history); \"nick\": the nickname as it appears in Ian's notes (\"Released by the Broncos\"). A past name counts toward today's franchise (St. Louis Rams -> Los Angeles Rams). \"defunct\": early NFL franchises that no longer exist (1920-1952), by the name PFA and Wikipedia use; the career timeline colors a stop with one of these like any NFL team (only other leagues get the teal bar). A stop labeled with another league in parentheses, such as \"(AFL)\" or \"(AAFC)\", is never counted as NFL. \"notNfl\": stops the NFL does not recognize even though the team name is an NFL name, by name and years (the AAFC 1946-49 Browns, 49ers, Bills and Colts, the 1946-48 AAFC Brooklyn Dodgers, the 1936 AFL Cleveland Rams); a stop whose years fall wholly inside the window is teal, one that reaches past it stays NFL. The NFL does recognize the 1960-69 AFL (those teams are in \"teams\").",
  "teams": [
   {
    "slug": "arizona-cardinals",
@@ -598,5 +598,35 @@
   "Toledo Maroons",
   "Tonawanda Kardex",
   "Washington Senators"
+ ],
+ "notNfl": [
+  {
+   "league": "AAFC",
+   "a": 1946,
+   "b": 1949,
+   "names": [
+    "Cleveland Browns",
+    "San Francisco 49ers",
+    "Buffalo Bills",
+    "Baltimore Colts",
+    "Indianapolis Colts"
+   ]
+  },
+  {
+   "league": "AAFC",
+   "a": 1946,
+   "b": 1948,
+   "names": [
+    "Brooklyn Dodgers"
+   ]
+  },
+  {
+   "league": "AFL",
+   "a": 1936,
+   "b": 1936,
+   "names": [
+    "Cleveland Rams"
+   ]
+  }
  ]
 }
