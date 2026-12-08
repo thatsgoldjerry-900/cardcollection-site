@@ -2578,6 +2578,8 @@
             return ![...have].some(within) && !all.some((y, j) => j !== i && norm(y) !== n && within(norm(y))); });
         const statX = extra.filter(([k]) => /stat/i.test(k)), coachX = extra.filter(([k]) => /^head coach$/i.test(k)), teamX = extra.filter(([k]) => /^(other teams\/leagues|nfl)$/i.test(k));
         extra = extra.filter(([k]) => !isHon(k) && !/stat/i.test(k) && !(statX.length && /^(mlb|nfl|nba) (pitching|batting|career)/i.test(k)) && !/^(head coach|other teams\/leagues|nfl)$/i.test(k));
+        // Any short fact still left over (Died, a second Position line...) joins the facts bar instead of sitting in the bio text (Ian, 2026-12-08); the bar wraps to a second row.
+        { const mv = extra.filter(([, v]) => v && !v.html && String(v).length <= 140); slots.push(...mv); extra = extra.filter((f) => !mv.includes(f)); }
         const statSec = (rows) => rows.map(([k, v]) => `<section><h2>${esc(k)}${STAR}</h2><p>${esc(v)}</p><p class="note">From my custom card.</p></section>`).join("");
         const awardsAll = awards + honX.map((x) => `<li>${esc(x)}${STAR}</li>`).join("");
         const teamsAll = teams + teamX.flatMap(([, v]) => String(v).split(/\s*;\s*/)).filter(Boolean).map((x) => `<li>${esc(x)}${STAR}</li>`).join("");
