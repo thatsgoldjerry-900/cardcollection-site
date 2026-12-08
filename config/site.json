@@ -5360,9 +5360,9 @@
     "antonio-reed": {"id": "1LrwdC2YsOYLCNgs-yQzo2ownjx34p01k", "src": "assets/signatures/antonio-reed.webp", "box": [0, 0, 1, 1], "ar": 1.4898, "ink": "black", "t": 120, "minArea": 0.0002},
     "tyjon-lindsey": {"id": "19kmC2ocOmVJ9UNo3mTrqv-gp01veLDeW", "src": "assets/signatures/tyjon-lindsey.webp", "box": [0, 0, 1, 1], "ar": 1.6304, "ink": "black", "t": 120, "minArea": 0.0002},
     "aaron-williams": {"id": "1KsUir86HfzzldDhTBg3D7QUlcGIJnFhG", "src": "assets/signatures/aaron-williams.webp", "box": [0, 0, 1, 1], "ar": 2.5266, "ink": "black", "t": 120, "minArea": 0.0002},
-    "cj-smith": {"id": "1ATDZskAQDxH2VTkyXxQeZdxE2-zna6tY", "src": "assets/signatures/cj-smith.webp", "box": [0, 0, 1, 1], "ar": 1.5821, "ink": "black", "t": 120, "minArea": 0.0002},
+    "cj-smith": {"id": "1ATDZskAQDxH2VTkyXxQeZdxE2-zna6tY", "src": "assets/signatures/cj-smith.webp", "box": [0, 0, 1, 1], "ar": 1.5847, "ink": "black", "t": 120, "minArea": 0.0002},
     "jeramiah-stovall": {"id": "1bPvVCLgPhMWOhPhJnbdEhl5c7es3wsZl", "src": "assets/signatures/jeramiah-stovall.webp", "box": [0, 0, 1, 1], "ar": 2.8861, "ink": "black", "t": 120, "minArea": 0.0002},
-    "bernie-masterson": {"id": "1pSpaD5HkjLycyBYBQKz6lGL6iG4oPDNx", "src": "assets/signatures/bernie-masterson.webp", "box": [0, 0, 1, 1], "ar": 4.8622, "ink": "black", "t": 120, "minArea": 0.0002},
+    "bernie-masterson": {"id": "1pSpaD5HkjLycyBYBQKz6lGL6iG4oPDNx", "src": "assets/signatures/bernie-masterson.webp", "box": [0, 0, 1, 1], "ar": 4.7112, "ink": "black", "t": 120, "minArea": 0.0002},
     "joe-blahak": {"id": "1A8RUdWqaLaMt5OeaRHnH5OeilxXA7cnA", "src": "assets/signatures/joe-blahak.webp", "box": [0, 0, 1, 1], "ar": 1.5431, "ink": "black", "t": 120, "minArea": 0.0002},
     "bob-hohn": {"id": "1AOrmWwZMnYK4DuNFGDEkH107NZqmuB-u", "src": "assets/signatures/bob-hohn.webp", "box": [0, 0, 1, 1], "ar": 2.955, "ink": "black", "t": 120, "minArea": 0.0002}
   },
