@@ -5350,13 +5350,13 @@
     "sam-foltz": {"id": "1Im88x6NeZXMw4LBvG9sA2MWS9hiLc5YU", "src": "assets/signatures/sam-foltz.webp", "box": [0, 0, 1, 1], "ar": 1.2868, "ink": "black", "t": 120, "minArea": 0.0002},
     "tom-ruud": {"id": "1K5PeDXc7w11TG6USEFkRPLMYa4RZCT9y", "src": "assets/signatures/tom-ruud.webp", "box": [0, 0, 1, 1], "ar": 1.4584, "ink": "black", "t": 120, "minArea": 0.0002},
     "ray-phillips": {"id": "1stW_DBOE0S6GzWcB9fkyekE1FfChsDyM", "src": "assets/signatures/ray-phillips.webp", "box": [0, 0, 1, 1], "ar": 2.7146, "ink": "black", "t": 120, "minArea": 0.0002},
-    "bob-nelson": {"id": "1RZZAeL9G_ForW-aB2tZzCgc6ZPQcK_rH", "src": "assets/signatures/bob-nelson.webp", "box": [0, 0, 1, 1], "ar": 1.5777, "ink": "black", "t": 120, "minArea": 0.0002},
+    "bob-nelson": {"id": "1RZZAeL9G_ForW-aB2tZzCgc6ZPQcK_rH", "src": "assets/signatures/bob-nelson.webp", "box": [0, 0, 1, 1], "ar": 1.5299, "ink": "black", "t": 120, "minArea": 0.0002},
     "dave-mason": {"id": "1ZCHy4tOdsVYsQ3Fl_1rpx_TqQVJAOyKa", "src": "assets/signatures/dave-mason.webp", "box": [0, 0, 1, 1], "ar": 1.9505, "ink": "black", "t": 120, "minArea": 0.0002},
     "ben-gregory": {"id": "1sXigm3l87ZL4OqtWT6VpeuMYUjB4cA19", "src": "assets/signatures/ben-gregory.webp", "box": [0, 0, 1, 1], "ar": 3.4116, "ink": "black", "t": 120, "minArea": 0.0002},
     "tanner-farmer": {"id": "1IfBDyL8HVS9uSZct1qDtv73uRF9br3Oo", "src": "assets/signatures/tanner-farmer.webp", "box": [0, 0, 1, 1], "ar": 1.62, "ink": "black", "t": 120, "minArea": 0.0002},
     "marquel-dismuke": {"id": "1EWb5-hKtoS51LXnRXOS9kCRyw_ALwwDJ", "src": "assets/signatures/marquel-dismuke.webp", "box": [0, 0, 1, 1], "ar": 1.6072, "ink": "black", "t": 120, "minArea": 0.0002},
     "kelly-saalfeld": {"id": "1huvpR3rWgY32k3j4H0kFi702GjVVFz_y", "src": "assets/signatures/kelly-saalfeld.webp", "box": [0, 0, 1, 1], "ar": 0.894, "ink": "black", "t": 120, "minArea": 0.0002},
-    "jarvis-redwine": {"id": "11lZI5z1uh9OxSOYA2CVkU1iSpSggL5Kx", "src": "assets/signatures/jarvis-redwine.webp", "box": [0, 0, 1, 1], "ar": 2.5659, "ink": "black", "t": 120, "minArea": 0.0002}
+    "jarvis-redwine": {"id": "11lZI5z1uh9OxSOYA2CVkU1iSpSggL5Kx", "src": "assets/signatures/jarvis-redwine.webp", "box": [0, 0, 1, 1], "ar": 2.2556, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
     "_help": "Fan Day sheets (multi-signed, one box per player with his name printed under it): each player's box, cropped on screen only, on his page. id = the sheet's Drive image ID; box = [left, top, width, height] as fractions; ar = sheet width / height.",
