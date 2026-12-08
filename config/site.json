@@ -5374,7 +5374,14 @@
     "bill-bomberger": {"id": "1emkeNSynTfKtWZBaE5-9zqtd11BuhXTe", "src": "assets/signatures/bill-bomberger.webp", "box": [0, 0, 1, 1], "ar": 1.7219, "ink": "black", "t": 120, "minArea": 0.0002},
     "ed-weir": {"id": "1UIVV2KkptuPPRLLVCS6CHrIG8InrqJc1", "src": "assets/signatures/ed-weir.webp", "box": [0, 0, 1, 1], "ar": 2.8983, "ink": "black", "t": 120, "minArea": 0.0002},
     "brian-blankenship": {"id": "1-Vv9FuY9HfstEwaENYP5rDMbmtTtpHln", "src": "assets/signatures/brian-blankenship.webp", "box": [0, 0, 1, 1], "ar": 0.9483, "ink": "black", "t": 120, "minArea": 0.0002},
-    "eric-warfield": {"id": "1jJtuIc31gt0KLLEDNTGjwRr_RT7L-qrP", "src": "assets/signatures/eric-warfield.webp", "box": [0, 0, 1, 1], "ar": 1.3539, "ink": "black", "t": 120, "minArea": 0.0002}
+    "eric-warfield": {"id": "1jJtuIc31gt0KLLEDNTGjwRr_RT7L-qrP", "src": "assets/signatures/eric-warfield.webp", "box": [0, 0, 1, 1], "ar": 1.3539, "ink": "black", "t": 120, "minArea": 0.0002},
+    "chris-dishman": {"id": "1C_i-3J3WNmsgSDfQP5gWWq1mVCn1fTpQ", "src": "assets/signatures/chris-dishman.webp", "box": [0, 0, 1, 1], "ar": 2.453, "ink": "black", "t": 120, "minArea": 0.0002},
+    "tony-holloway": {"id": "10JY64DFIz85SEHG3FL-0LQdYC3ZWMnNy", "src": "assets/signatures/tony-holloway.webp", "box": [0, 0, 1, 1], "ar": 2.9527, "ink": "black", "t": 120, "minArea": 0.0002},
+    "stan-parker": {"id": "1KxV6XWKb0CaQqI-NKZLTLInEYu_FmbUw", "src": "assets/signatures/stan-parker.webp", "box": [0, 0, 1, 1], "ar": 2.7376, "ink": "black", "t": 120, "minArea": 0.0002},
+    "alonzo-whaley": {"id": "1UnTgyJCmK4qQw812tLMty7T52TVDFWtI", "src": "assets/signatures/alonzo-whaley.webp", "box": [0, 0, 1, 1], "ar": 1.8611, "ink": "black", "t": 120, "minArea": 0.0002},
+    "tierre-green": {"id": "1En_OsQZ4rKhkNh00bfEixz9jVDRHIefa", "src": "assets/signatures/tierre-green.webp", "box": [0, 0, 1, 1], "ar": 1.5473, "ink": "black", "t": 120, "minArea": 0.0002},
+    "carel-stith": {"id": "1IY-YDDot8Rb5PV_80jlw8gH7dnb3VAl1", "src": "assets/signatures/carel-stith.webp", "box": [0, 0, 1, 1], "ar": 2.4339, "ink": "black", "t": 120, "minArea": 0.0002},
+    "fred-shirey": {"id": "1Um_iP83cADU-a_QCRCFWEZDQ6MYuAdkI", "src": "assets/signatures/fred-shirey.webp", "box": [0, 0, 1, 1], "ar": 2.9298, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
     "_help": "Fan Day sheets (multi-signed, one box per player with his name printed under it): each player's box, cropped on screen only, on his page. id = the sheet's Drive image ID; box = [left, top, width, height] as fractions; ar = sheet width / height.",
