@@ -1954,7 +1954,7 @@
       if (x.team) return;
       // A defunct early-NFL franchise (nfl-teams.json "defunct") is an NFL stop unless the label names another league: "St. Louis Gunners (AFL)".
       const tag = (nm.match(/\(([^)]*)\)\s*$/) || [])[1];
-      x.lg = !(tag ? /^nfl$/i.test(tag) : NFLDEFUNCT.some((t) => nm.startsWith(t)));
+      x.lg = !(tag ? /^nfl$/i.test(tag) : NFLDEFUNCT.some((t) => nm.replace(/\s*\/\s*/g, " / ").startsWith(t.replace(/\s*\/\s*/g, " / ")) || nm.split(/\s*\/\s*/).some((q) => q.startsWith(t))));
     });
     const d = /undrafted/i.test(String(draft || "")) ? null : String(draft || "").match(/((?:19|20)\d{2})\s*[:/]?\s*(.*)/);
     if (d) marks.push({ y: +d[1], label: draftLabel, sub: d[2].replace(/(\d+)(?:st|nd|rd|th) round,?\s*/i, "Rd $1, ").replace(/(\d+)(?:st|nd|rd|th) overall pick/i, "#$1").replace(/,\s*$/, ""), kind: "d" });
