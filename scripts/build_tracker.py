@@ -49,7 +49,7 @@ for p in P:
     g = (pg.get('games') or p.get('nflGames') or '').strip()
     h2 = pg.get('h2', [])
     proStatsShown = any(re.search(r'statistics|pro stats', h, re.I) and not re.search(r'college', h, re.I) for h in h2)
-    collegeStatsShown = any(re.search(r'college stats', h, re.I) for h in h2)
+    collegeStatsShown = any(re.search(r'college\b.*\bstats', h, re.I) for h in h2)
     pb = [b for b in pg.get('p', []) if not SKIP_LOGO.search(b['t'])]
     co = coach_only(p, pg)
     fin = p.get('finalYear') or 0
