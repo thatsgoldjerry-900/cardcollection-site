@@ -61,6 +61,12 @@ at the start of any data or site task. Per-field detail (source file, writer scr
          background by color/size, or trace through the area, and check that every stroke runs to its true end.
      (c) Run `python3 scripts/sig_check.py assets/signatures/<slug>.webp`. It reports stroke width spread (even pen width), width as drawn in the 130px panel (THIN
          = hairline that looks broken; thicken or dilate until it is not), stray specks and ragged edges. Fix every flag or explain it to Ian.
+     (h) Chopped-ink gate (Ian, 2026-12-08: Smith's C, Masterson's t and others were cut by my own crop boxes and zeroed rectangles, about 4 in 10):
+         run `python3 scripts/sig_missed.py assets/signatures/<slug>.webp <scan-crop>.png <overlay>.png` (the crop that was extracted, same size as the webp).
+         MISSED = ink-colored scan pixels next to the mask that the signature lacks (magenta in the overlay); EDGE = the mask reaches the extraction box edge.
+         Look at the overlay, extend the box or fix the cleanup, and re-run. Only name a flag to Ian when it is truly not signature ink (card frame, postmark,
+         printed text). Do not delete with rectangles near the signature: remove by color, component or thin-line shape, and check the scan at full size
+         first. Before pushing, zoom the first and last letter and every tall stroke (t, l, d, b, h) of scan vs result.
      (d) Look at the neon panel at its real size AND blown up, next to the scan, not only the mask. Judge as Ian will: complete, even, clean, and not thinner or
          heavier than the other signatures on the site.
      (e) If the first extraction fails any gate, switch to tracing (step 1) instead of tuning thresholds again. For a hard scan (ink over dark stripes or
