@@ -3304,6 +3304,7 @@
     "c-j-smith": {"id": "1ATDZskAQDxH2VTkyXxQeZdxE2-zna6tY", "src": "assets/signatures/c-j-smith.webp", "box": [0, 0, 1, 1], "ar": 1.5934, "ink": "black", "t": 120, "minArea": 0.0002},
     "cody-asche": {"id": "1tk2jm3oM1zDMYkXFnlIa1yLi3-Lb6XZB", "src": "assets/signatures/cody-asche.webp", "box": [0, 0, 1, 1], "ar": 2.3497, "ink": "black", "t": 120, "minArea": 0.0002},
     "zach-kroenke": {"id": "1nSkAFkLKNKHjgvev_8Gqpgec5tugfOmq", "src": "assets/signatures/zach-kroenke.webp", "box": [0, 0, 1, 1], "ar": 3.5, "ink": "black", "t": 120, "minArea": 0.0002},
+    "brian-duensing": {"id": "1s5ADKdidFJ2zjYlZ1U7DJ3ld6HtfuYzl", "src": "assets/signatures/brian-duensing.webp", "box": [0, 0, 1, 1], "ar": 3.0169, "ink": "black", "t": 120, "minArea": 0.0002},
     "chris-hale": {"id": "13pTVWzqe2aQsbzgCo7oHfqA4iVZ8ouJq", "src": "assets/signatures/chris-hale.webp", "box": [0, 0, 1, 1], "ar": 1.0519, "ink": "black", "t": 120, "minArea": 0.0002},
     "clete-fischer": {"id": "1HmUnEImkcu5G8pG5fGudFpkRwSNhbdDY", "src": "assets/signatures/clete-fischer.webp", "box": [0, 0, 1, 1], "ar": 5.15, "ink": "black", "t": 120, "minArea": 0.0002},
     "le-kevin-smith": {
