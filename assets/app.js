@@ -67,6 +67,8 @@
     // "Autographs" or "Signatures"), "Auto Phonex" phone cards, and Choice Gold/Silver Signature parallels.
     // Collector's Choice (and other "Choice") Gold/Silver Signature parallels carry a printed facsimile, not an autograph.
     let autoName = name.replace(/^(\d{4}(?:-\d{2})?\s+)Signature Rookies\b/i, "$1").replace(/\bauto\s*phonex\b/i, "");
+    // Heritage "Blue Ink Backs" is a printed back-color parallel, not a signature (Ian, 2026-12-09: it was beating Asche's real autos as his first card).
+    autoName = autoName.replace(/\b(?:blue|red|black|green) ink backs?\b/gi, "");
     if (/\bchoice\b/i.test(autoName)) autoName = autoName.replace(/\b(?:gold|silver)\s+signatures?\b/gi, "");
     // Facsimile and reprint signatures are printed, not signed by the player: never an AUTO.
     if (RX.auto.test(autoName) && !/\b(?:facsimile|reprints?)\b/i.test(name)) out.tags.add("auto");
