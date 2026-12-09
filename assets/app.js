@@ -158,7 +158,10 @@
   }
   let LAST_HASH = null;
   const fireRoute = () => { const h = HASH(); if (h === LAST_HASH) return; LAST_HASH = h; window.dispatchEvent(new HashChangeEvent("hashchange")); };
-  function go(h, replace) { history[replace ? "replaceState" : "pushState"](null, "", toURL(h)); fireRoute(); }
+  // A card open in the viewer shows the card's address on the page underneath without a route change, so a link clicked there
+  // (the player's name) must always route, even to the very page the card was opened from (else only the address changes).
+  const navFire = () => { if (!document.getElementById("viewer").hidden) LAST_HASH = null; fireRoute(); };
+  function go(h, replace) { history[replace ? "replaceState" : "pushState"](null, "", toURL(h)); navFire(); }
   // An old #/… address (shared links, bookmarks, 404.html's hand-off): show it at its real address.
   if (/^#\//.test(location.hash)) history.replaceState(null, "", toURL(location.hash));
   addEventListener("popstate", () => setTimeout(fireRoute, 0));
@@ -175,7 +178,7 @@
     if (u.origin !== location.origin || !u.pathname.startsWith(BASE)) return;
     const rel = u.pathname.slice(BASE.length);
     if (/^(assets|data|nfl-huskers|players|site-map)\//.test(rel) || /\.[a-z0-9]+$/i.test(rel)) return;   // files and the plain pages
-    e.preventDefault(); history.pushState(null, "", u.pathname + u.search); fireRoute();
+    e.preventDefault(); history.pushState(null, "", u.pathname + u.search); navFire();
   });
   /* ---------- Data ---------- */
   let DUPES = []; const DUP0 = 1000000;
