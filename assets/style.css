@@ -457,6 +457,8 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .ck td.tms,.ck th.tms{width:auto;min-width:120px}
 .tms-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;max-width:300px}
 .ck .tl{margin:0;height:auto;width:auto;max-height:28px;max-width:56px;object-fit:contain;display:block}
+/* Dark logos (the Padres' brown) disappear on the dark rows, so every club logo gets a thin white outline (Ian, 2026-12-09) */
+.ck .tl{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}
 .ck .tl-txt{font:600 11px var(--f-m);color:var(--mu)}
 .ck .ck-tm{display:inline-flex;align-items:center;gap:6px}
 .ck .tm-y{font-size:14px;color:var(--tx,inherit);white-space:nowrap}
