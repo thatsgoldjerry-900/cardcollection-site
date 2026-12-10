@@ -67,6 +67,13 @@ at the start of any data or site task. Per-field detail (source file, writer scr
          Look at the overlay, extend the box or fix the cleanup, and re-run. Only name a flag to Ian when it is truly not signature ink (card frame, postmark,
          printed text). Do not delete with rectangles near the signature: remove by color, component or thin-line shape, and check the scan at full size
          first. Before pushing, zoom the first and last letter and every tall stroke (t, l, d, b, h) of scan vs result.
+         Every flag gets resolved before pushing (Ian, 2026-12-10: I saw Felici's six flags, called them grid lines without checking, and shipped nubs with a
+         caveat in the caption). For each flagged region, open the overlay and the scan zoomed on it and decide: real ink (fix the mask) or not signature ink
+         (printed text, card frame, grid lines; say which in the reply, having looked). Then look for the mirror problem the flags do not list: bumps, spikes
+         and nubs on the mask edge where printed lines (calendar grids, index-card rules, card borders) crossed the ink. Fix those by detecting the lines in
+         the scan as thin dark features (dark pixels that disappear under an opening of about 7px), dilating them 2px, and subtracting them from the mask only
+         outside the eroded stroke core; check the removed pixels in red over the mask first. Opening or smoothing the mask alone does not remove them.
+         A caveat in the caption is not a substitute for a fix: only ship a known flaw if it cannot be fixed, and then say so plainly.
      (d) Look at the neon panel at its real size AND blown up, next to the scan, not only the mask. Judge as Ian will: complete, even, clean, and not thinner or
          heavier than the other signatures on the site.
      (e) If the first extraction fails any gate, switch to tracing (step 1) instead of tuning thresholds again. For a hard scan (ink over dark stripes or
