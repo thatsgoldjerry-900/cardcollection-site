@@ -3820,7 +3820,7 @@
       "grow": 0,
       "minArea": 0.0002
     },
-    "bob-devaney": {"src": "assets/signatures/bob-devaney.webp", "box": [0, 0, 1, 1], "ar": 2.2727, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "bob-devaney": {"src": "assets/signatures/bob-devaney.webp", "box": [0, 0, 1, 1], "ar": 3.5714, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "forrest-behm": {"src": "assets/signatures/forrest-behm.webp", "box": [0, 0, 1, 1], "ar": 3.8136, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "phillip-dillard": {
       "id": "1z2YlqGmm-msg8lwY_AlkvLi1kTuftQMM",
