@@ -5733,7 +5733,7 @@
     "isaiah-roby": {"id": "1KO2SXdiveXwWeqOvIY-IE7fWsz3Wnh1u", "box": [0.1675, 0.6588, 0.4718, 0.1508], "ar": 0.7114, "ink": "blue", "t": 40, "minArea": 0.0015, "w": 1600},
     "dalano-banton": {"id": "1M1uHaeT4B_pjPIMu6yw-tm5MjeTA6vo9", "box": [0.2223, 0.7823, 0.6341, 0.1418], "ar": 0.7089, "ink": "blue", "t": 40, "minArea": 0.0015, "w": 1600},
     "jack-mcveigh": {"id": "1lrLzN1hhpJeJQJL8GDP7mk47M6dQQHw5", "box": [0.1728, 0.6523, 0.6309, 0.1745], "ar": 0.7196, "ink": "blue", "t": 90, "minArea": 0.0015, "w": 1600},
-    "eric-piatkowski": {"id": "1-k94Xv-FFP5-mq0Rt3t8PJPNTw0DUDox", "box": [0.029, 0.1671, 0.2115, 0.5574], "ar": 0.7157, "ink": "blue", "t": 40, "minArea": 0.0015, "w": 1600},
+    "eric-piatkowski": {"src": "assets/signatures/eric-piatkowski.webp", "box": [0, 0, 1, 1], "ar": 3.3555, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "tony-farmer": {"src": "assets/signatures/tony-farmer.webp", "box": [0, 0, 1, 1], "ar": 1.0252, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "adrian-martinez": {"src": "assets/signatures/adrian-martinez.webp", "box": [0, 0, 1, 1], "ar": 1.4477, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "ben-stille": {"id": "15qTsy24x0h8AM5i4bylLkcoSXfnUNwVr", "box": [0.388, 0.6232, 0.45, 0.262], "ar": 1.4184, "ink": "red", "t": 60, "minArea": 0.0008, "w": 1600},
