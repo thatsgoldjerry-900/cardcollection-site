@@ -1997,6 +1997,23 @@
         marks.push({ y, label: w[1], sub: team, full: sent.trim(), kind: "n" });
       });
     }
+    // Dotted = preseason / offseason only; solid = on the active roster, practice squad, taxi squad or injured reserve in a regular season (Ian, 2026-12-10).
+    // Tier 2 and 3 players: a stop is solid only when my note says so for that team (Wikipedia's plain, unstarred rows stay solid).
+    const ptier = (noteTeams[0] || {}).tier || 1;
+    if (ptier >= 2 && !mlb) {
+      const REG = /\b(?:active roster|practice squad|taxi squad|injured reserve|IR)\b/, NEG = /(?:\bnever\b|\bnot\b|\bno\b|\bwithout\b|n['’]t\b)[^.,;]{0,25}\b(?:active roster|practice squad|taxi squad|injured reserve|IR)\b/gi;
+      const sents = String(note || "").split(/(?<=[.!?])\s+|\n+/);
+      const regOf = (tm) => { let cur = null; return sents.some((s) => {
+        const hits = tm.nick.filter((n) => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(s));
+        const named = TEAMIDX_NICK && (s.match(TEAMIDX_NICK) || [])[0];
+        if (named) cur = hits.length ? tm : null;   // a sentence naming a team sets whose sentence follows
+        return (hits.length || (!named && cur === tm) || (!named && cur === null && spans.filter((x) => x.lane === "p" && x.team).length === 1)) && REG.test(s.replace(NEG, "")) && !/before the (?:regular )?season|without playing in a preseason|released (?:in|during) (?:the )?(?:preseason|camp)/i.test(s);
+      }); };
+      spans.forEach((x) => { if (x.lane === "p" && x.team && (x.fromNote || x.pfa || x.soft)) x.soft = !regOf(x.team); });
+      // A Preseason mark for a team whose dotted bar already covers that year is the same fact: the bar carries it.
+      for (let i = marks.length - 1; i >= 0; i--) { const m = marks[i];
+        if (m.kind === "n" && m.label === "Preseason" && spans.some((x) => x.lane === "p" && x.soft && x.team && x.a <= m.y && m.y <= x.b && x.team.nick.includes(m.sub))) marks.splice(i, 1); }
+    }
     if (spans.length + marks.length + undated.length < 2 && !spans.some((x) => x.neb)) return "";   // a lone Nebraska bar still shows (Ian: years show as a bar, not only text)
     const all = [...spans.flatMap((x) => [x.a, x.b]), ...marks.map((x) => x.y)].filter((y) => y > 1850 && y <= NOW + 1);
     if (!all.length) return "";
@@ -2007,7 +2024,7 @@
     // Bars that would overlap go on another row.
     const rowsFor = (items, a, b) => { const ends = []; return items.map((it) => { let r = ends.findIndex((e) => e < a(it)); if (r < 0) r = ends.length; ends[r] = b(it); return r; }); };
     const bars = (lane) => { const it = spans.filter((x) => x.lane === lane).sort((x, y) => x.a - y.a), rows = rowsFor(it, (x) => x.a, (x) => x.b);
-      return it.map((x, k) => `<div class="tl-bar ${lane}${x.neb ? " neb" : ""}${x.lg ? " lg" : ""}${x.soft ? " soft" : ""}" style="left:${px(x.a)}%;width:calc(${px(x.b + 1) - px(x.a)}% - 3px);top:${rows[k] * 30}px" title="${esc(x.label)} (${x.a}${x.b > x.a ? "–" + x.b : ""})${x.soft ? ", offseason / practice squad" : ""}${x.fromNote ? " (from my research notes)" : x.pfa ? " (year from Pro Football Archives)" : ""}">${logo(x.neb ? NEB : x.eraLogo || x.team)}<span class="tl-t">${esc(x.label)}</span></div>`).join("")
+      return it.map((x, k) => `<div class="tl-bar ${lane}${x.neb ? " neb" : ""}${x.lg ? " lg" : ""}${x.soft ? " soft" : ""}" style="left:${px(x.a)}%;width:calc(${px(x.b + 1) - px(x.a)}% - 3px);top:${rows[k] * 30}px" title="${esc(x.label)} (${x.a}${x.b > x.a ? "–" + x.b : ""})${x.soft ? ", preseason / offseason only" : ""}${x.fromNote ? " (from my research notes)" : x.pfa ? " (year from Pro Football Archives)" : ""}">${logo(x.neb ? NEB : x.eraLogo || x.team)}<span class="tl-t">${esc(x.label)}</span></div>`).join("")
         + `<i class="tl-h" style="height:${(Math.max(-1, ...rows) + 1) * 30}px"></i>`; };
     requestAnimationFrame(() => tlFit(document.querySelector(".tl-sec")));
     const gap = Math.max(2, Math.ceil(n / 6)), ms = marks.slice().sort((x, y) => x.y - y.y), mrows = rowsFor(ms, (x) => x.y, (x) => x.y + gap);
@@ -2034,7 +2051,7 @@
       if (!r.m || r.m.kind !== "n") last = Math.max(last ?? r.end, r.end);
       const st = gap ? ` style="margin-top:${gap + 6}px"` : "";
       if (r.m) return `<li class="vtl-r mk"${st}${r.m.full ? ` title="${esc(r.m.full)}"` : ""}><span class="vtl-y">${r.m.y}</span><div class="vtl-m ${r.m.kind}"><i></i>${esc(r.m.label)}${r.m.sub ? ` <em>${esc(r.m.sub)}</em>` : ""}</div></li>`;
-      const x = r.x, title = `${x.label} (${x.a}${x.b > x.a ? "–" + x.b : ""})${x.soft ? ", offseason / practice squad" : ""}${x.fromNote ? " (from my research notes)" : x.pfa ? " (year from Pro Football Archives)" : ""}`;
+      const x = r.x, title = `${x.label} (${x.a}${x.b > x.a ? "–" + x.b : ""})${x.soft ? ", preseason / offseason only" : ""}${x.fromNote ? " (from my research notes)" : x.pfa ? " (year from Pro Football Archives)" : ""}`;
       return `<li class="vtl-r"${st} title="${esc(title)}"><span class="vtl-y">${yrTxt(x.a, x.b)}</span><div class="vtl-b ${x.lane}${x.neb ? " neb" : ""}${x.lg ? " lg" : ""}${x.soft ? " soft" : ""}" style="min-height:${30 + (x.b - x.a) * 14}px">${logo(x.neb ? NEB : x.eraLogo || x.team)}<b>${esc(x.label)}</b></div></li>`;
     }).join("");
     return `<section class="vtl" aria-label="Career timeline"><div class="st-k">Career timeline</div>
