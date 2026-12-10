@@ -4759,6 +4759,62 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "erwin-swiney": {
+      "src": "assets/signatures/erwin-swiney.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.0,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "jeremy-slechta": {
+      "src": "assets/signatures/jeremy-slechta.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.0357,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "clint-finley": {
+      "src": "assets/signatures/clint-finley.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 0.8144,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "kyle-vanden-bosch": {
+      "src": "assets/signatures/kyle-vanden-bosch.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 0.9259,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
