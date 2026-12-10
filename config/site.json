@@ -5140,6 +5140,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "willie-miller": {
+      "src": "assets/signatures/willie-miller.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.044,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
