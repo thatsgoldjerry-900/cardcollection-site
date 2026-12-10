@@ -2117,7 +2117,7 @@
     const [, , w, h] = g.box, ar = g.ar || 0.7;
     requestAnimationFrame(() => drawNeon(slug, c, g));
     return `<div class="sig-panel" role="img" aria-label="${esc(name)}'s signature">
-      <canvas class="sig-neon" id="sig-${esc(slug)}" style="aspect-ratio:${((w * ar) / h).toFixed(3)}" aria-hidden="true"></canvas></div>`;
+      <canvas class="sig-neon" id="sig-${esc(slug)}" style="aspect-ratio:${(g.rot === 90 ? h / (w * ar) : (w * ar) / h).toFixed(3)}" aria-hidden="true"></canvas></div>`;
   }
   function drawNeon(slug, c, g) {
     const cv = document.getElementById("sig-" + slug); if (!cv) return;
@@ -2181,7 +2181,11 @@
       const out = t.createImageData(W, H), o = out.data;
       for (let k = 0; k < N; k++) { const a = m[k]; if (!a) continue; const cc = core[k];
         o[4 * k] = 255; o[4 * k + 1] = Math.round(40 + 190 * cc); o[4 * k + 2] = Math.round(30 + 180 * cc); o[4 * k + 3] = Math.round(255 * a); }
-      cv.width = W; cv.height = H; cv.getContext("2d").putImageData(out, 0, 0); cv.classList.add("on");
+      if (g.rot === 90) {   // turned clockwise after the sign is drawn exactly as the scan gives it (Ian, 2026-12-10: Eric Piatkowski)
+        const tmp = document.createElement("canvas"); tmp.width = W; tmp.height = H; tmp.getContext("2d").putImageData(out, 0, 0);
+        cv.width = H; cv.height = W; const rc = cv.getContext("2d"); rc.translate(H, 0); rc.rotate(Math.PI / 2); rc.drawImage(tmp, 0, 0);
+      } else { cv.width = W; cv.height = H; cv.getContext("2d").putImageData(out, 0, 0); }
+      cv.classList.add("on");
     };
     im.src = g.src || img(c.id, c.rk, g.w || 1200);   // src: a signature image Ian cleaned up himself   // Fan Day sheets: w 2000, since each box is a small part of the sheet
   }
