@@ -3831,7 +3831,16 @@ ${scanBox}
       else go("#/");
     }, 160);
   });
-  $("#search-form").addEventListener("submit", (e) => e.preventDefault());
+  $("#search-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    // Binder view covers the page: Enter closes it so the results show (Ian, 2026-12-10).
+    const bd = $("#binder"); if (!bd || bd.hidden) return;
+    const q = $("#q").value.trim();
+    BINDER.shared = false; hideBinder();
+    if (pageApply && scopeVal() === "page") { history.replaceState(null, "", toURL(withBinder(HASH(), 0))); state.pq = q; pageApply(); }
+    else siteSearch(q);
+    $("#q").blur();
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== $("#q") && $("#viewer").hidden) { e.preventDefault(); $("#q").focus(); }
   });
