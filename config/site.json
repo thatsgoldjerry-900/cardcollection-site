@@ -3117,15 +3117,18 @@
     },
     "oliver-martin": {
       "id": "1hLuXKY6aYQpbY845AWEJ2SAHZkzXBta0",
+      "src": "assets/signatures/oliver-martin.webp",
       "box": [
-        0.0985,
-        0.096,
-        0.1325,
-        0.0934
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.3149,
-      "ink": "dark",
-      "w": 2000
+      "ar": 2.78,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "alex-bullock": {
       "id": "1hLuXKY6aYQpbY845AWEJ2SAHZkzXBta0",
