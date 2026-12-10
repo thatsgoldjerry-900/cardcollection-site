@@ -4137,16 +4137,18 @@
       "ink": "blue"
     },
     "pheldarious-payne": {
-      "id": "1TWI_IbKWpObkJYAzzsP478mVMBE4PQdu",
+      "src": "assets/signatures/pheldarious-payne.webp",
       "box": [
-        0.1793,
-        0.6542,
-        0.3847,
-        0.2717
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 1.6736,
+      "ar": 2.491,
       "ink": "black",
-      "t": 150
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "alex-henery": {
       "id": "1fWJjZai5LUaMJKYNE5vw0i1yTwiov1sQ",
@@ -5009,6 +5011,62 @@
         1
       ],
       "ar": 1.2044,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "garrett-nelson": {
+      "src": "assets/signatures/garrett-nelson.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.283,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "austin-allen": {
+      "src": "assets/signatures/austin-allen.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.044,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "damion-daniels": {
+      "src": "assets/signatures/damion-daniels.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.615,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "deontai-williams": {
+      "src": "assets/signatures/deontai-williams.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.146,
       "ink": "black",
       "t": 120,
       "grow": 0,
