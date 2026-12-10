@@ -4137,18 +4137,16 @@
       "ink": "blue"
     },
     "pheldarious-payne": {
-      "src": "assets/signatures/pheldarious-payne.webp",
+      "id": "1TWI_IbKWpObkJYAzzsP478mVMBE4PQdu",
       "box": [
-        0,
-        0,
-        1,
-        1
+        0.1793,
+        0.6542,
+        0.3847,
+        0.2717
       ],
-      "ar": 2.491,
+      "ar": 1.6736,
       "ink": "black",
-      "t": 120,
-      "grow": 0,
-      "minArea": 0.0002
+      "t": 150
     },
     "alex-henery": {
       "id": "1fWJjZai5LUaMJKYNE5vw0i1yTwiov1sQ",
@@ -5052,7 +5050,7 @@
         1,
         1
       ],
-      "ar": 1.615,
+      "ar": 1.608,
       "ink": "black",
       "t": 120,
       "grow": 0,
@@ -5066,7 +5064,7 @@
         1,
         1
       ],
-      "ar": 2.146,
+      "ar": 2.285,
       "ink": "black",
       "t": 120,
       "grow": 0,
