@@ -3763,7 +3763,7 @@
     "chris-brooks": {"src": "assets/signatures/chris-brooks.webp", "box": [0, 0, 1, 1], "ar": 1.8789, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "brice-matthews": {"src": "assets/signatures/brice-matthews.webp", "box": [0, 0, 1, 1], "ar": 4.7872, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "joba-chamberlain": {"src": "assets/signatures/joba-chamberlain.webp", "box": [0, 0, 1, 1], "ar": 3.6735, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
-    "stan-bahnsen": {"src": "assets/signatures/stan-bahnsen.webp", "box": [0, 0, 1, 1], "ar": 1.5845, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "stan-bahnsen": {"src": "assets/signatures/stan-bahnsen.webp", "box": [0, 0, 1, 1], "ar": 1.5789, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "devine-ozigbo": {
       "id": "1UDYz9WwL8rfrd-KGVBai8-Q1a0fWJRuZ",
       "src": "assets/signatures/devine-ozigbo.webp",
