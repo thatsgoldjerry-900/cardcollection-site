@@ -1528,6 +1528,11 @@
     const yearsIn = (str) => [...str.matchAll(YEAR_RE)].map((x) => { const y = x[1] || x[2] || x[3] || x[4]; if (y.length === 4) return +y;
       const n = +y, cy = new Date().getFullYear() % 100; return n <= cy ? 2000 + n : 1900 + n; });
     const f = yearsIn(note.slice(e, fwdEnd)), bk = yearsIn(note.slice(backStart, i));
+    // A range right after the team ("with the Buccaneers from 2025-2026", "Bears 1987 to 1989") is the stint (Ian, 2026-12-10, Ben Scott).
+    const rg = note.slice(e, fwdEnd).match(/^(?:\s*(?:from|in|during|between|of|:|\()\s*)?\b((?:19|20)\d{2})\s*(?:-|–|—|to)\s*((?:19|20)\d{2})\b/);
+    if (rg && +rg[2] > +rg[1] && +rg[2] - +rg[1] < 25) return rg[1] + "–" + rg[2];
+    // "1978 with the Raiders, and 1980-1982 with the Broncos": the forward year belongs to the next team, so the Raiders keep 1978.
+    if (f.length && bk.length && /\b(?:with|for|by|at|to)\s+(?:the\s+)?$/i.test(note.slice(e, fwdEnd)) && /\b(?:19|20)\d{2}(?:\s*(?:-|–|—|to)\s*(?:19|20)\d{2})?\s+(?:with|for)\b/i.test(note.slice(e, fwdEnd)) && fwdEnd < endS) return String(bk[bk.length - 1]);
     return String(f.length ? f[0] : bk.length ? bk[bk.length - 1] : "");
   }
   function teamIndex(teams) {
