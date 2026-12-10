@@ -88,6 +88,7 @@ at the start of any data or site task. Per-field detail (source file, writer scr
          Do this for redos and fixes too, not only new signatures. It approximates the site's sign (shape, completeness, pen weight), not the exact glow.
   4. Compare the result to the scan (overlay or side by side), then render the neon panel at its real size (a thin stroke can look gappy once
      downscaled; thicken it) before pushing, and tell Ian anything you drew by hand.
+  Every signature is a saved image in assets/signatures/ with a `src` entry (Ian, 2026-12-10): the site no longer lifts ink from a card scan on demand, so extraction happens here, in the workflow above, and is reviewed before it is saved.
   A signature entry must be in config/site.json, in data/catalog.json AND in data/site.json (the page reads site.json): after patching the catalog run `python3 scripts/split_catalog.py`, then open the player page and see the sign draw (Ian, 2026-12-06: 13 signatures were missing from site.json and never showed).
   The neon versions are clean representations: filling holes, gaps and streaks, or redrawing a stroke hidden by the card, is fine
   (Ian). Cleaned images live in assets/signatures/; the card scans themselves are never changed.

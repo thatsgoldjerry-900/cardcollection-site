@@ -2112,8 +2112,8 @@
     return fd ? `<span class="pm-ph land fd">${fd}</span>` : `<span class="pm-ph">${sc ? `<img alt="" loading="lazy" src="${img(sc.id, sc.rk, 160)}" onload="thumbFit(this)">` : ""}</span>`; };
   const fdLabel = (c) => (c.name.match(/^\d{4}\s+Husker Fan Day/i) || [c.name])[0];
   function signatureHTML(slug, name) {
-    const g = (DATA.site.signatures || {})[slug]; if (!g || !g.box) return "";
-    const c = CARDS.find((x) => x.id === g.id) || (g.src ? {} : null); if (!c) return "";   // a cleaned image (src) needs no card id
+    const g = (DATA.site.signatures || {})[slug]; if (!g || !g.box || !g.src) return "";   // only saved, reviewed images (assets/signatures/); the site no longer lifts ink from a scan on demand (Ian, 2026-12-10)
+    const c = {};
     const [, , w, h] = g.box, ar = g.ar || 0.7;
     requestAnimationFrame(() => drawNeon(slug, c, g));
     return `<div class="sig-panel" role="img" aria-label="${esc(name)}'s signature">
@@ -2183,7 +2183,7 @@
         o[4 * k] = 255; o[4 * k + 1] = Math.round(40 + 190 * cc); o[4 * k + 2] = Math.round(30 + 180 * cc); o[4 * k + 3] = Math.round(255 * a); }
       cv.width = W; cv.height = H; cv.getContext("2d").putImageData(out, 0, 0); cv.classList.add("on");
     };
-    im.src = g.src || img(c.id, c.rk, g.w || 1200);   // src: a signature image Ian cleaned up himself   // Fan Day sheets: w 2000, since each box is a small part of the sheet
+    im.src = g.src;   // a signature image that was cleaned, reviewed and saved in assets/signatures/
   }
   function player(slug) {
     setNav("nfl-huskers");
