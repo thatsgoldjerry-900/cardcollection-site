@@ -103,6 +103,16 @@ if os.path.exists(os.path.join(ROOT, "data", "pfa-bio.json")):
         if _s not in _known: bad("pfa-bio: unknown player", _s)
         elif not str(_v.get("url", "")).startswith(("https://www.profootballarchives.com/", "https://profootballarchives.com/")): bad("pfa-bio: no PFA url", _s)
 
+# data/theater-built.json (scripts/build_theater.py): the Highlight Theater's card and bio index matches its sources.
+if os.path.exists(os.path.join(ROOT, "data", "theater-built.json")):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_theater
+    _exp, _w, _e = build_theater.build()
+    _have = load("data", "theater-built.json")
+    for _k in ("cards", "bios"):
+        if _have.get(_k) != _exp[_k]: bad(f"theater-built {_k} differ (run scripts/build_theater.py)", "data/theater-built.json")
+    for _x in _e: bad("theater.json", _x)
+
 print(f"checked {len(players)} players: letters {sum(1 for p in players if p.get('letters'))}, rosterYears {len(R)}, "
       f"collegeNote {len(N)}, baseballStats {len(B)}, college fills {len(F)}, collegeStats {len(CS)}")
 for n in notes: print("note:", n)

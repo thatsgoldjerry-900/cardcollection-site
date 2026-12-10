@@ -42,6 +42,8 @@ jobs:
         run: python3 scripts/catalog_gate.py "$RUNNER_TEMP/catalog-before.json" data/catalog.json >> "$GITHUB_STEP_SUMMARY"
       - name: Small core file for the first screen (data/site.json, from the card list above)
         run: python3 scripts/split_catalog.py
+      - name: Highlight Theater card and bio index (data/theater-built.json, from data/theater.json and the card list above)
+        run: python3 scripts/build_theater.py
       - name: TCDb want list cards for rainbow pages (from data/tcdb/, matched to the new card list)
         run: python3 scripts/build_rainbow_wants.py && python3 scripts/build_chases.py
       - name: Read private lists (only the chosen columns)

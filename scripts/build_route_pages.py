@@ -69,6 +69,9 @@ for ch in site.get("chases", []):   # chase pages (config "chases"), e.g. Nebras
     if ch["slug"] in PRIVATE_CHASES: continue
     write(f"chase/{ch['slug']}/", ch["title"], ch.get("blurb", ""))
 write("about/", "About & sharing", "About IanBadeer.com, sharing the research, and using the images.")
+_th = json.load(open(os.path.join(ROOT, "data", "theater.json")))   # Highlight Theater: the lobby and one page per exhibit
+write("theater/", "Highlight Theater", _th.get("intro", ""))
+for _p in _th["players"]: write(f"theater/{_p['slug']}/", f"{_p['name']} · Highlight Theater", f"{_p['name']}: career highlights played beside the cards from Ian Badeer's collection.")
 write("nfl-teams/", "Huskers by NFL Team", "Every Nebraska Cornhusker on each NFL team, with their years.")
 for rel in ("husker-bios/", "player-pages/"):   # player-pages/ was the first address; kept so early links work
     write(rel, "Husker Bios", "A page for every Nebraska Cornhusker who made the pros: career, cards and autographs.")
@@ -103,7 +106,7 @@ _map = [("Collections", [(f"c/{sl}/", t) for sl, t in colls] + [("customs/", "Cu
         ("Huskers in the pros", [("husker-bios/", "Husker Bios: a page for every Husker who made the pros"), ("nfl-teams/", "Huskers by NFL Team")]
             + [("checklist/" + pth, lb) for pth, lb in (("", "NFL Tier 1 Huskers Autograph List"), ("tier-2/", "NFL Tier 2 Huskers Autograph List"), ("tier-3/", "NFL Tier 3 Huskers Autograph List"), ("mlb/", "MLB Huskers Autograph List"), ("nba/", "NBA Huskers Autograph List"))]
             + [("nfl-huskers/", "Plain versions of the NFL lists")]),
-        ("About the site", [("cards/", "The Cards"), ("stats/", "Scanned Collection Stats"), ("media/", "Media"), ("about/", "About & sharing"), ("picks/", "My picks")])]
+        ("About the site", [("cards/", "The Cards"), ("theater/", "Highlight Theater"), ("stats/", "Scanned Collection Stats"), ("media/", "Media"), ("about/", "About & sharing"), ("picks/", "My picks")])]
 _body = '<div class="kick"><a href="../">IanBadeer.com</a></div>\n<h1>Site map</h1>\n<p class="lead">Every main part of IanBadeer.com in one list.</p>\n' + "".join(f"<h2>{e(h)}</h2>\n{_ul(r)}\n" for h, r in _map if r)
 _when = datetime.date.today().isoformat()
 os.makedirs(os.path.join(ROOT, "site-map"), exist_ok=True)

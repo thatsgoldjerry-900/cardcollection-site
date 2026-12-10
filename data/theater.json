@@ -1,0 +1,344 @@
+{
+  "_help": "Highlight Theater (#/theater): a few players shown as museum exhibits, with YouTube highlights playing beside the cards. Edit by hand; then run `python3 scripts/build_theater.py --strict` (checks this file and writes data/theater-built.json, the small card and bio index the theater reads). Full how-to: docs/THEATER.md.",
+  "_schema": {
+    "players[]": "One exhibit wing each, shown in this order on the lobby (2 to 10 work well).",
+    "slug": "Address of the exhibit: #/theater/<slug>. Lowercase letters, digits and dashes.",
+    "name, sport, position, years, teams[]": "Shown on the lobby wing and exhibit header. sport is a lowercase word (it becomes a lobby filter).",
+    "bg": "Page color: \"royals\" (blue and gold), \"red\" (Husker scarlet) or \"lions\".",
+    "bio": "\"wikipedia\": the sports-only Wikipedia intro of player page <playerPage> (from data/players.json, credited); \"dyeStory\": Ian's own words from config dyeStory. No custom-written bios.",
+    "playerPage, collection": "Optional links: #/player/<playerPage> and #/c/<collection>.",
+    "hero": "Drive file id of the card on the lobby wing and exhibit header (default: the first card).",
+    "milestones[]": "{year, text}: short sourced facts (e.g. Wikipedia's awards list).",
+    "eras[]": "Career chapters, oldest first: {id, title, years, context (hobby/era note), cards[]}.",
+    "eras[].cards[]": "{id: Drive file id of the front scan, note?, provenance?, condition?}. Front/back, grade and print run are read from the card's file name.",
+    "moments[]": "Highlights in play order: {id, era (an eras[].id), title, date? (YYYY-MM-DD or YYYY), youtubeId (11 characters), startSeconds, endSeconds (null = to the end of the video), story, cards[] (Drive file ids shown with this moment)}."
+  },
+  "title": "Highlight Theater",
+  "intro": "Career highlights on one side, the cards that remember them on the other. Pick an exhibit, press play, and the cards change with the moments.",
+  "players": [
+    {
+      "slug": "alex-gordon",
+      "name": "Alex Gordon",
+      "sport": "baseball",
+      "position": "Left Fielder",
+      "years": "2003–2020",
+      "teams": ["Nebraska Cornhuskers", "Kansas City Royals"],
+      "bg": "royals",
+      "bio": "wikipedia",
+      "playerPage": "alex-gordon",
+      "collection": "alex-gordon",
+      "hero": "1lB1Z7_kal5PEUk8g8hYc_0I-9CUSvn9j",
+      "milestones": [
+        { "year": "2005", "text": "Golden Spikes Award and Dick Howser Trophy at Nebraska" },
+        { "year": "2011–2020", "text": "8× Gold Glove Award, 2× Platinum Glove" },
+        { "year": "2013–2015", "text": "3× All-Star" },
+        { "year": "2015", "text": "World Series champion" },
+        { "year": "", "text": "Kansas City Royals Hall of Fame" }
+      ],
+      "eras": [
+        {
+          "id": "nebraska",
+          "title": "Husker Star and Team USA",
+          "years": "2003–2005",
+          "context": "Before the pros: Nebraska team-issue cards and the 2005 Upper Deck USA Baseball autographs, his earliest certified signatures.",
+          "cards": [
+            { "id": "1NkRit3BJ_cgZERLCtl3oGuYn0ZiQX64j" },
+            { "id": "1mB-RSN--ToCSh6KNBygQaYhcHMNU8j09" },
+            { "id": "1-cFwoVHIPiTrjGichDOTGOa2hirUzOrZ" },
+            { "id": "1PKOaGkyUUISBPdvJ8wgvUvJPZvF_nsqg" }
+          ]
+        },
+        {
+          "id": "arrival",
+          "title": "The Rookie Card Saga",
+          "years": "2006–2007",
+          "context": "Topps pulled 2006 Topps #297 because Gordon had not yet played in the majors. Full copies are rare; versions with the photo blanked or cut out turned up too.",
+          "cards": [
+            { "id": "1lB1Z7_kal5PEUk8g8hYc_0I-9CUSvn9j" },
+            { "id": "1b334MmKXBZmroSDeVfHb7iyyKJIY3Vdn" },
+            { "id": "16AUHz0_13KIVq6RWmD21mniNjVjKcrda" },
+            { "id": "12e_trYK2PaPvru05IEAuMTMi2DIVwhsn" }
+          ]
+        },
+        {
+          "id": "gold-glove",
+          "title": "Gold Glove Left Field",
+          "years": "2011–2015",
+          "context": "After the move from third base to left field, the Gold Gloves started in 2011. High-end sets of the time answered with one-of-one relics, nameplates and logo patches.",
+          "cards": [
+            { "id": "10RVC8v1OLwdnIBHl3cB8s3M2K-2LRtUn" },
+            { "id": "1CSUqICEcL1pkSPb_CRjPLyLX5NQKaGbO" },
+            { "id": "1Lz-FSIMN6VNL5f3hRdnISpbs-tknmLZi" },
+            { "id": "1IO9Sifq67RACJpy2vh6ExVbJBdI3Gze0" },
+            { "id": "1n_7SYykDQpLvO1V_0dIjCzIpJm9uYP5v" }
+          ]
+        },
+        {
+          "id": "october",
+          "title": "October Runs",
+          "years": "2014–2015",
+          "context": "Back-to-back pennants. The 2014 Series ended with Gordon on third base; a year later his ninth-inning homer opened the run to the title.",
+          "cards": [
+            { "id": "1Jv25XvMjt5B0s0PrqtqadUqI92HkiXlp" },
+            { "id": "1kiJKX4GLIztdvcOOsxuFfJjQ76PfsAZq" },
+            { "id": "1r-UWvblq6tylZA8Z1dNRr893rcg2ujnB" }
+          ]
+        }
+      ],
+      "moments": [
+        {
+          "id": "into-the-stands",
+          "era": "gold-glove",
+          "title": "Into the Stands",
+          "youtubeId": "eL49CC4t1ek",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Gordon chases a foul fly into the seats and comes up with it: the kind of play behind his Gold Gloves.",
+          "cards": ["10RVC8v1OLwdnIBHl3cB8s3M2K-2LRtUn", "1CSUqICEcL1pkSPb_CRjPLyLX5NQKaGbO"]
+        },
+        {
+          "id": "game-ending-dive",
+          "era": "gold-glove",
+          "title": "Diving Catch Ends It in Detroit",
+          "youtubeId": "e54CYTDeksk",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "A full-length dive in left field for the final out at Comerica Park.",
+          "cards": ["1Lz-FSIMN6VNL5f3hRdnISpbs-tknmLZi", "1IO9Sifq67RACJpy2vh6ExVbJBdI3Gze0", "1n_7SYykDQpLvO1V_0dIjCzIpJm9uYP5v"]
+        },
+        {
+          "id": "ws2014-game7",
+          "era": "october",
+          "title": "2014 World Series Game 7: Ninety Feet",
+          "date": "2014-10-29",
+          "youtubeId": "TbI54dTaFT4",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Two outs in the ninth, down a run: Gordon's single gets past the center fielder and he stops at third as the tying run.",
+          "cards": ["1r-UWvblq6tylZA8Z1dNRr893rcg2ujnB"]
+        },
+        {
+          "id": "ws2015-game1",
+          "era": "october",
+          "title": "2015 World Series Game 1: The Tying Homer",
+          "date": "2015-10-27",
+          "youtubeId": "3FbiuGpTntE",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "One out in the ninth, down a run, Gordon homers off Jeurys Familia to tie Game 1. The Royals win it in 14 innings on the way to the title.",
+          "cards": ["1Jv25XvMjt5B0s0PrqtqadUqI92HkiXlp", "1kiJKX4GLIztdvcOOsxuFfJjQ76PfsAZq"]
+        }
+      ]
+    },
+    {
+      "slug": "jermaine-dye",
+      "name": "Jermaine Dye",
+      "sport": "baseball",
+      "position": "Right Fielder",
+      "years": "1996–2009",
+      "teams": ["Atlanta Braves", "Kansas City Royals", "Oakland Athletics", "Chicago White Sox"],
+      "bg": "royals",
+      "bio": "dyeStory",
+      "collection": "jermaine-dye",
+      "hero": "1pSFuippd5E158-Uz_qFkjN3sDWdvlvxz",
+      "milestones": [
+        { "year": "1996", "text": "Home run in his first major-league at-bat" },
+        { "year": "2000", "text": "Gold Glove with the Royals" },
+        { "year": "2005", "text": "World Series champion and World Series MVP" },
+        { "year": "2006", "text": "44 home runs, a career high" }
+      ],
+      "eras": [
+        {
+          "id": "braves",
+          "title": "Atlanta Debut",
+          "years": "1996",
+          "context": "The prospect years: Bowman, Classic and Leaf Signature Series cards from his rise through the Braves system.",
+          "cards": [
+            { "id": "1af_0ACvd8FOh5l3_8m5Cw4Ylmo4g0Ur1" },
+            { "id": "1T1r51UrIJVY8Vu6Ycqp-mLHcSOPVX7kj" },
+            { "id": "1V-gbj6APEAXjzUb1eZJ4lzl13n-ujDSq" }
+          ]
+        },
+        {
+          "id": "royals",
+          "title": "Royals Right Field",
+          "years": "1997–2001",
+          "context": "Traded to Kansas City before the 1997 season. Late-1990s inserts brought on-card autographs and the first numbered parallels.",
+          "cards": [
+            { "id": "19-jMWTvtI92iZ12OJ0pjlpImaV4yiqh1" },
+            { "id": "1bc-h-u5Y1lSqBy8mr8gCFw8bH8W89nAs" }
+          ]
+        },
+        {
+          "id": "athletics",
+          "title": "Oakland",
+          "years": "2001–2004",
+          "context": "The game-used era took over: bat relics and low-numbered signature parallels.",
+          "cards": [
+            { "id": "1gBQGXYUzvvQs6iQ0QX7-BinJJ4sTEaBj" },
+            { "id": "11dzF8hSmE67VSMaATMPOBa9RoO-6qymA" }
+          ]
+        },
+        {
+          "id": "white-sox",
+          "title": "South Side Champion",
+          "years": "2005–2009",
+          "context": "The 2005 title and his best power seasons. Topps Unique's 2009 bat knob autographs are the high point of the whole collection.",
+          "cards": [
+            { "id": "1pSFuippd5E158-Uz_qFkjN3sDWdvlvxz", "note": "The ultimate relic card for Jermaine, his 1/1 Game-Used Bat Knob" },
+            { "id": "1qE2x20cWt2eeqBEAi-flMa-F4cKzTtDi", "note": "Two is better than one! The other bat knob variation 1/1 from 2009 Topps Unique" },
+            { "id": "1QZRdMbEQdq-L9WnNHj0pZzcrOSfUJtgg" },
+            { "id": "1tSdFPXIKdvxdFMaj-dgVpGJk1MzQgXOg" }
+          ]
+        }
+      ],
+      "moments": [
+        {
+          "id": "first-at-bat",
+          "era": "braves",
+          "title": "Home Run in His First At-Bat",
+          "date": "1996",
+          "youtubeId": "TXnCcWypUuY",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Called up by Atlanta in 1996, Dye homers in his first trip to the plate in the majors.",
+          "cards": ["1af_0ACvd8FOh5l3_8m5Cw4Ylmo4g0Ur1", "1T1r51UrIJVY8Vu6Ycqp-mLHcSOPVX7kj", "1V-gbj6APEAXjzUb1eZJ4lzl13n-ujDSq"]
+        },
+        {
+          "id": "walk-off-angels",
+          "era": "white-sox",
+          "title": "Walk-Off Against the Angels",
+          "youtubeId": "NlJfPu4-fuA",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "A walk-off home run for the White Sox against the Angels.",
+          "cards": ["1tSdFPXIKdvxdFMaj-dgVpGJk1MzQgXOg"]
+        },
+        {
+          "id": "ws2005-game4",
+          "era": "white-sox",
+          "title": "2005 World Series Game 4: The Only Run",
+          "date": "2005-10-26",
+          "youtubeId": "QCc4-1OrMAE",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Scoreless in the eighth at Houston, Dye singles off Brad Lidge to drive in the game's only run. The White Sox win 1–0 to sweep, and Dye is the World Series MVP.",
+          "cards": ["1pSFuippd5E158-Uz_qFkjN3sDWdvlvxz", "1qE2x20cWt2eeqBEAi-flMa-F4cKzTtDi"]
+        },
+        {
+          "id": "homer-44",
+          "era": "white-sox",
+          "title": "Home Run No. 44 of 2006",
+          "date": "2006-09-29",
+          "youtubeId": "IMFspxnJ1NQ",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "A first-inning solo shot at Minnesota: his 44th home run of 2006, a career high.",
+          "cards": ["1QZRdMbEQdq-L9WnNHj0pZzcrOSfUJtgg"]
+        }
+      ]
+    },
+    {
+      "slug": "tommie-frazier",
+      "name": "Tommie Frazier",
+      "sport": "football",
+      "position": "Quarterback",
+      "years": "1992–1995",
+      "teams": ["Nebraska Cornhuskers"],
+      "bg": "red",
+      "bio": "wikipedia",
+      "playerPage": "tommie-frazier",
+      "collection": "husker-football",
+      "hero": "1ZzCzqTfmkJHywLLxEUB2Py2pPyh58Uz3",
+      "milestones": [
+        { "year": "1994, 1995", "text": "2× National champion" },
+        { "year": "1994, 1995", "text": "2× Orange Bowl MVP" },
+        { "year": "1996", "text": "Fiesta Bowl MVP" },
+        { "year": "1995", "text": "Consensus All-American, Johnny Unitas Golden Arm Award" },
+        { "year": "", "text": "College Football Hall of Fame; Nebraska No. 15 retired" }
+      ],
+      "eras": [
+        {
+          "id": "orange-bowl",
+          "title": "Orange Bowl Champions",
+          "years": "1994 season",
+          "context": "Nebraska's first national title under Tom Osborne, won in Miami's own stadium. Bowl-themed autograph sets from Press Pass revisited it years later.",
+          "cards": [
+            { "id": "16Hxj8C3COA_uiVJwzc-7zHtbB4AZ7W6q" },
+            { "id": "1-v44P0Q3jCkWYJ3hlwToh6PultLm02lf" },
+            { "id": "1tLSD1tPIY_U6l_4QuCBTpy0m6FsbRVqv" }
+          ]
+        },
+        {
+          "id": "fiesta-bowl",
+          "title": "The Fiesta Bowl Run",
+          "years": "1995 season",
+          "context": "A second straight title, sealed with a 62–24 win over Florida. His 1996 cards came from small regional and promotional issues.",
+          "cards": [
+            { "id": "1nZahGXPkYutHn-nbfRyXqXlD9X-eqXtt" },
+            { "id": "1JFn2qaMTApSF1XhPi86w043FAWk8aYWm" },
+            { "id": "1-KSKYMBjv0KT0Bw8LYp9aQMyvoFiPCcv" }
+          ]
+        },
+        {
+          "id": "legends",
+          "title": "Legends of the Fall",
+          "years": "2005–2022",
+          "context": "As a college legend, Frazier signed for retro sets: chrome refractors, letterman patches and Immaculate's on-card autographs.",
+          "cards": [
+            { "id": "18OoO1pFWuAnDOnW2IJdNKT5ikHJXsV95", "note": "Letterman patch: the F of FRAZIER, numbered to 5" },
+            { "id": "1dC-bosObKD6SpY9AXFKzsSTWDNZC98eg", "note": "Letterman patch: the R of FRAZIER, numbered to 5" },
+            { "id": "1jCLRYDDK3xcoNEz_nS7q4jMAUu5CT6I7", "note": "Letterman patch: the I of FRAZIER, numbered to 5" },
+            { "id": "1ZzCzqTfmkJHywLLxEUB2Py2pPyh58Uz3" },
+            { "id": "1Foh7FRKZG6X4h6c6vmsDXEhft4JNG_d7" }
+          ]
+        }
+      ],
+      "moments": [
+        {
+          "id": "orange-bowl-run",
+          "era": "orange-bowl",
+          "title": "1995 Orange Bowl: Third-Down Keeper",
+          "date": "1995-01-01",
+          "youtubeId": "lczcerJaSDw",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Late in the fourth quarter against Miami, Frazier keeps on the option for 25 yards and a first down.",
+          "cards": ["16Hxj8C3COA_uiVJwzc-7zHtbB4AZ7W6q", "1-v44P0Q3jCkWYJ3hlwToh6PultLm02lf"]
+        },
+        {
+          "id": "orange-bowl-final",
+          "era": "orange-bowl",
+          "title": "1995 Orange Bowl: The Final Snap",
+          "date": "1995-01-01",
+          "youtubeId": "Op42tUZLZgQ",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Frazier takes the last knee: Nebraska 24, Miami 17, and the national championship.",
+          "cards": ["1tLSD1tPIY_U6l_4QuCBTpy0m6FsbRVqv"]
+        },
+        {
+          "id": "fiesta-run",
+          "era": "fiesta-bowl",
+          "title": "1996 Fiesta Bowl: The Run",
+          "date": "1996-01-02",
+          "youtubeId": "2LHbZ3T4rzA",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Frazier breaks tackle after tackle on a 75-yard touchdown run in the 62–24 win over Florida.",
+          "cards": ["1nZahGXPkYutHn-nbfRyXqXlD9X-eqXtt", "1JFn2qaMTApSF1XhPi86w043FAWk8aYWm", "1-KSKYMBjv0KT0Bw8LYp9aQMyvoFiPCcv"]
+        },
+        {
+          "id": "career-reel",
+          "era": "legends",
+          "title": "Career Reel, 1992–1995",
+          "youtubeId": "javj-bQK0GY",
+          "startSeconds": 0,
+          "endSeconds": 120,
+          "story": "Two minutes of the option offense that won back-to-back titles.",
+          "cards": ["18OoO1pFWuAnDOnW2IJdNKT5ikHJXsV95", "1dC-bosObKD6SpY9AXFKzsSTWDNZC98eg", "1jCLRYDDK3xcoNEz_nS7q4jMAUu5CT6I7", "1ZzCzqTfmkJHywLLxEUB2Py2pPyh58Uz3", "1Foh7FRKZG6X4h6c6vmsDXEhft4JNG_d7"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+/* Highlight Theater (#/theater, #/theater/<slug>): exhibit pages and a full-screen split-screen player where YouTube
+   highlights play beside the cards that remember them. Loaded by assets/app.js only when a theater page is visited, with
+   data/theater.json (the exhibits, edited by hand) and data/theater-built.json (card and bio index, scripts/build_theater.py).
+   The YouTube IFrame API loads only when the theater opens. Card pictures: thumbnails carry the CSS IANBADEER.COM mark like every
+   grid card; the big card on the stage is the viewer's watermarked copy (app.js marked()), shown in one step. Scans are never changed.
+   Everything this file starts (timers, listeners, the YouTube player) is stopped in closeTheater() / unmount(). */
+(function () {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  let API, DATA, BUILT, ROOT = null, PAGE_OFF = [];
+  const esc = (s) => API.esc(s == null ? "" : s);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const on = (el, ev, fn, opt) => { el.addEventListener(ev, fn, opt); return () => el.removeEventListener(ev, fn, opt); };
+
+  /* ---------- Cards ---------- */
+  // A card from its Drive id: the live card list when the site already has it, else the theater's own small index.
+  function cardOf(ref) {
+    const r = typeof ref === "string" ? { id: ref } : ref || {};
+    const live = API.card(r.id), b = BUILT.cards[r.id];
+    if (!live && !b) return { id: r.id, missing: true, title: "Scan Coming Soon", sub: "", tags: new Set(), note: r.note || "", provenance: r.provenance || "", condition: r.condition || "" };
+    const name = live ? live.name : b[1], p = live || API.parse(name);
+    return { id: r.id, rk: live ? live.rk : b[0], backId: live ? live.backId : b[2], backRk: live ? live.backRk : b[3], name,
+      title: p.title, sub: p.sub, par: p.par, grade: p.grade, serial: p.serial, one: p.one, tags: p.tags,
+      note: r.note || "", provenance: r.provenance || "", condition: r.condition || "" };
+  }
+  // Notes written on the exhibit's era list also follow the card into the theater.
+  function notesFor(P) { const m = new Map(); P.eras.forEach((e) => (e.cards || []).forEach((c) => m.set(c.id, c))); return m; }
+  const chips = (c) => {
+    if (c.missing) return `<span class="th-chip mu">Image Not Added Yet</span>`;
+    const out = [`<span class="th-chip">${c.backId ? "Front + Back" : "Front Only"}</span>`];
+    out.push(`<span class="th-chip">${esc(c.condition || c.grade || "Raw")}</span>`);
+    if (c.one) out.push(`<span class="th-chip hot">1 of 1</span>`); else if (c.serial) out.push(`<span class="th-chip">/${c.serial}</span>`);
+    if (c.tags.has("auto")) out.push(`<span class="th-chip au">Auto</span>`);
+    if (c.tags.has("relic")) out.push(`<span class="th-chip">Relic</span>`);
+    if (c.tags.has("manu")) out.push(`<span class="th-chip">Patch</span>`);
+    return out.join("");
+  };
+  // A small picture with the site's CSS watermark. Fixed 5:7 box (no layout shift), lazy below the fold.
+  const thumb = (c, eager) => c.missing ? `<div class="th-thumb none"><span>Scan Coming Soon</span></div>`
+    : `<div class="th-thumb"><img src="${esc(API.img(c.id, c.rk, 400))}" alt="${esc(c.name)}" width="400" height="560" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`;
+
+  /* ---------- Pages ---------- */
+  function mount(el, o) {
+    unmount();
+    API = o.api; DATA = o.data; BUILT = o.built || { cards: {}, bios: {} }; ROOT = el;
+    // Pictures fade in once loaded (load doesn't bubble: listen in the capture phase).
+    PAGE_OFF.push(on(el, "load", (e) => { if (e.target.tagName === "IMG") e.target.classList.add("ok"); }, true));
+    PAGE_OFF.push(on(el, "click", onPageClick));
+    // Warm the YouTube connection when a play button is about to be used (hover / focus / touch).
+    const warm = (e) => { if (e.target.closest && e.target.closest("[data-launch]")) preconnect(); };
+    ["pointerover", "focusin", "touchstart"].forEach((ev) => PAGE_OFF.push(on(el, ev, warm, { passive: true })));
+    const P = o.slug && DATA.players.find((p) => p.slug === o.slug);
+    if (o.slug && !P) return void (el.innerHTML = `<div class="wrap th"><a class="back" href="#/theater">← Highlight Theater</a><p class="empty">There's no exhibit at this address.</p></div>`);
+    P ? exhibit(P) : lobby();
+  }
+  function unmount() {
+    closeTheater(true);
+    PAGE_OFF.forEach((f) => f()); PAGE_OFF = [];
+    ROOT = null;
+  }
+  function onPageClick(e) {
+    const t = e.target.closest("[data-launch],[data-scan],[data-sport]"); if (!t) return;
+    if (t.dataset.launch) { e.preventDefault(); openTheater(t.dataset.launch, { era: t.dataset.era, moment: t.dataset.moment, card: t.dataset.card, from: t }); }
+    else if (t.dataset.scan) { e.preventDefault(); const ids = JSON.parse(t.dataset.scans || "[]"); API.openScans(ids, ids.indexOf(t.dataset.scan)); }
+    else if (t.dataset.sport != null) { LOBBY.sport = t.dataset.sport; drawWings(); }
+  }
+  const stat = (n, label) => `<span><b>${n}</b> ${label}${n === 1 ? "" : "s"}</span>`;
+  const cardCount = (P) => new Set([...P.eras.flatMap((e) => (e.cards || []).map((c) => c.id)), ...(P.moments || []).flatMap((m) => m.cards || [])]).size;
+  const heroOf = (P) => cardOf(P.hero || (P.eras[0].cards || [])[0]);
+  const LOBBY = { sport: "", sort: "curated" };
+
+  function lobby() {
+    API.setTitle(DATA.title || "Highlight Theater"); document.body.dataset.bg = "red";
+    const sports = [...new Set(DATA.players.map((p) => p.sport))];
+    const cap = (s) => s.replace(/\b\w/g, (x) => x.toUpperCase());
+    ROOT.innerHTML = `<div class="wrap th th-lobby">
+      <div class="kick">The Collection · Exhibits</div>
+      <h1>${esc(DATA.title || "Highlight Theater")}</h1>
+      <p class="th-lead">${esc(DATA.intro || "")}</p>
+      <div class="th-tools">
+        ${sports.length > 1 ? `<div class="th-filter" role="group" aria-label="Sport">${["", ...sports].map((s) => `<button type="button" class="chip" data-sport="${esc(s)}" aria-pressed="${LOBBY.sport === s}">${s ? esc(cap(s)) : "All Sports"}</button>`).join("")}</div>` : ""}
+        <label class="th-sort">Sort <select id="th-sort"><option value="curated">Curated Order</option><option value="az">A–Z</option><option value="moments">Most Moments</option><option value="cards">Most Cards</option></select></label>
+      </div>
+      <div class="th-wings" id="th-wings"></div>
+    </div>`;
+    const sel = $("#th-sort", ROOT); sel.value = LOBBY.sort;
+    PAGE_OFF.push(on(sel, "change", () => { LOBBY.sort = sel.value; drawWings(); }));
+    drawWings();
+  }
+  function drawWings() {
+    const box = ROOT && $("#th-wings", ROOT); if (!box) return;
+    ROOT.querySelectorAll("[data-sport]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.sport === LOBBY.sport));
+    let list = DATA.players.filter((p) => !LOBBY.sport || p.sport === LOBBY.sport);
+    const by = { az: (a, b) => a.name.localeCompare(b.name), moments: (a, b) => (b.moments || []).length - (a.moments || []).length, cards: (a, b) => cardCount(b) - cardCount(a) }[LOBBY.sort];
+    if (by) list = [...list].sort(by);
+    box.innerHTML = list.map((P, k) => { const h = heroOf(P), n = (P.moments || []).length;
+      return `<article class="th-wing th-${esc(P.bg || "red")}">
+        <a class="th-wing-pic" href="#/theater/${esc(P.slug)}" aria-label="${esc(P.name)} exhibit">${thumb(h, k < 3)}</a>
+        <div class="th-wing-body">
+          <div class="th-k">${esc(P.sport)}${P.years ? " · " + esc(P.years) : ""}</div>
+          <h2><a href="#/theater/${esc(P.slug)}">${esc(P.name)}</a></h2>
+          ${(P.teams || []).length ? `<p class="th-teams">${P.teams.map(esc).join(" · ")}</p>` : ""}
+          <ul class="th-facts">${(P.milestones || []).slice(0, 3).map((m) => `<li>${m.year ? `<b>${esc(m.year)}</b> ` : ""}${esc(m.text)}</li>`).join("")}</ul>
+          <div class="th-stats">${stat(n, "Moment")}${stat(cardCount(P), "Card")}${stat(P.eras.length, "Era")}</div>
+          <div class="th-act">${n ? `<button type="button" class="btn th-go" data-launch="${esc(P.slug)}">▶ Launch Highlights</button>` : ""}<a class="btn" href="#/theater/${esc(P.slug)}">Visit Exhibit</a></div>
+        </div></article>`; }).join("") || `<p class="empty">No exhibits for this sport yet.</p>`;
+  }
+
+  function exhibit(P) {
+    API.setTitle(P.name + " · Highlight Theater"); document.body.dataset.bg = P.bg || "red";
+    const h = heroOf(P), notes = notesFor(P), n = (P.moments || []).length;
+    let bio = "", credit = "";
+    if (P.bio === "wikipedia" && BUILT.bios[P.slug]) {
+      const b = BUILT.bios[P.slug];
+      bio = b.text.split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("");
+      credit = `From <a href="${esc(b.url)}" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA).`;
+    } else if (P.bio === "dyeStory") {
+      bio = ((API.site().dyeStory || {}).intro || []).map((p) => `<p>${esc(p)}</p>`).join("");
+      credit = "In Ian's words.";
+    }
+    const momentsOf = (e) => (P.moments || []).filter((m) => m.era === e.id);
+    const eras = P.eras.map((e, k) => {
+      const ms = momentsOf(e), ids = (e.cards || []).map((c) => c.id);
+      // The era's own cards, then any card a moment of this era names that the era list doesn't.
+      ms.forEach((m) => (m.cards || []).forEach((id) => { if (!ids.includes(id)) ids.push(id); }));
+      const cards = ids.map((id) => cardOf(notes.get(id) || id)), scans = JSON.stringify(cards.filter((c) => !c.missing).map((c) => c.id));
+      return `<section class="th-era" id="era-${esc(e.id)}">
+        <div class="th-era-h">
+          <span class="th-era-n">${String(k + 1).padStart(2, "0")}</span>
+          <div class="th-era-t"><span class="th-era-y">${esc(e.years || "")}</span><h3>${esc(e.title)}</h3>${e.context ? `<p>${esc(e.context)}</p>` : ""}
+            ${ms.length ? `<div class="th-era-act"><button type="button" class="btn th-go" data-launch="${esc(P.slug)}" data-era="${esc(e.id)}">▶ Play This Era</button>
+              ${ms.map((m) => `<button type="button" class="th-mchip" data-launch="${esc(P.slug)}" data-moment="${esc(m.id)}">${esc(m.title)}</button>`).join("")}</div>`
+              : `<p class="th-nomo">No highlight clips for this era yet: the cards tell it.</p>`}
+          </div>
+        </div>
+        <div class="th-era-cards">${cards.map((c) => `<figure class="th-tile">
+          <button type="button" class="th-tile-hit" data-launch="${esc(P.slug)}" data-card="${esc(c.id)}" aria-label="Play highlights with ${esc(c.name || c.title)}">${thumb(c)}<span class="th-tile-play" aria-hidden="true">▶</span></button>
+          <figcaption><b>${esc(c.title)}</b>${c.sub ? `<span class="th-sub">${esc(c.sub)}${c.par ? " · " + esc(c.par) : ""}</span>` : ""}
+            <div class="th-chips">${chips(c)}</div>
+            ${c.note ? `<p class="th-note">${esc(c.note)}</p>` : ""}${c.provenance ? `<p class="th-prov"><b>Provenance</b> ${esc(c.provenance)}</p>` : ""}
+            ${c.missing ? "" : `<button type="button" class="th-scan" data-scan="${esc(c.id)}" data-scans='${esc(scans)}'>Open Full Scan</button>`}
+          </figcaption></figure>`).join("")}</div>
+      </section>`;
+    }).join("");
+    ROOT.innerHTML = `<div class="wrap th th-ex th-${esc(P.bg || "red")}">
+      <a class="back" href="#/theater">← Highlight Theater</a>
+      <header class="th-ex-head">
+        <div class="th-ex-hero">${thumb(h, true)}</div>
+        <div class="th-ex-intro">
+          <div class="kick">Exhibit · ${esc(P.sport)}</div>
+          <h1>${esc(P.name)}</h1>
+          <p class="th-ex-meta">${[P.position, (P.teams || []).join(" · "), P.years].filter(Boolean).map(esc).join(" · ")}</p>
+          ${n ? `<button type="button" class="th-play" data-launch="${esc(P.slug)}"><span aria-hidden="true">▶</span> Play Career Highlights + Cards</button>
+          <p class="th-ex-sub">${n} moment${n === 1 ? "" : "s"} · ${cardCount(P)} cards · opens a full-screen theater</p>` : ""}
+          <div class="th-ex-links">${P.playerPage ? `<a href="#/player/${esc(P.playerPage)}">Player Bio Page →</a>` : ""}${P.collection ? `<a href="#/c/${esc(P.collection)}">Full Collection →</a>` : ""}</div>
+        </div>
+      </header>
+      <div class="th-ex-cols">
+        ${bio ? `<section class="th-bio"><h2 class="sub-h">Biography</h2>${bio}<p class="th-credit">${credit}</p></section>` : ""}
+        ${(P.milestones || []).length ? `<section class="th-miles"><h2 class="sub-h">Career Milestones</h2><ol>${P.milestones.map((m) => `<li>${m.year ? `<b>${esc(m.year)}</b>` : ""}<span>${esc(m.text)}</span></li>`).join("")}</ol></section>` : ""}
+      </div>
+      <h2 class="sub-h th-tl-h">Career Timeline</h2>
+      <nav class="th-tl" aria-label="Eras">${P.eras.map((e) => `<a href="#era-${esc(e.id)}"><b>${esc(e.years || "")}</b>${esc(e.title)}</a>`).join("")}</nav>
+      ${eras}
+    </div>`;
+    // In-page era links scroll instead of routing.
+    ROOT.querySelectorAll(".th-tl a").forEach((a) => PAGE_OFF.push(on(a, "click", (e) => { e.preventDefault(); e.stopPropagation(); const s = ROOT.querySelector(a.getAttribute("href")); if (s) s.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth" }); }, true)));
+  }
+
+  /* ---------- YouTube: the IFrame API, loaded once, on first use ---------- */
+  let YT_LOAD = null, WARMED = false;
+  function preconnect() {
+    if (WARMED) return; WARMED = true;
+    ["https://www.youtube-nocookie.com", "https://www.youtube.com", "https://i.ytimg.com"].forEach((h) => { const l = document.createElement("link"); l.rel = "preconnect"; l.href = h; document.head.appendChild(l); });
+  }
+  function youtubeAPI() {
+    if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+    return YT_LOAD || (YT_LOAD = new Promise((ok, no) => {
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { if (typeof prev === "function") prev(); ok(window.YT); };
+      const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.async = true;
+      s.onerror = () => { YT_LOAD = null; s.remove(); no(new Error("youtube")); };
+      document.head.appendChild(s);
+    }));
+  }
+
+  /* ---------- The theater (full-screen modal) ---------- */
+  let T = null;   // state while open
+  const fmtT = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  const ytThumb = (id) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
+  function openTheater(slug, o = {}) {
+    const P = DATA.players.find((p) => p.slug === slug); if (!P || !(P.moments || []).length) return;
+    closeTheater(true);
+    preconnect();
+    const notes = notesFor(P);
+    const M = P.moments.map((m) => ({ ...m, era: P.eras.find((e) => e.id === m.era) || { title: "" }, cards: (m.cards || []).map((id) => cardOf(notes.get(id) || id)) }));
+    // Where to start: a moment, an era's first moment, or the first moment with a given card (a card in no moment opens locked on it).
+    let mi = 0, lockCard = null;
+    if (o.moment) mi = Math.max(0, M.findIndex((m) => m.id === o.moment));
+    else if (o.era) mi = Math.max(0, M.findIndex((m) => m.era.id === o.era));
+    else if (o.card) { const k = M.findIndex((m) => m.cards.some((c) => c.id === o.card)); if (k >= 0) mi = k; else lockCard = cardOf(notes.get(o.card) || o.card); }
+    const el = document.createElement("div");
+    el.className = `th-modal th-${P.bg || "red"}`; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", `Highlight Theater: ${P.name}`);
+    el.innerHTML = `<div class="th-m-top">
+        <div class="th-m-who"><span>Highlight Theater</span><b>${esc(P.name)}</b></div>
+        <div class="th-m-now" aria-live="polite"><span class="th-m-era"></span><b class="th-m-title"></b></div>
+        <button type="button" class="th-ic th-x" data-act="close" aria-label="Close the theater (Esc)">✕</button>
+      </div>
+      <div class="th-m-main">
+        <section class="th-video" aria-label="Highlight video">
+          <div class="th-frame"><div class="th-yt"></div><div class="th-vmsg" hidden></div></div>
+          <div class="th-vbar" aria-hidden="true"><i></i></div>
+          <div class="th-ctrl">
+            <button type="button" class="th-ic" data-act="prev" aria-label="Previous moment (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.6v14H5zM19.5 5 9 12l10.5 7z"/></svg></button>
+            <button type="button" class="th-ic th-pp" data-act="play" aria-label="Play (Space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l13-7.5z"/><path class="i-pause" d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z"/></svg></button>
+            <button type="button" class="th-ic" data-act="next" aria-label="Next moment (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 5H19v14h-2.6zM4.5 5 15 12 4.5 19z"/></svg></button>
+            <span class="th-time">0:00</span>
+            <span class="th-sp"></span>
+            <button type="button" class="th-tg" data-act="auto" aria-pressed="true">Auto-Advance</button>
+            <button type="button" class="th-tg" data-act="loop" aria-pressed="false">Loop Moment</button>
+          </div>
+          <div class="th-story"><span class="th-date"></span><p></p></div>
+        </section>
+        <section class="th-stage" aria-label="Cards for this moment">
+          <div class="th-sync"><span class="th-sync-s"></span><button type="button" class="th-tg th-lock" data-act="lock"></button></div>
+          <div class="th-card3d"><div class="th-tilt"><div class="th-flip">
+            <div class="th-face th-front"></div><div class="th-face th-back"></div>
+          </div><i class="th-glare" aria-hidden="true"></i></div></div>
+          <div class="th-cardnav">
+            <button type="button" class="th-ic" data-act="cprev" aria-label="Previous card (↑)">‹</button>
+            <span class="th-cpos"></span>
+            <button type="button" class="th-ic" data-act="cnext" aria-label="Next card (↓)">›</button>
+            <button type="button" class="th-tg" data-act="flip" aria-pressed="false">Flip Card</button>
+            <button type="button" class="th-tg" data-act="notes" aria-pressed="false" aria-controls="th-notes">Card Notes</button>
+          </div>
+          <div class="th-cinfo"><b class="th-ct"></b><span class="th-cs"></span><div class="th-chips"></div>
+            <div class="th-notes" id="th-notes" hidden></div></div>
+        </section>
+      </div>
+      <nav class="th-strip" aria-label="Moments">${M.map((m, k) => `<button type="button" class="th-mo" data-mo="${k}" aria-label="Moment ${k + 1}: ${esc(m.title)}">
+          <span class="th-mo-pic"><img src="${esc(ytThumb(m.youtubeId))}" alt="" width="160" height="90" loading="lazy" decoding="async"><i class="th-mo-bar"></i></span>
+          <span class="th-mo-t"><small>${esc(m.era.title)}${m.date ? " · " + esc(String(m.date).slice(0, 4)) : ""}</small>${esc(m.title)}</span></button>`).join("")}</nav>`;
+    document.body.appendChild(el);
+    T = { P, M, el, mi: -1, ci: 0, locked: false, lockList: null, lockK: 0, flipped: false, auto: true, loop: false, playing: false,
+      player: null, ready: false, poll: 0, timers: new Set(), off: [], from: o.from || document.activeElement, token: 0, ended: -1, raf: 0, shown: "", overflow: document.body.style.overflow };
+    document.body.style.overflow = "hidden";
+    T.off.push(on(el, "click", onTheaterClick));
+    T.off.push(on(window, "keydown", onKey, true));
+    T.off.push(on(window, "popstate", () => { if (T && !(history.state && history.state.th)) closeTheater(true); }));
+    T.off.push(on(el, "load", (e) => { if (e.target.tagName === "IMG") e.target.classList.add("ok"); }, true));
+    tiltSetup();
+    // Back button / swipe-back closes the theater instead of leaving the page.
+    history.pushState({ ...(history.state || {}), th: 1 }, "", location.href);
+    requestAnimationFrame(() => { if (T) { el.classList.add("in"); $(".th-x", el).focus({ preventScroll: true }); } });
+    goMoment(mi, true);
+    if (lockCard) lockOn([lockCard], 0);
+    startVideo();
+  }
+  function closeTheater(silent) {
+    if (!T) return;
+    const t = T; T = null;
+    clearInterval(t.poll); t.timers.forEach(clearTimeout); cancelAnimationFrame(t.raf);
+    t.off.forEach((f) => f());
+    try { if (t.player && t.player.destroy) t.player.destroy(); } catch (e) {}
+    t.el.remove();
+    document.body.style.overflow = t.overflow;
+    if (!silent && history.state && history.state.th) history.back();
+    if (t.from && t.from.isConnected && t.from.focus) t.from.focus({ preventScroll: true });
+  }
+  const later = (fn, ms) => { const id = setTimeout(() => { if (T) T.timers.delete(id); fn(); }, ms); T.timers.add(id); return id; };
+
+  function startVideo() {
+    const box = $(".th-yt", T.el), m = T.M[T.mi];
+    // Our own iframe (youtube-nocookie, a referrer the embed accepts even though the site sends none), then the API attaches to it.
+    const q = new URLSearchParams({ enablejsapi: "1", playsinline: "1", rel: "0", autoplay: "1", start: String(Math.floor(m.startSeconds || 0)), origin: location.origin });
+    if (m.endSeconds) q.set("end", String(Math.ceil(m.endSeconds)));
+    box.innerHTML = `<iframe title="${esc(m.title)}" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(m.youtubeId)}?${q}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    T.loaded = m.youtubeId;
+    youtubeAPI().then((YT) => {
+      if (!T || !T.el.contains(box)) return;
+      T.player = new YT.Player(box.firstChild, { events: {
+        onReady: () => { if (!T) return; T.ready = true; const cur = T.M[T.mi]; if (cur.youtubeId !== T.loaded || T.pendingSeek) cueMoment(true); },
+        onStateChange: (e) => onState(e.data),
+        onError: (e) => onVideoError(e.data),
+      } });
+    }, () => { if (T) videoMsg("The video player couldn't load (check the connection or an ad blocker).", true); });
+  }
+  function cueMoment(play) {
+    if (!T || !T.ready || !T.player) { if (T) T.pendingSeek = true; return; }
+    T.pendingSeek = false;
+    const m = T.M[T.mi], arg = { videoId: m.youtubeId, startSeconds: m.startSeconds || 0 };
+    if (m.endSeconds) arg.endSeconds = m.endSeconds;
+    T.loaded = m.youtubeId;
+    try { play ? T.player.loadVideoById(arg) : T.player.cueVideoById(arg); } catch (e) {}
+  }
+  function onState(s) {
+    if (!T) return;
+    const YS = window.YT.PlayerState;
+    T.playing = s === YS.PLAYING || s === YS.BUFFERING;
+    T.el.classList.toggle("playing", T.playing);
+    $(".th-pp", T.el).setAttribute("aria-label", T.playing ? "Pause (Space)" : "Play (Space)");
+    if (s === YS.PLAYING) { videoMsg(""); startPoll(); }
+    else if (s !== YS.BUFFERING) clearInterval(T.poll);
+    if (s === YS.ENDED) momentEnd();
+  }
+  // While playing: progress, time, the card schedule within a moment, and the end of a clip (endSeconds).
+  function startPoll() {
+    clearInterval(T.poll);
+    T.poll = setInterval(tick, 250);
+    tick();
+  }
+  function span(m) {
+    const st = m.startSeconds || 0, d = T.player && T.player.getDuration ? T.player.getDuration() : 0;
+    return { st, en: m.endSeconds || d || st + 60 };
+  }
+  function tick() {
+    if (!T || !T.player || !T.player.getCurrentTime) return;
+    const m = T.M[T.mi], t = T.player.getCurrentTime(), { st, en } = span(m), f = Math.min(1, Math.max(0, (t - st) / Math.max(1, en - st)));
+    T.bar.style.transform = `scaleX(${f})`;
+    if (T.stripBar) T.stripBar.style.transform = `scaleX(${f})`;
+    T.time.textContent = `${fmtT(t - st)} / ${fmtT(en - st)}`;
+    // Several cards for one moment: each gets an equal share of the clip (at least 5 seconds).
+    if (!T.locked && m.cards.length > 1) {
+      const per = Math.max(5, (en - st) / m.cards.length), k = Math.min(m.cards.length - 1, Math.floor((t - st) / per));
+      if (k !== T.ci && k >= 0) { T.ci = k; drawCard(); }
+    }
+    if (m.endSeconds && t >= m.endSeconds - 0.2) momentEnd();
+  }
+  function momentEnd() {
+    if (!T || T.ended === T.token) return;
+    T.ended = T.token;
+    clearInterval(T.poll);
+    const m = T.M[T.mi];
+    if (T.loop) { T.ended = -1; try { T.player.seekTo(m.startSeconds || 0, true); T.player.playVideo(); } catch (e) {} return; }
+    if (T.auto && T.mi < T.M.length - 1) goMoment(T.mi + 1, true);
+    else { try { T.player.pauseVideo(); } catch (e) {} }
+  }
+  function onVideoError(code) {
+    if (!T) return;
+    const m = T.M[T.mi];
+    videoMsg(`This clip can't play here${code === 101 || code === 150 ? " (its owner allows it only on YouTube)" : ""}. <a href="https://www.youtube.com/watch?v=${encodeURIComponent(m.youtubeId)}&t=${Math.floor(m.startSeconds || 0)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>${T.auto && T.mi < T.M.length - 1 ? " Moving on in a few seconds…" : ""}`, true);
+    if (T.auto && T.mi < T.M.length - 1) { const tok = T.token; later(() => { if (T && T.token === tok) goMoment(T.mi + 1, true); }, 5000); }
+  }
+  function videoMsg(html, isHTML) { const b = $(".th-vmsg", T.el); b.hidden = !html; b.innerHTML = isHTML ? html : esc(html); }
+
+  // Go to a moment: labels, filmstrip, video and (unless the cards are locked) the stage.
+  function goMoment(i, play) {
+    if (!T || i < 0 || i >= T.M.length) return;
+    const first = T.mi < 0;
+    T.mi = i; T.ci = 0; T.token++; T.ended = -1;
+    const m = T.M[i], el = T.el;
+    clearInterval(T.poll);
+    $(".th-m-era", el).textContent = [m.era.title, m.era.years].filter(Boolean).join(" · ");
+    $(".th-m-title", el).textContent = m.title;
+    $(".th-date", el).textContent = m.date ? fmtDate(m.date) : "";
+    $(".th-story p", el).textContent = m.story || "";
+    T.bar = $(".th-vbar i", el); T.time = $(".th-time", el); T.bar.style.transform = "scaleX(0)";
+    T.time.textContent = m.endSeconds ? `0:00 / ${fmtT(m.endSeconds - (m.startSeconds || 0))}` : "0:00";
+    el.querySelectorAll(".th-mo").forEach((b, k) => { b.classList.toggle("on", k === i); b.classList.toggle("done", k < i); if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    const cur = el.querySelector(`.th-mo[data-mo="${i}"]`);
+    T.stripBar = cur && cur.querySelector(".th-mo-bar");
+    el.querySelectorAll(".th-mo-bar").forEach((b) => b !== T.stripBar && (b.style.transform = ""));
+    if (cur) { const s = $(".th-strip", el), x = cur.offsetLeft - (s.clientWidth - cur.offsetWidth) / 2; s.scrollTo({ left: x, behavior: reduced.matches || first ? "auto" : "smooth" }); }
+    videoMsg("");
+    $("[data-act=prev]", el).disabled = i === 0; $("[data-act=next]", el).disabled = i === T.M.length - 1;
+    if (!first) cueMoment(play);
+    if (!T.locked) drawCard();
+    prefetchNext();
+  }
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const fmtDate = (d) => { const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${MONTHS[+m[2] - 1]} ${+m[3]}, ${m[1]}` : String(d); };
+
+  /* ---------- The card stage ---------- */
+  function stageList() { return T.locked ? { list: T.lockList, k: T.lockK } : { list: T.M[T.mi].cards, k: T.ci }; }
+  // A face: the watermarked copy (app.js marked(), the same one the card viewer shows) appears in one step when ready.
+  function face(box, id, rk, alt, c) {
+    const key = id || "none:" + (c ? c.title : "");
+    if (box.dataset.key === key) return;
+    box.dataset.key = key;
+    if (!id) { box.innerHTML = `<div class="th-ph"><b>${esc(c ? c.title : "")}</b><span>${c && c.missing ? "Scan Coming Soon" : "No Back Scan"}</span></div>`; return; }
+    box.innerHTML = `<div class="th-ph th-wait" aria-hidden="true"></div>`;
+    API.marked(id, rk, 1000).then((u) => {
+      if (!T || box.dataset.key !== key) return;
+      const im = new Image(); im.alt = alt; im.src = u.marked;
+      (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => {
+        if (!T || box.dataset.key !== key) return;
+        box.replaceChildren(im);
+        if (box.classList.contains("th-front")) $(".th-card3d", T.el).classList.toggle("land", im.naturalWidth > im.naturalHeight * 1.1);
+      });
+    }, () => { if (T && box.dataset.key === key) box.innerHTML = `<div class="th-ph"><b>${esc(alt)}</b><span>The picture didn't load</span></div>`; });
+  }
+  function drawCard() {
+    if (!T) return;
+    const { list, k } = stageList(), c = list[k], el = T.el;
+    const key = (T.locked ? "L" : "S") + (c ? c.id : "") + "|" + k;
+    $(".th-cpos", el).textContent = list.length ? `Card ${k + 1} of ${list.length}` : "No Cards Yet";
+    $("[data-act=cprev]", el).disabled = k <= 0; $("[data-act=cnext]", el).disabled = k >= list.length - 1;
+    const sync = $(".th-sync", el);
+    sync.classList.toggle("locked", T.locked);
+    $(".th-sync-s", el).textContent = T.locked ? "Auto-Sync Paused" : "Auto-Sync On";
+    $(".th-lock", el).textContent = T.locked ? "Resume Sync" : "Pause Auto-Sync";
+    $(".th-lock", el).setAttribute("aria-pressed", T.locked);
+    if (!c) { face($(".th-front", el), "", "", "", { title: "No cards for this moment", missing: true }); return; }
+    if (T.shown !== key) {
+      T.shown = key;
+      if (!T.locked) setFlip(false);
+      const cd = $(".th-card3d", el);
+      if (!reduced.matches) { cd.classList.remove("swap"); void cd.offsetWidth; cd.classList.add("swap"); }
+    }
+    face($(".th-front", el), c.missing ? "" : c.id, c.rk, c.name || c.title, c);
+    face($(".th-back", el), c.missing ? "" : c.backId, c.backRk, (c.name || c.title) + " (back)", c);
+    $("[data-act=flip]", el).disabled = !c.backId;
+    $(".th-ct", el).textContent = c.title;
+    $(".th-cs", el).textContent = [c.sub, c.par].filter(Boolean).join(" · ");
+    $(".th-cinfo .th-chips", el).innerHTML = chips(c);
+    const n = $("#th-notes", el);
+    n.innerHTML = [c.note && `<p>${esc(c.note)}</p>`, c.provenance && `<p><b>Provenance</b> ${esc(c.provenance)}</p>`, c.name && `<p class="th-fn"><b>File</b> ${esc(c.name)}</p>`].filter(Boolean).join("")
+      || `<p>No notes for this card yet.</p>`;
+  }
+  function setFlip(b) {
+    T.flipped = b;
+    $(".th-flip", T.el).classList.toggle("flipped", b);
+    $("[data-act=flip]", T.el).setAttribute("aria-pressed", b);
+  }
+  // Inspecting a card (flip, step, notes, grab) pauses the automatic swaps; Resume Sync (or picking a moment) returns to the video.
+  function lockOn(list, k) { T.locked = true; T.lockList = list; T.lockK = k; drawCard(); }
+  function lock() { if (!T.locked) { const { list, k } = stageList(); lockOn(list, k); } }
+  function resume() { T.locked = false; T.lockList = null; T.shown = ""; tick(); drawCard(); }
+  // Get the next card's picture ready while this one is watched.
+  function prefetchNext() {
+    const m = T.M[T.mi], nx = m.cards[1] || (T.M[T.mi + 1] && T.M[T.mi + 1].cards[0]);
+    if (nx && !nx.missing) later(() => API.marked(nx.id, nx.rk, 1000).catch(() => {}), 1500);
+  }
+
+  // 3D tilt: pointer position → rotateX/rotateY on one element, applied once per frame (transform only: composited, no layout).
+  function tiltSetup() {
+    const box = $(".th-card3d", T.el), tilt = $(".th-tilt", T.el), glare = $(".th-glare", T.el);
+    let px = 0, py = 0, pend = false, down = null;
+    const apply = () => { pend = false; if (!T) return;
+      tilt.style.transform = `rotateX(${(-py * 14).toFixed(2)}deg) rotateY(${(px * 18).toFixed(2)}deg)`;
+      glare.style.transform = `translate(${(px * 40).toFixed(1)}%, ${(py * 40).toFixed(1)}%)`; glare.style.opacity = String(0.25 + Math.min(0.35, Math.hypot(px, py) * 0.5)); };
+    T.off.push(on(box, "pointermove", (e) => {
+      if (reduced.matches || e.pointerType === "touch" && !down) return;
+      const r = box.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - 0.5; py = (e.clientY - r.top) / r.height - 0.5;
+      box.classList.add("live"); if (!pend) { pend = true; T.raf = requestAnimationFrame(apply); }
+    }));
+    const reset = () => { box.classList.remove("live"); px = py = 0; tilt.style.transform = ""; glare.style.opacity = "0"; glare.style.transform = ""; };
+    T.off.push(on(box, "pointerleave", reset));
+    T.off.push(on(box, "pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; }));
+    // A tap / click on the card flips it; a drag just tilts. Either way it's inspecting, so auto-sync pauses.
+    T.off.push(on(box, "pointerup", (e) => { if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8; down = null;
+      if (e.pointerType === "touch") reset();
+      if (moved || !stageList().list.length) return;
+      lock(); const c = T.lockList[T.lockK]; if (c && c.backId) setFlip(!T.flipped); }));
+  }
+
+  function onTheaterClick(e) {
+    const b = e.target.closest("[data-act],[data-mo]"); if (!b || !T) return;
+    if (b.dataset.mo) { goMoment(+b.dataset.mo, true); if (T.locked) resume(); return; }
+    const a = b.dataset.act;
+    if (a === "close") closeTheater();
+    else if (a === "prev") { goMoment(T.mi - 1, true); if (T.locked) resume(); }
+    else if (a === "next") { goMoment(T.mi + 1, true); if (T.locked) resume(); }
+    else if (a === "play") togglePlay();
+    else if (a === "auto") { T.auto = !T.auto; b.setAttribute("aria-pressed", T.auto); if (T.auto && T.loop) { T.loop = false; $("[data-act=loop]", T.el).setAttribute("aria-pressed", false); } }
+    else if (a === "loop") { T.loop = !T.loop; b.setAttribute("aria-pressed", T.loop); if (T.loop && T.auto) { T.auto = false; $("[data-act=auto]", T.el).setAttribute("aria-pressed", false); } }
+    else if (a === "lock") T.locked ? resume() : lock();
+    else if (a === "flip") { lock(); setFlip(!T.flipped); }
+    else if (a === "cprev" || a === "cnext") stepCard(a === "cnext" ? 1 : -1);
+    else if (a === "notes") { const n = $("#th-notes", T.el), open = n.hidden; n.hidden = !open; b.setAttribute("aria-pressed", open); if (open) lock(); }
+  }
+  function stepCard(d) {
+    lock();
+    const k = T.lockK + d; if (k < 0 || k >= T.lockList.length) return;
+    T.lockK = k; setFlip(false); drawCard();
+  }
+  function togglePlay() {
+    if (!T.player || !T.ready) return;
+    try { T.playing ? T.player.pauseVideo() : T.player.playVideo(); } catch (e) {}
+  }
+  function onKey(e) {
+    if (!T) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); return closeTheater(); }
+    if (e.key === "Tab") return trap(e);
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const onBtn = e.target && /^(BUTTON|A|SELECT|INPUT)$/.test(e.target.tagName);
+    const k = e.key;
+    let used = true;
+    if (k === "ArrowLeft") $("[data-act=prev]", T.el).click();
+    else if (k === "ArrowRight") $("[data-act=next]", T.el).click();
+    else if (k === "ArrowUp") stepCard(-1);
+    else if (k === "ArrowDown") stepCard(1);
+    else if ((k === " " || k === "k") && !onBtn) togglePlay();
+    else if (k === "f" || k === "F") $("[data-act=flip]", T.el).click();
+    else if (k === "/") {}   // the site's search shortcut stays off while the theater is open
+    else used = false;
+    if (used) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }
+  // Keep Tab inside the theater.
+  function trap(e) {
+    const f = [...T.el.querySelectorAll("button:not([disabled]),a[href],iframe")].filter((x) => x.offsetParent !== null);
+    if (!f.length) return;
+    const a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    else if (!T.el.contains(document.activeElement)) { e.preventDefault(); a.focus(); }
+  }
+
+  window.IBTheater = { mount, unmount };
+})();

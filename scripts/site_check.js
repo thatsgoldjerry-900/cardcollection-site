@@ -13,6 +13,8 @@ const PAGES = [
   ["letters", "#/letters"],
   ["husker-other collection", "#/c/husker-other"],
   ["husker-football collection", "#/c/husker-football"],
+  ["highlight theater", "#/theater"],
+  ["highlight theater exhibit", "#/theater/alex-gordon"],
 ];
 const WIDTHS = [390, 1280];
 

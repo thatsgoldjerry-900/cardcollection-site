@@ -36,6 +36,7 @@ Cards come from Google Drive file names (`scripts/build_catalog.py` → `data/ca
 | `#/player/<slug>` | `player` | `players.json`, `hall-of-fame.json`, `card-text.json`, `catalog.json`, `logos.json`, `team-years.json`, `nfl-teams.json`, the private lists (ProBallers ids, notes) |
 | `#/player-cards/<slug>`, `#/set/<id>`, `#/letters[/<id>]` | `playerCardsPage`, `setPage`, `allLettersPage` | `catalog.json` |
 | `#/rainbow/<id>`, `#/chase/<slug>` | `rainbow`, `chasePage` | `rainbow-wants.json`, `chases.json`, `data/tcdb/*.json` |
+| `#/theater`, `#/theater/<slug>` | `theaterPage` → `assets/theater.js` (loaded only there; see `docs/THEATER.md`) | `data/theater.json`, `data/theater-built.json` (never the full catalog) |
 | `#/dye-career` | `dyeCareer` | `players.json`, `logos.json`, config `dyeStory` |
 | `#/stats`, `#/stats/players`, `#/tracker` | `statsPage`, `statsPlayers`, `trackerPage` | `tracker.json` (which embeds the launch-check and link-check results), `data/lists/inventory-stats.json` (private) |
 | `#/media`, `#/about`, `#/picks` | `media`, `aboutPage`, `picksPage` | `config/site.json` |
@@ -70,6 +71,8 @@ Rule for all of them: **never rewrite researched data automatically.** Edit hand
 | `rainbow-wants.json`, `chases.json`, `data/tcdb/*.json` | TCDb collection and want lists; chase pages | `tcdb_import.py` (CSV in), `build_rainbow_wants.py`, `build_chases.py` | tcdb: import |
 | `tracker.json`, `tracker-history.json`, `launch-checks.json`, `link-check.json` | Completeness tracker; launch and link results are inputs to `build_tracker.py` (the site fetches only `tracker.json`) | `scrape_tracker.js` + `build_tracker.py`, `launch_checks.py`, `check_links.py` (CI) | no |
 | `lists-structure.json` | Shape of the private lists (no values) | `build_lists.py` | no |
+| `theater.json` | Highlight Theater exhibits: players, eras, YouTube moments, card ids (`docs/THEATER.md`) | nobody (hand) | yes |
+| `theater-built.json` | The theater's card and bio index, from `theater.json` + `catalog.json` + `players.json` | `build_theater.py` (nightly, after the catalog) | no |
 
 Docs generated from the code, never edited by hand: `docs/FIELD-MAP.md` and `docs/field-map.json` (`python3 scripts/field_map.py`).
 
@@ -108,6 +111,7 @@ Where each fact on a player page comes from: the table "What a player's bio page
 | Player data | `build_players.py`, `build_letter_years.py`, `build_roster_years.py`, `build_college_fills.py`, `college_from_games.py`, `college_from_recordbook.py`, `build_baseball_stats.py`, `college_stats_from_files.py`, `build_college_stats.py`, `pfa_team_years.py`, `pro_seasons.py` |
 | Logos | `build_team_logos.py`, `build_sports_team_logos.py`, `logos_file.py` (shared reader/writer for `data/logos.json`) |
 | TCDb, chases, rainbow | `tcdb_import.py`, `build_rainbow_wants.py`, `build_chases.py` |
+| Highlight Theater | `build_theater.py` |
 | Crawlable pages | `build_static_pages.py`, `build_route_pages.py`, `make_preview_images.py` (link previews in `assets/previews/`) |
 | Tracker and checks | `scrape_tracker.js`, `build_tracker.py`, `launch_checks.py`, `check_links.py` |
 | Gates and tests | `players_gate.py`, `players_diff.py`, `data_drift_check.py`, `privacy_check.py`, `site_check.js`, `perf_budget.py` |

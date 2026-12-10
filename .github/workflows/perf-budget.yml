@@ -23,9 +23,9 @@ jobs:
         run: scripts/minify_assets.sh
       - name: The minified files match their sources
         run: |
-          if ! git diff --quiet -- assets/app.min.js assets/style.min.css; then
-            echo "assets/app.min.js or assets/style.min.css is out of date. Run scripts/minify_assets.sh and commit the result."
-            git diff --stat -- assets/app.min.js assets/style.min.css
+          if ! git diff --quiet -- assets/app.min.js assets/style.min.css assets/theater.min.js assets/theater.min.css; then
+            echo "A minified file (app, style or theater) is out of date. Run scripts/minify_assets.sh and commit the result."
+            git diff --stat -- assets/app.min.js assets/style.min.css assets/theater.min.js assets/theater.min.css
             exit 1
           fi
       - name: Size budget
