@@ -9,6 +9,10 @@
   const imgSrc = window.IMG_SRC || ((id, rk, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}${rk ? `?resourcekey=${rk}` : ""}`);
   // Data saver (remembered on this device): card images are requested at 60% of their normal size.
   let SAVER = (() => { try { const v = localStorage.getItem("dataSaver"); if (v !== null) return v === "1"; } catch (e) {} return !!(navigator.connection && navigator.connection.saveData); })();
+  // Private pages (Ian, 2026-12-10): Cracked Ice, Precious Metal Gems and Site Completeness stay out of menus and answer "not found" until
+  // the Data saver button is tapped 5 times quickly on this device (tap 5 times again to lock). Hides them from visitors; it is not security.
+  let PRIV = false; try { PRIV = localStorage.getItem("priv") === "1"; } catch (e) {}
+  const PRIV_PAGES = new Set(["chase/cracked-ice", "chase/precious-metal-gems", "tracker"]);
   const img = (id, rk, w) => imgSrc(id, rk, SAVER ? Math.round(w * 0.6) : w);
 
   let DATA, SECTIONS, NEW_CUTOFF, CARDS = [];
@@ -502,11 +506,11 @@
     const groups = [
       ["Super Collections", "dd-menu-super", [sec("alex-gordon"), sec("jermaine-dye")]],
       ["Team Collections", "dd-menu-team", [sec("royals"), sec("lions")]],
-      ["Explore", "dd-menu-explore", [`<a href="#/recent" data-s="recent">Recent Additions</a>`, `<a href="#/customs" data-s="customs">Custom Cards</a>`, DUPES.length ? `<a href="#/duplicates" data-s="duplicates">Duplicates</a>` : "", sec("want-list"), (DATA.site.media?.items || []).length ? `<a href="#/media" data-s="media">Media</a>` : "", `<a href="#/tracker" data-s="tracker">Site Completeness</a>`, ...rest]],
+      ["Explore", "dd-menu-explore", [`<a href="#/recent" data-s="recent">Recent Additions</a>`, `<a href="#/customs" data-s="customs">Custom Cards</a>`, DUPES.length ? `<a href="#/duplicates" data-s="duplicates">Duplicates</a>` : "", sec("want-list"), (DATA.site.media?.items || []).length ? `<a href="#/media" data-s="media">Media</a>` : "", PRIV ? `<a href="#/tracker" data-s="tracker">Site Completeness</a>` : "", ...rest]],
     ].map(([t, id, items]) => [t, id, items.filter(Boolean)]).filter((g) => g[2].length);
     const btn = (t, id, bid) => `<button type="button" class="dd-btn"${bid ? ` id="${bid}"` : ""} data-menu="${id}" aria-expanded="false" aria-controls="${id}">${t} <span aria-hidden="true">▾</span></button>`;
     $("#nav").innerHTML = btn("Nebraska Cornhuskers", "dd-menu", "dd-btn") + groups.map((g) => btn(g[0], g[1])).join("");
-    const chases = (DATA.site.chases || []).map((x, k) => `<a href="#/chase/${x.slug}" data-s="chase-${x.slug}"${k === 0 ? ' class="sep"' : ""}>${esc(x.title)}</a>`).join("");
+    const chases = (DATA.site.chases || []).filter((x) => PRIV || !PRIV_PAGES.has("chase/" + x.slug)).map((x, k) => `<a href="#/chase/${x.slug}" data-s="chase-${x.slug}"${k === 0 ? ' class="sep"' : ""}>${esc(x.title)}</a>`).join("");
     document.body.insertAdjacentHTML("beforeend", `<div class="dd-menu" id="dd-menu" hidden>${neb.map((s) => `<a href="#/c/${s.slug}" data-s="${s.slug}">${esc(s.title)}</a>`).join("")}${chases}</div>`
       + groups.map((g) => `<div class="dd-menu" id="${g[1]}" hidden>${g[2].join("")}</div>`).join(""));
     document.querySelectorAll(".dd-btn[data-menu]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); const m = $("#" + b.dataset.menu), was = !m.hidden; closeDD(); if (!was) openDD(b); }));
@@ -588,7 +592,16 @@
     applySaver();
     if ($("#viewer").hidden) route(); else showCard();   // redraw with the new image sizes
   }
-  saverBtns.forEach((b) => b.addEventListener("click", () => setSaver(!SAVER)));
+  let saverTaps = [];
+  saverBtns.forEach((b) => b.addEventListener("click", () => {
+    const now = Date.now(); saverTaps = saverTaps.filter((x) => now - x < 2500); saverTaps.push(now);
+    if (saverTaps.length >= 5) {   // the 4 earlier taps toggled Data saver back to where it started, so this one only flips the private pages
+      saverTaps = []; PRIV = !PRIV; try { localStorage.setItem("priv", PRIV ? "1" : "0"); } catch (e) {}
+      toast(PRIV ? "Private Pages On" : "Private Pages Off"); setTimeout(() => { if (!PRIV && /^#\/(chase\/(cracked-ice|precious-metal-gems)|tracker)/.test(location.hash)) location.hash = "#/"; location.reload(); }, 700);
+      return;
+    }
+    setSaver(!SAVER);
+  }));
   applySaver();
   $("#q").addEventListener("focus", () => { if (!CARDS_READY) loadCards().catch(() => {}); });
   if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { $("#mbar").classList.toggle("on", !en.isIntersecting); closeDD(); }).observe($(".top"));
@@ -3680,6 +3693,7 @@ ${scanBox}
     else if (a === "media") media();
     else if (a === "about") aboutPage();
     else if (a === "picks") picksPage(b || "");
+    else if (!PRIV && PRIV_PAGES.has(a === "chase" ? "chase/" + b : a)) notFound();
     else if (a === "tracker") trackerPage();
     else if (a === "stats") (b === "players" ? statsPlayers() : statsPage());
     else if (a === "rainbow") rainbow(b);
