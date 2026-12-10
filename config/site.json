@@ -5112,6 +5112,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "terry-connealy": {
+      "src": "assets/signatures/terry-connealy.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.082,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
