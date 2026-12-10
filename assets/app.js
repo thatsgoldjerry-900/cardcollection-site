@@ -1974,7 +1974,7 @@
         const yv = ym[1] || ym[2] || ym[3] || ym[4], y = yv.length === 4 ? +yv : (+yv <= NOW % 100 ? 2000 : 1900) + +yv;
         const w = EVENT_WORDS.find(([re]) => re.test(sent)); if (!w) return;
         // Ian, 2026-12-10 (Randy Poeschl): a sentence that only rules the preseason out or guesses at it is not a Preseason event.
-        if (w[1] === "Preseason" && /(?:before|prior to|until|after) (?:the )?(?:\d\w\w )?pre|n.t\b|cannot|unknown|would be/i.test(sent)) return;
+        if (w[1] === "Preseason" && /(?:before|prior to|until|after) [^.,]{0,30}?pre-?season|n.t\b|cannot|unknown|would be|\bretired\b/i.test(sent)) return;
         const team = (sent.match(TEAMIDX_NICK) || [])[0] || "";
         marks.push({ y, label: w[1], sub: team, full: sent.trim(), kind: "n" });
       });
