@@ -3632,8 +3632,11 @@ ${scanBox}
   }
   function notFound() {
     setTitle("Page not found");
-    $("#app").innerHTML = `<div class="wrap nf"><h1>That Page Isn't Here</h1><p>It may have moved when the site was rebuilt. Try searching above, or:</p>
-      <div class="go-links"><a href="#/">Home →</a><a href="#/random">Show me a random card →</a><a href="#/checklist">NFL Huskers Autograph List →</a><a href="#/media">Media &amp; interviews →</a></div></div>`;
+    $("#app").innerHTML = `<div class="wrap nf"><video class="nf-hero" src="assets/404.mp4" width="540" height="266" autoplay loop muted playsinline preload="auto" aria-label="Nebraska offensive linemen set up at the line of scrimmage"></video><h1>That Page Isn't Here</h1><p>The link may be old, or the page moved when the site was rebuilt. Search the collection, or try one of these:</p>
+      <form class="nf-form"><input name="q" type="search" placeholder="Search 9,000+ cards or a player's name" aria-label="Search the collection"><button type="submit">Search</button></form>
+      <div class="go-links"><a href="#/">Home →</a><a href="#/random">Show Me a Random Card →</a><a href="#/checklist">NFL Huskers Autograph List →</a><a href="#/media">Media &amp; Interviews →</a></div></div>`;
+    const f = $("#app .nf-form");
+    f.addEventListener("submit", (e) => { e.preventDefault(); const q = f.q.value.trim(); if (q) location.hash = "#/search/" + encodeURIComponent(q); });
   }
 
   /* ---------- Router ---------- */
