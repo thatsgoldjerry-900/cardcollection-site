@@ -4746,19 +4746,18 @@
       "minArea": 0.0003
     },
     "jammal-lord": {
-      "id": "1tIojZ3_IB8ydRwd112ss25MkQllaT0QL",
+      "src": "assets/signatures/jammal-lord.webp",
       "box": [
-        0.0078,
-        0.7494,
-        0.9086,
-        0.2308
+        0,
+        0,
+        1,
+        1
       ],
-      "ar": 0.711,
-      "ink": "blue",
-      "t": 30,
-      "w": 1600,
-      "grow": 1,
-      "minArea": 0.0003
+      "ar": 2.44,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
     },
     "dahrran-diedrick": {
       "id": "1GB5S9Y8BzMFNDGhQm-TPRA9eaUVpOFxR",
