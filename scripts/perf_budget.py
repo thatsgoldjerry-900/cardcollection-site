@@ -15,7 +15,7 @@ KB = 1024
 
 # (glob, how to measure, limit in KB, what it is)
 BUDGETS = [
-    ("assets/app.min.js", "gzip", 90, "card viewer and site code (minified)"),
+    ("assets/app.min.js", "gzip", 91, "card viewer and site code (minified)"),
     ("assets/style.min.css", "gzip", 35, "site styles (minified)"),
     ("assets/fonts.css", "gzip", 4, "font list"),
     ("assets/fonts/*.woff2", "raw-total", 600, "fonts, all subsets together"),

@@ -1927,10 +1927,10 @@
         const hit = E.find((e) => x.a >= e[0] && x.a <= e[1]) || E.slice().sort((p, q) => Math.min(Math.abs(x.a - p[0]), Math.abs(x.a - p[1])) - Math.min(Math.abs(x.a - q[0]), Math.abs(x.a - q[1])))[0]; x.eraLogo = { logo: hit[2] }; }
       else if (TEAMLOGOS[nm]) x.eraLogo = { logo: TEAMLOGOS[nm] }; });
     // Teams from my research notes (as on Huskers by NFL Team): a bar when the note gives a year, otherwise listed below.
-    noteTeams.forEach(({ t, yrs: ys, pfa }) => {
+    noteTeams.forEach(({ t, yrs: ys, pfa, tier }) => {
       if (spans.some((x) => x.lane === "p" && x.team === t)) return;
       const v = yrs(ys);
-      if (v.length) spans.push({ lane: "p", a: Math.min(...v), b: Math.max(...v), label: t.name, team: t, soft: /offseason|practice/i.test(ys), fromNote: !pfa, pfa });
+      if (v.length) spans.push({ lane: "p", a: Math.min(...v), b: Math.max(...v), label: t.name, team: t, soft: /offseason|practice/i.test(ys) || tier === 3, fromNote: !pfa, pfa });
       else if (!undated.includes(t)) undated.push(t);
     });
     // Other leagues named in my notes as "St. Louis (XFL) 2023", "Houston (USFL) 2023–24", "Montreal Alouettes (CFL) 2019, 2021": one bar per stop.
@@ -1973,6 +1973,8 @@
         const ym = [...sent.matchAll(YEAR_RE)][0]; if (!ym) return;
         const yv = ym[1] || ym[2] || ym[3] || ym[4], y = yv.length === 4 ? +yv : (+yv <= NOW % 100 ? 2000 : 1900) + +yv;
         const w = EVENT_WORDS.find(([re]) => re.test(sent)); if (!w) return;
+        // Ian, 2026-12-10 (Randy Poeschl): a sentence that only rules the preseason out or guesses at it is not a Preseason event.
+        if (w[1] === "Preseason" && /(?:before|prior to|until|after) (?:the )?(?:\d\w\w )?pre|n.t\b|cannot|unknown|would be/i.test(sent)) return;
         const team = (sent.match(TEAMIDX_NICK) || [])[0] || "";
         marks.push({ y, label: w[1], sub: team, full: sent.trim(), kind: "n" });
       });
@@ -2408,7 +2410,7 @@
             .concat(football && !(sec["Playing career"] || []).length && !(sec["Career history"] || []).length ? (() => { const out = []; for (const r of sec["Football"] || []) { if (r.length !== 2 || !/^\d{4}/.test(r[0])) continue; if (/\(/.test(r[1])) break; if (!/nebraska/i.test(r[1])) out.push(`${r[1].trim()} (${r[0]})`); } return out; })() : [])
             // Basketball: Wikipedia's career history rows are [years, team]; "→" marks a G League assignment (drawn as a lighter bar).
             .concat(football ? [] : [...(sec["Career history"] || []), ...(sec["Playing"] || [])].filter((r) => r.length === 2 && /\d{4}/.test(r[0])).map(([y, t]) => `${t.replace(/^→/, "").trim()} (${y.replace(/\s*[;\n]\s*/g, ", ")})${/^→/.test(t) ? "*" : ""}`)),
-          noteTeams: NFLTEAMS_LIST && football ? (() => { const idx = teamIndex(NFLTEAMS_LIST); return NFLTEAMS_LIST.flatMap((t) => (idx[t.slug] || []).filter((e) => e.x.slug === slug).map((e) => ({ t, yrs: e.yrs, pfa: e.pfa }))); })() : [],
+          noteTeams: NFLTEAMS_LIST && football ? (() => { const idx = teamIndex(NFLTEAMS_LIST); return NFLTEAMS_LIST.flatMap((t) => (idx[t.slug] || []).filter((e) => e.x.slug === slug).map((e) => ({ t, yrs: e.yrs, pfa: e.pfa, tier: e.tier }))); })() : [],
           neb: nebStr, mlb: sport === "baseball" || sport === "basketball", draft: (pick(football ? "NFL draft" : "NBA draft") || [])[1] || (football && TEAMDRAFTS[slug]) || "", draftLabel: football ? "NFL draft" : "NBA draft", note: (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug); return l && (l.notes || {})[row.name]; })(), hof: football ? hof : null, pro: football ? pro : null } : null;
       const timelineHTML = tlArgs ? careerTimeline(tlArgs) : "";
       const photoHTML = (!hero || (fanDayOf(slug) && playerPhotoTier(hero, info.name) > 7)) && fanDayOf(slug) ? `<div class="pl-ph fd-hero">${fanDayCrop(fanDayOf(slug), info.name)}</div><small>${esc(fdLabel(fanDayOf(slug).c))}</small>` : hero ? `<button type="button" class="pl-ph${scans.includes(hero) ? "" : " cd"}" ${scans.includes(hero) ? `data-scan="${esc(info.name)}" data-sport="${sport}" data-k="${Math.max(0, scans.indexOf(hero))}"` : `data-i="${hero.i}"`}><img alt="${esc(hero.name)}" src="${img(hero.id, hero.rk, 900)}" onload="fitFrame(this)"></button><small>${esc(hero.name)}</small>`
