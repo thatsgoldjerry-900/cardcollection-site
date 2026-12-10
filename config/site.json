@@ -5070,6 +5070,34 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "steve-warren": {
+      "src": "assets/signatures/steve-warren.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.444,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "tony-felici": {
+      "src": "assets/signatures/tony-felici.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.955,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
