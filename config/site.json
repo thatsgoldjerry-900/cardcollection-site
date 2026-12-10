@@ -3136,7 +3136,6 @@
       "grow": 0,
       "minArea": 0.0002
     },
-    "eric-johnson": {"src": "assets/signatures/eric-johnson.webp", "box": [0, 0, 1, 1], "ar": 2.0882, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "cade-povich": {"src": "assets/signatures/cade-povich.webp", "box": [0, 0, 1, 1], "ar": 2.0455, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "andrew-brown": {"src": "assets/signatures/andrew-brown.webp", "box": [0, 0, 1, 1], "ar": 2.5862, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "alex-gordon": {"src": "assets/signatures/alex-gordon.webp", "box": [0, 0, 1, 1], "ar": 2.7692, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
