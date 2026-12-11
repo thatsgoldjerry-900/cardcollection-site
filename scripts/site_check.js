@@ -71,6 +71,28 @@ const ok = (msg) => console.log("ok   " + msg);
   if (!tested) fail("no card with a set or rainbow button found to test");
   if (errors.length) fail(`card buttons: JavaScript error(s), first: ${errors[0].slice(0, 160)}`);
   await page.close();
+
+  // Highlight Theater: a flipped card shows only its back. Jermaine Dye's 1996 Leaf Signature Series #88 has a landscape back
+  // under a portrait front, so a front showing through would be visible around it (Ian, 2026-12-11). YouTube is stubbed out.
+  {
+    const tp = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const terr = []; tp.on("pageerror", (e) => terr.push(String(e.message || e)));
+    await tp.route(/youtube\.com\/iframe_api|youtube-nocookie\.com|ytimg\.com/, (r) => r.fulfill({ body: "", contentType: "text/plain" }));
+    await tp.goto(BASE + "#/theater/jermaine-dye", { waitUntil: "domcontentloaded" });
+    await tp.waitForSelector('[data-moment="first-at-bat"]', { timeout: 30000 });
+    await tp.click('[data-moment="first-at-bat"]');
+    await tp.waitForSelector(".th-modal .th-front img", { timeout: 30000 }).catch(() => {});
+    const vis = () => tp.evaluate(() => [".th-front", ".th-back"].map((q) => getComputedStyle(document.querySelector(q)).visibility).join("/"));
+    const before = await vis();
+    await tp.click("[data-act=flip]"); await tp.waitForTimeout(900);
+    const after = await vis();
+    await tp.click("[data-act=flip]"); await tp.waitForTimeout(900);
+    const back = await vis();
+    if (before !== "visible/hidden" || after !== "hidden/visible" || back !== "visible/hidden") fail(`theater flip: front/back visibility ${before} → ${after} → ${back}`);
+    else ok("theater flip: only the side facing the viewer is drawn");
+    if (terr.length) fail(`theater: JavaScript error(s), first: ${terr[0].slice(0, 160)}`);
+    await tp.close();
+  }
   await browser.close();
 
   if (failures.length) { console.log(`\n${failures.length} check(s) failed.`); process.exit(1); }
