@@ -7,18 +7,18 @@ Full details, finished items and feature notes: docs/CHECKLIST-DETAILS.md (read 
 - [ ] Turn off downloads in the shared Drive folders (Share settings, untick "Viewers and commenters can see the option to download, print, and copy").
 - [ ] Set up GoatCounter (goatcounter.com), then send Claude the site code for `analytics.goatcounter` in config/site.json.
 - [ ] Decide: build the watermark into the grid pictures? (Review before launch; extra load on phones.)
-- [ ] Finish the image renames (consistent set names; drop private notes like "Sold to…" from file names).
+- [ ] Finish the image renames (consistent set names). No file names should say "Sold to" except possibly a custom card (checked 2026-12-11: none in the catalog).
 - [ ] Scan certified autograph cards with no scan yet (names in details file), and the front of 2008 TK Legacy #AA4 Johnny Rodgers.
-- [ ] Add years for Huskers by NFL Team (108 players; 40 show a PFA year). Team/player list in details file.
 - [ ] Check the new Detroit Lions and Nebraska Other Sports pages after the next update.
 - [ ] Hand-match the ~49 teams without a logo (exact Wikipedia article names).
-- [ ] More Fan Day sheets (2015 Signed Page, 2009/2010 sheets, 2023 roster card).
+- [ ] Fan Day: only the 2023 roster card (2 players) is left; the 2009, 2010 and 2015 pages are done.
+- [ ] Build an updated Want List and put it in the new Drive folder structure. The Want List is the one section still pointing at the old Drive folders (`want-list` in config/site.json); once it's in place, tell Claude to repoint it.
 - [ ] When all re-uploads are done, remove "freshUploadDate" from alex-gordon, jermaine-dye, royals, husker-baseball in config/site.json.
 - [ ] Check the numbered cards that look like real autographs but have no `AU` tag (37 names, list in details file). Add `AU` to each file name that is a real auto; the site tags Auto only from `AU` (Ian, 2026-12-11).
 - [ ] GitHub shows 16 catalog-bot commits on main as Unverified (the Google robot's catalog Action). Decide whether to sign them with a key for the robot or yourself; do not re-attribute them to Anthropic.
 
 ## Before the switch
-- [ ] Read straight from the main Drive folder (`driveRoot`): match folder names to section titles, check new names/tags, no double uploads, consider "(Dirty)/(Button)/(Nameplate)" tags instead of copies.
+- [ ] After the Want List moves, confirm nothing else still reads the old Drive structure (`driveRoot`), and that no scan is uploaded twice. (The Dirty/Button/Nameplate tags are done.)
 - [ ] A plain crawlable page for every player; keep old `#/` links working.
 
 ## The switch

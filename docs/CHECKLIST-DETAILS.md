@@ -25,7 +25,7 @@ Claude: bring this list up when Ian says he is ready to publish or switch the do
   2. Pick a site code, e.g. "ianbadeer" (the dashboard becomes ianbadeer.goatcounter.com).
   3. Send Claude the code. Claude puts it in `analytics.goatcounter` in `config/site.json`; every page then
      counts on its own (e.g. `#/player/ricky-simmons`), and visits show up in the GoatCounter dashboard.
-- [ ] **Add years for Huskers by NFL Team** (108 players; 40 now show a year from Pro Football Archives, marked "PFA").
+- [x] (done by Ian 2026-12-11: full overhaul of the spreadsheet; the Google bot reads it directly) **Add years for Huskers by NFL Team** (108 players; 40 now show a year from Pro Football Archives, marked "PFA").
   For those, the site already shows PFA's year; copy it into your research note when convenient. For the rest, put a date
   or year in the same sentence as the team in the note, e.g. "Released by the Broncos on 8/24/94" or "the Raiders in '92", or a line per stint like "04 - Chiefs (Preseason)" (Aaron Golliday's note, done 2026-11-24).
   Team pages and career timelines pick it up after the next data update. Cross a player off once his year is in your note.
@@ -83,7 +83,7 @@ Claude: bring this list up when Ian says he is ready to publish or switch the do
 - [x] **Neon signatures for Tier 2/3 from the Fan Day sheets** (done 2026-11-22: 23 players, Ian approved; red Sharpie ink mode added).
   Tier 2/3 card batch (10) and Tier 1 black/red-ink batch (9) done too. The rest of that batch came from signatures Ian
   cleaned up himself (assets/signatures/, config "src"); send more the same way anytime. The rest of Tier 2/3 (and Tier 1) need hand-picked cards (black ink, busy labels).
-- [ ] **More Fan Day sheets:** the 2022–2025 sheets are matched (the newest box is the main picture for players with no signed trading card scan; config "fanDay"). The 2015
+- [ ] (2026-12-11, Ian: the 2009, 2010 and 2015 pages are done and their autos cropped; only the 2023 roster card, 2 players, is left) **More Fan Day sheets:** the 2022–2025 sheets are matched (the newest box is the main picture for players with no signed trading card scan; config "fanDay"). The 2015
   "Signed Page", the 2009/2010 Fan Day sheets and the 2023 roster card have no name boxes, so they aren't matched yet.
 - [ ] **Scan these certified autograph cards** (listed as "Certified Card" in my lists, but no autograph scan on the site yet; checked 2026-11-22):
   - NFL Tier 1: John Bullock, Omar Brown, Wan'Dale Robinson, Chris Payton-Jones, Eric Hagg, Zack Bowman
@@ -189,7 +189,7 @@ Claude: bring this list up when Ian says he is ready to publish or switch the do
 - [ ] **Image renames finished.** Ian is renaming card images in his database and Drive.
   - [ ] Make set names consistent (e.g. the two TK Legacy styles) and drop private notes from file names, like
     "2nd (Sold to … for $15 on 4-22)": file names show on the site as captions and in search.
-- [ ] **Read straight from the main Drive folder** (`driveRoot` in `config/site.json`, parent folder `18u_eEO7u8WP7Db8Hyo5VypOwIQTWTqWV`).
+- [ ] (2026-12-11, Ian: Dirty/Button/Nameplate tagging is done. The Want List is the one section still on the old Drive structure; Ian is building a new want list in the new folders, then Claude repoints `want-list` in config/site.json.) **Read straight from the main Drive folder** (`driveRoot` in `config/site.json`, parent folder `18u_eEO7u8WP7Db8Hyo5VypOwIQTWTqWV`).
   - [ ] Make the Drive folder names match the site section titles, or map them. Today "Royals" and "Nebraska Baseball & Softball" differ. The Lions page reads its own Drive folder "Detroit Lions" plus the cards tagged "Detroit Lions" in other collections (since 2026-11-25).
   - [ ] Check the new card names: count, auto and relic tags, and that every section still fills.
   - [ ] **Don't double uploads.** A scan copied into two folders counts as two cards (today ~147 names appear twice,
