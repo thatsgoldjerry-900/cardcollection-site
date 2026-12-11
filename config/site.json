@@ -3938,6 +3938,34 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "john-howell": {
+      "src": "assets/signatures/john-howell.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 3.633,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "lester-mcdonald": {
+      "src": "assets/signatures/lester-mcdonald.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 6.47,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
