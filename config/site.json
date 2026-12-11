@@ -4344,6 +4344,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "bernie-scherer": {
+      "src": "assets/signatures/bernie-scherer.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 3.957,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
