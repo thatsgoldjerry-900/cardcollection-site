@@ -142,6 +142,44 @@ Claude: bring this list up when Ian says he is ready to publish or switch the do
   Nebraska Basketball Cards & Autos page; letterman pages are Huskers only, split by parallel and autograph, ignore letter codes
   in set names / card numbers, and Own The Name cards count as nameplate relics; filters Button / Nameplate / Dirt relics (config
   "dirtRelics" for names with no room); TCDb collections + want lists for all five sports imported.
+- [ ] Numbered cards that look like real autographs but have no `AU` tag (37 names; Ian, 2026-12-11). Add `AU` to each file name that is a real auto. Want List cards and the Signature Rookies Auto Phonex phone card are left out:
+  - 1925 Ad Liska Autograph PSA DNA #L14844
+  - 1925 Ad Liska Autograph PSA DNA #L14847
+  - 1925 Ad Liska Autograph PSA DNA #L14850
+  - 1955 Topps All American #31 George Sauer Sr. PSA-DNA Certified VG 3 Auto 8
+  - 1972 Topps #16 Stu Lantz PSA Certified Authentic Autograph
+  - 1990 Pro Set #751 Ken Clark (BGS Authentic Autograph)
+  - 1994 Goal Line Art #165 Link Lyman SN5000 (Cut Autograph)
+  - 1995 Signature Rookies Tetrad Autobilia - Autographed Photos #28 Jermaine Dye SN3000
+  - 1996-97 Score Board Autographed Collection #41 Jermaine Dye
+  - 1997 Best Full Count Autographs #2 Dee Brown
+  - 1998 SkyBox Premium - Autographics Blue Ink #NNO Jason Peter SN50
+  - 2003 Donruss - Recollection Autographs #274 Mike Sweeney SN19
+  - 2003 Topps 205 Autographs #MS Mike Sweeney B1
+  - 2006 Just Autographs #21 Alex Gordon
+  - 2006 Just Autographs - 2007 Preview Black #JApr-5 Alex Gordon SN50 (Auto Authenticated by Tristar)
+  - 2006 Just Autographs - 2007 Preview Gold #JApr-5 Alex Gordon SN100
+  - 2006 Just Autographs - 2007 Preview Silver #JApr-5 Alex Gordon SN200
+  - 2006 Just Autographs - Black #21 Alex Gordon SN50
+  - 2006 Just Autographs - Gold #21 Alex Gordon SN100
+  - 2006 Just Autographs - Silver #21 Alex Gordon SN200
+  - 2008 Just Autographs - Gold #09 Billy Butler SN100
+  - 2009 Fan Day #53 Thaddeus Randle - #58 Justin Jackson - #62 Cole Pensick - #63 Ben Martin - #90 Terrence Moore - #94 Jared Crick Autographs
+  - 2014 Bowman Draft Picks & Prospects AFLAC Perfect Game Under Armour All-American Autographs #UAA14 Ashe Russell SN199
+  - 2014 Bowman Platinum - Prospect Autographs Red Refractors #AP-CB Christian Binford SN8 of 25
+  - 2014 Bowman Sterling - Prospect Autographs Green Refractors #BSPA-FG Foster Griffin SN125
+  - 2015 Topps Chrome - Autographed Rookies #AR-JS Jorge Soler
+  - 2015 Topps Museum Collection Signature Swatches Triple Relic Autographs #SSTYV Yordano Ventura SN329
+  - 2016 Topps - World Series Champion Autographs #WCA-AE Alcides Escobar SN50
+  - 2016 Topps Triple Threads Autographed Relics #TTARKM5 Kendrys Morales SN18
+  - 2017 Bowman Platinum Top Prospects Autographs #TPBP Brett Phillips
+  - 2018 Gypsy Queen Autographs #GQABP Brett Phillips
+  - 2018 Leaf Trinity Patch Autographs Button #PACH1 Carlos Hernandez SN5
+  - 2019 Prizm Power Autographs Power Plaid Prizm #57 Scott Barlow SN75
+  - 2019 Topps Five Star - Five Star Autographed Jumbo Patch Silver Rainbow #AJP-WM Whit Merrifield MEM, SN5
+  - 2022 Panini Chronicles - Contenders Rookie Ticket Autographs Cracked Ice Variation #16 Jake Meyers SN23
+  - 2022-23 Panini Immaculate Collection Collegiate - Rookie Patch Autographs Red #45 Bryce McGowens SN25
+  - 2024 Sportkings - Autograph #A136 Eric Crouch
 
 ## Before the switch
 - [ ] **Decide: watermark built into the grid pictures?** (Ian, 2026-11-25: review before the site goes live.) The card
