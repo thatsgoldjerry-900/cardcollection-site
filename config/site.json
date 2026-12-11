@@ -3693,6 +3693,34 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "guy-chamberlin": {
+      "src": "assets/signatures/guy-chamberlin.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 3.965,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "link-lyman": {
+      "src": "assets/signatures/link-lyman.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 3.694,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
