@@ -4274,6 +4274,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "mick-tingelhoff": {
+      "src": "assets/signatures/mick-tingelhoff.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 3.288,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
