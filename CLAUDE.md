@@ -83,6 +83,17 @@ at the start of any data or site task. Per-field detail (source file, writer scr
          level-adjusted copy (dark in R and G, so black, blue-black and purple all count; drop shoe/stripe bits by whole component, never by rectangle), then fill
          small gaps with the purple mask, close and smooth. Overlay the contour on the scan before shipping; only trace where the scan truly hides the ink.
      (f) Show Ian a scan | result comparison for hard ones when finishing, and say which gates it passed.
+     Hand traces (Ian, 2026-12-11; learned by comparing his trace of Jack Stoll with the scan and with three of my attempts): when tracing by hand,
+         (1) draw the way he does: each real pen stroke as ONE continuous curve with a few waypoints (a point every 80-150 px, Catmull-Rom), long sweeping runs and
+         soft corners; never skeletonize the extracted mask and smooth the pixels (that kept every spur and cross-link in the busy middle, left kinks at junctions and
+         shrank the loops, which he called "hard edges and turns"). Drop stubs and links shorter than about 60 px unless the scan shows a real stroke there;
+         (2) pen width: his pen was about 1.35x the scan's own ink width (about 7% of the crop height, 5.6% was the ink), not the width of my extraction mask;
+         mine looked thin and wiry and covered only 64% of the ink against his 88%. Draw at about 1.3x the measured ink width, then thin slightly if it looks heavy next to others;
+         (3) run strokes to their true ends (tip of the h, the right tail): skeleton ends retract about half a pen width, so extend them;
+         (4) keep enclosed loops open at their scan size (the 8, the big lower loop); smoothing shrinks them, so draw loops from waypoints, not by blurring;
+         (5) the busy middle (crossing strokes over a streak) is where I diverged most: simplify to the few strokes you can read at 3x zoom, don't keep every link;
+         (6) after one failed auto attempt on a hard scan, offer Ian the choice to hand trace the preview himself; his trace can be cut out by its color, cropped,
+         and used as is (set `ar` from the crop). Compare any trace to the scan with the centerline overlay before showing it.
      (g) Show every signature in the chat as soon as it is pushed (Ian, 2026-12-07), so he can review it without opening the site. For each one, in the
          same reply as the push, run `python3 scripts/sig_preview.py assets/signatures/<slug>.webp <out>.png <scan-crop>.png` (scan | red neon on black,
          plus the panel at its real 130px height) and send it with SendUserFile (display "render"), one image per signature, naming the card used.
