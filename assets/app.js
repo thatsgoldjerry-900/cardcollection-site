@@ -67,17 +67,9 @@
     const g = name.match(RX.grade); if (g) out.grade = (g[1].toUpperCase() + (g[2] ? " " + g[2] : "")).trim();
     // Card and autograph graded separately: "PSA-DNA Certified VG 3 Auto 8" → "PSA 3 · Auto 8".
     const dual = name.match(DUAL_GRADE); if (dual) out.grade = `${dual[1].toUpperCase()} ${dual[2]} · Auto ${dual[3]}`;
-    // Names that look like autographs but aren't: the "Signature Rookies" brand (its real autos also say
-    // "Autographs" or "Signatures"), "Auto Phonex" phone cards, and Choice Gold/Silver Signature parallels.
-    // Collector's Choice (and other "Choice") Gold/Silver Signature parallels carry a printed facsimile, not an autograph.
-    let autoName = name.replace(/^(\d{4}(?:-\d{2})?\s+)Signature Rookies\b/i, "$1").replace(/\bauto\s*phonex\b/i, "");
-    // Heritage "Blue Ink Backs" is a printed back-color parallel, not a signature (Ian, 2026-12-09: it was beating Asche's real autos as his first card).
-    autoName = autoName.replace(/\b(?:blue|red|black|green) ink backs?\b/gi, "");
-    // "Leaf Signature Series" is a brand name; its real autos also say "Autographs" (Ian, 2026-12-11).
-    autoName = autoName.replace(/\bleaf\s+signature\s+series\b/gi, "");
-    if (/\bchoice\b/i.test(autoName)) autoName = autoName.replace(/\b(?:gold|silver)\s+signatures?\b/gi, "");
-    // Facsimile and reprint signatures are printed, not signed by the player: never an AUTO.
-    if (RX.auto.test(autoName) && !/\b(?:facsimile|reprints?)\b/i.test(name)) out.tags.add("auto");
+    // Auto tag (Ian, 2026-12-11): only the AU code, a Custom card with "Autograph" in the title, or "Hand Signed" in the name.
+    // Words like "Signature", "Signatures" or "Ink" in a set name never count. (Codes below add AU for tagged names.)
+    if ((/\bcustom\b/i.test(name) && /\bautograph(?:s|ed)?\b/i.test(name)) || /\bhand[- ]signed\b/i.test(name)) out.tags.add("auto");
     // Brand names that sound like relics but aren't (Absolute Memorabilia, Certified Materials, Throwback Threads,
     // Alternate Threads, SP Game Used): their real relics also say Materials, Fabric, Jersey, Patch and so on.
     // On photo variations (VAR), "Blue Jersey" or "Logo" describes the picture, not a swatch.
