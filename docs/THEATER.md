@@ -30,7 +30,11 @@ load only when the theater opens; hovering a play button warms the connection fi
      cycle on the stage during the clip, each getting an equal share of it.
    - Check that a video allows embedding (some MLB and network uploads don't). The theater shows a "Watch on YouTube" link and moves on
      if one refuses, but a working clip is better: `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>` answers 401
-     for videos that can't be embedded.
+     for videos that can't be embedded, but a 200 there is not enough: some owners allow embedding only on their own sites (Fryar's Hail
+     Mary and three NFL uploads passed oEmbed and still would not play here, 2026-12-11). Also fetch the embed page with a referer and
+     keep the clip only when it says OK:
+     `curl -s -H "Referer: https://ianbadeer.com/" https://www.youtube.com/embed/<id> | grep -o 'previewPlayabilityStatus\\":{\\"status\\":\\"[A-Z_]*'`
+     (`OK` plays; `UNPLAYABLE` is blocked off YouTube).
 2. Run `python3 scripts/build_theater.py --strict`. It checks the file (ids, eras, times, YouTube ids) and rewrites
    `data/theater-built.json`. Fix every ERROR and warning.
 3. Commit both JSON files. The nightly catalog run rebuilds `theater-built.json` after the card list, and `data_drift_check.py`

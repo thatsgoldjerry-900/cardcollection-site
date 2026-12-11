@@ -492,28 +492,6 @@
       ],
       "moments": [
         {
-          "id": "super-bowl-xix",
-          "era": "niners",
-          "title": "Super Bowl XIX: Three Touchdowns",
-          "date": "1985-01-20",
-          "youtubeId": "x1rPBcRoWcE",
-          "startSeconds": 0,
-          "endSeconds": null,
-          "story": "Craig scores a Super Bowl record three touchdowns in the 49ers' 38–16 win over Miami.",
-          "cards": ["183KFO9SXzKxXu3adHivWQnAuQVagWylw", "18r2LNl6B0uvZas97BAN2KfPnmNYnIGf1"]
-        },
-        {
-          "id": "thousand-thousand",
-          "era": "niners",
-          "title": "1985: 1,000 and 1,000",
-          "date": "1985",
-          "youtubeId": "X4CWpaqy8hk",
-          "startSeconds": 0,
-          "endSeconds": null,
-          "story": "Craig becomes the first NFL player with 1,000 rushing yards and 1,000 receiving yards in the same season.",
-          "cards": ["10cXwLYED0n4RkCiBYkrSyS9wcGrKWpme", "1ylvtsZMT0bU3LKGMhgE8p92R-_x8Zgld", "10hNRieQQDQoCE7k7rX1VsK06Sp5oh-n6"]
-        },
-        {
           "id": "top-touchdowns",
           "era": "niners",
           "title": "Top Touchdowns Reel",
@@ -967,17 +945,6 @@
           "endSeconds": null,
           "story": "Abdullah turns a short catch into a 58-yard touchdown in Nebraska's 31–24 win over McNeese State.",
           "cards": ["1GSTULK7argMN8uO1qiOBIwCzJvZ_bPmT", "1baCEHm9qRoiOFwib87PA5icSSOjfAgzu", "1cUHkWXgM0dePdUlfLd4Nc0rIhuZL2gPO"]
-        },
-        {
-          "id": "first-nfl-td",
-          "era": "lions",
-          "title": "2015: First NFL Touchdown",
-          "date": "2015",
-          "youtubeId": "in0ibDqYPdY",
-          "startSeconds": 0,
-          "endSeconds": null,
-          "story": "In his first NFL game, Abdullah runs 24 yards up the middle for a touchdown against the Chargers.",
-          "cards": ["1gXWBi82UEd0SRLYn3IjMdHXoYcNrMurb", "13dGsIi5bE_YYF-XGAqGjXRzUgvfGpS3i", "1teuZGi8fbttdTZwfQEeaVLTcJSdygckD"]
         }
       ]
     }
