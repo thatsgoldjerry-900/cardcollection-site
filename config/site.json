@@ -2434,7 +2434,7 @@
     "cayden-echternach": {"src": "assets/signatures/cayden-echternach.webp", "box": [0, 0, 1, 1], "ar": 1.5611, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "casey-thompson": {"src": "assets/signatures/casey-thompson.webp", "box": [0, 0, 1, 1], "ar": 1.631, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "cameron-pieper": {"src": "assets/signatures/cameron-pieper.webp", "box": [0, 0, 1, 1], "ar": 1.5588, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
-    "cameron-lenhardt": {"src": "assets/signatures/cameron-lenhardt.webp", "box": [0, 0, 1, 1], "ar": 1.7680, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "cameron-lenhardt": {"src": "assets/signatures/cameron-lenhardt.webp", "box": [0, 0, 1, 1], "ar": 1.768, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "camden-witucki": {"src": "assets/signatures/camden-witucki.webp", "box": [0, 0, 1, 1], "ar": 2.4750, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "caleb-benning": {"src": "assets/signatures/caleb-benning.webp", "box": [0, 0, 1, 1], "ar": 1.9306, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "caden-becker": {"src": "assets/signatures/caden-becker.webp", "box": [0, 0, 1, 1], "ar": 1.0755, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
