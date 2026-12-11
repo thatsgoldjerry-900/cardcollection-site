@@ -14,6 +14,7 @@ Full details, finished items and feature notes: docs/CHECKLIST-DETAILS.md (read 
 - [ ] Hand-match the ~49 teams without a logo (exact Wikipedia article names).
 - [ ] More Fan Day sheets (2015 Signed Page, 2009/2010 sheets, 2023 roster card).
 - [ ] When all re-uploads are done, remove "freshUploadDate" from alex-gordon, jermaine-dye, royals, husker-baseball in config/site.json.
+- [ ] Check the numbered cards that look like real autographs but have no `AU` tag (37 names, list in details file). Add `AU` to each file name that is a real auto; the site tags Auto only from `AU` (Ian, 2026-12-11).
 - [ ] GitHub shows 16 catalog-bot commits on main as Unverified (the Google robot's catalog Action). Decide whether to sign them with a key for the robot or yourself; do not re-attribute them to Anthropic.
 
 ## Before the switch
