@@ -2476,6 +2476,7 @@
     "ndamukong-suh": {"src": "assets/signatures/ndamukong-suh.webp", "box": [0, 0, 1, 1], "ar": 2.3196, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "cam-taylor-britt": {"src": "assets/signatures/cam-taylor-britt.webp", "box": [0, 0, 1, 1], "ar": 2.3256, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "freeman-white": {"src": "assets/signatures/freeman-white.webp", "box": [0, 0, 1, 1], "ar": 3.0201, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "freeman-white-college": {"src": "assets/signatures/freeman-white-college.webp", "box": [0, 0, 1, 1], "ar": 2.4183, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "jared-crick": {"src": "assets/signatures/jared-crick.webp", "box": [0, 0, 1, 1], "ar": 2.5568, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "jojo-domann": {"src": "assets/signatures/jojo-domann.webp", "box": [0, 0, 1, 1], "ar": 1.9149, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "ochaun-mathis": {"src": "assets/signatures/ochaun-mathis.webp", "box": [0, 0, 1, 1], "ar": 2.5568, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
