@@ -3980,6 +3980,90 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "dan-hadenfeldt": {
+      "src": "assets/signatures/dan-hadenfeldt.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.948,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "tahaun-lewis": {
+      "src": "assets/signatures/tahaun-lewis.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.549,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "don-westbrook": {
+      "src": "assets/signatures/don-westbrook.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 3.085,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "kenny-brown": {
+      "src": "assets/signatures/kenny-brown.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.694,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "ed-burns": {
+      "src": "assets/signatures/ed-burns.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 3.787,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "david-humm": {
+      "src": "assets/signatures/david-humm.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.404,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
