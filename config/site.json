@@ -3714,6 +3714,188 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "charlie-brock": {
+      "src": "assets/signatures/charlie-brock.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 5.431,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "dick-davis": {
+      "src": "assets/signatures/dick-davis.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.13,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "bill-thornton": {
+      "src": "assets/signatures/bill-thornton.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.532,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "fred-meier": {
+      "src": "assets/signatures/fred-meier.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 3.448,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "verne-lewellen": {
+      "src": "assets/signatures/verne-lewellen.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 5.68,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "lawrence-ely": {
+      "src": "assets/signatures/lawrence-ely.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.942,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "rudy-johnson": {
+      "src": "assets/signatures/rudy-johnson.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 3.813,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "dave-theisen": {
+      "src": "assets/signatures/dave-theisen.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 4.193,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "bob-smith": {
+      "src": "assets/signatures/bob-smith.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 4.975,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "ted-connor": {
+      "src": "assets/signatures/ted-connor.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 4.013,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "bill-callihan": {
+      "src": "assets/signatures/bill-callihan.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.158,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "forrest-mcpherson": {
+      "src": "assets/signatures/forrest-mcpherson.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 4.963,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "cliff-ashburn": {
+      "src": "assets/signatures/cliff-ashburn.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 7.32,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
