@@ -26,7 +26,12 @@ h1,h2,h3{font-family:var(--f-d);text-transform:uppercase;letter-spacing:.01em;li
 .top-in{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px var(--gut)}
 .logo{font-family:var(--f-d);font-weight:800;font-size:25px;text-transform:uppercase;text-decoration:none;letter-spacing:.02em;white-space:nowrap}
 .logo span{color:var(--acc)}
-.nav{display:flex;gap:2px 8px;flex-wrap:wrap;flex:1;min-width:0}
+/* The header is at most 2 rows (Ian, 2026-12-11): the menu stays on one line, and when the row is full the search box,
+   dice and data saver move together to a second row instead of the menu wrapping into a tall column. */
+.nav{display:flex;gap:2px 8px;flex-wrap:nowrap;flex:1 0 auto;min-width:0}
+.top-tools{display:flex;align-items:center;gap:14px;flex:none}
+@media (min-width:861px){.top-tools .search{flex:none;width:340px}} /* a set width, so the row wraps before anything runs off the edge */
+@media (max-width:860px){.top-tools{display:contents}} /* phones keep their own header layout */
 .nav a{font-size:13.5px;color:var(--mu);text-decoration:none;padding:6px 9px;border-radius:6px;white-space:nowrap}
 .nav a:hover{color:var(--fg);background:var(--panel)}
 .nav a[aria-current="page"]{color:var(--fg);background:var(--panel-2)}
@@ -42,7 +47,7 @@ h1,h2,h3{font-family:var(--f-d);text-transform:uppercase;letter-spacing:.01em;li
 .search svg{width:17px;height:17px;fill:none;stroke:var(--mu);stroke-width:2;flex:none}
 .search input{flex:1;min-width:0;background:none;border:0;color:var(--fg);font:inherit;font-size:14px;padding:9px 0;outline:none}
 .search kbd{font:11px var(--f-m);color:var(--mu);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
-@media (max-width:900px){
+@media (max-width:860px){
   .top-in{gap:10px 14px}
   .search{flex:1 1 100%;order:2}.search kbd{display:none}
   .nav{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -6px}
@@ -345,7 +350,7 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .pc-link{margin:28px 0 0;font-size:16px}.pc-link a{color:var(--acc);font-weight:600;text-decoration:none}.pc-link a:hover{text-decoration:underline}
 
 /* Phones: the Nebraska Cornhuskers menu stands out in the scrolling menu, with a fade hinting there is more */
-@media (max-width:900px){
+@media (max-width:860px){
   .nav .dd-btn{color:var(--fg);background:var(--panel)}
   .nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}
 }
@@ -578,7 +583,7 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .dice.roll svg,.btn.roll{animation:roll .45s ease-out}
 @keyframes roll{0%{transform:rotate(0) scale(1)}30%{transform:rotate(-28deg) scale(1.12)}60%{transform:rotate(18deg) scale(1.05)}85%{transform:rotate(-6deg)}100%{transform:rotate(0) scale(1)}}
 .v-stage{transition:opacity .15s ease}.v-stage.swap{opacity:0}
-@media (max-width:900px){.search{flex:1 1 calc(100% - 60px);min-width:0}.dice{order:2}}
+@media (max-width:860px){.search{flex:1 1 calc(100% - 60px);min-width:0}.dice{order:2}}
 @media (max-width:860px){.top .saver{display:none}}
 @media (prefers-reduced-motion:reduce){.dice.roll svg,.btn.roll{animation:none}}
 .hero{align-items:start}

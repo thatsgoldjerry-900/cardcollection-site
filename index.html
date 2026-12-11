@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <link rel="preload" href="data/site.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
-<link rel="stylesheet" href="assets/style.min.css?v=20261210g">
+<link rel="stylesheet" href="assets/style.min.css?v=20261211a">
 </head>
 <body>
 <div class="page-bg" aria-hidden="true"><i class="pb-lit"></i></div>
@@ -39,23 +39,25 @@
   <div class="top-in">
     <a class="logo" href="#/">Ian<span>Badeer</span></a>
     <nav class="nav" id="nav" aria-label="Collections"><!-- the menu as it is today, so the header doesn't jump while the site loads; app.js rebuilds it --><button type="button" class="dd-btn" id="dd-btn" data-menu="dd-menu" aria-expanded="false" aria-controls="dd-menu">Nebraska Cornhuskers <span aria-hidden="true">▾</span></button><button type="button" class="dd-btn" data-menu="dd-menu-super" aria-expanded="false" aria-controls="dd-menu-super">Super Collections <span aria-hidden="true">▾</span></button><button type="button" class="dd-btn" data-menu="dd-menu-team" aria-expanded="false" aria-controls="dd-menu-team">Team Collections <span aria-hidden="true">▾</span></button><button type="button" class="dd-btn" data-menu="dd-menu-explore" aria-expanded="false" aria-controls="dd-menu-explore">Explore <span aria-hidden="true">▾</span></button></nav>
-    <form class="search" id="search-form" role="search">
-      <label for="q" class="sr">Search every card</label>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search 9,000+ cards… try “Triple Threads”" autocomplete="off">
-      <kbd>/</kbd>
-      <div class="scope" id="scope" role="radiogroup" aria-label="Search scope" hidden>
-        <label><input type="radio" name="scope" value="page" checked><span>This page</span></label>
-        <label><input type="radio" name="scope" value="site"><span>Whole site</span></label>
-      </div>
-    </form>
-    <a class="picks-link" id="picks-link" href="#/picks" hidden title="My picks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg><b>0</b></a>
-    <button type="button" class="dice" id="dice" aria-label="Show me a random card" title="Random card">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="8" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></svg>
-    </button>
-    <button type="button" class="saver" data-saver aria-pressed="false" title="Data saver: smaller images">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V14M9 19V10M14 19V6M19 19V12"/></svg><span>Data saver</span>
-    </button>
+    <div class="top-tools">
+      <form class="search" id="search-form" role="search">
+        <label for="q" class="sr">Search every card</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search 9,000+ cards… try “Triple Threads”" autocomplete="off">
+        <kbd>/</kbd>
+        <div class="scope" id="scope" role="radiogroup" aria-label="Search scope" hidden>
+          <label><input type="radio" name="scope" value="page" checked><span>This page</span></label>
+          <label><input type="radio" name="scope" value="site"><span>Whole site</span></label>
+        </div>
+      </form>
+      <a class="picks-link" id="picks-link" href="#/picks" hidden title="My picks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg><b>0</b></a>
+      <button type="button" class="dice" id="dice" aria-label="Show me a random card" title="Random card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="8" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></svg>
+      </button>
+      <button type="button" class="saver" data-saver aria-pressed="false" title="Data saver: smaller images">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V14M9 19V10M14 19V6M19 19V12"/></svg><span>Data saver</span>
+      </button>
+    </div>
   </div>
 </header>
 <!-- Phones: once the header scrolls away, this slim bar stays at the top: home, the collection you're in, the search box, random card. -->
