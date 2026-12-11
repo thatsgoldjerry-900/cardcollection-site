@@ -2927,7 +2927,7 @@
   }
   function pocketHTML(x, i) {
     if (!x) return `<div class="b-pk empty"></div>`;
-    if (x.empty) return `<div class="b-pk need"><div class="b-need"><b>${esc(x.label || "?")}</b><small>Need</small></div></div>`;
+    if (x.empty) return `<div class="b-pk need"><div class="b-need${x.sub ? " b-have" : ""}"><b>${esc(x.label || "?")}</b><small>${esc(x.sub || "Need")}</small></div></div>`;
     const u = pocketURL(x), m = BIMG.get(u);
     // A graded card shows just the card in the pocket: the slab and its label are cropped away on screen
     // (the scan itself is untouched). Based on a standard PSA/BGS slab.
@@ -3588,7 +3588,7 @@ ${scanBox}
       if (col) { el.classList.add("par-bg"); el.style.setProperty(col.startsWith("#") ? "--pc" : "--pg", col); if (col === FLAG) el.classList.add("flag"); } });
     if (complete) { const w = $("#rb-win"); if (w) w.addEventListener("click", celebrate); if (!RB_CELEB.has(id)) { RB_CELEB.add(id); setTimeout(celebrate, 400); } }
     state.list = all;
-    state.binderItems = both.map((x) => (isWant(x) || x.th ? { empty: true, label: x.th ? "Have" : x.one ? "1/1" : x.serial ? "/" + x.serial : "Need" } : x));
+    state.binderItems = both.map((x) => (isWant(x) || x.th ? { empty: true, sub: x.th ? "No Scan Yet" : "", label: x.th ? "Have" : x.one ? "1/1" : x.serial ? "/" + x.serial : "Need" } : x));
   }
   /* Chase pages (config "chases", e.g. Nebraska Cracked Ice): every Husker card of one kind, with progress. Scans in the
      Nebraska collections and Alex Gordon's, plus TCDb collection cards not scanned yet ("Have it") and TCDb want list cards
@@ -3647,7 +3647,7 @@ ${scanBox}
       $("#ch-prog").innerHTML = total ? `<b>${nd.length ? Math.floor(pct) : 100}%</b><div class="bar"><i style="width:${pct}%"></i></div><small>${fmt(owned)} of ${fmt(total)} cards${label ? ` · ${esc(label)}` : ""}</small>` : `<small>No cards match these filters.</small>`;
       $("#grid").innerHTML = all.map((x) => (x.tw || x.th ? tile(x) : cardHTML(x))).join("");
       state.list = sc;
-      state.binderItems = all.map((x) => (x.tw || x.th ? { empty: true, label: x.th ? "Have" : x.serial ? "/" + x.serial : "Need" } : x));
+      state.binderItems = all.map((x) => (x.tw || x.th ? { empty: true, sub: x.th ? "No Scan Yet" : "", label: x.th ? "Have" : x.serial ? "/" + x.serial : "Need" } : x));
     };
     draw();
     $(".ch-chips").addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (!b) return;
