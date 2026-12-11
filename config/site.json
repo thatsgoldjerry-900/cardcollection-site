@@ -4386,6 +4386,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "frankie-london": {
+      "src": "assets/signatures/frankie-london.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.773,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
