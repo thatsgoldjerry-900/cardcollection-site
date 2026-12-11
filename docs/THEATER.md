@@ -61,3 +61,10 @@ site has one image pipeline and every card must carry the watermark.
 Esc closes; ← / → previous / next moment; ↑ / ↓ previous / next card; Space plays / pauses; F flips. The phone's Back button
 closes the theater. Flipping, stepping cards, tapping the card or opening Card Notes pauses auto-sync; Resume Sync (or choosing a
 moment) returns the stage to the video.
+
+Zoom (up to 4x): pinch on phones and tablets; on desktop the slider under the card with − / + and Fit, trackpad pinch or
+ctrl+scroll over the card, and the + / − / 0 keys. Zoomed in, drag to look around; the card box clips the card, and past 1.5x the
+sharper 1600px watermarked copy replaces the picture. A tap flips only at Fit; zooming pauses auto-sync; a new card or a flip resets it.
+
+Flip: the side turned away is hidden with `visibility` at the half-way point of the turn (an even ease makes that exactly .3s), not
+only with `backface-visibility`, which Safari doesn't apply to a face's own picture layer (the front used to show through the back there).

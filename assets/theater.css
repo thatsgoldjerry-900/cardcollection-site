@@ -146,20 +146,29 @@
 .th-sync.locked .th-sync-s::before{background:var(--gold);box-shadow:0 0 8px var(--gold)}
 .th-sync.locked .th-lock{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:600}
 /* The card: tilt (pointer) and flip (button or tap) are separate layers, both transform-only */
-.th-card3d{position:relative;height:min(52dvh,560px);aspect-ratio:5/7;max-width:100%;perspective:1100px;touch-action:pan-y;cursor:grab;flex:0 1 auto}
+.th-card3d{position:relative;height:min(52dvh,560px);aspect-ratio:5/7;max-width:100%;touch-action:pan-y;cursor:pointer;flex:0 1 auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .th-card3d.land{aspect-ratio:7/5;height:auto;width:min(100%,560px)}
+/* Zoom layer (translate + scale) holds the 3D scene; zoomed in, the card box clips it and a drag pans */
+.th-zoom{position:absolute;inset:0;perspective:1100px;transform-origin:50% 50%;transition:transform .2s ease-out}
+.th-card3d.zlive .th-zoom{transition:none}
+.th-card3d.zoomed{overflow:hidden;border-radius:10px;touch-action:none;cursor:grab;outline:1px solid rgba(255,255,255,.14);outline-offset:2px}
+.th-card3d.zoomed.grabbing{cursor:grabbing}
+.th-card3d.zoomed .th-glare{display:none}
 .th-tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .th-card3d.live .th-tilt{transition:transform .08s linear}
-.th-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+/* Flip: an even ease, so the edge-on moment is exactly half-way (.3s); each face turns visibility on/off right then.
+   backface-visibility alone isn't enough: Safari still draws a hidden face's own layers (the picture) through the other side. */
+.th-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.45,0,.55,1)}
 .th-flip.flipped{transform:rotateY(180deg)}
-.th-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;border-radius:10px}
+.th-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;border-radius:10px;transition:visibility 0s linear .3s}
+.th-flip:not(.flipped) .th-back,.th-flip.flipped .th-front{visibility:hidden}
+.th-flip.instant,.th-flip.instant .th-face{transition:none}
 .th-back{transform:rotateY(180deg)}
-.th-face img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 24px 50px -20px #000,0 0 0 1px rgba(255,255,255,.06);animation:th-in .35s ease-out}
+.th-face img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 24px 50px -20px #000,0 0 0 1px rgba(255,255,255,.06);backface-visibility:hidden;-webkit-backface-visibility:hidden;-webkit-user-drag:none;pointer-events:none}
 .th-glare{position:absolute;inset:-30%;pointer-events:none;opacity:0;transition:opacity .4s;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent 70%);mix-blend-mode:screen}
-.th-card3d.swap .th-flip{animation:th-swap .45s cubic-bezier(.2,.7,.2,1)}
+  background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent 70%)}
+.th-card3d.swap{animation:th-swap .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes th-swap{from{opacity:0;transform:translateY(10px) scale(.97)}}
-@keyframes th-in{from{opacity:0}}
 .th-ph{width:100%;height:100%;border-radius:10px;display:grid;place-content:center;text-align:center;gap:6px;padding:16px;color:var(--mu);font-size:13px;
   background:repeating-linear-gradient(135deg,#111823 0 12px,#151e2b 12px 24px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .th-ph b{color:var(--fg);font:700 18px/1.15 var(--f-d);text-transform:uppercase}
@@ -167,6 +176,13 @@
 .th-ph.th-wait::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.06) 50%,transparent 70%);transform:translateX(-100%);animation:th-shine 1.2s infinite}
 @keyframes th-shine{to{transform:translateX(100%)}}
 .th-cardnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+/* Zoom: a slider with − / + on desktop (mouse or trackpad); phones and tablets pinch instead, and see a hint */
+.th-zoomctl{display:flex;align-items:center;gap:8px}
+.th-zb{width:32px;height:32px;font-size:18px}
+.th-zr{width:min(200px,40vw);accent-color:var(--tc2);cursor:pointer}
+.th-zpct{font:500 12.5px var(--f-m);color:var(--mu);min-width:42px;text-align:right}
+.th-zhint{display:none;margin:0;font-size:12px;color:var(--mu)}
+@media (hover:none),(pointer:coarse){.th-zoomctl{display:none}.th-zhint{display:block}}
 .th-cpos{font-size:12.5px;color:var(--mu);min-width:82px;text-align:center}
 .th-cinfo{text-align:center;max-width:420px;font-size:13.5px}
 .th-cinfo .th-chips{justify-content:center}
@@ -205,7 +221,7 @@
 }
 @media (prefers-reduced-motion:reduce){
   .th-modal,.th-tilt,.th-flip,.th-vbar i,.th-mo-bar,.th-thumb img,.th-wing-pic,.th-tile-hit .th-thumb{transition:none}
-  .th-flip{transition:opacity .2s}
-  .th-face img,.th-card3d.swap .th-flip{animation:none}
+  .th-card3d.swap{animation:none}
+  .th-flip,.th-face,.th-zoom{transition:none}
   .th-ph.th-wait::after{animation:none}
 }

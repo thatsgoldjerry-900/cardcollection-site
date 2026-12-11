@@ -223,9 +223,9 @@
         </section>
         <section class="th-stage" aria-label="Cards for this moment">
           <div class="th-sync"><span class="th-sync-s"></span><button type="button" class="th-tg th-lock" data-act="lock"></button></div>
-          <div class="th-card3d"><div class="th-tilt"><div class="th-flip">
+          <div class="th-card3d"><div class="th-zoom"><div class="th-tilt"><div class="th-flip">
             <div class="th-face th-front"></div><div class="th-face th-back"></div>
-          </div><i class="th-glare" aria-hidden="true"></i></div></div>
+          </div><i class="th-glare" aria-hidden="true"></i></div></div></div>
           <div class="th-cardnav">
             <button type="button" class="th-ic" data-act="cprev" aria-label="Previous card (↑)">‹</button>
             <span class="th-cpos"></span>
@@ -233,6 +233,14 @@
             <button type="button" class="th-tg" data-act="flip" aria-pressed="false">Flip Card</button>
             <button type="button" class="th-tg" data-act="notes" aria-pressed="false" aria-controls="th-notes">Card Notes</button>
           </div>
+          <div class="th-zoomctl">
+            <button type="button" class="th-ic th-zb" data-act="zout" aria-label="Zoom out (−)">−</button>
+            <input type="range" class="th-zr" min="1" max="${ZMAX}" step="0.05" value="1" aria-label="Zoom">
+            <button type="button" class="th-ic th-zb" data-act="zin" aria-label="Zoom in (+)">+</button>
+            <span class="th-zpct" aria-hidden="true">100%</span>
+            <button type="button" class="th-tg" data-act="zfit" disabled>Fit</button>
+          </div>
+          <p class="th-zhint">Pinch to Zoom · Tap to Flip</p>
           <div class="th-cinfo"><b class="th-ct"></b><span class="th-cs"></span><div class="th-chips"></div>
             <div class="th-notes" id="th-notes" hidden></div></div>
         </section>
@@ -242,13 +250,14 @@
           <span class="th-mo-t"><small>${esc(m.era.title)}${m.date ? " · " + esc(String(m.date).slice(0, 4)) : ""}</small>${esc(m.title)}</span></button>`).join("")}</nav>`;
     document.body.appendChild(el);
     T = { P, M, el, mi: -1, ci: 0, locked: false, lockList: null, lockK: 0, flipped: false, auto: true, loop: false, playing: false,
-      player: null, ready: false, poll: 0, timers: new Set(), off: [], from: o.from || document.activeElement, token: 0, ended: -1, raf: 0, shown: "", overflow: document.body.style.overflow };
+      player: null, ready: false, poll: 0, timers: new Set(), off: [], from: o.from || document.activeElement, token: 0, ended: -1, raf: 0, shown: "", overflow: document.body.style.overflow,
+      z: { s: 1, x: 0, y: 0 } };
     document.body.style.overflow = "hidden";
     T.off.push(on(el, "click", onTheaterClick));
     T.off.push(on(window, "keydown", onKey, true));
     T.off.push(on(window, "popstate", () => { if (T && !(history.state && history.state.th)) closeTheater(true); }));
     T.off.push(on(el, "load", (e) => { if (e.target.tagName === "IMG") e.target.classList.add("ok"); }, true));
-    tiltSetup();
+    stageSetup();
     // Back button / swipe-back closes the theater instead of leaving the page.
     history.pushState({ ...(history.state || {}), th: 1 }, "", location.href);
     requestAnimationFrame(() => { if (T) { el.classList.add("in"); $(".th-x", el).focus({ preventScroll: true }); } });
@@ -376,7 +385,7 @@
   function face(box, id, rk, alt, c) {
     const key = id || "none:" + (c ? c.title : "");
     if (box.dataset.key === key) return;
-    box.dataset.key = key;
+    box.dataset.key = key; box.dataset.id = id || ""; box.dataset.rk = rk || ""; box.dataset.hi = "";
     if (!id) { box.innerHTML = `<div class="th-ph"><b>${esc(c ? c.title : "")}</b><span>${c && c.missing ? "Scan Coming Soon" : "No Back Scan"}</span></div>`; return; }
     box.innerHTML = `<div class="th-ph th-wait" aria-hidden="true"></div>`;
     API.marked(id, rk, 1000).then((u) => {
@@ -392,7 +401,7 @@
   function drawCard() {
     if (!T) return;
     const { list, k } = stageList(), c = list[k], el = T.el;
-    const key = (T.locked ? "L" : "S") + (c ? c.id : "") + "|" + k;
+    const key = (c ? c.id : "") + "|" + k;   // the same card stays put when sync locks or resumes
     $(".th-cpos", el).textContent = list.length ? `Card ${k + 1} of ${list.length}` : "No Cards Yet";
     $("[data-act=cprev]", el).disabled = k <= 0; $("[data-act=cnext]", el).disabled = k >= list.length - 1;
     const sync = $(".th-sync", el);
@@ -403,7 +412,8 @@
     if (!c) { face($(".th-front", el), "", "", "", { title: "No cards for this moment", missing: true }); return; }
     if (T.shown !== key) {
       T.shown = key;
-      if (!T.locked) setFlip(false);
+      zoomTo(1, 0, 0, true);
+      if (T.flipped) setFlip(false, true);   // a new card always starts on its front, without spinning
       const cd = $(".th-card3d", el);
       if (!reduced.matches) { cd.classList.remove("swap"); void cd.offsetWidth; cd.classList.add("swap"); }
     }
@@ -417,9 +427,15 @@
     n.innerHTML = [c.note && `<p>${esc(c.note)}</p>`, c.provenance && `<p><b>Provenance</b> ${esc(c.provenance)}</p>`, c.name && `<p class="th-fn"><b>File</b> ${esc(c.name)}</p>`].filter(Boolean).join("")
       || `<p>No notes for this card yet.</p>`;
   }
-  function setFlip(b) {
+  // Flip: the hidden side is also set to visibility:hidden at the half-way point (CSS), so it can never show through the other
+  // side (Safari draws a face's own layers, e.g. a picture, even with backface-visibility:hidden on the face).
+  function setFlip(b, instant) {
     T.flipped = b;
-    $(".th-flip", T.el).classList.toggle("flipped", b);
+    const f = $(".th-flip", T.el);
+    if (instant) { f.classList.add("instant"); void f.offsetWidth; }
+    f.classList.toggle("flipped", b);
+    if (instant) { void f.offsetWidth; f.classList.remove("instant"); }
+    if (T.z.s > 1) zoomTo(1, 0, 0);
     $("[data-act=flip]", T.el).setAttribute("aria-pressed", b);
   }
   // Inspecting a card (flip, step, notes, grab) pauses the automatic swaps; Resume Sync (or picking a moment) returns to the video.
@@ -432,26 +448,109 @@
     if (nx && !nx.missing) later(() => API.marked(nx.id, nx.rk, 1000).catch(() => {}), 1500);
   }
 
-  // 3D tilt: pointer position → rotateX/rotateY on one element, applied once per frame (transform only: composited, no layout).
-  function tiltSetup() {
+  /* ---------- Card stage: tilt, tap to flip, zoom (pinch, slider, trackpad / ctrl+wheel) and pan ----------
+     Tilt changes one layer (.th-tilt), zoom another (.th-zoom: translate + scale), both transform-only and applied once per frame.
+     Zoomed in, the card box clips the card and a drag pans it; past 1.5x the sharper 1600px watermarked copy replaces the picture. */
+  const ZMAX = 4;
+  function zoomTo(s, x, y, quiet) {
+    if (!T) return;
+    const z = T.z, box = $(".th-card3d", T.el);
+    s = Math.min(ZMAX, Math.max(1, s));
+    if (s < 1.02) { s = 1; x = 0; y = 0; }
+    // Keep the card covering the box: the most it can move is the part that sticks out on each side.
+    const mx = ((s - 1) * box.offsetWidth) / 2, my = ((s - 1) * box.offsetHeight) / 2;
+    z.s = s; z.x = Math.min(mx, Math.max(-mx, x)); z.y = Math.min(my, Math.max(-my, y));
+    $(".th-zoom", T.el).style.transform = s > 1 ? `translate(${z.x.toFixed(1)}px, ${z.y.toFixed(1)}px) scale(${s.toFixed(3)})` : "";
+    box.classList.toggle("zoomed", s > 1);
+    const r = $(".th-zr", T.el); r.value = String(s);
+    $(".th-zpct", T.el).textContent = Math.round(s * 100) + "%";
+    $("[data-act=zfit]", T.el).disabled = s === 1;
+    $("[data-act=zout]", T.el).disabled = s === 1; $("[data-act=zin]", T.el).disabled = s >= ZMAX;
+    if (s > 1 && !quiet) { lock(); sharpen(); }
+  }
+  // Zoom to s keeping the point (cx, cy), measured from the box's center, still under the finger / cursor.
+  const zoomAround = (s, cx, cy) => { const z = T.z, k = Math.min(ZMAX, Math.max(1, s)) / z.s; zoomTo(z.s * k, cx - (cx - z.x) * k, cy - (cy - z.y) * k); };
+  function sharpen() {
+    if (T.z.s < 1.5) return;
+    const box = $(T.flipped ? ".th-back" : ".th-front", T.el), id = box.dataset.id, key = box.dataset.key;
+    if (!id || box.dataset.hi === key) return;
+    box.dataset.hi = key;
+    API.marked(id, box.dataset.rk, 1600).then((u) => {
+      const im = box.querySelector("img"); if (!T || box.dataset.key !== key || !im) return;
+      const nx = new Image(); nx.src = u.marked;
+      (nx.decode ? nx.decode() : Promise.resolve()).catch(() => {}).then(() => { if (T && box.dataset.key === key) im.src = u.marked; });
+    }, () => { box.dataset.hi = ""; });
+  }
+  function stageSetup() {
     const box = $(".th-card3d", T.el), tilt = $(".th-tilt", T.el), glare = $(".th-glare", T.el);
-    let px = 0, py = 0, pend = false, down = null;
-    const apply = () => { pend = false; if (!T) return;
+    const pts = new Map();   // pointers down on the card
+    let px = 0, py = 0, pend = false, start = null, moved = false, pinch = null, pan = null;
+    const center = (e) => { const r = box.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; };
+    const frame = (fn) => { if (!pend) { pend = true; T.raf = requestAnimationFrame(() => { pend = false; if (T) fn(); }); } };
+    const applyTilt = () => {
       tilt.style.transform = `rotateX(${(-py * 14).toFixed(2)}deg) rotateY(${(px * 18).toFixed(2)}deg)`;
-      glare.style.transform = `translate(${(px * 40).toFixed(1)}%, ${(py * 40).toFixed(1)}%)`; glare.style.opacity = String(0.25 + Math.min(0.35, Math.hypot(px, py) * 0.5)); };
-    T.off.push(on(box, "pointermove", (e) => {
-      if (reduced.matches || e.pointerType === "touch" && !down) return;
-      const r = box.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - 0.5; py = (e.clientY - r.top) / r.height - 0.5;
-      box.classList.add("live"); if (!pend) { pend = true; T.raf = requestAnimationFrame(apply); }
+      glare.style.transform = `translate3d(${(px * 40).toFixed(1)}%, ${(py * 40).toFixed(1)}%, 1px)`; glare.style.opacity = String(0.25 + Math.min(0.35, Math.hypot(px, py) * 0.5)); };
+    const untilt = () => { box.classList.remove("live"); px = py = 0; tilt.style.transform = ""; glare.style.opacity = "0"; glare.style.transform = ""; };
+    let zx = 0, zy = 0, zs = 1, wt = 0;   // the zoom to apply on the next frame; the wheel's end timer
+    const applyZoom = () => zoomTo(zs, zx, zy);
+    T.off.push(on(box, "pointerdown", (e) => {
+      if (e.button) return;
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      try { box.setPointerCapture(e.pointerId); } catch (err) {}
+      if (pts.size === 1) { start = [e.clientX, e.clientY]; moved = false; pan = T.z.s > 1 ? [T.z.x, T.z.y] : null; if (pan) box.classList.add("grabbing"); }
+      if (pts.size === 2) {   // two fingers: pinch, anchored on the card point under their middle
+        const [a, b] = [...pts.values()], r = box.getBoundingClientRect(), mid = [(a[0] + b[0]) / 2 - r.left - r.width / 2, (a[1] + b[1]) / 2 - r.top - r.height / 2];
+        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, s: T.z.s, u: [(mid[0] - T.z.x) / T.z.s, (mid[1] - T.z.y) / T.z.s] };
+        moved = true; untilt(); box.classList.add("zlive");
+      }
     }));
-    const reset = () => { box.classList.remove("live"); px = py = 0; tilt.style.transform = ""; glare.style.opacity = "0"; glare.style.transform = ""; };
-    T.off.push(on(box, "pointerleave", reset));
-    T.off.push(on(box, "pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; }));
-    // A tap / click on the card flips it; a drag just tilts. Either way it's inspecting, so auto-sync pauses.
-    T.off.push(on(box, "pointerup", (e) => { if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8; down = null;
-      if (e.pointerType === "touch") reset();
-      if (moved || !stageList().list.length) return;
-      lock(); const c = T.lockList[T.lockK]; if (c && c.backId) setFlip(!T.flipped); }));
+    T.off.push(on(box, "pointermove", (e) => {
+      if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pinch && pts.size >= 2) {
+        const [a, b] = [...pts.values()], r = box.getBoundingClientRect(), mid = [(a[0] + b[0]) / 2 - r.left - r.width / 2, (a[1] + b[1]) / 2 - r.top - r.height / 2];
+        zs = Math.min(ZMAX, Math.max(1, pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d));
+        zx = mid[0] - pinch.u[0] * zs; zy = mid[1] - pinch.u[1] * zs;
+        return frame(applyZoom);
+      }
+      if (start && Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 8) moved = true;
+      if (pan && pts.size === 1) {   // zoomed in: drag to look around
+        box.classList.add("zlive");
+        zs = T.z.s; zx = pan[0] + e.clientX - start[0]; zy = pan[1] + e.clientY - start[1];
+        return frame(applyZoom);
+      }
+      if (reduced.matches || T.z.s > 1 || (e.pointerType === "touch" && !pts.size)) return;
+      const r = box.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - 0.5; py = (e.clientY - r.top) / r.height - 0.5;
+      box.classList.add("live"); frame(applyTilt);
+    }));
+    const up = (e) => {
+      if (!pts.has(e.pointerId)) return;
+      pts.delete(e.pointerId);
+      if (pts.size < 2 && pinch) { pinch = null; const [rest] = [...pts.values()]; if (rest) { start = rest; pan = T.z.s > 1 ? [T.z.x, T.z.y] : null; } }
+      if (pts.size) return;
+      box.classList.remove("zlive", "grabbing"); pan = null;
+      if (e.pointerType === "touch") untilt();
+      const tap = e.type === "pointerup" && !moved && start; start = null;
+      // A tap / click on the card (not zoomed in) flips it. Either way it's inspecting, so auto-sync pauses.
+      if (!tap || T.z.s > 1 || !stageList().list.length) return;
+      lock(); const c = T.lockList[T.lockK]; if (c && c.backId) setFlip(!T.flipped);
+    };
+    T.off.push(on(box, "pointerup", up), on(box, "pointercancel", up));
+    T.off.push(on(box, "pointerleave", (e) => { if (e.pointerType !== "touch" && !pts.size) untilt(); }));
+    // Two fingers on the card zoom the card, not the page (Safari's own pinch events too).
+    T.off.push(on(box, "touchstart", (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false }));
+    T.off.push(on(box, "gesturestart", (e) => e.preventDefault()));
+    // Trackpad pinch (arrives as ctrl+wheel) or ctrl+scroll: zoom around the cursor.
+    T.off.push(on(box, "wheel", (e) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault(); untilt();
+      const [cx, cy] = center(e); box.classList.add("zlive");
+      zoomAround(T.z.s * Math.exp(-e.deltaY * 0.01), cx, cy);
+      clearTimeout(wt); wt = setTimeout(() => box.classList.remove("zlive"), 150);
+    }, { passive: false }));
+    const range = $(".th-zr", T.el);
+    T.off.push(on(range, "input", () => { untilt(); box.classList.add("zlive"); zoomAround(+range.value, 0, 0); }));
+    T.off.push(on(range, "change", () => box.classList.remove("zlive")));
+    T.off.push(() => clearTimeout(wt));
   }
 
   function onTheaterClick(e) {
@@ -467,6 +566,8 @@
     else if (a === "lock") T.locked ? resume() : lock();
     else if (a === "flip") { lock(); setFlip(!T.flipped); }
     else if (a === "cprev" || a === "cnext") stepCard(a === "cnext" ? 1 : -1);
+    else if (a === "zin" || a === "zout") zoomAround(T.z.s * (a === "zin" ? 1.25 : 0.8), 0, 0);
+    else if (a === "zfit") zoomTo(1, 0, 0);
     else if (a === "notes") { const n = $("#th-notes", T.el), open = n.hidden; n.hidden = !open; b.setAttribute("aria-pressed", open); if (open) lock(); }
   }
   function stepCard(d) {
@@ -486,7 +587,11 @@
     const onBtn = e.target && /^(BUTTON|A|SELECT|INPUT)$/.test(e.target.tagName);
     const k = e.key;
     let used = true;
-    if (k === "ArrowLeft") $("[data-act=prev]", T.el).click();
+    if (e.target && e.target.classList && e.target.classList.contains("th-zr") && /^Arrow|^Home$|^End$|^Page/.test(k)) return;   // the zoom slider's own keys
+    if (k === "+" || k === "=") zoomAround(T.z.s * 1.25, 0, 0);
+    else if (k === "-" || k === "_") zoomAround(T.z.s * 0.8, 0, 0);
+    else if (k === "0") zoomTo(1, 0, 0);
+    else if (k === "ArrowLeft") $("[data-act=prev]", T.el).click();
     else if (k === "ArrowRight") $("[data-act=next]", T.el).click();
     else if (k === "ArrowUp") stepCard(-1);
     else if (k === "ArrowDown") stepCard(1);
