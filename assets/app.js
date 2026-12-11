@@ -2789,7 +2789,7 @@
      Its code (assets/theater.min.js + .min.css) and data (data/theater.json, data/theater-built.json) load only when a theater page
      is visited, so other pages download nothing extra, and it never needs the full card list. It gets the few site helpers it uses
      below (the watermarked copy for the big card, file-name reading, the card viewer). Details: docs/THEATER.md. */
-  const THEATER_V = "20261211a";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
+  const THEATER_V = "20261211b";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
   let THEATER_LOAD = null;
   const addAsset = (tag, attrs) => new Promise((ok, no) => { const el = Object.assign(document.createElement(tag), attrs); el.onload = ok; el.onerror = no; document.head.appendChild(el); });
   const loadTheater = () => THEATER_LOAD || (THEATER_LOAD = Promise.all([

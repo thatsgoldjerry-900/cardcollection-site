@@ -148,10 +148,13 @@
 /* The card: tilt (pointer) and flip (button or tap) are separate layers, both transform-only */
 .th-card3d{position:relative;height:min(52dvh,560px);aspect-ratio:5/7;max-width:100%;touch-action:pan-y;cursor:pointer;flex:0 1 auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .th-card3d.land{aspect-ratio:7/5;height:auto;width:min(100%,560px)}
-/* Zoom layer (translate + scale) holds the 3D scene; zoomed in, the card box clips it and a drag pans */
-.th-zoom{position:absolute;inset:0;perspective:1100px;transform-origin:50% 50%;transition:transform .2s ease-out}
-.th-card3d.zlive .th-zoom{transition:none}
-.th-card3d.zoomed{overflow:hidden;border-radius:10px;touch-action:none;cursor:grab;outline:1px solid rgba(255,255,255,.14);outline-offset:2px}
+/* Zoomed in, the flat view (.th-zview) replaces the 3D card: its picture is laid out at the zoomed size (sharp) and moved with
+   translate only; the card box clips it and a drag pans */
+.th-zoom{position:absolute;inset:0;perspective:1100px}
+.th-card3d.zoomed .th-zoom{visibility:hidden}
+.th-zview{position:absolute;inset:0;overflow:hidden;border-radius:10px;contain:strict;background:#0b0f16}
+.th-zview img{position:absolute;left:0;top:0;max-width:none;max-height:none;border-radius:4px;will-change:transform;pointer-events:none;-webkit-user-drag:none}
+.th-card3d.zoomed{touch-action:none;cursor:grab;outline:1px solid rgba(255,255,255,.14);outline-offset:2px}
 .th-card3d.zoomed.grabbing{cursor:grabbing}
 .th-card3d.zoomed .th-glare{display:none}
 .th-tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
@@ -222,6 +225,6 @@
 @media (prefers-reduced-motion:reduce){
   .th-modal,.th-tilt,.th-flip,.th-vbar i,.th-mo-bar,.th-thumb img,.th-wing-pic,.th-tile-hit .th-thumb{transition:none}
   .th-card3d.swap{animation:none}
-  .th-flip,.th-face,.th-zoom{transition:none}
+  .th-flip,.th-face{transition:none}
   .th-ph.th-wait::after{animation:none}
 }

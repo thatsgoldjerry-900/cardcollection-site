@@ -225,7 +225,7 @@
           <div class="th-sync"><span class="th-sync-s"></span><button type="button" class="th-tg th-lock" data-act="lock"></button></div>
           <div class="th-card3d"><div class="th-zoom"><div class="th-tilt"><div class="th-flip">
             <div class="th-face th-front"></div><div class="th-face th-back"></div>
-          </div><i class="th-glare" aria-hidden="true"></i></div></div></div>
+          </div><i class="th-glare" aria-hidden="true"></i></div></div><div class="th-zview" hidden aria-hidden="true"><img alt=""></div></div>
           <div class="th-cardnav">
             <button type="button" class="th-ic" data-act="cprev" aria-label="Previous card (↑)">‹</button>
             <span class="th-cpos"></span>
@@ -385,7 +385,7 @@
   function face(box, id, rk, alt, c) {
     const key = id || "none:" + (c ? c.title : "");
     if (box.dataset.key === key) return;
-    box.dataset.key = key; box.dataset.id = id || ""; box.dataset.rk = rk || ""; box.dataset.hi = "";
+    box.dataset.key = key; box.dataset.id = id || ""; box.dataset.rk = rk || "";
     if (!id) { box.innerHTML = `<div class="th-ph"><b>${esc(c ? c.title : "")}</b><span>${c && c.missing ? "Scan Coming Soon" : "No Back Scan"}</span></div>`; return; }
     box.innerHTML = `<div class="th-ph th-wait" aria-hidden="true"></div>`;
     API.marked(id, rk, 1000).then((u) => {
@@ -449,18 +449,34 @@
   }
 
   /* ---------- Card stage: tilt, tap to flip, zoom (pinch, slider, trackpad / ctrl+wheel) and pan ----------
-     Tilt changes one layer (.th-tilt), zoom another (.th-zoom: translate + scale), both transform-only and applied once per frame.
-     Zoomed in, the card box clips the card and a drag pans it; past 1.5x the sharper 1600px watermarked copy replaces the picture. */
-  const ZMAX = 4;
+     Tilt turns one layer (.th-tilt), transform only, once per frame. Zoom draws the card flat in its own layer (.th-zview): the
+     picture is laid out at its zoomed size and moved with translate only, so the browser draws it from the full file. (A
+     transform:scale() on the card stretched a bitmap drawn at normal size: blurry.) The watermarked copy it shows grows with the zoom
+     and the screen: 1600px, 2400px, 3200px (2400px on phones and tablets), asked for once the zoom settles. Zoomed in, a drag pans. */
+  const ZMAX = 4, coarse = matchMedia("(pointer: coarse)");
+  // Where the picture sits in the card box at 100% (layout values: tilt doesn't change them).
+  function zoomBase() {
+    const face = $(T.flipped ? ".th-back" : ".th-front", T.el), im = face.querySelector("img");
+    return im && im.offsetWidth ? { face, l: im.offsetLeft, t: im.offsetTop, w: im.offsetWidth, h: im.offsetHeight, src: im.src } : null;
+  }
+  // One axis: the picture covers the box where it's bigger than the box, and is centered where it's smaller.
+  const keepIn = (x, l0, size, box) => size <= box ? (box - size) / 2 - l0 : Math.min(-l0, Math.max(box - size - l0, x));
   function zoomTo(s, x, y, quiet) {
     if (!T) return;
-    const z = T.z, box = $(".th-card3d", T.el);
+    const z = T.z, box = $(".th-card3d", T.el), zv = $(".th-zview", T.el), zi = zv.firstChild;
     s = Math.min(ZMAX, Math.max(1, s));
     if (s < 1.02) { s = 1; x = 0; y = 0; }
-    // Keep the card covering the box: the most it can move is the part that sticks out on each side.
-    const mx = ((s - 1) * box.offsetWidth) / 2, my = ((s - 1) * box.offsetHeight) / 2;
-    z.s = s; z.x = Math.min(mx, Math.max(-mx, x)); z.y = Math.min(my, Math.max(-my, y));
-    $(".th-zoom", T.el).style.transform = s > 1 ? `translate(${z.x.toFixed(1)}px, ${z.y.toFixed(1)}px) scale(${s.toFixed(3)})` : "";
+    if (s > 1 && !z.b) { z.b = zoomBase(); z.q = 1000; if (z.b) zi.src = z.b.src; else s = 1; }   // entering zoom (no picture yet: stay at 100%)
+    if (s === 1) { z.b = null; x = y = 0; }
+    z.s = s;
+    if (z.b) {
+      const b = z.b, W = box.clientWidth, H = box.clientHeight, w = b.w * s, h = b.h * s;
+      const l0 = W / 2 + (b.l - W / 2) * s, t0 = H / 2 + (b.t - H / 2) * s;   // zoomed around the box's center, before panning
+      z.x = keepIn(x, l0, w, W); z.y = keepIn(y, t0, h, H);
+      zi.style.width = w.toFixed(1) + "px"; zi.style.height = h.toFixed(1) + "px";
+      zi.style.transform = `translate3d(${(l0 + z.x).toFixed(1)}px, ${(t0 + z.y).toFixed(1)}px, 0)`;
+    } else { z.x = z.y = 0; zi.removeAttribute("src"); }
+    zv.hidden = s === 1;
     box.classList.toggle("zoomed", s > 1);
     const r = $(".th-zr", T.el); r.value = String(s);
     $(".th-zpct", T.el).textContent = Math.round(s * 100) + "%";
@@ -470,16 +486,21 @@
   }
   // Zoom to s keeping the point (cx, cy), measured from the box's center, still under the finger / cursor.
   const zoomAround = (s, cx, cy) => { const z = T.z, k = Math.min(ZMAX, Math.max(1, s)) / z.s; zoomTo(z.s * k, cx - (cx - z.x) * k, cy - (cy - z.y) * k); };
+  // A sharper watermarked copy once the zoom has settled for a moment, sized for what the screen shows; asked for once per size.
   function sharpen() {
-    if (T.z.s < 1.5) return;
-    const box = $(T.flipped ? ".th-back" : ".th-front", T.el), id = box.dataset.id, key = box.dataset.key;
-    if (!id || box.dataset.hi === key) return;
-    box.dataset.hi = key;
-    API.marked(id, box.dataset.rk, 1600).then((u) => {
-      const im = box.querySelector("img"); if (!T || box.dataset.key !== key || !im) return;
-      const nx = new Image(); nx.src = u.marked;
-      (nx.decode ? nx.decode() : Promise.resolve()).catch(() => {}).then(() => { if (T && box.dataset.key === key) im.src = u.marked; });
-    }, () => { box.dataset.hi = ""; });
+    const z = T.z;
+    if (z.st) { clearTimeout(z.st); T.timers.delete(z.st); }
+    z.st = later(() => {
+      const b = z.b; if (!T || !b) return;
+      const face = b.face, id = face.dataset.id, key = face.dataset.key, need = b.w * z.s * (window.devicePixelRatio || 1);
+      const w = need <= 1000 ? 1000 : need <= 1600 ? 1600 : need <= 2400 || coarse.matches ? 2400 : 3200;
+      if (!id || w <= z.q) return;
+      const had = z.q; z.q = w;
+      API.marked(id, face.dataset.rk, w).then((u) => {
+        const nx = new Image(); nx.src = u.marked;
+        return (nx.decode ? nx.decode() : Promise.resolve()).catch(() => {}).then(() => { if (T && T.z.b === b && face.dataset.key === key) $(".th-zview img", T.el).src = u.marked; });
+      }, () => { if (T && T.z.b === b) z.q = had; });
+    }, 250);
   }
   function stageSetup() {
     const box = $(".th-card3d", T.el), tilt = $(".th-tilt", T.el), glare = $(".th-glare", T.el);

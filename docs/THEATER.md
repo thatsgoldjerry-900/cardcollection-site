@@ -63,8 +63,10 @@ closes the theater. Flipping, stepping cards, tapping the card or opening Card N
 moment) returns the stage to the video.
 
 Zoom (up to 4x): pinch on phones and tablets; on desktop the slider under the card with − / + and Fit, trackpad pinch or
-ctrl+scroll over the card, and the + / − / 0 keys. Zoomed in, drag to look around; the card box clips the card, and past 1.5x the
-sharper 1600px watermarked copy replaces the picture. A tap flips only at Fit; zooming pauses auto-sync; a new card or a flip resets it.
+ctrl+scroll over the card, and the + / − / 0 keys. Zoomed in, drag to look around; the card box clips the card. Zooming draws a flat copy
+of the card (`.th-zview`) laid out at the zoomed size and moved with translate3d only, never `transform: scale` (the browser would stretch a
+bitmap drawn at normal size and blur it). A quarter second after the zoom settles, the watermarked copy is swapped for the size the screen
+needs (card width × zoom × device pixel ratio): 1000, 1600, 2400 or 3200px (2400px at most on phones), each fetched once and cached. A tap flips only at Fit; zooming pauses auto-sync; a new card or a flip resets it.
 
 Flip: the side turned away is hidden with `visibility` at the half-way point of the turn (an even ease makes that exactly .3s), not
 only with `backface-visibility`, which Safari doesn't apply to a face's own picture layer (the front used to show through the back there).
