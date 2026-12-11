@@ -4246,6 +4246,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "tim-rother": {
+      "src": "assets/signatures/tim-rother.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.294,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
