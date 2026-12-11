@@ -4433,6 +4433,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "josh-bullocks": {
+      "src": "assets/signatures/josh-bullocks.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.645,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
