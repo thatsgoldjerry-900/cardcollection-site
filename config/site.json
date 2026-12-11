@@ -4372,6 +4372,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "harry-tolly": {
+      "src": "assets/signatures/harry-tolly.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.531,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
