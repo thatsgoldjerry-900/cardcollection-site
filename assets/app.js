@@ -504,6 +504,9 @@
       ["Team Collections", "dd-menu-team", [sec("royals"), sec("lions")]],
       ["Explore", "dd-menu-explore", [`<a href="#/recent" data-s="recent">Recent Additions</a>`, `<a href="#/customs" data-s="customs">Custom Cards</a>`, `<a href="#/theater" data-s="theater">Highlight Theater</a>`, DUPES.length ? `<a href="#/duplicates" data-s="duplicates">Duplicates</a>` : "", sec("want-list"), (DATA.site.media?.items || []).length ? `<a href="#/media" data-s="media">Media</a>` : "", PRIV ? `<a href="#/tracker" data-s="tracker">Site Completeness</a>` : "", ...rest]],
     ].map(([t, id, items]) => [t, id, items.filter(Boolean)]).filter((g) => g[2].length);
+    // Explore lists its pages A to Z by label (Ian, 2026-12-11).
+    const label = (a) => a.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&");
+    groups.forEach((g) => { if (g[1] === "dd-menu-explore") g[2].sort((a, b) => label(a).localeCompare(label(b), "en", { sensitivity: "base" })); });
     const btn = (t, id, bid) => `<button type="button" class="dd-btn"${bid ? ` id="${bid}"` : ""} data-menu="${id}" aria-expanded="false" aria-controls="${id}">${t} <span aria-hidden="true">▾</span></button>`;
     $("#nav").innerHTML = btn("Nebraska Cornhuskers", "dd-menu", "dd-btn") + groups.map((g) => btn(g[0], g[1])).join("");
     const chases = (DATA.site.chases || []).filter((x) => PRIV || !PRIV_PAGES.has("chase/" + x.slug)).map((x, k) => `<a href="#/chase/${x.slug}" data-s="chase-${x.slug}"${k === 0 ? ' class="sep"' : ""}>${esc(x.title)}</a>`).join("");
