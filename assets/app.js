@@ -1040,6 +1040,15 @@
   // same name in different sports (e.g. Eric Johnson, football and basketball) never share cards.
   const scanIndex = {}, scanWords = {}, scanMemo = {};
   const SPORT_OF_LIST = { "nfl-tier-1-huskers": "football", "nfl-tier-2-huskers": "football", "pro-football-huskers": "football", "baseball-mlb": "baseball", "basketball-nba": "basketball", "college-huskers": "football" };
+  // Father and son with one name (config "suffixSplit": {"Freeman White": "iii"}): the plain name is the father, "Freeman White III" is the son.
+  // A card counts for the father only when the name appears at least once without the suffix, and for the son only when it says the suffix.
+  const suffixOk = (name, text) => {
+    const sp = (DATA && DATA.site.suffixSplit) || {}, t = " " + String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
+    const m = String(name).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (sp[name]) return new RegExp(" " + m + " (?!" + sp[name] + " )").test(t + " ");
+    const base = Object.keys(sp).find((k) => m === k.toLowerCase() + " " + sp[k]);
+    return base ? t.includes(" " + m + " ") : true;
+  };
   function scansFor(name, sport = "football") {
     if (!scanIndex[sport]) {
       // A sport ("football" → my Nebraska football section) or a section slug ("royals", for cardPlayers).
@@ -1059,7 +1068,7 @@
     const key = ns.join("|"), memo = scanMemo[sport]; if (memo.has(key)) return memo.get(key).slice();
     const E = scanIndex[sport], W = scanWords[sport], ids = new Set();
     ns.forEach((x) => (W.get(x.split(" ")[0]) || []).forEach((k) => { if (E[k][0].includes(" " + x + " ")) ids.add(k); }));
-    const out = [...ids].sort((a, b) => a - b).map((k) => E[k][1]).filter((c) => !isPlainBack(c));
+    const out = [...ids].sort((a, b) => a - b).map((k) => E[k][1]).filter((c) => !isPlainBack(c) && suffixOk(name, c.name));
     memo.set(key, out); return out.slice();
   }
   // Card backs stay out of a player's photo box (Ian, 2026-12-05) unless the back shows the autograph: Star Pics, Pro Line portraits
@@ -1888,7 +1897,7 @@
   // Every card I have of a player, from every collection on the site (not the Want List, not back scans).
   function playerCards(name) {
     const n = norm(name); if (n.split(" ").length < 2) return [];
-    return CARDS.filter((c) => SECTIONS[c.si].kind !== "want" && (" " + norm(c.name) + " ").includes(" " + n + " "))
+    return CARDS.filter((c) => SECTIONS[c.si].kind !== "want" && (" " + norm(c.name) + " ").includes(" " + n + " ") && suffixOk(name, c.name))
       .sort((p, q) => (p.year || 0) - (q.year || 0) || p.name.localeCompare(q.name));
   }
   // Have/Need and "Signed" come from the spreadsheet list rebuilt on every update, never the saved bios in players.json.

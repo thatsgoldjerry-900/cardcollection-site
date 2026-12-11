@@ -1048,6 +1048,10 @@
       "eric-johnson-basketball": 7334
     }
   },
+  "suffixSplit": {
+    "_help": "Father and son with the same name: cards that say the suffix (Freeman White III) belong to the son only; the plain name is the father (Ian, 2026-12-11).",
+    "Freeman White": "iii"
+  },
   "playerAliases": {
     "_help": "Other names a player goes by, so the Find a player boxes find him (list name: [other names]).",
     "Larry Wachholtz": [
