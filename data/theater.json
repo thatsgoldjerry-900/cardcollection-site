@@ -205,6 +205,28 @@
           "cards": ["1af_0ACvd8FOh5l3_8m5Cw4Ylmo4g0Ur1", "1T1r51UrIJVY8Vu6Ycqp-mLHcSOPVX7kj", "1V-gbj6APEAXjzUb1eZJ4lzl13n-ujDSq"]
         },
         {
+          "id": "three-run-first-2001",
+          "era": "athletics",
+          "title": "2001: Three-Run Homer in the 1st",
+          "date": "2001-09-23",
+          "youtubeId": "Q7d1nf46rlY",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Dye hits a three-run home run in the bottom of the 1st to give the A's an early lead.",
+          "cards": ["1gBQGXYUzvvQs6iQ0QX7-BinJJ4sTEaBj", "11dzF8hSmE67VSMaATMPOBa9RoO-6qymA"]
+        },
+        {
+          "id": "alds-2003-game4",
+          "era": "athletics",
+          "title": "2003 ALDS Game 4: Two-Run Homer at Fenway",
+          "date": "2003-10-05",
+          "youtubeId": "a15WQJ3XTC4",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Dye's two-run home run in the top of the 6th puts Oakland ahead of the Red Sox, 4–2, in Game 4 of the ALDS.",
+          "cards": ["1gBQGXYUzvvQs6iQ0QX7-BinJJ4sTEaBj", "11dzF8hSmE67VSMaATMPOBa9RoO-6qymA"]
+        },
+        {
           "id": "walk-off-angels",
           "era": "white-sox",
           "title": "Walk-Off Against the Angels",
