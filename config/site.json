@@ -2429,7 +2429,7 @@
     "calvin-jones": {"src": "assets/signatures/calvin-jones.webp", "box": [0, 0, 1, 1], "ar": 4.3144, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "terrell-farley": {"src": "assets/signatures/terrell-farley.webp", "box": [0, 0, 1, 1], "ar": 2.0541, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "eric-lee": {"src": "assets/signatures/eric-lee.webp", "box": [0, 0, 1, 1], "ar": 2.5032, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
-    "nick-henrich": {"src": "assets/signatures/nick-henrich.webp", "box": [0, 0, 1, 1], "ar": 1.8091, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "nick-henrich": {"src": "assets/signatures/nick-henrich.webp", "box": [0, 0, 1, 1], "ar": 1.8800, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "bo-ruud": {"src": "assets/signatures/bo-ruud.webp", "box": [0, 0, 1, 1], "ar": 1.4976, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "luke-reimer": {"src": "assets/signatures/luke-reimer.webp", "box": [0, 0, 1, 1], "ar": 3.8603, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "levi-falck": {"src": "assets/signatures/levi-falck.webp", "box": [0, 0, 1, 1], "ar": 2.8798, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
