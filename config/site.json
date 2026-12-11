@@ -4302,6 +4302,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "billy-johnson": {
+      "src": "assets/signatures/billy-johnson.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.088,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
