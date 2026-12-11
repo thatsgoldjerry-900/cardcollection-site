@@ -4162,6 +4162,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "lee-kunz": {
+      "src": "assets/signatures/lee-kunz.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.502,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
