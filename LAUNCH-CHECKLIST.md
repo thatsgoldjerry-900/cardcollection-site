@@ -36,3 +36,6 @@ Full details, finished items and feature notes: docs/CHECKLIST-DETAILS.md (read 
 ## No rush
 - [ ] Short huskers.com summaries for Tier 2/3 players with no Wikipedia article (305).
 - [ ] Neon signatures (108 live): add only from signatures Ian cleans up or cards he names.
+
+## Signatures to Redo
+- **Tristan Gebbia** (`assets/signatures/tristan-gebbia.webp`, from his 2018 Autographed Custom card): the left side is awful (Ian, 2026-12-11). The loop tip and lower-stroke start over the dark-red CORNHUSKERS bar were recovered by a darker-red threshold plus short hand-drawn joins. Redo the left side properly, ideally from a better scan or a careful hand trace of the pen path.
