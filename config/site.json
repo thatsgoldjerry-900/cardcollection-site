@@ -4288,6 +4288,20 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "bob-brown": {
+      "src": "assets/signatures/bob-brown.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.873,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
