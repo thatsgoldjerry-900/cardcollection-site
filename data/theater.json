@@ -339,6 +339,669 @@
           "cards": ["18OoO1pFWuAnDOnW2IJdNKT5ikHJXsV95", "1dC-bosObKD6SpY9AXFKzsSTWDNZC98eg", "1jCLRYDDK3xcoNEz_nS7q4jMAUu5CT6I7", "1ZzCzqTfmkJHywLLxEUB2Py2pPyh58Uz3", "1Foh7FRKZG6X4h6c6vmsDXEhft4JNG_d7"]
         }
       ]
+    },
+    {
+      "slug": "johnny-rodgers",
+      "name": "Johnny Rodgers",
+      "sport": "football",
+      "position": "Wingback, Return Specialist",
+      "years": "1970–1978",
+      "teams": ["Nebraska Cornhuskers", "Montreal Alouettes", "San Diego Chargers"],
+      "bg": "red",
+      "bio": "wikipedia",
+      "playerPage": "johnny-rodgers",
+      "collection": "husker-football",
+      "hero": "1KH59Mr6UqCxd_YFMpEhsGC7U0JXxhtk6",
+      "milestones": [
+        { "year": "1970, 1971", "text": "2× National champion" },
+        { "year": "1972", "text": "Heisman Trophy; Unanimous All-American" },
+        { "year": "1973", "text": "CFL's Most Outstanding Rookie" },
+        { "year": "1974", "text": "Grey Cup champion" },
+        { "year": "2000", "text": "College Football Hall of Fame" },
+        { "year": "", "text": "Nebraska No. 20 retired" }
+      ],
+      "eras": [
+        {
+          "id": "the-jet",
+          "title": "The Jet",
+          "years": "1970–1972",
+          "context": "Back-to-back national titles and the 1972 Heisman Trophy. Decades later, Press Pass Legends had him add \"The Jet\" to his signature in red ink.",
+          "cards": [
+            { "id": "1KH59Mr6UqCxd_YFMpEhsGC7U0JXxhtk6" },
+            { "id": "1QPFuikfVcOadKn8ghCYy9PsnbmuQgIze" },
+            { "id": "1KrhLOmtUjERQbI520hQ1Q3rpvFqbXKR2" },
+            { "id": "1fQ3YFL5twdub7--18IFRNREr7rAJ1P4F" },
+            { "id": "1vZdB-Eto4BXa0GZXfObh7TSF4xIlyjQb" },
+            { "id": "1_A2_b0B9FTb9BOI7P_tF0auSx8pFnmCo", "note": "Inscribed \"Husker Power\"" },
+            { "id": "17wlVkPM9DX_oF7zcJ0HEdnX4y6ZE1I84" }
+          ]
+        },
+        {
+          "id": "pro",
+          "title": "Montreal and San Diego",
+          "years": "1973–1978",
+          "context": "He was the CFL's top rookie in 1973 and won the 1974 Grey Cup with Montreal, then played two seasons for the Chargers. His pro-uniform autograph came from Upper Deck Legends in 2006.",
+          "cards": [
+            { "id": "1EdBkUGuebubpV9mRnxWGwMZseD0qsinS" }
+          ]
+        },
+        {
+          "id": "heisman",
+          "title": "Nebraska's Heisman Trio",
+          "years": "2006–2021",
+          "context": "Rodgers, Mike Rozier and Eric Crouch are Nebraska's three Heisman winners. Multi-signed cards bring them together.",
+          "cards": [
+            { "id": "1OGCC4AY-QRqo-jEHWrPg38NM6UGDqsNZ", "note": "Signed by all three of Nebraska's Heisman winners" },
+            { "id": "1TiSv4-jxIVmD1uFCjOA9be5GZ2rHsNvg", "note": "Heisman Heroes: Rozier, Rodgers and Crouch" },
+            { "id": "1BGfmG2jAl4HWPOu-fv--wm0Z3NVsunMr", "note": "Custom card, signed by Rodgers, Rozier and Crouch" },
+            { "id": "1um9GjDVBsb4QQcvaPiIjeC1p5AoyhnFg", "note": "Dual autograph with Mike Rozier" }
+          ]
+        }
+      ],
+      "moments": [
+        {
+          "id": "game-of-the-century",
+          "era": "the-jet",
+          "title": "1971: The Punt Return at Oklahoma",
+          "date": "1971-11-25",
+          "youtubeId": "FtzRZxnVLU4",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "In the Game of the Century, Rodgers returns a punt 72 yards for a touchdown. Nebraska wins 35–31 at Oklahoma.",
+          "cards": ["1KH59Mr6UqCxd_YFMpEhsGC7U0JXxhtk6", "1QPFuikfVcOadKn8ghCYy9PsnbmuQgIze"]
+        },
+        {
+          "id": "orange-bowl-1973",
+          "era": "the-jet",
+          "title": "1973 Orange Bowl: Touchdown Pass",
+          "date": "1973-01-01",
+          "youtubeId": "1KohXIvEiAc",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "In his last college game, Rodgers throws a touchdown pass to Frosty Anderson in Nebraska's 40–6 win over Notre Dame.",
+          "cards": ["1KrhLOmtUjERQbI520hQ1Q3rpvFqbXKR2", "1fQ3YFL5twdub7--18IFRNREr7rAJ1P4F", "1vZdB-Eto4BXa0GZXfObh7TSF4xIlyjQb"]
+        },
+        {
+          "id": "punt-return-art",
+          "era": "heisman",
+          "title": "The Art of the Punt Return",
+          "youtubeId": "E0CeBIRpJcU",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Rodgers explains how he returned punts, on the Big Ten Network.",
+          "cards": ["1OGCC4AY-QRqo-jEHWrPg38NM6UGDqsNZ", "1TiSv4-jxIVmD1uFCjOA9be5GZ2rHsNvg", "1um9GjDVBsb4QQcvaPiIjeC1p5AoyhnFg"]
+        }
+      ]
+    },
+    {
+      "slug": "roger-craig",
+      "name": "Roger Craig",
+      "sport": "football",
+      "position": "Running Back",
+      "years": "1979–1991",
+      "teams": ["Nebraska Cornhuskers", "San Francisco 49ers", "Los Angeles Raiders"],
+      "bg": "red",
+      "bio": "wikipedia",
+      "playerPage": "roger-craig",
+      "collection": "husker-football",
+      "hero": "1w2TOz4VH5zDSWL9WmXNMuifZ7ttSfAXq",
+      "milestones": [
+        { "year": "1981", "text": "Second-team All-Big Eight" },
+        { "year": "XIX, XXIII, XXIV", "text": "3× Super Bowl champion" },
+        { "year": "1985", "text": "First 1,000-yard rushing and receiving season in NFL history" },
+        { "year": "1985, 1987–1989", "text": "4× Pro Bowl" },
+        { "year": "1988", "text": "NFL Offensive Player of the Year" },
+        { "year": "2026", "text": "Pro Football Hall of Fame" }
+      ],
+      "eras": [
+        {
+          "id": "nebraska",
+          "title": "Nebraska Back",
+          "years": "1979–1982",
+          "context": "Craig ran for Nebraska from 1979 to 1982. Press Pass Legends and Panini's 2015 Nebraska set brought him back in Husker red, twice beside other Husker greats.",
+          "cards": [
+            { "id": "13VOJGeU3gSXje_-ahJSWBsI9FpQORnak" },
+            { "id": "1w2TOz4VH5zDSWL9WmXNMuifZ7ttSfAXq" },
+            { "id": "1K_ZEGMw19Cqc2vpajqoB21bNZtHaWyqK", "note": "With Tom Rathman, his Nebraska and 49ers teammate" },
+            { "id": "1XdAVZIF49tN07AMgVASXO2s3fGM48rBv", "note": "With Tommie Frazier" }
+          ]
+        },
+        {
+          "id": "niners",
+          "title": "Three Rings in San Francisco",
+          "years": "1983–1990",
+          "context": "Three Super Bowl titles and the 1988 Offensive Player of the Year award. High-end modern sets honor the run with Super Bowl and jersey-number themes.",
+          "cards": [
+            { "id": "183KFO9SXzKxXu3adHivWQnAuQVagWylw" },
+            { "id": "18r2LNl6B0uvZas97BAN2KfPnmNYnIGf1" },
+            { "id": "10cXwLYED0n4RkCiBYkrSyS9wcGrKWpme", "note": "By the Letter: the R of his name" },
+            { "id": "1LDs88gFQ9S_vHeLh0xjB8wywYxLTa_Cu", "note": "Dual autograph with Tom Rathman" },
+            { "id": "1ylvtsZMT0bU3LKGMhgE8p92R-_x8Zgld" },
+            { "id": "10hNRieQQDQoCE7k7rX1VsK06Sp5oh-n6" }
+          ]
+        },
+        {
+          "id": "raiders",
+          "title": "Los Angeles Raiders",
+          "years": "1991",
+          "context": "One season with the Raiders before two in Minnesota. Pro Line Portraits put certified autographs in 1991 packs.",
+          "cards": [
+            { "id": "11YRP6HqNrcqjJAlJbiggFTbIe-uiCENV" }
+          ]
+        }
+      ],
+      "moments": [
+        {
+          "id": "super-bowl-xix",
+          "era": "niners",
+          "title": "Super Bowl XIX: Three Touchdowns",
+          "date": "1985-01-20",
+          "youtubeId": "x1rPBcRoWcE",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Craig scores a Super Bowl record three touchdowns in the 49ers' 38–16 win over Miami.",
+          "cards": ["183KFO9SXzKxXu3adHivWQnAuQVagWylw", "18r2LNl6B0uvZas97BAN2KfPnmNYnIGf1"]
+        },
+        {
+          "id": "thousand-thousand",
+          "era": "niners",
+          "title": "1985: 1,000 and 1,000",
+          "date": "1985",
+          "youtubeId": "X4CWpaqy8hk",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Craig becomes the first NFL player with 1,000 rushing yards and 1,000 receiving yards in the same season.",
+          "cards": ["10cXwLYED0n4RkCiBYkrSyS9wcGrKWpme", "1ylvtsZMT0bU3LKGMhgE8p92R-_x8Zgld", "10hNRieQQDQoCE7k7rX1VsK06Sp5oh-n6"]
+        },
+        {
+          "id": "top-touchdowns",
+          "era": "niners",
+          "title": "Top Touchdowns Reel",
+          "youtubeId": "HQ-xDmpmn04",
+          "startSeconds": 0,
+          "endSeconds": 120,
+          "story": "Two minutes of Craig's best touchdowns in a 49ers uniform.",
+          "cards": ["1LDs88gFQ9S_vHeLh0xjB8wywYxLTa_Cu", "183KFO9SXzKxXu3adHivWQnAuQVagWylw"]
+        }
+      ]
+    },
+    {
+      "slug": "mike-rozier",
+      "name": "Mike Rozier",
+      "sport": "football",
+      "position": "Running Back",
+      "years": "1981–1990",
+      "teams": ["Nebraska Cornhuskers", "Houston Oilers"],
+      "bg": "red",
+      "bio": "wikipedia",
+      "playerPage": "mike-rozier",
+      "collection": "husker-football",
+      "hero": "1c4OmMnV8xmdQGm0hBgyOiLvcwSg1ONei",
+      "milestones": [
+        { "year": "1981–1983", "text": "3× First-team All-Big Eight" },
+        { "year": "1982, 1983", "text": "2× Big Eight Offensive Player of the Year" },
+        { "year": "1983", "text": "Heisman Trophy; Unanimous All-American" },
+        { "year": "1987, 1988", "text": "2× Pro Bowl" },
+        { "year": "2006", "text": "College Football Hall of Fame" },
+        { "year": "", "text": "Nebraska No. 30 retired" }
+      ],
+      "eras": [
+        {
+          "id": "heisman-tailback",
+          "title": "The Heisman Tailback",
+          "years": "1981–1983",
+          "context": "Rozier won the 1983 Heisman Trophy. Award Winners sets from Playoff and TriStar later had him sign as a Heisman winner.",
+          "cards": [
+            { "id": "1VhxS2633qFA_mqGl_2LSKQq_jCzVbka5" },
+            { "id": "1c4OmMnV8xmdQGm0hBgyOiLvcwSg1ONei" },
+            { "id": "1ccfdlKCDaz-Bvv45eHwdjlyudPWHRQUG" },
+            { "id": "1KsDQSSDC2Fc0LD7hnfh4HFaZ_vG51CdD" },
+            { "id": "12TulFAwvluvaBZuUafho5VdIIKpBUO2Q" },
+            { "id": "1N8KCbYt9T7IOhUNXwgEOlMwnL8Nujl_D" }
+          ]
+        },
+        {
+          "id": "oilers",
+          "title": "Houston Oilers",
+          "years": "1985–1990",
+          "context": "After two USFL seasons he joined Houston and made the Pro Bowl in 1987 and 1988. His Oilers base cards here were signed by hand.",
+          "cards": [
+            { "id": "1XR_ORoUDXb6oOqfpfljrI-VustZ2FZUj" },
+            { "id": "1Jvnro_rjqeeWxux_aCTmDAf2MLqqN-ag" },
+            { "id": "1DE7nd38RWaCFeJoO4Bsg4G38c82J9xqN" }
+          ]
+        },
+        {
+          "id": "heisman",
+          "title": "Nebraska's Heisman Trio",
+          "years": "2006–2021",
+          "context": "Rozier, Johnny Rodgers and Eric Crouch are Nebraska's three Heisman winners. Multi-signed cards bring them together.",
+          "cards": [
+            { "id": "1OGCC4AY-QRqo-jEHWrPg38NM6UGDqsNZ", "note": "Signed by all three of Nebraska's Heisman winners" },
+            { "id": "1TiSv4-jxIVmD1uFCjOA9be5GZ2rHsNvg", "note": "Heisman Heroes: Rozier, Rodgers and Crouch" },
+            { "id": "1BGfmG2jAl4HWPOu-fv--wm0Z3NVsunMr", "note": "Custom card, signed by Rodgers, Rozier and Crouch" },
+            { "id": "1um9GjDVBsb4QQcvaPiIjeC1p5AoyhnFg", "note": "Dual autograph with Johnny Rodgers" }
+          ]
+        }
+      ],
+      "moments": [
+        {
+          "id": "classic-tailback",
+          "era": "heisman-tailback",
+          "title": "Nebraska Career Reel, 1981–1983",
+          "youtubeId": "-MgtzcWUxiU",
+          "startSeconds": 0,
+          "endSeconds": 120,
+          "story": "Two minutes of Rozier's runs in Husker red.",
+          "cards": ["1VhxS2633qFA_mqGl_2LSKQq_jCzVbka5", "12TulFAwvluvaBZuUafho5VdIIKpBUO2Q"]
+        },
+        {
+          "id": "kansas-1983",
+          "era": "heisman-tailback",
+          "title": "1983: The Game That Clinched the Heisman",
+          "date": "1983",
+          "youtubeId": "u3Zd-vHRcH4",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Rozier runs for 285 yards against Kansas late in his Heisman season.",
+          "cards": ["1c4OmMnV8xmdQGm0hBgyOiLvcwSg1ONei", "1ccfdlKCDaz-Bvv45eHwdjlyudPWHRQUG", "1KsDQSSDC2Fc0LD7hnfh4HFaZ_vG51CdD"]
+        },
+        {
+          "id": "oklahoma-1983",
+          "era": "heisman-tailback",
+          "title": "1983: Long Run at Oklahoma",
+          "date": "1983",
+          "youtubeId": "RGabWa_m5Ic",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Rozier breaks a long run against Oklahoma in his Heisman season.",
+          "cards": ["1N8KCbYt9T7IOhUNXwgEOlMwnL8Nujl_D", "1VhxS2633qFA_mqGl_2LSKQq_jCzVbka5"]
+        },
+        {
+          "id": "husker-tribute",
+          "era": "heisman",
+          "title": "Husker Tribute",
+          "youtubeId": "OBeIEOQEiVM",
+          "startSeconds": 0,
+          "endSeconds": 120,
+          "story": "A fan tribute to Rozier's Nebraska career.",
+          "cards": ["1OGCC4AY-QRqo-jEHWrPg38NM6UGDqsNZ", "1TiSv4-jxIVmD1uFCjOA9be5GZ2rHsNvg", "1BGfmG2jAl4HWPOu-fv--wm0Z3NVsunMr"]
+        }
+      ]
+    },
+    {
+      "slug": "irving-fryar",
+      "name": "Irving Fryar",
+      "sport": "football",
+      "position": "Wide Receiver",
+      "years": "1981–1998",
+      "teams": ["Nebraska Cornhuskers", "New England Patriots", "Miami Dolphins", "Philadelphia Eagles"],
+      "bg": "red",
+      "bio": "wikipedia",
+      "playerPage": "irving-fryar",
+      "collection": "husker-football",
+      "hero": "1HGiW6zdgs_QQn3D4UptjG0ilTGxaUtrd",
+      "milestones": [
+        { "year": "1983", "text": "Unanimous All-American" },
+        { "year": "1984", "text": "No. 1 overall pick in the NFL draft" },
+        { "year": "1984", "text": "Japan Bowl MVP" },
+        { "year": "1985, 1993, 1994, 1996, 1997", "text": "5× Pro Bowl" },
+        { "year": "2023", "text": "Philadelphia Sports Hall of Fame" }
+      ],
+      "eras": [
+        {
+          "id": "nebraska",
+          "title": "Big Red Receiver",
+          "years": "1981–1983",
+          "context": "Fryar was a unanimous All-American in 1983. Topps revisited his Husker days with chrome refractor autographs in 2005.",
+          "cards": [
+            { "id": "1HGiW6zdgs_QQn3D4UptjG0ilTGxaUtrd" }
+          ]
+        },
+        {
+          "id": "patriots",
+          "title": "The No. 1 Pick",
+          "years": "1984–1992",
+          "context": "New England took him first overall in 1984, and he played in Super Bowl XX in his second season. His signed Patriots cards came decades later.",
+          "cards": [
+            { "id": "1Zhun9xwieXqt13sjiT9hwWHf7Pi62knl", "note": "We're No. 1: signed for a set of No. 1 draft picks" },
+            { "id": "1vC8cl3SyTMhdfP4Yf2bWZN5RNFgdZj3W" },
+            { "id": "1umrUx4lJuVg1gma6NvZnHtIlrsOpqhuS" }
+          ]
+        },
+        {
+          "id": "dolphins",
+          "title": "Miami Pro Bowls",
+          "years": "1993–1995",
+          "context": "Traded to Miami, he made the Pro Bowl in 1993 and 1994. Pro Line's 1995 set carried certified autographs.",
+          "cards": [
+            { "id": "1NIu6CR9EhC0aK-1W8aDLpBjG4S03jtEW" },
+            { "id": "1WByiZ-RYBCzvZcCkDD5H6SjWl7-ft3x_" },
+            { "id": "1Tg_BCpzeTalQXAkoDTkq4bxztziz2OZs" }
+          ]
+        },
+        {
+          "id": "eagles",
+          "title": "Philadelphia",
+          "years": "1996–1998",
+          "context": "Two more Pro Bowls followed in Philadelphia, the years that put him in the Philadelphia Sports Hall of Fame. Late-1990s parallels like Precious Metal Gems and Atomic Refractors were made in small numbers.",
+          "cards": [
+            { "id": "1MN8eJiGpa4U5GCUzkZEOMttD4k3anr16" },
+            { "id": "1nghlfMakDJawsyXoUcZ1x3kfdJTKr7_4" },
+            { "id": "12BfURGuKhBGtw7QvXsap8F3Q6F_DTrxH" }
+          ]
+        }
+      ],
+      "moments": [
+        {
+          "id": "colorado-1983",
+          "era": "nebraska",
+          "title": "1983: 54 Yards vs Colorado",
+          "date": "1983",
+          "youtubeId": "iTfUmlgkoFA",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Fryar goes 54 yards against Colorado in his All-American season.",
+          "cards": ["1HGiW6zdgs_QQn3D4UptjG0ilTGxaUtrd"]
+        },
+        {
+          "id": "oklahoma-1983",
+          "era": "nebraska",
+          "title": "1983: The Reverse vs Oklahoma",
+          "date": "1983",
+          "youtubeId": "AreV982RNLg",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Fryar runs a reverse against Oklahoma in 1983.",
+          "cards": ["1HGiW6zdgs_QQn3D4UptjG0ilTGxaUtrd"]
+        },
+        {
+          "id": "first-pick",
+          "era": "patriots",
+          "title": "The First Overall Pick",
+          "date": "1984",
+          "youtubeId": "oaZvNU3a5F8",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Fryar looks back on New England making him the first pick of the 1984 NFL draft.",
+          "cards": ["1Zhun9xwieXqt13sjiT9hwWHf7Pi62knl", "1vC8cl3SyTMhdfP4Yf2bWZN5RNFgdZj3W"]
+        },
+        {
+          "id": "hail-mary-1986",
+          "era": "patriots",
+          "title": "1986: Hail Mary vs the Rams",
+          "date": "1986-11-16",
+          "youtubeId": "Urf_v_jqgyg",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Fryar catches Tony Eason's Hail Mary for the winning touchdown against the Rams.",
+          "cards": ["1umrUx4lJuVg1gma6NvZnHtIlrsOpqhuS", "1Zhun9xwieXqt13sjiT9hwWHf7Pi62knl"]
+        },
+        {
+          "id": "eagles-reel",
+          "era": "eagles",
+          "title": "Eagles Highlights",
+          "youtubeId": "pj5Odym7f7Y",
+          "startSeconds": 0,
+          "endSeconds": 120,
+          "story": "Fryar's years as a Philadelphia receiver, 1996–1998.",
+          "cards": ["1MN8eJiGpa4U5GCUzkZEOMttD4k3anr16", "1nghlfMakDJawsyXoUcZ1x3kfdJTKr7_4", "12BfURGuKhBGtw7QvXsap8F3Q6F_DTrxH"]
+        }
+      ]
+    },
+    {
+      "slug": "eric-crouch",
+      "name": "Eric Crouch",
+      "sport": "football",
+      "position": "Quarterback",
+      "years": "1997–2003",
+      "teams": ["Nebraska Cornhuskers", "St. Louis Rams", "Green Bay Packers"],
+      "bg": "red",
+      "bio": "wikipedia",
+      "playerPage": "eric-crouch",
+      "collection": "husker-football",
+      "hero": "1YRf_uq8dnENQErTYTP1LBVD5d5phBK-u",
+      "milestones": [
+        { "year": "1997", "text": "National champion" },
+        { "year": "2001", "text": "Heisman Trophy" },
+        { "year": "2001", "text": "Walter Camp Award, Davey O'Brien Award" },
+        { "year": "2002", "text": "NFL draft: 3rd round, 95th pick (Rams)" },
+        { "year": "", "text": "Nebraska No. 7 retired" }
+      ],
+      "eras": [
+        {
+          "id": "nebraska",
+          "title": "Heisman Quarterback",
+          "years": "1997–2001",
+          "context": "Crouch was on the 1997 national championship team and won the Heisman in 2001. Press Pass and Topps Debut caught him in Husker red as a 2002 rookie.",
+          "cards": [
+            { "id": "1YRf_uq8dnENQErTYTP1LBVD5d5phBK-u" },
+            { "id": "1OQOkXwHy0FdIRjILxMmbjULJqlh_J44z" },
+            { "id": "19zZhnAI-AEfGsTuSA667Ubk4PU0NUmZb" },
+            { "id": "1nqnfDeAt6hDIGE01ax5eObTJ8WMd17-j" },
+            { "id": "1ZcADzzJTZscy9B7lEafv6Qb9lvhMaQao" },
+            { "id": "1ZpP0SYSwKZnthTHjhwZYzT7PHY7D7zvC" },
+            { "id": "1CBSvx4Geoos8j63yo9PQNOAwI5VsY9X9" },
+            { "id": "1PGYMsca49HLxaEDbXLBDzFSPgpolzS0V" }
+          ]
+        },
+        {
+          "id": "pro",
+          "title": "Rams Rookie",
+          "years": "2002–2003",
+          "context": "The Rams drafted him in 2002, and he later spent time with Green Bay. His rookie autographs ran across SP Authentic, Finest and Playoff Prime Signatures.",
+          "cards": [
+            { "id": "1dYgdU_pCBT7nMmu7qJAkTzlTontFZE1p" },
+            { "id": "1zfWLHYkk07HOhcRBBPpc9oflb2r2UsJG" },
+            { "id": "1-RRSSJ0bcTlh5zm8veeJSZR7x4xvBmJo" },
+            { "id": "1wC6znmxF4ipijEUyt6OLIM3o_6mUCJCp" },
+            { "id": "1QzU8niEzz2rOfAOegtYkHhum1tqpfgOj", "note": "With Kurt Warner and Marshall Faulk" },
+            { "id": "1_38NNvEfdDtD0wYtVNxemLkBa9iGXHoh" }
+          ]
+        }
+      ],
+      "moments": [
+        {
+          "id": "missouri-95",
+          "era": "nebraska",
+          "title": "2001: 95 Yards at Missouri",
+          "date": "2001",
+          "youtubeId": "ZVcxSeh3IQ4",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Crouch runs 95 yards for a touchdown at Missouri, a Nebraska school record.",
+          "cards": ["1YRf_uq8dnENQErTYTP1LBVD5d5phBK-u", "19zZhnAI-AEfGsTuSA667Ubk4PU0NUmZb", "1nqnfDeAt6hDIGE01ax5eObTJ8WMd17-j"]
+        },
+        {
+          "id": "black-41",
+          "era": "nebraska",
+          "title": "2001: Black 41 Flash Reverse",
+          "date": "2001-10-27",
+          "youtubeId": "BrLyVX7_yzE",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Crouch hands off, runs a route and catches a 63-yard touchdown pass from Mike Stuntz to seal a 20–10 win over Oklahoma.",
+          "cards": ["1OQOkXwHy0FdIRjILxMmbjULJqlh_J44z", "1ZcADzzJTZscy9B7lEafv6Qb9lvhMaQao", "1ZpP0SYSwKZnthTHjhwZYzT7PHY7D7zvC"]
+        },
+        {
+          "id": "every-td-2001",
+          "era": "nebraska",
+          "title": "2001: Every Touchdown",
+          "date": "2001",
+          "youtubeId": "ehrf7Pyt9pE",
+          "startSeconds": 0,
+          "endSeconds": 120,
+          "story": "The first two minutes of a reel of every touchdown from his Heisman season.",
+          "cards": ["1CBSvx4Geoos8j63yo9PQNOAwI5VsY9X9", "1PGYMsca49HLxaEDbXLBDzFSPgpolzS0V"]
+        }
+      ]
+    },
+    {
+      "slug": "roy-helu",
+      "name": "Roy Helu",
+      "sport": "football",
+      "position": "Running Back",
+      "years": "2007–2014",
+      "teams": ["Nebraska Cornhuskers", "Washington Redskins"],
+      "bg": "red",
+      "bio": "wikipedia",
+      "playerPage": "roy-helu",
+      "collection": "husker-football",
+      "hero": "1qP6PJyKRW7pRwNV-oqz0rG_XRVG0cJ7J",
+      "milestones": [
+        { "year": "2009, 2010", "text": "2× Second-team All-Big 12" },
+        { "year": "2011", "text": "NFL draft: 4th round, 105th pick (Washington)" },
+        { "year": "2011", "text": "PFWA All-Rookie Team" },
+        { "year": "2011", "text": "Redskins record: 14 catches in a game, vs the 49ers" }
+      ],
+      "eras": [
+        {
+          "id": "nebraska",
+          "title": "Husker Tailback",
+          "years": "2007–2010",
+          "context": "Helu was second-team All-Big 12 in 2009 and 2010. Most of his Husker cards are 2011 rookie autographs from Upper Deck, which still had a college license.",
+          "cards": [
+            { "id": "1qP6PJyKRW7pRwNV-oqz0rG_XRVG0cJ7J" },
+            { "id": "1NN5VlHIjUpyyrQ4CIcAeRGg33HQVGyLR" },
+            { "id": "18r0I4AOUQ6XKKgu5xo0kaAmAnO97FVRE" },
+            { "id": "1z2lH3hwhVM29ZXAXjMVHaBE9LtciaNld" },
+            { "id": "1gcMwpCz99yl-VdnvxJqRGsTDOKS6vUZl" },
+            { "id": "1p7TozdDnZF0V4vJRkOYPEzlBkSueO-Bp", "note": "With Niles Paul, his Nebraska and Washington teammate" },
+            { "id": "1jrEqN12yOu8C5Y9iFhZ6ynAhVAN7KZjy" }
+          ]
+        },
+        {
+          "id": "washington",
+          "title": "Washington Rookie",
+          "years": "2011–2014",
+          "context": "Washington drafted him in 2011, and he made the PFWA All-Rookie Team. Panini and Topps had the NFL license for his pro-uniform cards.",
+          "cards": [
+            { "id": "1fIHvZwU3Zaf3cqcxypzaWqQEGD_dthsA" },
+            { "id": "11f-SHD502UfzNggI6iyrvgQv6mttJNY5" },
+            { "id": "1WRW8OBGzxrtLOI1rXRnvaW1k6Fsj8Y0I" },
+            { "id": "1yu24L3kOuUItIevVvut2HBiraSvSnGbq" },
+            { "id": "1Bc0xUp05A7_AhQF8_M8D3uZ3j7r0_oH3" }
+          ]
+        }
+      ],
+      "moments": [
+        {
+          "id": "career-reel",
+          "era": "nebraska",
+          "title": "Nebraska Career Reel, 2007–2010",
+          "youtubeId": "0BEMYB29mR4",
+          "startSeconds": 0,
+          "endSeconds": 120,
+          "story": "Two minutes of Helu's runs at Nebraska.",
+          "cards": ["1qP6PJyKRW7pRwNV-oqz0rG_XRVG0cJ7J", "18r0I4AOUQ6XKKgu5xo0kaAmAnO97FVRE"]
+        },
+        {
+          "id": "missouri-2010",
+          "era": "nebraska",
+          "title": "2010: 307 Yards vs Missouri",
+          "date": "2010",
+          "youtubeId": "3rktknHAVaU",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Helu runs for 307 yards against Missouri, a Nebraska single-game record.",
+          "cards": ["1z2lH3hwhVM29ZXAXjMVHaBE9LtciaNld", "1NN5VlHIjUpyyrQ4CIcAeRGg33HQVGyLR", "1gcMwpCz99yl-VdnvxJqRGsTDOKS6vUZl"]
+        },
+        {
+          "id": "human-hurdler",
+          "era": "washington",
+          "title": "2011: Human Hurdler",
+          "date": "2011",
+          "youtubeId": "YOwgxfsIakI",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Helu hurdles Seattle's Roy Lewis, then runs through Kam Chancellor for a touchdown in Washington's 23–17 win.",
+          "cards": ["1fIHvZwU3Zaf3cqcxypzaWqQEGD_dthsA", "1WRW8OBGzxrtLOI1rXRnvaW1k6Fsj8Y0I", "11f-SHD502UfzNggI6iyrvgQv6mttJNY5"]
+        }
+      ]
+    },
+    {
+      "slug": "ameer-abdullah",
+      "name": "Ameer Abdullah",
+      "sport": "football",
+      "position": "Running Back",
+      "years": "2011–2018",
+      "teams": ["Nebraska Cornhuskers", "Detroit Lions"],
+      "bg": "red",
+      "bio": "wikipedia",
+      "playerPage": "ameer-abdullah",
+      "collection": "husker-football",
+      "hero": "16VMbG465VJSnZ1B8BaHn1JRJK36LCx_r",
+      "milestones": [
+        { "year": "2013", "text": "First-team All-Big Ten" },
+        { "year": "2012, 2014", "text": "2× Second-team All-Big Ten" },
+        { "year": "2015", "text": "NFL draft: 2nd round, 54th pick (Lions)" },
+        { "year": "2015", "text": "NFL kickoff return yards leader" }
+      ],
+      "eras": [
+        {
+          "id": "nebraska",
+          "title": "Nebraska Workhorse",
+          "years": "2011–2014",
+          "context": "Abdullah was first-team All-Big Ten in 2013 and came back for his senior year. Panini's 2015 Nebraska and collegiate sets put him in Husker red before the draft.",
+          "cards": [
+            { "id": "16VMbG465VJSnZ1B8BaHn1JRJK36LCx_r" },
+            { "id": "1y-Xf2v2HqvOaO51UsDs8X1do4qs24Cgs" },
+            { "id": "19SLY8BoAHu9cdRarf3scOhB8pSzMBjD1", "note": "Inscribed \"#54 Pick\", his draft slot" },
+            { "id": "1C2JMZuBW8lVg8AxV4PzhEtSToa7BYd9M", "note": "Combo booklet with Terran Petteway" },
+            { "id": "1GSTULK7argMN8uO1qiOBIwCzJvZ_bPmT" },
+            { "id": "1baCEHm9qRoiOFwib87PA5icSSOjfAgzu" },
+            { "id": "1cUHkWXgM0dePdUlfLd4Nc0rIhuZL2gPO" }
+          ]
+        },
+        {
+          "id": "lions",
+          "title": "Detroit Rookie",
+          "years": "2015–2018",
+          "context": "Detroit drafted him in the second round, and he led the NFL in kickoff return yards as a rookie. 2015 rookie products packed his autographs and patches.",
+          "cards": [
+            { "id": "1gXWBi82UEd0SRLYn3IjMdHXoYcNrMurb" },
+            { "id": "13dGsIi5bE_YYF-XGAqGjXRzUgvfGpS3i" },
+            { "id": "1UuLyjcBN-RbHmoHYkLNm_LbTrvDOf8lH" },
+            { "id": "1teuZGi8fbttdTZwfQEeaVLTcJSdygckD" },
+            { "id": "1u4ILOjvfc3M4AbFx8l2w-qYKe-yULNFZ" },
+            { "id": "1XYt0NB4b3Hd4j21-mA4Y5bywyIrez9Hx", "note": "Dual autograph with Randy Gregory, also from Nebraska" }
+          ]
+        }
+      ],
+      "moments": [
+        {
+          "id": "career-reel",
+          "era": "nebraska",
+          "title": "Nebraska Career Reel, 2011–2014",
+          "youtubeId": "qKC40sivZm8",
+          "startSeconds": 0,
+          "endSeconds": 120,
+          "story": "Two minutes of Abdullah's cuts and long runs in Husker red.",
+          "cards": ["16VMbG465VJSnZ1B8BaHn1JRJK36LCx_r", "1y-Xf2v2HqvOaO51UsDs8X1do4qs24Cgs"]
+        },
+        {
+          "id": "mcneese-2014",
+          "era": "nebraska",
+          "title": "2014: 58 Yards vs McNeese State",
+          "date": "2014",
+          "youtubeId": "HmE8dghBMIo",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "Abdullah turns a short catch into a 58-yard touchdown in Nebraska's 31–24 win over McNeese State.",
+          "cards": ["1GSTULK7argMN8uO1qiOBIwCzJvZ_bPmT", "1baCEHm9qRoiOFwib87PA5icSSOjfAgzu", "1cUHkWXgM0dePdUlfLd4Nc0rIhuZL2gPO"]
+        },
+        {
+          "id": "first-nfl-td",
+          "era": "lions",
+          "title": "2015: First NFL Touchdown",
+          "date": "2015",
+          "youtubeId": "in0ibDqYPdY",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "In his first NFL game, Abdullah runs 24 yards up the middle for a touchdown against the Chargers.",
+          "cards": ["1gXWBi82UEd0SRLYn3IjMdHXoYcNrMurb", "13dGsIi5bE_YYF-XGAqGjXRzUgvfGpS3i", "1teuZGi8fbttdTZwfQEeaVLTcJSdygckD"]
+        }
+      ]
     }
   ]
 }

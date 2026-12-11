@@ -19,7 +19,7 @@ BUDGETS = [
     ("assets/style.min.css", "gzip", 35, "site styles (minified)"),
     ("assets/theater.min.js", "gzip", 12, "Highlight Theater code (only on #/theater pages)"),
     ("assets/theater.min.css", "gzip", 5, "Highlight Theater styles (only on #/theater pages)"),
-    ("data/theater*.json", "raw-total", 40, "Highlight Theater exhibits and card index (uncompressed)"),
+    ("data/theater*.json", "gzip", 32, "Highlight Theater exhibits and card index (10 exhibits, as sent)"),
     ("assets/fonts.css", "gzip", 4, "font list"),
     ("assets/fonts/*.woff2", "raw-total", 600, "fonts, all subsets together"),
     ("data/site.json", "gzip", 46, "collections and settings (every visit)"),
