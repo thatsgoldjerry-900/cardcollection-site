@@ -4134,6 +4134,34 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "jeff-kinney": {
+      "src": "assets/signatures/jeff-kinney.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 1.611,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "bob-newton": {
+      "src": "assets/signatures/bob-newton.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 2.159,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
