@@ -32,7 +32,7 @@ at the start of any data or site task. Per-field detail (source file, writer scr
   (Old photos in assets/bg/ are unused.) Do not scrape
   FootballDB or Sports Reference (link to them only). No custom-written bios. Don't republish the KC Star
   article; link Ian's PDF.
-- **Auto tag (Ian, 2026-12-11):** a card is tagged Auto only when its name has the AU code, or it is a Custom card with "Autograph" in the title, or it says "Hand Signed", or it is a plain item with no card number (no `#`) that says Autograph, Autographs, Autographed or Signed. Words like "Signature", "Signatures" or "Ink" never tag it (assets/app.js `parse`). Older numbered cards that are real autos but lack AU are Ian's to fix by adding the tag in the file name.
+- **Auto tag (Ian, 2026-12-11):** a card is tagged Auto only when its name has the AU code, or it is a Custom card with "Autograph" or "Signature" in the title, or it says "Hand Signed", or it is a plain item with no card number (no `#`) that says Autograph, Autographs, Autographed or Signed. Otherwise words like "Signature", "Signatures" or "Ink" never tag it (assets/app.js `parse`). Older numbered cards that are real autos but lack AU are Ian's to fix by adding the tag in the file name.
 - **Cards shown:** hide any card whose name says "sold" or "gifted to", and 2nd/3rd copies. Keep custom cards even when
   they're copies (they were commissions).
 - **Image loading (Ian, 2026-12-01):** one download per card view. The viewer shows only the marked copy, which

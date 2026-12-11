@@ -67,10 +67,10 @@
     const g = name.match(RX.grade); if (g) out.grade = (g[1].toUpperCase() + (g[2] ? " " + g[2] : "")).trim();
     // Card and autograph graded separately: "PSA-DNA Certified VG 3 Auto 8" → "PSA 3 · Auto 8".
     const dual = name.match(DUAL_GRADE); if (dual) out.grade = `${dual[1].toUpperCase()} ${dual[2]} · Auto ${dual[3]}`;
-    // Auto tag (Ian, 2026-12-11): only the AU code, a Custom card with "Autograph" in the title, "Hand Signed" in the name, or a plain
+    // Auto tag (Ian, 2026-12-11): only the AU code, a Custom card with "Autograph" or "Signature" in the title, "Hand Signed" in the name, or a plain
     // item with no card number that says Autograph(s), Autographed or Signed.
     // Words like "Signature", "Signatures" or "Ink" in a set name never count. (Codes below add AU for tagged names.)
-    if ((/\bcustom\b/i.test(name) && /\bautograph(?:s|ed)?\b/i.test(name)) || /\bhand[- ]signed\b/i.test(name)
+    if ((/\bcustom\b/i.test(name) && /\b(?:autograph(?:s|ed)?|signatures?)\b/i.test(name)) || /\bhand[- ]signed\b/i.test(name)
       || (!name.includes("#") && /\b(?:autograph(?:s|ed)?|signed)\b/i.test(name))) out.tags.add("auto");   // plain items with no card number (letters, 8x10s, pages)
     // Brand names that sound like relics but aren't (Absolute Memorabilia, Certified Materials, Throwback Threads,
     // Alternate Threads, SP Game Used): their real relics also say Materials, Fabric, Jersey, Patch and so on.
