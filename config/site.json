@@ -3896,6 +3896,48 @@
       "grow": 0,
       "minArea": 0.0002
     },
+    "walt-barnes": {
+      "src": "assets/signatures/walt-barnes.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 4.6,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "charles-bryant": {
+      "src": "assets/signatures/charles-bryant.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 3.817,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
+    "herm-rohrig": {
+      "src": "assets/signatures/herm-rohrig.webp",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ar": 3.15,
+      "ink": "black",
+      "t": 120,
+      "grow": 0,
+      "minArea": 0.0002
+    },
     "keyuo-craver": {
       "src": "assets/signatures/keyuo-craver.webp",
       "box": [
