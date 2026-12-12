@@ -4842,9 +4842,11 @@
    "n": "Monte Kiffin",
    "s": "football",
    "g": [
+    "OL",
+    "DL",
     "CO"
    ],
-   "src": "coach"
+   "src": "override"
   },
   "dave-theisen": {
    "n": "Dave Theisen",
