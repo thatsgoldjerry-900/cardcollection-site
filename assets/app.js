@@ -2054,6 +2054,11 @@
     for (const L of leagues || []) {
       if (!spans.some((x) => x.lane === "p" && x.label === L.label)) spans.push({ lane: "p", a: L.a, b: L.b, label: L.label, fromNote: true });
     }
+    // "Arlington (UFL)" from the notes next to a full "Arlington Renegades" stop in the same years is one stop, not two (Ian, 2026-12-12, Austin Allen).
+    for (let i = spans.length - 1; i >= 0; i--) {
+      const x = spans[i], m = x.lane === "p" && x.fromNote && String(x.label).match(/^(.+?)\s*\((?:XFL|USFL|UFL|CFL|AFL|AAFC|WFL|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL)\)$/);
+      if (m && spans.some((y, j) => j !== i && y.lane === "p" && y.a === x.a && y.b === x.b && String(y.label).toLowerCase().startsWith(m[1].trim().toLowerCase() + " "))) spans.splice(i, 1);
+    }
     // Non-NFL leagues (AFL, UFL, XFL, CFL, USFL...) get their own color (Ian, 2026-12-08): a football pro stop with no NFL team behind it.
     if (!mlb) spans.forEach((x) => {
       if (x.lane !== "p") return;
