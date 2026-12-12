@@ -106,6 +106,16 @@ def main():
             if not g and intro:
                 m = re.search(r"\b(?:american football|basketball|baseball)?\s*(" + "|".join(["quarterback", "running back", "fullback", "halfback", "wide receiver", "tight end", "offensive (?:tackle|guard|lineman)", "defensive (?:end|tackle|lineman)", "linebacker", "cornerback", "safety", "kicker", "punter", "long snapper", "center", "guard", "tackle", "pitcher", "catcher", "first baseman", "second baseman", "third baseman", "shortstop", "outfielder", "point guard", "shooting guard", "small forward", "power forward", "forward"]) + r")", intro, re.I)
                 if m: g = groups(m.group(1), sport); src = "intro" if g else ""
+            if not g and sport == "football" and p.get("college"):
+                # Last resort: the college stat tables in players.json. Only the clear cases: passing = QB, kicking = K/P/LS, receiving alone = WR/TE,
+                # interceptions alone = DB. Mixed tables (rushing + receiving, tackles only) say too little and stay blank.
+                cats = set()
+                for yr in p["college"].values():
+                    if isinstance(yr, dict): cats |= set(yr)
+                cats -= {"kickReturns", "puntReturns", "fumbles", "scoring"}
+                guess = {frozenset({"passing"}): "QB", frozenset({"passing", "receiving", "rushing"}): "QB", frozenset({"kicking"}): "K/P/LS",
+                         frozenset({"receiving"}): "WR/TE", frozenset({"interceptions"}): "DB"}.get(frozenset(cats))
+                if guess: g = [guess]; src = "stats"
             if re.search(r"\b(?:coach|manager)\b", intro, re.I) and not re.search(r"\bscout\b", intro, re.I): coach = True   # "is an American football coach"
             if coach and "CO" not in g: g = g + ["CO"]
             if coach: src = src or "coach"

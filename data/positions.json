@@ -3935,8 +3935,10 @@
   "daniel-davie": {
    "n": "Daniel Davie",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "jack-gangwish": {
    "n": "Jack Gangwish",
@@ -3969,8 +3971,10 @@
   "curenski-gilleylen": {
    "n": "Curenski Gilleylen",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "stats"
   },
   "jermarcus-hardrick": {
    "n": "Jermarcus Hardrick",
@@ -3991,14 +3995,18 @@
   "brandon-kinnie": {
    "n": "Brandon Kinnie",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "stats"
   },
   "terrence-moore": {
    "n": "Terrence Moore",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "pierre-allen": {
    "n": "Pierre Allen",
@@ -4019,26 +4027,34 @@
   "adi-kunalic": {
    "n": "Adi Kunalic",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "stats"
   },
   "rickey-thenarse": {
    "n": "Rickey Thenarse",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "anthony-west": {
    "n": "Anthony West",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "matt-o-hanlon": {
    "n": "Matt O'Hanlon",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "marlon-lucky": {
    "n": "Marlon Lucky",
@@ -4051,8 +4067,10 @@
   "todd-peterson": {
    "n": "Todd Peterson",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "QB"
+   ],
+   "src": "stats"
   },
   "ty-steinkuhler": {
    "n": "Ty Steinkuhler",
@@ -4071,8 +4089,10 @@
   "cortney-grixby": {
    "n": "Cortney Grixby",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "frantz-hardy": {
    "n": "Frantz Hardy",
@@ -4113,8 +4133,10 @@
   "matt-herian": {
    "n": "Matt Herian",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "stats"
   },
   "jay-moore": {
    "n": "Jay Moore",
@@ -4365,14 +4387,18 @@
   "trumane-bell": {
    "n": "Trumane Bell",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "stats"
   },
   "corey-dixon": {
    "n": "Corey Dixon",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "stats"
   },
   "lance-lewis": {
    "n": "Lance Lewis",
@@ -4604,8 +4630,10 @@
   "jeff-quinn": {
    "n": "Jeff Quinn",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "QB"
+   ],
+   "src": "stats"
   },
   "randy-schleusener": {
    "n": "Randy Schleusener",
@@ -4855,8 +4883,10 @@
   "dave-theisen": {
    "n": "Dave Theisen",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "charles-bryant": {
    "n": "Charles Bryant",
@@ -5125,8 +5155,10 @@
   "corey-cooper": {
    "n": "Corey Cooper",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "jake-cotton": {
    "n": "Jake Cotton",
@@ -5145,8 +5177,10 @@
   "andrew-green": {
    "n": "Andrew Green",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "taylor-martinez": {
    "n": "Taylor Martinez",
@@ -5171,8 +5205,10 @@
   "cameron-meredith": {
    "n": "Cameron Meredith",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "kyler-reed": {
    "n": "Kyler Reed",
@@ -5195,8 +5231,10 @@
   "austin-cassidy": {
    "n": "Austin Cassidy",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "zac-lee": {
    "n": "Zac Lee",
@@ -5215,8 +5253,10 @@
   "menelik-holt": {
    "n": "Menelik Holt",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "stats"
   },
   "major-culbert": {
    "n": "Major Culbert",
@@ -5229,8 +5269,10 @@
   "joe-ganz": {
    "n": "Joe Ganz",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "QB"
+   ],
+   "src": "stats"
   },
   "armando-murillo": {
    "n": "Armando Murillo",
@@ -5259,8 +5301,10 @@
   "kevin-dixon": {
    "n": "Kevin Dixon",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "tierre-green": {
    "n": "Tierre Green",
@@ -5281,8 +5325,10 @@
   "corey-mckeon": {
    "n": "Corey McKeon",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "zac-taylor": {
    "n": "Zac Taylor",
@@ -5360,8 +5406,10 @@
   "matt-davison": {
    "n": "Matt Davison",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "stats"
   },
   "chace-long": {
    "n": "Chace Long",
@@ -5855,8 +5903,10 @@
   "tom-penney": {
    "n": "Tom Penney",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "stats"
   },
   "al-fierro": {
    "n": "Al Fierro",
@@ -6041,8 +6091,10 @@
   "preston-love": {
    "n": "Preston Love",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "joe-mcnulty": {
    "n": "Joe McNulty",
@@ -6079,8 +6131,10 @@
   "larry-tomlinson": {
    "n": "Larry Tomlinson",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "stats"
   },
   "jeff-atcheson": {
    "n": "Jeff Atcheson",
@@ -6280,8 +6334,10 @@
   "jon-mcwilliams": {
    "n": "Jon McWilliams",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "stats"
   },
   "ron-clark": {
    "n": "Ron Clark",
@@ -8378,8 +8434,10 @@
   "marvin-sanders": {
    "n": "Marvin Sanders",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "CO"
+   ],
+   "src": "override"
   },
   "jeff-jamrog": {
    "n": "Jeff Jamrog",
@@ -8631,8 +8689,10 @@
   "alonzo-whaley-card": {
    "n": "Alonzo Whaley",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "stats"
   },
   "bill-bomberger-card": {
    "n": "Bill Bomberger",
@@ -8749,7 +8809,7 @@
    "n": "Jermaine Dye",
    "s": "football",
    "g": [],
-   "src": ""
+   "src": "override"
   }
  }
 }
