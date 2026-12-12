@@ -6551,8 +6551,10 @@
   "bill-slacas": {
    "n": "Bill Slacas",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "override"
   },
   "clarence-cook": {
    "n": "Clarence Cook",
