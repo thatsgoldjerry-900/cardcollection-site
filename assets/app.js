@@ -22,7 +22,7 @@
 
   /* ---------- File-name parsing ---------- */
   const RX = {
-    main: /^(\d{4}(?:-\d{2})?)\s+(.*?)\s+#(\S+)\s+(.*)$/,
+    main: /^(\d{4}(?:-\d{2})?)\s+(.*?)\s+#([A-Za-z]{1,6}\s\d{1,3}(?=\s)|\S+)\s+(.*)$/,   // a spaced number (#LL 1, #RJ 7) stays together (Ian, 2026-12-12)
     // Serial-numbered cards. A print run ("Print Run of 99", PR99) is read separately (printRun) and counts the same.
     serial: /#'?d\s*(?:to\s*)?(\d+)\s*(?:of\s*(\d+))?|\b(\d+)\s+of\s+(\d+)\b/i,
     grade: /\b(PSA|BGS|SGC|CGC|BVG|HGA)\b(?:\s+(?:DNA|GEM MT|GEM MINT|MINT|NM-MT|AUTH(?:ENTIC)?))*(?:\s+(\d+(?:\.\d)?))?/i,
@@ -3238,7 +3238,7 @@ ${scanBox}
       <section class="st-box"><h2>Rainbows</h2>
         ${bar("Versions scanned (of the versions I own)", rbS, rbS + rbU, `${fmt(rbU)} owned version${rbU === 1 ? "" : "s"} still have no scan`)}
         ${bar("Rainbows with every owned version scanned", rbFull, rb.length)}
-        ${rbOpen.length ? `<details class="tk-more"><summary>${fmt(rbOpen.length)} rainbows with unscanned versions</summary><ul>${rbOpen.map((x) => `<li><a href="#/rainbow/${encodeURIComponent(cid(x.c))}">${esc(x.c.title)}</a> <em>${esc(x.c.sub.replace(/\s+#\S+$/, "").replace(PARALLEL_WORDS, "").trim())} · ${x.unscanned} to scan</em></li>`).join("")}</ul></details>` : ""}</section>
+        ${rbOpen.length ? `<details class="tk-more"><summary>${fmt(rbOpen.length)} rainbows with unscanned versions</summary><ul>${rbOpen.map((x) => `<li><a href="#/rainbow/${encodeURIComponent(cid(x.c))}">${esc(x.c.title)}</a> <em>${esc(x.c.sub.replace(/\s+#[^#]+$/, "").replace(PARALLEL_WORDS, "").trim())} · ${x.unscanned} to scan</em></li>`).join("")}</ul></details>` : ""}</section>
       <section class="st-box"><h2>Bio Pages</h2>${bar("Players with a bio", bios.filter(bioOk).length, bios.length, "Players on the NFL Tier 1–3, MLB and NBA lists, coach-only bios left out.")}${byList(bios, bioOk)}${names(bios.filter((r) => !r.bio))}</section>
       <section class="st-box"><h2>Career Timelines</h2>${bar("Complete timelines", all.filter(tlOk).length, all.length, "Complete = a Nebraska bar and, for players who went pro, every team has its years. College-only players need just the Nebraska bar.")}${byList(all, tlOk)}${names(all.filter((r) => !tlOk(r)), tlWhy)}</section>
       <section class="st-box"><h2>Pro Team Logos on Timelines</h2>${bar("Pro stops with a logo", logoHave, logoAll, "Minor league and non-NBA international teams aren't counted.")}
@@ -3327,12 +3327,12 @@ ${scanBox}
         <section class="st-box"><h2>Most scans of one player <a class="st-more" href="#/stats/players">All ${fmt(players.size)} →</a></h2><ul class="st-bars">${top.map(([n, k]) => bar(n, k, pmax, "#/search/" + encodeURIComponent("=" + n))).join("")}</ul></section>
       </div>
       <section class="st-box best"><h2>🔥 Best of the Best</h2><p class="best-sub">1/1s, bat knobs, laundry tags, nameplates, buttons, SSPs and the best patches, rotating through.</p><div class="grid small best-grid" id="best"></div></section>
-      <section class="st-box"><h2>Biggest Rainbows</h2><ol class="st-rb">${rainbows.map((l) => `<li><a href="#/rainbow/${encodeURIComponent(cid(l[0]))}"><b>${esc(l[0].title)}</b><span>${esc(l[0].sub.replace(/\s+#\S+$/, "").replace(PARALLEL_WORDS, "").trim())}</span><em>${l.length} versions scanned</em></a></li>`).join("")}</ol></section>
+      <section class="st-box"><h2>Biggest Rainbows</h2><ol class="st-rb">${rainbows.map((l) => `<li><a href="#/rainbow/${encodeURIComponent(cid(l[0]))}"><b>${esc(l[0].title)}</b><span>${esc(l[0].sub.replace(/\s+#[^#]+$/, "").replace(PARALLEL_WORDS, "").trim())}</span><em>${l.length} versions scanned</em></a></li>`).join("")}</ol></section>
     </div>`;
     bestShow(cards);
   }
   function rainbowKey(c) {
-    const m = (c.sub || "").match(/^(\S+)\s+(.*?)\s+#(\S+)$/); if (!m || !c.title) return null;
+    const m = (c.sub || "").match(/^(\S+)\s+(.*?)\s+#([^#]+)$/); if (!m || !c.title) return null;
     // Autographed and relic versions are their own rainbows (same card number, different card).
     const kind = (c.tags.has("auto") ? "a" : "") + (c.tags.has("relic") ? "r" : "");
     return [m[1], m[2].replace(PARALLEL_WORDS, "").toLowerCase(), m[3].toLowerCase(), norm(c.title), kind].join("|");
@@ -3383,7 +3383,7 @@ ${scanBox}
   const SET_NOISE = new Set(["nebraska", "cornhuskers", "huskers", "autographs", "autograph", "signature", "signatures", "series", "insert", "inserts"]);
   let SETS = null;
   function setKey(c) {
-    const m = (c.sub || "").match(/^(\S+)\s+(.*?)\s+#(\S+)$/); if (!m) return null;
+    const m = (c.sub || "").match(/^(\S+)\s+(.*?)\s+#([^#]+)$/); if (!m) return null;
     const pre = (m[3].match(/^[A-Za-z]+/) || [""])[0].toLowerCase();
     const words = norm(`${m[2]} ${(c.par || "").replace(PARALLEL_WORDS, "")}`).split(" ").filter((w) => w && !SET_NOISE.has(w));
     if (!words.length) return null;
@@ -3399,14 +3399,14 @@ ${scanBox}
     }
     const all = SETS.get(setKey(c)) || [];
     if (new Set(all.map((x) => norm(x.title))).size < 2) return [];
-    const num = (x) => { const n = (x.sub.match(/#(\S+)$/) || ["", ""])[1]; return [n.replace(/[^A-Za-z]/g, "").toLowerCase(), parseFloat(n.replace(/^[^0-9]*/, "")) || 0]; };
+    const num = (x) => { const n = (x.sub.match(/#([^#]+)$/) || ["", ""])[1]; return [n.replace(/[^A-Za-z]/g, "").toLowerCase(), parseFloat(n.replace(/^[^0-9]*/, "")) || 0]; };
     return all.slice().sort((a, b) => { const [p, n] = num(a), [q, m] = num(b); return p.localeCompare(q) || n - m || (a.serial || 1e9) - (b.serial || 1e9) || a.name.localeCompare(b.name); });
   }
   function setPage(id) {
     const c = byCid(id); if (!c) return notFound();
     const all = setOf(c); if (!all.length) return notFound();
     const sec = SECTIONS[c.si], players = new Set(all.map((x) => norm(x.title))).size;
-    const title = c.sub.replace(/\s+#\S+$/, "") + (c.par ? ` - ${c.par.replace(PARALLEL_WORDS, "")}` : "");
+    const title = c.sub.replace(/\s+#[^#]+$/, "") + (c.par ? ` - ${c.par.replace(PARALLEL_WORDS, "")}` : "");
     setNav(sec.slug); setTitle(title);
     $("#app").innerHTML = `<div class="wrap coll solo rb-page c-${sec.color || "royal"}"><div style="min-width:0">
       <a class="back" href="#/c/${sec.slug}">← ${esc(sec.title)}</a>
@@ -3429,9 +3429,9 @@ ${scanBox}
   // A letter code written into the set or parallel name ("2008 Razor Letterman 1P", "Letterman 20 7I") isn't part of the set.
   const noLetterCode = (t) => (t || "").replace(/\s+(?:Letter\s+)?0?\d{1,2}\s?[A-Z](?=\s|$)/g, "").trim();
   // A letter set's name on the page: set and parallel, without the letter code.
-  const letterSetTitle = (c) => noLetterCode(c.sub.replace(/\s+#\S+$/, "")) + (c.par && noLetterCode(c.par) ? ` - ${noLetterCode(c.par)}` : "");
+  const letterSetTitle = (c) => noLetterCode(c.sub.replace(/\s+#[^#]+$/, "")) + (c.par && noLetterCode(c.par) ? ` - ${noLetterCode(c.par)}` : "");
   const letterGroupKey = (c) => {
-    const m = (c.sub || "").match(/^(\S+)\s+(.*?)\s+#(\S+)$/); if (!m) return null;
+    const m = (c.sub || "").match(/^(\S+)\s+(.*?)\s+#([^#]+)$/); if (!m) return null;
     // A card number ending in the card's own letter ("#AP-P", "#AP-I2") is the set's number plus that letter.
     const l = letterOf(c), num = l ? m[3].replace(new RegExp(`-${l.letter}\\d?$`, "i"), "") : m[3];
     const pre = num.replace(/[^A-Za-z]/g, "").toLowerCase();
@@ -3643,7 +3643,7 @@ ${scanBox}
     // Only when every version shares it (no plain base card among them).
     const pars = all.map((x) => (x.par || "").replace(PARALLEL_WORDS, "").trim());
     const common = pars.every(Boolean) ? pars.slice().sort((p, q) => p.length - q.length).find((p) => pars.every((q) => q.toLowerCase().startsWith(p.toLowerCase()))) : "";
-    const sec = SECTIONS[(isWant(c) ? all[0] : c).si], base = c.sub.replace(/\s+#\S+$/, "").replace(PARALLEL_WORDS, "") + (common ? ` - ${common}` : "");
+    const sec = SECTIONS[(isWant(c) ? all[0] : c).si], base = c.sub.replace(/\s+#[^#]+$/, "").replace(PARALLEL_WORDS, "") + (common ? ` - ${common}` : "");
     // Progress tracker (like the collection pages): versions I have (scanned or not) out of every version I know of.
     // Shown only for rainbows on TCDb (a card on my want list or in my TCDb collection), where the full count is known.
     const owned = all.length + have.length, total = owned + needs.length, rbPct = total ? (owned / total) * 100 : 0;
@@ -3659,7 +3659,7 @@ ${scanBox}
     setNav(sec.slug); setTitle(`${c.title} rainbow`);
     $("#app").innerHTML = `<div class="wrap coll rb-page${complete ? " rb-done" : ""} c-${sec.color || "royal"}">${sideBox}<div style="min-width:0">
       <a class="back" href="#/c/${sec.slug}">← ${esc(sec.title)}</a>
-      <div class="c-head"><div class="kick">Rainbow</div><h1>${esc(c.title)}</h1><p>${esc(base)} #${esc(c.sub.match(/#(\S+)$/)[1])}: ${fmt(all.length)} version${all.length === 1 ? "" : "s"} scanned${have.length ? `, ${fmt(have.length)} more I have but haven't scanned yet` : ""}${needs.length ? `, ${fmt(needs.length)} still needed` : ""}, from the rarest down.</p>${prog}</div><div class="b-row">${binderBtn()}</div>
+      <div class="c-head"><div class="kick">Rainbow</div><h1>${esc(c.title)}</h1><p>${esc(base)} #${esc(c.sub.match(/#([^#]+)$/)[1])}: ${fmt(all.length)} version${all.length === 1 ? "" : "s"} scanned${have.length ? `, ${fmt(have.length)} more I have but haven't scanned yet` : ""}${needs.length ? `, ${fmt(needs.length)} still needed` : ""}, from the rarest down.</p>${prog}</div><div class="b-row">${binderBtn()}</div>
       <div class="grid rb-grid" id="grid" style="--rb-min:${rbMin}px">${both.map((x) => (isWant(x) || x.th ? needHTML(x) : cardHTML(x))).join("")}</div></div></div>`;
     document.querySelectorAll("#grid .cd[data-i], #grid .cd[data-need]").forEach((el) => { const col = parColor(el.dataset.i != null ? CARDS[+el.dataset.i] : extra[+el.dataset.need]);
       if (col) { el.classList.add("par-bg"); el.style.setProperty(col.startsWith("#") ? "--pc" : "--pg", col); if (col === FLAG) el.classList.add("flag"); } });
@@ -4171,7 +4171,7 @@ ${scanBox}
       `Hi Ian,\n\nI have this card from your Want List:\n${c.name}\n${absURL("#/card/" + cid(c))}\n\n`, c.name);
         prefetch();
     showBackText(c);
-    const setKey = (x) => x.sub.replace(/\s+#\S+$/, ""), same = (f) => CARDS.filter((x) => x !== c && f(x));
+    const setKey = (x) => x.sub.replace(/\s+#[^#]+$/, ""), same = (f) => CARDS.filter((x) => x !== c && f(x));
     const bySet = c.sub ? same((x) => x.sub && setKey(x) === setKey(c)) : [], byPlayer = c.title ? same((x) => plainTitle(x) === plainTitle(c)) : [];
     $("#v-more").innerHTML = (bySet.length ? `<button type="button" class="btn" data-more="set">More from ${esc(setKey(c))} (${fmt(bySet.length)} scan${bySet.length === 1 ? "" : "s"})</button>` : "")
       + (byPlayer.length && byPlayer.length < CARDS.length ? `<button type="button" class="btn" data-more="player">More of ${esc(plainTitle(c))} (${fmt(byPlayer.length)} scan${byPlayer.length === 1 ? "" : "s"})</button>` : "");
