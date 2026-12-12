@@ -5153,8 +5153,10 @@
   "ronald-delancy": {
    "n": "Ronald \"R.J.\" Delancy",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "override"
   },
   "cole-conrad": {
    "n": "Cole Conrad",
@@ -6459,8 +6461,10 @@
   "dwane-novak": {
    "n": "Dwane Novak",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "override"
   },
   "don-purcell": {
    "n": "Don Purcell",
@@ -6529,8 +6533,10 @@
   "odell-parker": {
    "n": "Odell Parker",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "override"
   },
   "joe-rutigliano": {
    "n": "Joe Rutigliano",
@@ -6584,8 +6590,10 @@
   "gary-welton": {
    "n": "Gary Welton",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "override"
   },
   "jon-mcwilliams": {
    "n": "Jon McWilliams",
@@ -6630,8 +6638,10 @@
   "bob-walsh": {
    "n": "Bob Walsh",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "QB"
+   ],
+   "src": "override"
   },
   "bobby-reynolds": {
    "n": "Bobby Reynolds",
@@ -6807,8 +6817,10 @@
   "jack-dodd": {
    "n": "Jack Dodd",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "RB/FB"
+   ],
+   "src": "override"
   },
   "bob-mills": {
    "n": "Bob Mills",
@@ -6837,8 +6849,11 @@
   "clair-sloan": {
    "n": "Clair Sloan",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "RB/FB",
+    "K/P/LS"
+   ],
+   "src": "override"
   },
   "willard-bronson": {
    "n": "Willard Bronson",
@@ -9013,8 +9028,10 @@
   "robbie-mcewen": {
    "n": "Robbie McEwen",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "override"
   },
   "jared-helming": {
    "n": "Jared Helming",
