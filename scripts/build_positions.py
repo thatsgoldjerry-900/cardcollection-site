@@ -83,6 +83,8 @@ def main():
     cfg = load("config/site.json") or {}
     out, unknown = {}, []
     cardpos = {}
+    rosters = (load("data/roster-years.json", {}) or {}).get("players", {})
+    notes = (load("data/college-notes.json", {}) or {}).get("players", {})
     for where, people in (cfg.get("cardPlayers") or {}).items():
         if where.startswith("_") or where != "football": continue   # only the football card pages are Husker Bios
         for x in people: cardpos[x["name"]] = x.get("position", "")
@@ -107,6 +109,8 @@ def main():
             if re.search(r"\b(?:coach|manager)\b", intro, re.I) and not re.search(r"\bscout\b", intro, re.I): coach = True   # "is an American football coach"
             if coach and "CO" not in g: g = g + ["CO"]
             if coach: src = src or "coach"
+            # Coaches who never played at Nebraska (no letter, roster year or hand-written Nebraska line) get CO only (Ian, 2026-12-12).
+            if coach and not (p.get("letters") or name in rosters or (notes.get(name) or {}).get("nebraska")): g = ["CO"]; src = "coach"
         g = [x for x in ORDER[sport] if x in g]
         out[slug] = {"n": name, "s": sport, "g": g, "src": src}
         if not g: unknown.append((sport, name))

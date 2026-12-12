@@ -8599,19 +8599,17 @@
    "n": "Tom Osborne",
    "s": "football",
    "g": [
-    "WR/TE",
     "CO"
    ],
-   "src": "wiki"
+   "src": "coach"
   },
   "bob-devaney": {
    "n": "Bob Devaney",
    "s": "football",
    "g": [
-    "WR/TE",
     "CO"
    ],
-   "src": "wiki"
+   "src": "coach"
   },
   "larry-frost-card": {
    "n": "Larry Frost",
@@ -8697,10 +8695,9 @@
    "n": "Pete Elliott",
    "s": "football",
    "g": [
-    "QB",
     "CO"
    ],
-   "src": "wiki"
+   "src": "coach"
   },
   "dana-x-bible": {
    "n": "Dana X. Bible",
@@ -8714,19 +8711,17 @@
    "n": "Biff Jones",
    "s": "football",
    "g": [
-    "OL",
     "CO"
    ],
-   "src": "wiki"
+   "src": "coach"
   },
   "bo-pelini": {
    "n": "Bo Pelini",
    "s": "football",
    "g": [
-    "DB",
     "CO"
    ],
-   "src": "wiki"
+   "src": "coach"
   },
   "mike-riley": {
    "n": "Mike Riley",
