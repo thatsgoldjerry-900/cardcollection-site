@@ -2783,6 +2783,8 @@
       $("#app").innerHTML = steadyHTML();
       state.list = scans;
       steadyAfter(slug, { scans, hero, name: info.name });
+      // Players who went on to coach show "/ Coach" after the position (Ian, 2026-12-12; the CO tag in data/positions.json).
+      loadPositions(() => { const k = $("#app .st-main .kick"); if (k && posOf(info.name, sport).includes("CO") && !/coach/i.test(k.textContent)) k.textContent += " / Coach"; });
       // The photo itself becomes the watermarked copy (like the viewer's), so "Open image in new tab" or "Save image"
       // gets IANBADEER.COM too; the CSS mark shows until it's ready, then steps aside.
       const heroIm = hero && $(".pl-card .pl-ph:not(.fd-hero) img");
