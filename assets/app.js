@@ -1996,7 +1996,9 @@
   // No "Released" / "Waived" marks (Ian, 2026-12-06): cuts are not milestones, and they sat before the team bar of the same year.
   const EVENT_WORDS = [[/\bsigned\b/i, "Signed"], [/\bdrafted\b/i, "Drafted"], [/\bclaimed\b/i, "Claimed"],
     [/\btraded\b/i, "Traded"], [/practice squad/i, "Practice squad"], [/active roster/i, "Active roster"], [/injured reserve|\bIR\b/, "Injured reserve"], [/preseason/i, "Preseason"], [/\bretired\b/i, "Retired"]];
-  const titlePos = (t) => String(t || "").replace(/(^|[\s/(-])([a-z])/g, (m, a, b) => a + b.toUpperCase());   // "Left fielder" → "Left Fielder"
+  const POSFULL = { QB: "Quarterback", RB: "Running Back", HB: "Halfback", FB: "Fullback", WR: "Wide Receiver", SE: "Split End", TE: "Tight End", WB: "Wingback", OL: "Offensive Lineman", OT: "Offensive Tackle", OG: "Offensive Guard", G: "Guard", T: "Tackle", C: "Center", E: "End", DL: "Defensive Lineman", DE: "Defensive End", DT: "Defensive Tackle", NT: "Nose Tackle", LB: "Linebacker", ILB: "Inside Linebacker", OLB: "Outside Linebacker", MLB: "Middle Linebacker", IB: "Inside Linebacker", DB: "Defensive Back", CB: "Cornerback", S: "Safety", FS: "Free Safety", SS: "Strong Safety", K: "Kicker", PK: "Placekicker", LS: "Long Snapper", B: "Back" };
+  const posWords = (t) => { t = String(t || "").trim(); const parts = t.split(/\s*([-/,])\s*/); const toks = parts.filter((_, i) => i % 2 === 0); return toks.length && toks.every((x) => POSFULL[x]) ? toks.map((x) => POSFULL[x]).join(" / ") : t; };
+  const titlePos = (t) => posWords(t).replace(/(^|[\s/(-])([a-z])/g, (m, a, b) => a + b.toUpperCase());   // "Left fielder" → "Left Fielder"
   function careerTimeline({ pfaCareer, info, schools, careerLines, draft, draftLabel = "NFL draft", note, hof, pro, neb, noteTeams = [], mlb = false, vertical = false, leagues = [] }) {
     const NOW = new Date().getFullYear(), spans = [], marks = [], undated = [];
     // NFL team for a career-history name ("St. Louis Rams" → the Rams), for its logo.
