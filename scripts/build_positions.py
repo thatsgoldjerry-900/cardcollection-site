@@ -41,7 +41,7 @@ BASKETBALL = [("G", r"guard"), ("F", r"forward"), ("C", r"\bcenter\b")]
 # offensive end (pass catcher); fix a two-way player in data/position-overrides.json.
 ABBR = {"e": "WR/TE", "se": "WR/TE", "fl": "WR/TE", "b": "RB/FB", "wb": "RB/FB", "tb": "RB/FB", "hb": "RB/FB", "h": "RB/FB", "s": "DB", "mon": "DB", "k": "K/P/LS",
         "p": "K/P/LS", "mg": "DL", "re": "DL", "le": "DL", "rg": "OL", "lg": "OL", "rt": "OL", "lt": "OL", "slb": "LB", "wlb": "LB", "mlb": "LB", "olb": "LB",
-        "ilb": "LB", "lb": "LB", "ng": "DL", "q": "QB"}
+        "ilb": "LB", "lb": "LB", "ng": "DL", "q": "QB", "rcb": "DB", "lcb": "DB", "rov": "DB", "will": "LB", "mike": "LB", "edge": "DL", "lre": "DL", "rre": "DL"}
 RULES = {"football": FOOTBALL, "baseball": BASEBALL, "basketball": BASKETBALL}
 
 def groups(text, sport):
@@ -82,10 +82,14 @@ def normname(n):
     return " ".join(re.sub(r"[^a-z ]", "", n).split())
 
 HM = {}
+HMI = {}   # (last name, first initial) -> [(season, position)]: rosters list legal first names (Douglas for Doug), so a nickname is matched by initial and years
 def load_huskermax():
-    for rows in ((load("data/huskermax-bio.json", {}) or {}).get("seasons", {})).values():
+    for y, rows in ((load("data/huskermax-bio.json", {}) or {}).get("seasons", {})).items():
         for r in rows:
-            if r[1]: HM.setdefault(normname(r[0]), []).append(r[1])
+            if r[1]:
+                HM.setdefault(normname(r[0]), []).append(r[1])
+                w = normname(r[0]).split()
+                if len(w) >= 2: HMI.setdefault((w[-1], w[0][0]), []).append((int(y), r[1]))
 
 def main():
     load_huskermax()
@@ -93,15 +97,18 @@ def main():
     ov = {k: v for k, v in (load("data/position-overrides.json", {}) or {}).items() if not k.startswith("_")}
     cfg = load("config/site.json") or {}
     out, unknown = {}, []
-    cardpos = {}
+    cardpos = {}; other = set()
     rosters = (load("data/roster-years.json", {}) or {}).get("players", {})
     notes = (load("data/college-notes.json", {}) or {}).get("players", {})
     for where, people in (cfg.get("cardPlayers") or {}).items():
-        if where.startswith("_") or where != "football": continue   # only the football card pages are Husker Bios
+        if where.startswith("_"): continue
+        if where != "football":
+            for x in people: other.add(x["name"])   # Royals/Lions card pages: not Husker Bios
+            continue
         for x in people: cardpos[x["name"]] = x.get("position", "")
     for p in pl["players"] + pl.get("cardPlayers", []):
         slug, name = p["slug"], p["name"]; sport = p.get("sport") or "football"
-        if sport not in ORDER: continue
+        if sport not in ORDER or (name in other and name not in cardpos and slug not in ov): continue
         if slug in ov: g = ov[slug]; src = "override"
         else:
             w = p.get("wiki") or {}
@@ -120,6 +127,13 @@ def main():
             if not g and sport == "football":
                 # huskermax.com season rosters (saved by scripts/huskermax_bio.py): the position that player is listed at most often.
                 hm = HM.get(normname(name))
+                if not hm:
+                    w = normname(name).split(); yrs = set()
+                    for v in (p.get("letters") or {}).values(): yrs |= set(v)
+                    yrs |= set(p.get("rosterYears") or []); yrs |= set(rosters.get(name) or [])
+                    if p.get("finalYear"): yrs.add(p["finalYear"])
+                    if len(w) >= 2 and yrs:
+                        hm = [pos for y, pos in HMI.get((w[-1], w[0][0]), []) if any(abs(y - q) <= 1 for q in yrs)]
                 if hm:
                     best = collections.Counter(hm).most_common(1)[0][0]
                     g = groups(best, sport); src = "huskermax" if g else ""

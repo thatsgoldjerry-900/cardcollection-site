@@ -12,10 +12,23 @@ def get(u):
     return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'card-site-bio-check'}), context=ctx, timeout=40).read().decode('utf-8', 'replace')
 def clean(c): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', c))).strip()
 def name(s):
-    # cells read "Last FirstFirst Last": keep the second half
+    # Cells read "Last FirstFirst Last" (older seasons), "LastFirst Last", "Last, FirstFirst Last", "WrightJJavin Wright" or "017First Last": keep the real name.
+    s = re.sub(r'^\d+', '', s).strip()
     for i in range(3, len(s) - 2):
         a, b = s[:i].split(), s[i:].split()
         if a and b and a[::-1] == b: return s[i:]
+    m = re.match(r'^([^,]+),\s*(.+)$', s)
+    if m:
+        r = m.group(2)
+        for i in range(1, len(r)):
+            if r[i:].startswith(r[:i] + ' '): return r[i:]
+        return r + ' ' + m.group(1)
+    for i in range(2, len(s) - 2):
+        rest = s[i:]
+        if s[:i].isalpha() and rest.endswith(' ' + s[:i]) or re.search(r' ' + re.escape(s[:i]) + r' (?:Jr\.|Sr\.|II|III|IV)$', rest):
+            rest = re.sub(r'^(?:Jr\.|Sr\.|III|II|IV)(?=[A-Z])', '', rest)
+            if len(rest) > 2 and rest[0] == rest[1] and rest[0].isupper() and rest[2].islower(): rest = rest[1:]
+            return rest
     return s
 years = sorted({int(y) for y in re.findall(r'rosters/(\d{4})-roster/', get('https://www.huskermax.com/rosters/fb-rosters'))})
 for y in years:

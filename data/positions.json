@@ -3702,8 +3702,10 @@
   "henry-lutovsky": {
    "n": "Henry Lutovsky",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
   },
   "dasan-mccullough": {
    "n": "Dasan McCullough",
@@ -3748,26 +3750,34 @@
   "isaac-gifford": {
    "n": "Isaac Gifford",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
   },
   "nash-hutmacher": {
    "n": "Nash Hutmacher",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
   },
   "ben-scott": {
    "n": "Ben Scott",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
   },
   "tamon-lynum": {
    "n": "Tamon Lynum",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
   },
   "quinton-newsome": {
    "n": "Quinton Newsome",
@@ -3780,14 +3790,18 @@
   "phalen-sanford": {
    "n": "Phalen Sanford",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
   },
   "oliver-martin": {
    "n": "Oliver Martin",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "garrett-nelson": {
    "n": "Garrett Nelson",
@@ -3816,8 +3830,10 @@
   "pheldarious-payne": {
    "n": "Pheldarious Payne",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
   },
   "deontai-williams": {
    "n": "Deontai Williams",
@@ -3871,8 +3887,10 @@
   "dedrick-young": {
    "n": "Dedrick Young",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
   },
   "tyler-hoppes": {
    "n": "Tyler Hoppes",
@@ -4239,8 +4257,10 @@
   "pat-ricketts": {
    "n": "Pat Ricketts",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
   },
   "josh-sewell": {
    "n": "Josh Sewell",
@@ -4507,8 +4527,10 @@
   "le-andre-anderson": {
    "n": "Le Andre Anderson",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
   },
   "pat-tyrance": {
    "n": "Pat Tyrance",
@@ -4923,8 +4945,10 @@
   "bob-taucher": {
    "n": "Bob Taucher",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "override"
   },
   "byron-mccane": {
    "n": "Byron McCane",
@@ -4962,9 +4986,9 @@
    "n": "Dave Theisen",
    "s": "football",
    "g": [
-    "DB"
+    "RB/FB"
    ],
-   "src": "stats"
+   "src": "huskermax"
   },
   "charles-bryant": {
    "n": "Charles Bryant",
@@ -5001,20 +5025,26 @@
   "bryce-benhart": {
    "n": "Bryce Benhart",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
   },
   "alex-bullock": {
    "n": "Alex Bullock",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "brian-buschini": {
    "n": "Brian Buschini",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
   },
   "tommi-hill": {
    "n": "Tommi Hill",
@@ -5027,26 +5057,34 @@
   "micah-mazzccua": {
    "n": "Micah Mazzccua",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
   },
   "mj-sherman": {
    "n": "MJ Sherman",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
   },
   "anthony-grant": {
    "n": "Anthony Grant",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "RB/FB"
+   ],
+   "src": "huskermax"
   },
   "billy-kemp": {
    "n": "Billy Kemp",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "nouredin-nouili": {
    "n": "Nouredin Nouili",
@@ -5059,8 +5097,10 @@
   "marco-ortiz": {
    "n": "Marco Ortiz",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
   },
   "chris-kolarevic": {
    "n": "Chris Kolarevic",
@@ -5089,8 +5129,10 @@
   "brady-weas": {
    "n": "Brady Weas",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
   },
   "damian-jackson": {
    "n": "Damian Jackson",
@@ -5734,8 +5776,10 @@
   "pete-buchanan": {
    "n": "Pete Buchanan",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
   },
   "charles-fryar": {
    "n": "Charles Fryar",
@@ -6093,14 +6137,18 @@
   "al-kuehl": {
    "n": "Al Kuehl",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
   },
   "jim-mccord": {
    "n": "Jim McCord",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DL"
+   ],
+   "src": "override"
   },
   "dennis-morrison": {
    "n": "Dennis Morrison",
@@ -6169,8 +6217,10 @@
   "lou-narish": {
    "n": "Lou Narish",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
   },
   "lynn-senkbeil": {
    "n": "Lynn Senkbeil",
@@ -6289,8 +6339,10 @@
   "doug-tucker": {
    "n": "Doug Tucker",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "QB"
+   ],
+   "src": "huskermax"
   },
   "ron-michka": {
    "n": "Ron Michka",
@@ -6501,8 +6553,10 @@
   "willie-greenlaw": {
    "n": "Willie Greenlaw",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "RB/FB"
+   ],
+   "src": "huskermax"
   },
   "glen-hepburn": {
    "n": "Glen Hepburn",
@@ -6635,14 +6689,18 @@
   "wally-hopp": {
    "n": "Wally Hopp",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "RB/FB"
+   ],
+   "src": "huskermax"
   },
   "vern-stiner": {
    "n": "Vern Stiner",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
   },
   "frank-hazard": {
    "n": "Frank Hazard",
@@ -6812,8 +6870,10 @@
   "demetrius-bell": {
    "n": "Demetrius Bell",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "caleb-benning": {
    "n": "Caleb Benning",
@@ -6994,8 +7054,10 @@
   "david-hoffken": {
    "n": "David Hoffken",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
   },
   "john-hohl": {
    "n": "John Hohl",
@@ -7113,7 +7175,7 @@
    "n": "Willis McGahee IV",
    "s": "football",
    "g": [
-    "DL"
+    "LB"
    ],
    "src": "huskermax"
   },
@@ -7153,7 +7215,7 @@
    "n": "Ashton Murphy",
    "s": "football",
    "g": [
-    "OL"
+    "DL"
    ],
    "src": "huskermax"
   },
@@ -7192,8 +7254,10 @@
   "dylan-parrot": {
    "n": "Dylan Parrot",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DL"
+   ],
+   "src": "override"
   },
   "jake-peters": {
    "n": "Jake Peters",
@@ -7287,7 +7351,7 @@
    "n": "DJ Singleton",
    "s": "football",
    "g": [
-    "DB"
+    "WR/TE"
    ],
    "src": "huskermax"
   },
@@ -7310,8 +7374,10 @@
   "bode-soukop": {
    "n": "Bode Soukop",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "QB"
+   ],
+   "src": "override"
   },
   "gage-stenger": {
    "n": "Gage Stenger",
@@ -7388,8 +7454,10 @@
   "tristan-alvano": {
    "n": "Tristan Alvano",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
   },
   "michael-booker-college": {
    "n": "Michael Booker III",
@@ -7402,538 +7470,715 @@
   "derek-branch": {
    "n": "Derek Branch",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
   },
   "marques-buford": {
    "n": "Marques Buford Jr.",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "turner-corcoran": {
-   "n": "Turner Corcoran",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "keona-davis": {
-   "n": "Keona Davis",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "aidan-flege": {
-   "n": "Aidan Flege",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "kevin-gallic": {
-   "n": "Kevin Gallic",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "jaylen-george": {
-   "n": "Jaylen George",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "roger-gradney": {
-   "n": "Roger Gradney",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "jalyn-gramstad": {
-   "n": "Jalyn Gramstad",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "malcolm-hartzog": {
-   "n": "Malcolm Hartzog Jr.",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "elijah-jeudy": {
-   "n": "Elijah Jeudy",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "houston-ka-aha-aina-torres": {
-   "n": "Houston Ka'aha'aina-Torres",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "luke-longval": {
-   "n": "Luke Longval",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "jason-maciejczak": {
-   "n": "Jason Maciejczak",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "maverick-noonan": {
-   "n": "Maverick Noonan",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "preston-okafor": {
-   "n": "Preston Okafor",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "teddy-prochazka": {
-   "n": "Teddy Prochazka",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "dylan-raiola": {
-   "n": "Dylan Raiola",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "connor-schutt": {
-   "n": "Connor Schutt",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "rocco-spindler": {
-   "n": "Rocco Spindler",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "rahmir-stewart": {
-   "n": "Rahmir Stewart",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "brian-tapu": {
-   "n": "Brian Tapu",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "brice-turner": {
-   "n": "Brice Turner",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "caden-vermaas": {
-   "n": "Caden VerMaas",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "marques-watson-trent": {
-   "n": "Marques Watson-Trent",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "kenneth-williams": {
-   "n": "Kenneth Williams",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "leslie-black": {
-   "n": "Leslie Black",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "dwight-bootle": {
-   "n": "Dwight Bootle",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "koby-bretz": {
-   "n": "Koby Bretz",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "elliott-brown": {
-   "n": "Elliott Brown",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "grant-buda": {
-   "n": "Grant Buda",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "jimari-butler": {
-   "n": "Jimari Butler",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "blake-closman": {
-   "n": "Blake Closman",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "malachi-coleman": {
-   "n": "Malachi Coleman",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "dante-dowdell": {
-   "n": "Dante Dowdell",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "gabe-ervin": {
-   "n": "Gabe Ervin Jr.",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "ryker-evans": {
-   "n": "Ryker Evans",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "isaiah-garcia-castaneda": {
-   "n": "Isaiah Garcia-Castaneda",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "mikai-gbayor": {
-   "n": "Mikai Gbayor",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "dae-vonn-hall": {
-   "n": "Dae'vonn Hall",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "cooper-hausmann": {
-   "n": "Cooper Hausmann",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "rahmir-johnson": {
-   "n": "Rahmir Johnson",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "mason-jones": {
-   "n": "Mason Jones",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "jaylen-lloyd": {
-   "n": "Jaylen Lloyd",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "maurice-mazzccua": {
-   "n": "Maurice Mazzccua",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "isaiah-mcmorris": {
-   "n": "Isaiah McMorris",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "nico-ottomanelli": {
-   "n": "Nico Ottomanelli",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "aj-rollins": {
-   "n": "AJ Rollins",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "syncere-safeeullah": {
-   "n": "Syncere Safeeullah",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "ismael-smith-flores": {
-   "n": "Ismael Smith-Flores",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "brodie-tagaloa": {
-   "n": "Brodie Tagaloa",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "taveon-thompson": {
-   "n": "Taveon Thompson",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "princewill-umanmielen": {
-   "n": "Princewill Umanmielen",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "kai-wallin": {
-   "n": "Kai Wallin",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "james-williams": {
-   "n": "James Williams",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "cooper-wilson": {
-   "n": "Cooper Wilson",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "camden-witucki": {
-   "n": "Camden Witucki",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "jake-appleget": {
-   "n": "Jake Appleget",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "caden-becker": {
-   "n": "Caden Becker",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "timmy-bleekrode": {
-   "n": "Timmy Bleekrode",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "chief-borders": {
-   "n": "Chief Borders",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "ru-quan-buckley": {
-   "n": "Ru'Quan Buckley",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "vincent-carroll-jackson": {
-   "n": "Vincent Carroll-Jackson",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "corey-collier": {
-   "n": "Corey Collier",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "korver-demma": {
-   "n": "Korver Demma",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "eric-fields": {
-   "n": "Eric Fields",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "arik-gilbert": {
-   "n": "Arik Gilbert",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "john-goodwin": {
-   "n": "John Goodwin",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "blaise-gunnerson": {
-   "n": "Blaise Gunnerson",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "ty-hahn": {
-   "n": "Ty Hahn",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "ashton-hausmann": {
-   "n": "Ashton Hausmann",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "nick-henrich": {
-   "n": "Nick Henrich",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "jacob-herbek": {
-   "n": "Jacob Herbek",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "jacob-hohl": {
-   "n": "Jacob Hohl",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "randolph-kpai": {
-   "n": "Randolph Kpai",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "keegan-menning": {
-   "n": "Keegan Menning",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "barron-miles-college": {
-   "n": "Barron Miles Jr.",
    "s": "football",
    "g": [
     "DB"
    ],
    "src": "huskermax"
   },
+  "turner-corcoran": {
+   "n": "Turner Corcoran",
+   "s": "football",
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
+  },
+  "keona-davis": {
+   "n": "Keona Davis",
+   "s": "football",
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
+  },
+  "aidan-flege": {
+   "n": "Aidan Flege",
+   "s": "football",
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
+  },
+  "kevin-gallic": {
+   "n": "Kevin Gallic",
+   "s": "football",
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
+  },
+  "jaylen-george": {
+   "n": "Jaylen George",
+   "s": "football",
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
+  },
+  "roger-gradney": {
+   "n": "Roger Gradney",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
+  },
+  "jalyn-gramstad": {
+   "n": "Jalyn Gramstad",
+   "s": "football",
+   "g": [
+    "QB"
+   ],
+   "src": "huskermax"
+  },
+  "malcolm-hartzog": {
+   "n": "Malcolm Hartzog Jr.",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
+  },
+  "elijah-jeudy": {
+   "n": "Elijah Jeudy",
+   "s": "football",
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
+  },
+  "houston-ka-aha-aina-torres": {
+   "n": "Houston Ka'aha'aina-Torres",
+   "s": "football",
+   "g": [
+    "OL"
+   ],
+   "src": "override"
+  },
+  "luke-longval": {
+   "n": "Luke Longval",
+   "s": "football",
+   "g": [
+    "QB"
+   ],
+   "src": "huskermax"
+  },
+  "jason-maciejczak": {
+   "n": "Jason Maciejczak",
+   "s": "football",
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
+  },
+  "maverick-noonan": {
+   "n": "Maverick Noonan",
+   "s": "football",
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
+  },
+  "preston-okafor": {
+   "n": "Preston Okafor",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
+  },
+  "teddy-prochazka": {
+   "n": "Teddy Prochazka",
+   "s": "football",
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
+  },
+  "dylan-raiola": {
+   "n": "Dylan Raiola",
+   "s": "football",
+   "g": [
+    "QB"
+   ],
+   "src": "huskermax"
+  },
+  "connor-schutt": {
+   "n": "Connor Schutt",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "rocco-spindler": {
+   "n": "Rocco Spindler",
+   "s": "football",
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
+  },
+  "rahmir-stewart": {
+   "n": "Rahmir Stewart",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
+  },
+  "brian-tapu": {
+   "n": "Brian Tapu",
+   "s": "football",
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
+  },
+  "brice-turner": {
+   "n": "Brice Turner",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
+  },
+  "caden-vermaas": {
+   "n": "Caden VerMaas",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
+  },
+  "marques-watson-trent": {
+   "n": "Marques Watson-Trent",
+   "s": "football",
+   "g": [
+    "LB"
+   ],
+   "src": "override"
+  },
+  "kenneth-williams": {
+   "n": "Kenneth Williams",
+   "s": "football",
+   "g": [
+    "RB/FB"
+   ],
+   "src": "huskermax"
+  },
+  "leslie-black": {
+   "n": "Leslie Black",
+   "s": "football",
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
+  },
+  "dwight-bootle": {
+   "n": "Dwight Bootle",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
+  },
+  "koby-bretz": {
+   "n": "Koby Bretz",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
+  },
+  "elliott-brown": {
+   "n": "Elliott Brown",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "grant-buda": {
+   "n": "Grant Buda",
+   "s": "football",
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
+  },
+  "jimari-butler": {
+   "n": "Jimari Butler",
+   "s": "football",
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
+  },
+  "blake-closman": {
+   "n": "Blake Closman",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
+  },
+  "malachi-coleman": {
+   "n": "Malachi Coleman",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "dante-dowdell": {
+   "n": "Dante Dowdell",
+   "s": "football",
+   "g": [
+    "RB/FB"
+   ],
+   "src": "huskermax"
+  },
+  "gabe-ervin": {
+   "n": "Gabe Ervin Jr.",
+   "s": "football",
+   "g": [
+    "RB/FB"
+   ],
+   "src": "huskermax"
+  },
+  "ryker-evans": {
+   "n": "Ryker Evans",
+   "s": "football",
+   "g": [
+    "RB/FB"
+   ],
+   "src": "huskermax"
+  },
+  "isaiah-garcia-castaneda": {
+   "n": "Isaiah Garcia-Castaneda",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "override"
+  },
+  "mikai-gbayor": {
+   "n": "Mikai Gbayor",
+   "s": "football",
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
+  },
+  "dae-vonn-hall": {
+   "n": "Dae'vonn Hall",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "cooper-hausmann": {
+   "n": "Cooper Hausmann",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "rahmir-johnson": {
+   "n": "Rahmir Johnson",
+   "s": "football",
+   "g": [
+    "RB/FB"
+   ],
+   "src": "huskermax"
+  },
+  "mason-jones": {
+   "n": "Mason Jones",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
+  },
+  "jaylen-lloyd": {
+   "n": "Jaylen Lloyd",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "maurice-mazzccua": {
+   "n": "Maurice Mazzccua",
+   "s": "football",
+   "g": [
+    "RB/FB"
+   ],
+   "src": "huskermax"
+  },
+  "isaiah-mcmorris": {
+   "n": "Isaiah McMorris",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "nico-ottomanelli": {
+   "n": "Nico Ottomanelli",
+   "s": "football",
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
+  },
+  "aj-rollins": {
+   "n": "AJ Rollins",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "syncere-safeeullah": {
+   "n": "Syncere Safeeullah",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
+  },
+  "ismael-smith-flores": {
+   "n": "Ismael Smith-Flores",
+   "s": "football",
+   "g": [
+    "WR/TE",
+    "LB"
+   ],
+   "src": "override"
+  },
+  "brodie-tagaloa": {
+   "n": "Brodie Tagaloa",
+   "s": "football",
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
+  },
+  "taveon-thompson": {
+   "n": "Taveon Thompson",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "princewill-umanmielen": {
+   "n": "Princewill Umanmielen",
+   "s": "football",
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
+  },
+  "kai-wallin": {
+   "n": "Kai Wallin",
+   "s": "football",
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
+  },
+  "james-williams": {
+   "n": "James Williams",
+   "s": "football",
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
+  },
+  "cooper-wilson": {
+   "n": "Cooper Wilson",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "camden-witucki": {
+   "n": "Camden Witucki",
+   "s": "football",
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
+  },
+  "jake-appleget": {
+   "n": "Jake Appleget",
+   "s": "football",
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
+  },
+  "caden-becker": {
+   "n": "Caden Becker",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "timmy-bleekrode": {
+   "n": "Timmy Bleekrode",
+   "s": "football",
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
+  },
+  "chief-borders": {
+   "n": "Chief Borders",
+   "s": "football",
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
+  },
+  "ru-quan-buckley": {
+   "n": "Ru'Quan Buckley",
+   "s": "football",
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
+  },
+  "vincent-carroll-jackson": {
+   "n": "Vincent Carroll-Jackson",
+   "s": "football",
+   "g": [
+    "DL"
+   ],
+   "src": "override"
+  },
+  "corey-collier": {
+   "n": "Corey Collier",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
+  },
+  "korver-demma": {
+   "n": "Korver Demma",
+   "s": "football",
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
+  },
+  "eric-fields": {
+   "n": "Eric Fields",
+   "s": "football",
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
+  },
+  "arik-gilbert": {
+   "n": "Arik Gilbert",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "john-goodwin": {
+   "n": "John Goodwin",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "blaise-gunnerson": {
+   "n": "Blaise Gunnerson",
+   "s": "football",
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
+  },
+  "ty-hahn": {
+   "n": "Ty Hahn",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "ashton-hausmann": {
+   "n": "Ashton Hausmann",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
+  },
+  "nick-henrich": {
+   "n": "Nick Henrich",
+   "s": "football",
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
+  },
+  "jacob-herbek": {
+   "n": "Jacob Herbek",
+   "s": "football",
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
+  },
+  "jacob-hohl": {
+   "n": "Jacob Hohl",
+   "s": "football",
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
+  },
+  "randolph-kpai": {
+   "n": "Randolph Kpai",
+   "s": "football",
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
+  },
+  "keegan-menning": {
+   "n": "Keegan Menning",
+   "s": "football",
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
+  },
+  "barron-miles-college": {
+   "n": "Barron Miles Jr.",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
   "javier-morton": {
    "n": "Javier Morton",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
   },
   "ethan-nation": {
    "n": "Ethan Nation",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
   },
   "ethan-piper": {
    "n": "Ethan Piper",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
   },
   "chubba-purdy": {
    "n": "Chubba Purdy",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "QB"
+   ],
+   "src": "huskermax"
   },
   "luke-reimer": {
    "n": "Luke Reimer",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
   },
   "jeff-sims": {
    "n": "Jeff Sims",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "QB"
+   ],
+   "src": "huskermax"
   },
   "garrett-snodgrass": {
    "n": "Garrett Snodgrass",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
   },
   "grant-tagge": {
    "n": "Grant Tagge",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
   },
   "marcus-washington": {
    "n": "Marcus Washington",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "kaine-williams": {
    "n": "Kaine Williams",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
   },
   "chase-androff": {
    "n": "Chase Androff",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "hunter-anthony": {
    "n": "Hunter Anthony",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
   },
   "jake-archer": {
    "n": "Jake Archer",
@@ -7955,87 +8200,113 @@
    "n": "Brody Belt",
    "s": "football",
    "g": [
-    "RB/FB"
+    "WR/TE"
    ],
    "src": "huskermax"
   },
   "ian-boerkircher": {
    "n": "Ian Boerkircher",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
   },
   "chancellor-brewington": {
    "n": "Chancellor Brewington",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "alante-brown": {
    "n": "Alante Brown",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "james-carnie": {
    "n": "James Carnie",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "alex-conn": {
    "n": "Alex Conn",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
   },
   "chase-contreraz": {
    "n": "Chase Contreraz",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
   },
   "decoldest-crawford": {
    "n": "DeColdest Crawford",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "brendan-franke": {
    "n": "Brendan Franke",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
   },
   "kamonte-grimes": {
    "n": "Kamonte Grimes",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "shawn-hardy": {
    "n": "Shawn Hardy",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "ernest-hausmann": {
    "n": "Ernest Hausmann",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
   },
   "gabe-heins": {
    "n": "Gabe Heins",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
   },
   "chris-hickman": {
    "n": "Chris Hickman",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "trent-hixson": {
    "n": "Trent Hixson",
@@ -8048,8 +8319,10 @@
   "victor-jones": {
    "n": "Victor Jones",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "wyatt-liewer": {
    "n": "Wyatt Liewer",
@@ -8062,8 +8335,10 @@
   "seth-malcom": {
    "n": "Seth Malcom",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "LB"
+   ],
+   "src": "huskermax"
   },
   "omar-manning": {
    "n": "Omar Manning",
@@ -8084,20 +8359,26 @@
   "evan-meyersick": {
    "n": "Evan Meyersick",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "ezra-miller": {
    "n": "Ezra Miller",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
   },
   "riley-moses": {
    "n": "Riley Moses",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
   },
   "cade-mueller": {
    "n": "Cade Mueller",
@@ -8110,8 +8391,10 @@
   "mikey-pauley": {
    "n": "Mikey Pauley",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "QB"
+   ],
+   "src": "huskermax"
   },
   "cameron-pieper": {
    "n": "Cameron Pieper",
@@ -8124,38 +8407,50 @@
   "logan-smothers": {
    "n": "Logan Smothers",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "QB"
+   ],
+   "src": "huskermax"
   },
   "noah-stafursky": {
    "n": "Noah Stafursky",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
   },
   "casey-thompson": {
    "n": "Casey Thompson",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "QB"
+   ],
+   "src": "huskermax"
   },
   "richard-torres": {
    "n": "Richard Torres",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "QB"
+   ],
+   "src": "huskermax"
   },
   "zach-weinmaster": {
    "n": "Zach Weinmaster",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "RB/FB"
+   ],
+   "src": "huskermax"
   },
   "charlie-weinrich": {
    "n": "Charlie Weinrich",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
   },
   "kevin-williams-college": {
    "n": "Kevin Williams Jr.",
@@ -8184,8 +8479,10 @@
   "levi-falck": {
    "n": "Levi Falck",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
   },
   "andrew-bunch": {
    "n": "Andrew Bunch",
@@ -8495,7 +8792,7 @@
    "n": "D.J. Singleton",
    "s": "football",
    "g": [
-    "DB"
+    "WR/TE"
    ],
    "src": "huskermax"
   },
@@ -9180,18 +9477,6 @@
     "CO"
    ],
    "src": "coach"
-  },
-  "brewer-hicklen": {
-   "n": "Brewer Hicklen",
-   "s": "football",
-   "g": [],
-   "src": ""
-  },
-  "jermaine-dye": {
-   "n": "Jermaine Dye",
-   "s": "football",
-   "g": [],
-   "src": ""
   }
  }
 }
