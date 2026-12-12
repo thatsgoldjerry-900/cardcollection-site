@@ -116,6 +116,13 @@
       let par = "";
       const dash = set.indexOf(" - ");
       if (dash > 0) { par = set.slice(dash + 3); set = set.slice(0, dash); }
+      // A letter code after the number belongs to the number ("#64 SR Neil Smith" = card 64 SR; Ian, 2026-12-12). Only known codes and set-name initials
+      // count, since initials can be a player's name ("#169 MJ Melendez", "#110 AJ Bush").
+      const cm = rest.match(/^([A-Z]{1,4})\s+(?=\S)/);
+      if (cm && /^\d+$/.test(num)) {
+        const ini = (set + " " + par).replace(/[^A-Za-z ]/g, " ").split(/\s+/).filter(Boolean).map((w) => w[0].toUpperCase()).join("");
+        if (/^(?:SR|SRE|BI|WP)$/.test(cm[1]) || (cm[1].length > 1 && ini.includes(cm[1]))) { num += " " + cm[1]; rest = rest.slice(cm[0].length); }
+      }
       if (codes && codes.full) rest = rest.replace(codes.text, " ");
       if (DUAL_GRADE.test(rest)) rest = rest.replace(DUAL_GRADE, " ");
       let player = rest.replace(RX.serial, "").replace(/print run of\s*\d+/i, "").replace(RX.grade, "").replace(/\((?:[^)]*)\)/g, "").replace(/\s+(Back|2nd|3rd|\d)$/i, "").replace(/\s{2,}/g, " ").trim();
