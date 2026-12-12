@@ -113,6 +113,17 @@ if os.path.exists(os.path.join(ROOT, "data", "theater-built.json")):
         if _have.get(_k) != _exp[_k]: bad(f"theater-built {_k} differ (run scripts/build_theater.py)", "data/theater-built.json")
     for _x in _e: bad("theater.json", _x)
 
+# data/positions.json (scripts/build_positions.py): same players as players.json, only known groups, and every hand override applied.
+if os.path.exists(os.path.join(ROOT, "data", "positions.json")):
+    _P = load("data", "positions.json"); _known = {p["slug"]: p for p in players + load("data", "players.json").get("cardPlayers", [])}
+    for _s, _v in _P.get("players", {}).items():
+        if _s not in _known: bad("positions: unknown player", _s); continue
+        for _g in _v.get("g", []):
+            if _g not in _P.get("order", {}).get(_v.get("s"), []): bad("positions: unknown group " + str(_g), _s)
+    _ov = load("data", "position-overrides.json") if os.path.exists(os.path.join(ROOT, "data", "position-overrides.json")) else {}
+    for _s, _g in _ov.items():
+        if not _s.startswith("_") and _P.get("players", {}).get(_s, {}).get("g") != _g: bad("positions: override not applied (run scripts/build_positions.py)", _s)
+
 print(f"checked {len(players)} players: letters {sum(1 for p in players if p.get('letters'))}, rosterYears {len(R)}, "
       f"collegeNote {len(N)}, baseballStats {len(B)}, college fills {len(F)}, collegeStats {len(CS)}")
 for n in notes: print("note:", n)

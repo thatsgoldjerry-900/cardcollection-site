@@ -57,6 +57,7 @@ Rule for all of them: **never rewrite researched data automatically.** Edit hand
 | `lists/*.json` | Ian's private spreadsheet lists (approved columns only) | `build_lists.py` in CI | **never committed** (`.gitignore`); locally fetch from the live site (README) |
 | `players.json` | One page of facts per player (`players`, plus `cardPlayers` for custom-card pages) | `build_players.py` then the merges below | no: rebuilt, see "Player data" |
 | `letter-years.json`, `letter-aliases.json` | University letter-winner years by player; name aliases and multi-sport players | `build_letter_years.py` (PDFs by hand), aliases by hand | aliases yes |
+| `positions.json`, `position-overrides.json` | Position Filter groups per player (football QB, WR/TE, RB/FB, OL, DL, LB, DB, K/P/LS, CO; baseball C, 1B, 2B, 3B, SS, OF, P, CO; basketball G, F, C, CO). Menu on card pages, Husker Bios and the autograph lists (app.js `loadPositions`, `cardPositions`). About a third of football players have no position text anywhere and show under All Positions only | `build_positions.py` (reads players.json, pfa-bio, huskers-bio; run by hand after player data changes), fixes by slug in the overrides file | overrides yes |
 | `roster-years.json` | CollegeFootballData roster seasons for players with no Nebraska range | `build_roster_years.py` | no |
 | `college-notes.json` | Ian's hand-written Nebraska years and "also played at" lines | nobody (hand) | yes |
 | `college-fills.json` | College stats filled from box scores or the record book | the two `college_from_*.py` scripts | no |

@@ -1,0 +1,1 @@
+{"_help": "Hand fixes for the Position filter, by player slug: {\"some-slug\": [\"WR/TE\", \"DB\"]}. Groups: football QB, WR/TE, RB/FB, OL, DL, LB, DB, K/P/LS, CO; baseball C, 1B, 2B, 3B, SS, OF, P, CO; basketball G, F, C, CO. Wins over every other source. Run scripts/build_positions.py after editing."}

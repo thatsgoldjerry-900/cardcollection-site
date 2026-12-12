@@ -1921,3 +1921,6 @@ a.st-bdg:hover{border-color:var(--acc)}
 .hub-ph.land.fd,.pm-ph.land.fd{width:auto;height:auto;min-height:0}
 @media(max-width:760px){.hub-ph.land,.hub-ph .fd-th{--M:120px}}
 .b-need.b-have{border-style:solid;border-color:rgba(255,255,255,.28);color:rgba(255,255,255,.82)}.b-need.b-have small{letter-spacing:.06em;padding:0 4px}
+/* Position filter (Ian, 2026-12-12) */
+select[hidden]{display:none}
+#pos,#hub-pos,#ck-pos{max-width:11em}

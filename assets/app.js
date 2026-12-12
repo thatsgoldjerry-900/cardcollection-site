@@ -280,7 +280,7 @@
   const SORTS = [["new", "Newest Added"], ["old", "Year: Oldest First"], ["recent", "Year: Newest First"], ["az", "A–Z"], ["serial", "Lowest Print Run"]];
   // A page's own default order: oldest to newest everywhere (Ian, 2026-11-26), except Rarest Cards (by print run) and Recent Additions (newest added).
   const defaultSort = (key) => ({ rarest: "serial", recent: "new" })[key] || "old";
-  const state = { filters: new Set(), sort: "old", decade: "", team: "", list: [], shown: 0, q: "", where: null };
+  const state = { filters: new Set(), sort: "old", decade: "", team: "", pos: "", cpos: null, list: [], shown: 0, q: "", where: null };
 
   const SET_COLLATOR = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
   const setOrder = (a, b) => SET_COLLATOR.compare(a.name.replace(/^\d{4}(?:-\d{2})?\s+/, ""), b.name.replace(/^\d{4}(?:-\d{2})?\s+/, ""));
@@ -908,7 +908,7 @@
           <div class="tools-r">${binderBtn()}${(sec || slug === "customs") && gi < 0 ? `<button type="button" class="btn" data-share-c="${slug}" aria-label="Share this collection">Share</button>` : ""}<span class="count" id="count"></span>${(() => { const ds = [...new Set(base.filter((c) => c.year < 9999).map((c) => Math.floor(c.year / 10) * 10))].sort((a, b) => b - a);
             const teams = [...new Set(base.map((c) => c.team).filter(Boolean))].sort((a, b) => a.localeCompare(b));
             const tm = teams.length ? `<label class="sr" for="tm">Team</label><select id="tm"><option value="">All Teams</option>${teams.map((t) => `<option value="${esc(t)}"${state.team === t ? " selected" : ""}>${esc(t)} (${fmt(base.filter((c) => c.team === t).length)})</option>`).join("")}</select>` : "";
-            return tm + (ds.length > 1 ? `<label class="sr" for="yr">Years</label><select id="yr"><option value="">All Years</option>${ds.map((d) => `<option value="${d}"${state.decade === String(d) ? " selected" : ""}>${d}s</option>`).join("")}</select>` : ""); })()}<label class="sr" for="sort">Sort</label><select id="sort">${SORTS.map(([k, l]) => `<option value="${k}"${state.sort === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+            return tm + (ds.length > 1 ? `<label class="sr" for="yr">Years</label><select id="yr"><option value="">All Years</option>${ds.map((d) => `<option value="${d}"${state.decade === String(d) ? " selected" : ""}>${d}s</option>`).join("")}</select>` : ""); })()}<label class="sr" for="pos">Position</label><select id="pos" hidden></select><label class="sr" for="sort">Sort</label><select id="sort">${SORTS.map(([k, l]) => `<option value="${k}"${state.sort === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
         </div>
         <div class="grid" id="grid"></div><div class="sentinel" id="sentinel"></div><p class="c-logo-cr" id="c-logo-cr"></p>
       </div></div>`;
@@ -921,8 +921,9 @@
       if (state.decade) list = list.filter((c) => Math.floor(c.year / 10) * 10 === +state.decade);   // the Years menu
       if (state.team && (!$("#tm") || $("#tm").value !== state.team)) state.team = "";
       if (state.team) list = list.filter((c) => c.team === state.team);   // the Team menu (team subfolders in Drive)
+      if (state.pos && state.cpos) list = list.filter((c) => (state.cpos.get(c.i) || new Set()).has(state.pos));   // the Position menu
       state.list = sortList(list, state.sort); state.shown = 0;
-      $("#grid").innerHTML = state.list.length ? "" : `<p class="empty">${state.pq ? `No cards on this page match “${esc(state.pq)}”. <button type="button" class="linkbtn" data-site-search>Search the whole site</button>` : slug === "customs" && state.filters.has("nonsport") ? "Non-sport customs, like my Sonic the Hedgehog cards, are coming soon." : state.filters.size ? "No cards match. Try removing a filter or a search word." : `No cards match “${esc(state.q)}”. Try a player (Alex Gordon), a set (Triple Threads) or a year (2013).`}</p>`;
+      $("#grid").innerHTML = state.list.length ? "" : `<p class="empty">${state.pq ? `No cards on this page match “${esc(state.pq)}”. <button type="button" class="linkbtn" data-site-search>Search the whole site</button>` : slug === "customs" && state.filters.has("nonsport") ? "Non-sport customs, like my Sonic the Hedgehog cards, are coming soon." : state.filters.size || state.pos ? "No cards match. Try removing a filter or a search word." : `No cards match “${esc(state.q)}”. Try a player (Alex Gordon), a set (Triple Threads) or a year (2013).`}</p>`;
       $("#count").textContent = `${fmt(state.list.length)} ${sec && sec.kind === "want" ? "item" : "scan"}${state.list.length === 1 ? "" : "s"}`;
       more();
     };
@@ -940,10 +941,20 @@
     $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; apply(); syncURL(); });
     $("#yr")?.addEventListener("change", (e) => { state.decade = e.target.value; apply(); syncURL(); });
     $("#tm")?.addEventListener("change", (e) => { state.team = e.target.value; apply(); syncURL(); pageBg(""); drawLogos(slug); });
+    $("#pos").addEventListener("change", (e) => { state.pos = e.target.value; apply(); syncURL(); });
+    // The Position menu appears once the position file is in, and only when some card on this page shows a player with a position on file.
+    state.cpos = null;
+    loadPositions(() => { if (!$("#pos") || $("#pos").dataset.done) return;
+      const cp = cardPositions(base), counts = new Map(), mine = new Set(base.map((c) => c.i));
+      cp.forEach((set, i) => { if (mine.has(i)) set.forEach((k) => counts.set(k, (counts.get(k) || 0) + 1)); });
+      if (state.pos && !counts.has(state.pos)) state.pos = "";
+      $("#pos").dataset.done = "1"; state.cpos = cp;
+      if (counts.size) { $("#pos").innerHTML = posOptions(counts, state.pos); $("#pos").hidden = false; }
+      if (state.pos) apply(); });
     drawLogos(slug);
     pageApply = slug === "search" ? null : apply; scopeUI();   // the search box can now filter this page
     apply();
-    if (state.filters.size || state.sort !== defaultSort(state.where)) syncURL();
+    if (state.filters.size || state.pos || state.sort !== defaultSort(state.where)) syncURL();
     io.observe($("#sentinel"));
     if (slug === "search") playerMatches(q, state.q);
   }
@@ -1031,7 +1042,7 @@
 
   /* ---------- Husker checklist (from the private master, published columns only) ---------- */
   let CHECK = null;
-  const CK = { list: 0, q: "", show: "all", sort: "year", dir: 1 };
+  const CK = { list: 0, q: "", show: "all", sort: "year", dir: 1, pos: "" };
   // Autograph list sorting: Year (the list's own order, the default), last name, NFL games played, or need/have (needs first).
   const CK_SORTS = [["year", "Year"], ["name", "Last name"], ["games", "Games played"], ["have", "Need / Have"], ["signed", "Signed on"]];
   const lastName = (n) => { const w = String(n).replace(/["“][^"”]*["”]/g, " ").replace(/\b(jr|sr|ii|iii|iv)\b\.?/gi, " ").replace(/[.,]/g, " ").trim().split(/\s+/); return (w[w.length - 1] + " " + w.slice(0, -1).join(" ")).toLowerCase(); };
@@ -1049,6 +1060,45 @@
     const base = Object.keys(sp).find((k) => m === k.toLowerCase() + " " + sp[k]);
     return base ? t.includes(" " + m + " ") : true;
   };
+  /* ---------- Position filter (Ian, 2026-12-12) ----------
+     data/positions.json (scripts/build_positions.py, hand fixes in data/position-overrides.json): each player's groups. Football: QB, WR/TE, RB/FB, OL, DL, LB, DB, K/P/LS, CO;
+     baseball: C, 1B, 2B, 3B, SS, OF, P, CO; basketball: G, F, C, CO. The Position menu is on card pages, Husker Bios and the autograph lists; a player with no
+     position on file shows under All Positions only. Menu values are "sport|group" because C and CO mean different things in different sports. */
+  let POS = null, POS_LOAD = null;
+  const POS_SPORTS = [["football", "Football"], ["baseball", "Baseball"], ["basketball", "Basketball"]];
+  function loadPositions(cb) {
+    if (POS) return cb();
+    (POS_LOAD = POS_LOAD || fetch("data/positions.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)).then((d) => {
+      if (!POS) {
+        const by = new Map(), list = Object.values((d && d.players) || {});
+        list.forEach((x) => { const k = x.s + "|" + norm(x.n); by.set(k, [...new Set([...(by.get(k) || []), ...x.g])]); });
+        POS = { order: (d && d.order) || {}, by, list: list.filter((x) => x.g.length) };
+      }
+      cb();
+    });
+  }
+  const posOf = (name, sport) => (POS && POS.by.get(sport + "|" + norm(name))) || [];
+  // Menu options from counts ("sport|group" → number): groups follow Ian's order; sports get headings only when a page has more than one.
+  function posOptions(counts, cur) {
+    const sports = POS_SPORTS.filter(([k]) => ((POS && POS.order[k]) || []).some((g) => counts.get(k + "|" + g)));
+    const opt = (k, g) => `<option value="${k}|${g}"${cur === k + "|" + g ? " selected" : ""}>${esc(g)} (${fmt(counts.get(k + "|" + g))})</option>`;
+    return `<option value="">All Positions</option>` + sports.map(([k, t]) => { const o = POS.order[k].filter((g) => counts.get(k + "|" + g)).map((g) => opt(k, g)).join(""); return sports.length > 1 ? `<optgroup label="${t}">${o}</optgroup>` : o; }).join("");
+  }
+  // Which cards show which positions: a card shows a player when his name is in the card's name (the same match the player pages use), within his sport's section.
+  function cardPositions(cards) {
+    const words = new Map(), AL = (DATA && DATA.site.playerAliases) || {}, out = new Map();
+    cards.forEach((c) => { const m = c.name.match(/\(\s*hand signed by ([^)]+)\)/i), t = " " + norm(m ? m[1] : c.name) + " ";
+      new Set(t.trim().split(" ")).forEach((w) => { const a = words.get(w); if (a) a.push([c, t]); else words.set(w, [[c, t]]); }); });
+    POS.list.forEach((x) => [x.n, ...(AL[x.n] || [])].forEach((nm) => {
+      const n = norm(nm); if (n.split(" ").length < 2) return;
+      (words.get(n.split(" ")[0]) || []).forEach(([c, t]) => {
+        const sl = (SECTIONS[c.si] || {}).slug || "", only = (sl.match(/^husker-(\w+)/) || [])[1];
+        if ((only && !SECTIONS[c.si].customs && only !== x.s) || !t.includes(" " + n + " ") || !suffixOk(x.n, c.name)) return;
+        const set = out.get(c.i) || out.set(c.i, new Set()).get(c.i); x.g.forEach((g) => set.add(x.s + "|" + g));
+      });
+    }));
+    return out;
+  }
   function scansFor(name, sport = "football") {
     if (!scanIndex[sport]) {
       // A sport ("football" → my Nebraska football section) or a section slug ("royals", for cardPlayers).
@@ -1140,7 +1190,7 @@
         .then((d) => { SPORTTEAMS = d; checklist(which); });
       return;
     }
-    if (CK.page !== page.path) { CK.page = page.path; CK.q = ""; CK.show = "all"; }
+    if (CK.page !== page.path) { CK.page = page.path; CK.q = ""; CK.show = "all"; CK.pos = ""; }
     const l = CHECK.lists[CK.list], ai = l.columns.indexOf("Autograph"), si = l.columns.indexOf("Signed");
     let n = 0, y = 0; const types = {};
     l.groups.forEach((g) => g.rows.forEach((r) => { n++; if (r[ai] === "Yes") y++; if (si >= 0 && r[si]) types[r[si]] = (types[r[si]] || 0) + 1; }));
@@ -1172,6 +1222,7 @@
           <div class="tools">
             <div class="chips" role="group" aria-label="Show">${[["all", "Everyone"], ["have", "Have"], ["need", "Need"]].map(([k, t]) => `<button type="button" class="chip" data-show="${k}" aria-pressed="${CK.show === k}">${t}</button>`).join("")}</div>
             <div class="tools-r"><label class="sr" for="ck-q">Search this list</label><input id="ck-q" class="ck-q" type="search" placeholder="Find a player" value="${esc(CK.q)}">
+              <label class="sr" for="ck-pos">Position</label><select id="ck-pos" hidden></select>
               <label class="sr" for="ck-sort">Sort</label><select id="ck-sort">${CK_SORTS.filter(([k]) => (k !== "games" || CHECK.lists[CK.list].columns.includes("NFL Games Played")) && (k !== "signed" || CHECK.lists[CK.list].columns.includes("Signed"))).map(([k, t]) => `<option value="${k}"${CK.sort === k ? " selected" : ""}>Sort: ${t}</option>`).join("")}</select><span class="count" id="ck-count"></span></div>
           </div>
           <div class="ck-table" id="ck-table"></div>
@@ -1185,9 +1236,17 @@
       $("#ck-sort").value = CK.sort; table(); });
     $(".ck .chips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; CK.show = b.dataset.show; document.querySelectorAll(".ck .chip").forEach((x) => x.setAttribute("aria-pressed", x === b)); table(); });
     $("#ck-q").addEventListener("input", (e) => { CK.q = e.target.value.trim(); table(); });
+    $("#ck-pos").addEventListener("change", (e) => { CK.pos = e.target.value; table(); });
     state.list = showcase;
     if (showcase.length === 3 && pool.length > 3) cycleFan(pool, showcase);
     table();
+    loadPositions(() => {
+      const sp = SPORT_OF_LIST[l.slug], counts = new Map(), sel = $("#ck-pos"); if (!sel) return;
+      l.groups.forEach((g) => g.rows.forEach((r) => posOf(r[0], sp).forEach((x) => counts.set(sp + "|" + x, (counts.get(sp + "|" + x) || 0) + 1))));
+      if (!counts.size) return;
+      sel.innerHTML = posOptions(counts, CK.pos); sel.hidden = false;
+      if (CK.pos) table();
+    });
   }
   // Every 5 seconds one of the three cards fades out and a different player's autograph fades in,
   // taking turns left to right. Pauses under the mouse, in a background tab, and for reduced motion.
@@ -1222,7 +1281,7 @@
     const label = (c) => (c === "Signed" ? "Signed on" : c);
     // A name that finds nobody tries the closest spelling among this list's players ("ndamukong sue" → "ndamukong suh").
     let q = CK.q.toLowerCase(), fixedQ = null;
-    const passes = (r, qq) => (CK.show === "all" || (CK.show === "have") === (r[ai] === "Yes")) && (!qq || playerMatch(r[0], qq, r.slice(1).join(" ")));
+    const passes = (r, qq) => (CK.show === "all" || (CK.show === "have") === (r[ai] === "Yes")) && (!qq || playerMatch(r[0], qq, r.slice(1).join(" "))) && (!CK.pos || posOf(r[0], SPORT_OF_LIST[l.slug]).some((g) => SPORT_OF_LIST[l.slug] + "|" + g === CK.pos));
     if (q && !l.groups.some((g) => g.rows.some((r) => passes(r, q)))) {
       const f = fixPlayerQuery(q, l.groups.flatMap((g) => g.rows.map((r) => r[0])), (f) => l.groups.some((g) => g.rows.some((r) => passes(r, f))));
       if (f) { q = f; fixedQ = f; }
@@ -1315,7 +1374,7 @@
   const HUB_CHIPS = [["t1", "NFL Tier 1"], ["t2", "NFL Tier 2"], ["fb", "All Football"], ["mlb", "MLB"], ["nba", "NBA"], ["coach", "Husker Coaches"], ["all", "Everyone"]];
   const HUB_SETS = { all: () => true, t1: (p) => p.listSlug === "nfl-tier-1-huskers", t2: (p) => p.listSlug === "nfl-tier-2-huskers", fb: (p) => p.sport === "football" && !p.coach,
     mlb: (p) => p.group === "mlb", nba: (p) => p.group === "nba", coach: (p) => p.coach };
-  const HUB = { q: "", show: "t1", sort: "scans", shown: 0, rows: [] };
+  const HUB = { q: "", show: "t1", sort: "scans", shown: 0, rows: [], pos: "" };
   // Nebraska Football Hall of Fame (data/hall-of-fame.json, from huskers.com). A player matches on his name
   // (nicknames, Jr. and punctuation aside) and, for players, Nebraska years that line up with his.
   let HOF = null, HOFN = null, CHOF = null, CHOFN = null, PROHOF = {}, PROHOFURL = {};
@@ -1668,6 +1727,7 @@
         <div class="tools">
           <div class="chips" role="group" aria-label="Show">${HUB_CHIPS.map(([k, t]) => `<button type="button" class="chip" data-show="${k}" aria-pressed="${HUB.show === k}">${t}</button>`).join("")}</div>
           <div class="tools-r"><label class="sr" for="hub-q">Find a player</label><input id="hub-q" class="ck-q" type="search" placeholder="Find a player" value="${esc(HUB.q)}">
+            <label class="sr" for="hub-pos">Position</label><select id="hub-pos" hidden></select>
             <label class="sr" for="hub-sort">Sort</label><select id="hub-sort">${[["scans", "With autographs first"], ["new", "Newest first"], ["old", "Oldest first"], ["most", "Most NFL games"], ["fewest", "Fewest NFL games"], ["az", "A–Z"]].map(([k, t]) => `<option value="${k}"${HUB.sort === k ? " selected" : ""}>${t}</option>`).join("")}</select>
             <span class="count" id="hub-count"></span></div>
         </div>
@@ -1676,7 +1736,13 @@
       const apply = () => {
         let q = HUB.q; HUB.fixed = null;
         const shownBy = HUB_SETS[HUB.show] || HUB_SETS.all;
-        const hits = (qq) => all.filter((p) => shownBy(p) && (!qq || playerMatch(p.name, qq)));
+        let hits = (qq) => all.filter((p) => shownBy(p) && (!qq || playerMatch(p.name, qq)));
+        // Position menu (Ian, 2026-12-12): the groups of the players this button shows, counted before any search or position pick.
+        const counts = new Map(); if (POS) all.filter(shownBy).forEach((p) => posOf(p.name, p.sport).forEach((g) => { const k = p.sport + "|" + g; counts.set(k, (counts.get(k) || 0) + 1); }));
+        if (HUB.pos && !counts.has(HUB.pos)) HUB.pos = "";
+        if (POS) { $("#hub-pos").innerHTML = posOptions(counts, HUB.pos); $("#hub-pos").hidden = !counts.size; }
+        const atPos = (p) => !HUB.pos || posOf(p.name, p.sport).some((g) => p.sport + "|" + g === HUB.pos);
+        const hits0 = hits; hits = (qq) => hits0(qq).filter(atPos);
         HUB.rows = hits(q);
         if (q && !HUB.rows.length) { const f = fixPlayerQuery(q, all.map((p) => p.name), (f) => hits(f).length > 0); if (f) { HUB.fixed = f; HUB.rows = hits(f); } }
         // The checklist is newest first; "with autographs first" keeps that order within each group.
@@ -1692,7 +1758,9 @@
       $(".hub .chips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; HUB.show = b.dataset.show; document.querySelectorAll(".hub .chip").forEach((x) => x.setAttribute("aria-pressed", x === b)); apply(); });
       $("#hub-q").addEventListener("input", (e) => { HUB.q = e.target.value.trim(); apply(); });
       $("#hub-sort").addEventListener("change", (e) => { HUB.sort = e.target.value; apply(); });
+      $("#hub-pos").addEventListener("change", (e) => { HUB.pos = e.target.value; apply(); });
       apply(); hubIO.observe($("#hub-more"));
+      loadPositions(() => { if ($("#hub-pos") && !$("#hub-pos").dataset.done) { $("#hub-pos").dataset.done = "1"; apply(); } });
       // The player file is only for nickname matching in the search box (and the next page): load it now that the list is showing.
       if (!PLAYERS) fetch("data/players.json").then((r) => (r.ok ? r.json() : null)).then((d) => { if (!d || PLAYERS) return; PLAYERS = withCardBios(d); ALIAS_CACHE.clear(); if (HUB.q && $("#hub-list")) apply(); }).catch(() => {});
     }, true);
@@ -3735,7 +3803,7 @@ ${scanBox}
     // Moving between groups of the same collection keeps them.
     const prm = new URLSearchParams(qs), fs = (prm.get("f") || "").split(",").filter((k) => [...FILTERS, ...CUSTOM_FILTERS, INSCR].some(([x]) => x === k));
     const so = SORTS.some(([k]) => k === prm.get("sort")) ? prm.get("sort") : null;
-    if (qs || key !== state.where) { state.filters = new Set(fs); state.sort = so || defaultSort(key); state.decade = /^\d{4}$/.test(prm.get("y") || "") ? prm.get("y") : ""; state.team = prm.get("t") || ""; }
+    if (qs || key !== state.where) { state.filters = new Set(fs); state.sort = so || defaultSort(key); state.decade = /^\d{4}$/.test(prm.get("y") || "") ? prm.get("y") : ""; state.team = prm.get("t") || ""; state.pos = prm.get("p") || ""; }
     state.where = key;
     if (a !== "search") { state.q = ""; $("#q").value = ""; }
     state.pq = ""; pageApply = null; setScope("page"); scopeUI();   // each page starts with the box on "This page"
@@ -3832,6 +3900,7 @@ ${scanBox}
     if (state.sort !== defaultSort(state.where)) p.push("sort=" + state.sort);
     if (state.decade) p.push("y=" + state.decade);
     if (state.team) p.push("t=" + encodeURIComponent(state.team));
+    if (state.pos) p.push("p=" + encodeURIComponent(state.pos));
     history.replaceState(history.state, "", toURL(HASH().split("?")[0] + (p.length ? "?" + p.join("&") : "")));
   }
   window.addEventListener("hashchange", route);
