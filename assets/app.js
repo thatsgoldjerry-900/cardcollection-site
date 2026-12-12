@@ -3188,7 +3188,9 @@
     const D = window.TRK, all = D.players.filter((r) => !r.coach), pc = (n, t) => (t ? Math.floor((n / t) * 100) : 0);
     const bar = (label, n, t, note = "") => `<div class="tk-bar"><div class="tk-top"><b>${esc(label)}</b><span>${fmt(n)} of ${fmt(t)} · <strong>${pc(n, t)}%</strong></span></div><div class="bar"><i style="width:${t ? (n / t) * 100 : 0}%"></i></div>${note ? `<small>${note}</small>` : ""}</div>`;
     const byList = (rows, ok) => [...new Set(rows.map((r) => r.list))].sort().map((l) => { const g = rows.filter((r) => r.list === l); return bar(l, g.filter(ok).length, g.length); }).join("");
-    const names = (rows, why) => rows.length ? `<details class="tk-more"><summary>${fmt(rows.length)} to go</summary><ul>${rows.map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a>${why ? ` <em>${esc(why(r))}</em>` : ""}</li>`).join("")}</ul></details>` : "";
+    // Every list of players still to do is sorted by last name (Ian, 2026-12-12).
+    const byLast = (rows, f = (r) => r.name) => [...rows].sort((a, b) => lastName(f(a)).localeCompare(lastName(f(b))));
+    const names = (rows, why) => rows.length ? `<details class="tk-more"><summary>${fmt(rows.length)} to go</summary><ul>${byLast(rows).map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a>${why ? ` <em>${esc(why(r))}</em>` : ""}</li>`).join("")}</ul></details>` : "";
     // Rainbows: every group with a scan; versions I have scanned vs versions in my TCDb collection I haven't scanned yet.
     const rb = [];
     RAINBOWS || rainbowOf(CARDS[0] || {});
@@ -3213,7 +3215,7 @@
     // Autograph scans: players I have an autograph from whose page still says "Scan coming soon" (what he signed is in r.soon).
     const scanRows = haveRows.filter((r) => !r.coach), soonRows = scanRows.filter((r) => r.soon), soonTypes = [...new Set(soonRows.map((r) => r.soon))].sort((x, y) => soonRows.filter((r) => r.soon === y).length - soonRows.filter((r) => r.soon === x).length);
     const scanBox = D.players.some((r) => r.soon !== undefined) ? `<section class="st-box"><h2>Autograph Scans</h2>${bar("Players with an autograph scan on their page", scanRows.length - soonRows.length, scanRows.length, "Of players I have an autograph from. The rest say \u201cScan coming soon\u201d until a card or Fan Day crop is added.")}
-        ${soonTypes.map((t) => { const g = soonRows.filter((r) => r.soon === t); return `<details class="tk-more"><summary>${fmt(g.length)} signed ${esc(t)}</summary><ul>${g.map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a> <em>${esc(r.list)}</em></li>`).join("")}</ul></details>`; }).join("")}</section>` : "";
+        ${soonTypes.map((t) => { const g = soonRows.filter((r) => r.soon === t); return `<details class="tk-more"><summary>${fmt(g.length)} signed ${esc(t)}</summary><ul>${byLast(g).map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a> <em>${esc(r.list)}</em></li>`).join("")}</ul></details>`; }).join("")}</section>` : "";
     const dataChecks = all.filter((r) => r.check && r.check.length), stale = all.filter((r) => r.stale);
     const wide = all.filter((r) => r.wide), pgWide = Object.entries(D.pages || {});
     const metric = (k, label, d, t) => ({ k, label, d, t });
@@ -3234,13 +3236,13 @@
       const pts = scores.map((x, i) => `${(i * st).toFixed(1)},${(h - 4 - ((x.s - lo) / (hi - lo || 1)) * (h - 8)).toFixed(1)}`).join(" ");
       return `<svg class="tk-sc-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Score by day, ${scores[0].s} to ${nowS}"><polyline fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" points="${pts}"/></svg><div class="tk-sc-axis"><span>${esc(scores[0].date)}</span><span>${lo}–${hi}</span><span>${esc(scores[scores.length - 1].date)}</span></div>`; })();
     const scoreBox = nowS == null ? "" : `<section class="st-box tk-score"><div class="tk-sc-num"><b>${nowS}</b><span>/ 100</span><em>Site completeness score</em></div><div class="tk-sc-graph">${scoreChart}</div></section>`;
-    const extra = () => { const H = hofDone(), hp = (g) => bar(g.label, g.got.length, g.pl.length), hm = (g) => (g.miss.length ? `<details class="tk-more"><summary>${fmt(g.miss.length)} without a page</summary><ul>${g.miss.map((m) => `<li>${esc(m.name)} <em>class of ${m.class}</em></li>`).join("")}</ul></details>` : "");
+    const extra = () => { const H = hofDone(), hp = (g) => bar(g.label, g.got.length, g.pl.length), hm = (g) => (g.miss.length ? `<details class="tk-more"><summary>${fmt(g.miss.length)} without a page</summary><ul>${byLast(g.miss, (m) => m.name).map((m) => `<li>${esc(m.name)} <em>class of ${m.class}</em></li>`).join("")}</ul></details>` : "");
       return `<section class="st-box"><h2>Hall of Fame</h2>${bar("Nebraska Football Hall of Fame players with a page", H.neb.got.length, H.neb.pl.length, "Coach inductees aren't counted.")}${hm(H.neb)}
         ${bar("College Football Hall of Fame players with a page", H.col.got.length, H.col.pl.length, "Player pages show this honor; lists don't have a College mark yet.")}${hm(H.col)}
         ${bar("Pro Football Hall of Fame players with a page", H.pro[0].length, H.pro[1].length)}</section>
 ${scanBox}
             <section class="st-box"><h2>Neon Signatures</h2>${bar("Players with a neon signature", sigs.length, haveRows.length, "Of players I have an autograph from. Only complete, clean signatures qualify, so this won't reach 100%.")}
-        ${sigOpen.length ? `<details class="tk-more"><summary>${fmt(sigOpen.length)} autograph players without one</summary><ul>${sigOpen.map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a></li>`).join("")}</ul></details>` : ""}</section>`; };
+        ${sigOpen.length ? `<details class="tk-more"><summary>${fmt(sigOpen.length)} autograph players without one</summary><ul>${byLast(sigOpen).map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a></li>`).join("")}</ul></details>` : ""}</section>`; };
     $("#app").innerHTML = `<div class="wrap stp tk">
       <div class="c-head"><div class="kick">Behind the scenes</div><h1>Site Completeness</h1><p>What's finished and what's still missing across the player pages and rainbows. Player numbers were last counted ${esc(D.built || "")}; rainbows are live.</p></div>
       ${scoreBox}
@@ -3256,12 +3258,13 @@ ${scanBox}
       <section class="st-box"><h2>Pro Stats</h2>${bar("Players showing pro stats", stRows.filter((r) => r.proStats).length, stRows.length, "Left out: football players not on NFL Tier 1, offensive linemen, long snappers and players with no pro games.")}${sport(stRows, (r) => r.proStats)}${names(stRows.filter((r) => !r.proStats), (r) => r.pos)}</section>
       <section class="st-box"><h2>College Stats</h2>${bar("Players showing college stats", csRows.filter((r) => r.collegeStats).length, csRows.length, "Players whose final season was 1962 or later.")}${sport(csRows, (r) => r.collegeStats)}${names(csRows.filter((r) => !r.collegeStats), (r) => r.sport)}</section>
       <div id="tk-hof">${(HOF && CHOF) ? extra() : ""}</div>
+      <section class="st-box"><h2>Positions</h2><div id="tk-pos"><p class="muted">Counting…</p></div></section>
       <section class="st-box"><h2>TCDb Collection Scanned</h2><div id="tk-tcdb"><p class="muted">Counting…</p></div></section>
       <section class="st-box"><h2>Data Checks</h2>${bar("Players with no warnings", all.length - dataChecks.length, all.length, "Wikipedia's Nebraska years versus my final year and the letter years.")}
-        ${dataChecks.length ? `<details class="tk-more"><summary>${fmt(dataChecks.length)} year mismatches</summary><ul>${dataChecks.map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a> <em>${esc(r.check.join("; "))}</em></li>`).join("")}</ul></details>` : ""}
-        ${stale.length ? `<details class="tk-more"><summary>${fmt(stale.length)} bios that may be out of date</summary><ul>${stale.map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a> <em>intro reads as current, last pro year is old</em></li>`).join("")}</ul></details>` : ""}</section>
+        ${dataChecks.length ? `<details class="tk-more"><summary>${fmt(dataChecks.length)} year mismatches</summary><ul>${byLast(dataChecks).map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a> <em>${esc(r.check.join("; "))}</em></li>`).join("")}</ul></details>` : ""}
+        ${stale.length ? `<details class="tk-more"><summary>${fmt(stale.length)} bios that may be out of date</summary><ul>${byLast(stale).map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a> <em>intro reads as current, last pro year is old</em></li>`).join("")}</ul></details>` : ""}</section>
       <section class="st-box"><h2>Phone Check</h2>${bar("Pages that fit a 390px screen", all.length + pgWide.length - wide.length - pgWide.filter(([, v]) => v).length, all.length + pgWide.length, "Player pages and the main site pages, measured when the numbers were last counted.")}
-        ${wide.length + pgWide.filter(([, v]) => v).length ? `<details class="tk-more"><summary>${fmt(wide.length + pgWide.filter(([, v]) => v).length)} pages too wide</summary><ul>${pgWide.filter(([, v]) => v).map(([k, v]) => `<li><a href="#/${esc(k === "home" ? "" : k)}">${esc(k)}</a> <em>${v.px}px over · ${esc(v.el)}</em></li>`).join("")}${wide.map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a> <em>${r.wide.px}px over · ${esc(r.wide.el)}</em></li>`).join("")}</ul></details>` : ""}</section>
+        ${wide.length + pgWide.filter(([, v]) => v).length ? `<details class="tk-more"><summary>${fmt(wide.length + pgWide.filter(([, v]) => v).length)} pages too wide</summary><ul>${pgWide.filter(([, v]) => v).map(([k, v]) => `<li><a href="#/${esc(k === "home" ? "" : k)}">${esc(k)}</a> <em>${v.px}px over · ${esc(v.el)}</em></li>`).join("")}${byLast(wide).map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a> <em>${r.wide.px}px over · ${esc(r.wide.el)}</em></li>`).join("")}</ul></details>` : ""}</section>
       <section class="st-box"><h2>NFL Team Years</h2>${(() => { const yr = all.filter((r) => r.pro || (r.undatedTeams || []).length), no = yr.filter((r) => (r.undatedTeams || []).length), pfa = yr.reduce((n, r) => n + (r.pfaBars || 0), 0);
         return bar("Players with a year on every team", yr.length - no.length, yr.length, `${fmt(pfa)} team stops get their years from Pro Football Archives. The rest come from my notes or Wikipedia.`) + names(no, (r) => r.undatedTeams.join(", ")); })()}</section>
       <section class="st-box"><h2>Players with No Wikipedia Article</h2>${(() => { const nw = all.filter((r) => !r.bio); return bar("Players with no Wikipedia bio", nw.length, all.length, "These pages need a short huskers.com summary of their own.") + byList(all, (r) => !r.bio) + names(nw, (r) => r.list); })()}</section>
@@ -3269,7 +3272,7 @@ ${scanBox}
         return `<section class="st-box"><h2>Launch Readiness</h2>
           <ul class="tk-checks">${L.setup.map(([t, ok]) => `<li class="${ok ? "ok" : ""}"><i>${ck(ok)}</i>${esc(t)}</li>`).join("")}</ul>
           ${bar("Players with a crawlable page in the sitemap", L.crawl.inSitemap, L.crawl.total, "Plain pages for search engines, one per player.")}
-          ${L.crawl.missingPage.length || L.crawl.missingSitemap.length ? `<details class="tk-more"><summary>${fmt(L.crawl.missingPage.length + L.crawl.missingSitemap.length)} missing</summary><ul>${L.crawl.missingPage.map((n) => `<li>${esc(n)} <em>no page</em></li>`).join("")}${L.crawl.missingSitemap.map((n) => `<li>${esc(n)} <em>not in sitemap</em></li>`).join("")}</ul></details>` : ""}
+          ${L.crawl.missingPage.length || L.crawl.missingSitemap.length ? `<details class="tk-more"><summary>${fmt(L.crawl.missingPage.length + L.crawl.missingSitemap.length)} missing</summary><ul>${[...L.crawl.missingPage].sort((a, b) => lastName(a).localeCompare(lastName(b))).map((n) => `<li>${esc(n)} <em>no page</em></li>`).join("")}${[...L.crawl.missingSitemap].sort((a, b) => lastName(a).localeCompare(lastName(b))).map((n) => `<li>${esc(n)} <em>not in sitemap</em></li>`).join("")}</ul></details>` : ""}
           ${bar("Pages with a complete link preview", L.previews.ok, L.previews.pages, `Each needs a title, description and picture.${L.previews.duplicateTitles ? ` ${fmt(L.previews.duplicateTitles)} pages share a title with another page.` : ""}`)}
           ${L.previews.problems.length ? `<details class="tk-more"><summary>${fmt(L.previews.problems.length)} with problems</summary><ul>${L.previews.problems.map(([p, w]) => `<li>${esc(p)} <em>${esc(w)}</em></li>`).join("")}</ul></details>` : ""}
           ${(L.previews.duplicates || []).length ? `<details class="tk-more"><summary>Shared page titles</summary><ul>${L.previews.duplicates.map(([t, v]) => `<li>${esc(t)} <em>${esc(v.join(", "))}</em></li>`).join("")}</ul></details>` : ""}
@@ -3292,6 +3295,8 @@ ${scanBox}
     // Live numbers for the history (the scraper reads window.TRK_LIVE).
     const live = { rainbowScans: [rbS, rbS + rbU] }; window.TRK_LIVE = live;
     hofLoad.then(() => { const H = hofDone(); live.hof = [H.neb.got.length + H.col.got.length + H.pro[0].length, H.neb.pl.length + H.col.pl.length + H.pro[1].length]; $("#tk-hof").innerHTML = extra(); });
+    const pe = $("#tk-pos"); if (pe) loadPositions(() => { const has = (r) => posOf(r.name, r.sport).length > 0, miss = all.filter((r) => !has(r));
+        pe.innerHTML = bar("Players with a position", all.length - miss.length, all.length, "Drives the Position filter. Fix a missing one in data/position-overrides.json.") + sport(all, has) + names(miss, (r) => r.sport); });
     tcdbCoverage().then((res) => { live.tcdb = [res.reduce((n, x) => n + x.got, 0), res.reduce((n, x) => n + x.total, 0)];
       const el = $("#tk-tcdb"); if (el) el.innerHTML = res.map((x) => bar(x.label, x.got, x.total, x.skip ? `${fmt(x.skip)} more can't be matched by number (no set card number).` : "")).join("") + `<p class="muted">Matched by year, set, card number, player and parallel against my scans.</p>`; });
   }
