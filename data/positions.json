@@ -4199,8 +4199,12 @@
   "john-garrison": {
    "n": "John Garrison",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL",
+    "K/P/LS",
+    "CO"
+   ],
+   "src": "override"
   },
   "aaron-golliday": {
    "n": "Aaron Golliday",
@@ -5239,8 +5243,10 @@
   "lance-brandenburgh": {
    "n": "Lance Brandenburgh",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "LB"
+   ],
+   "src": "override"
   },
   "brett-byford": {
    "n": "Brett Byford",
