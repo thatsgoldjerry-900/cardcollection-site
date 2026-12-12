@@ -113,6 +113,11 @@ if os.path.exists(os.path.join(ROOT, "data", "theater-built.json")):
         if _have.get(_k) != _exp[_k]: bad(f"theater-built {_k} differ (run scripts/build_theater.py)", "data/theater-built.json")
     for _x in _e: bad("theater.json", _x)
 
+# data/huskermax-bio.json (scripts/huskermax_bio.py): season keys are years and every roster row has the 8 saved columns.
+if os.path.exists(os.path.join(ROOT, "data", "huskermax-bio.json")):
+    for _y, _rows in load("data", "huskermax-bio.json").get("seasons", {}).items():
+        if not _y.isdigit() or any(len(_r) != 8 for _r in _rows): bad("huskermax-bio: bad season", _y)
+
 # data/positions.json (scripts/build_positions.py): same players as players.json, only known groups, and every hand override applied.
 if os.path.exists(os.path.join(ROOT, "data", "positions.json")):
     _P = load("data", "positions.json"); _known = {p["slug"]: p for p in players + load("data", "players.json").get("cardPlayers", [])}

@@ -145,7 +145,6 @@ def main():
     res = {"_help": "Position filter groups per player (scripts/build_positions.py; hand fixes in data/position-overrides.json). n = name, s = sport, g = groups, src = where the position text came from.",
            "order": ORDER, "players": out}
     if "--report" in sys.argv:
-        import collections
         c = collections.Counter((v["s"], "has" if v["g"] else "none") for v in out.values()); print(dict(c))
         for s in ORDER:
             d = collections.Counter(g for v in out.values() if v["s"] == s for g in v["g"]); print(s, dict(d))
