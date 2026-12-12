@@ -11,7 +11,7 @@ players.json, Pro Football Archives and huskers.com (pfa-bio.json, huskers-bio.j
 Wikipedia intro. Coaches are CO. A player with no position text anywhere gets no group (he shows under All Positions only).
 Never touches players.json. Run: python3 scripts/build_positions.py [--report]
 """
-import json, re, sys, os
+import collections, json, re, sys, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def load(p, d=None):
@@ -77,7 +77,18 @@ def wiki_texts(w, sport):
     intro = ((w.get("intro") or "").split(". ")[0])
     return t, intro
 
+def normname(n):
+    n = re.sub(r"\b(jr|sr|ii|iii|iv)\b", " ", n.lower().replace(".", ""))
+    return " ".join(re.sub(r"[^a-z ]", "", n).split())
+
+HM = {}
+def load_huskermax():
+    for rows in ((load("data/huskermax-bio.json", {}) or {}).get("seasons", {})).values():
+        for r in rows:
+            if r[1]: HM.setdefault(normname(r[0]), []).append(r[1])
+
 def main():
+    load_huskermax()
     pl = load("data/players.json"); pfa = (load("data/pfa-bio.json") or {}).get("players", {}); hb = (load("data/huskers-bio.json") or {}).get("players", {})
     ov = {k: v for k, v in (load("data/position-overrides.json", {}) or {}).items() if not k.startswith("_")}
     cfg = load("config/site.json") or {}
@@ -106,6 +117,12 @@ def main():
             if not g and intro:
                 m = re.search(r"\b(?:american football|basketball|baseball)?\s*(" + "|".join(["quarterback", "running back", "fullback", "halfback", "wide receiver", "tight end", "offensive (?:tackle|guard|lineman)", "defensive (?:end|tackle|lineman)", "linebacker", "cornerback", "safety", "kicker", "punter", "long snapper", "center", "guard", "tackle", "pitcher", "catcher", "first baseman", "second baseman", "third baseman", "shortstop", "outfielder", "point guard", "shooting guard", "small forward", "power forward", "forward"]) + r")", intro, re.I)
                 if m: g = groups(m.group(1), sport); src = "intro" if g else ""
+            if not g and sport == "football":
+                # huskermax.com season rosters (saved by scripts/huskermax_bio.py): the position that player is listed at most often.
+                hm = HM.get(normname(name))
+                if hm:
+                    best = collections.Counter(hm).most_common(1)[0][0]
+                    g = groups(best, sport); src = "huskermax" if g else ""
             if not g and sport == "football" and p.get("college"):
                 # Last resort: the college stat tables in players.json. Only the clear cases: passing = QB, kicking = K/P/LS, receiving alone = WR/TE,
                 # interceptions alone = DB. Mixed tables (rushing + receiving, tackles only) say too little and stay blank.
