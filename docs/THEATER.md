@@ -42,7 +42,7 @@ load only when the theater opens; hovering a play button warms the connection fi
 
 The lobby filters by `sport` and sorts curated / A–Z / most moments / most cards; it's laid out for 2 to 10 exhibits.
 There are 10 now (2026-12-11): Gordon, Dye, Frazier, Johnny Rodgers, Roger Craig, Mike Rozier, Irving Fryar, Eric Crouch, Roy Helu and
-Ameer Abdullah, so a new one means replacing one. The data budget in `scripts/perf_budget.py` (gzip, 32 KB) is sized for 10.
+Ameer Abdullah, so a new one means replacing one. The data budget in `scripts/perf_budget.py` (gzip, 40 KB) is sized for 10.
 
 ## Card pictures
 

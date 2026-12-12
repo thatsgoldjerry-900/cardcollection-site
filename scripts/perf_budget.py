@@ -1,7 +1,7 @@
 """Size budget for the files a visitor downloads (run by .github/workflows/perf-budget.yml).
 
 Sizes are what the phone receives: gzip for text files (GitHub Pages compresses them the same way), raw for images.
-A budget is a limit set just above the current size, so growth shows up before it reaches phones.
+A budget is a limit set above the current size, so growth shows up before it reaches phones. (Raised 25% on 2026-12-12, Ian's request, after repeated alerts.)
     python3 scripts/perf_budget.py
 Exits with 1 when a file is over its budget.
 """
@@ -15,20 +15,20 @@ KB = 1024
 
 # (glob, how to measure, limit in KB, what it is)
 BUDGETS = [
-    ("assets/app.min.js", "gzip", 92, "card viewer and site code (minified)"),
-    ("assets/style.min.css", "gzip", 35, "site styles (minified)"),
-    ("assets/theater.min.js", "gzip", 12, "Highlight Theater code (only on #/theater pages)"),
-    ("assets/theater.min.css", "gzip", 5, "Highlight Theater styles (only on #/theater pages)"),
-    ("data/theater*.json", "gzip", 32, "Highlight Theater exhibits and card index (10 exhibits, as sent)"),
-    ("assets/fonts.css", "gzip", 4, "font list"),
-    ("assets/fonts/*.woff2", "raw-total", 600, "fonts, all subsets together"),
-    ("data/site.json", "gzip", 46, "collections and settings (every visit)"),
-    ("data/catalog.json", "gzip", 700, "card list (pages that show cards)"),
-    ("data/players.json", "gzip", 350, "player bios (player pages)"),
-    ("data/rainbow-wants.json", "gzip", 220, "TCDb want list (rainbow pages)"),
-    ("data/tracker.json", "gzip", 120, "completeness tracker"),
-    ("assets/home-*.jpg", "raw-total", 3000, "home page tile artwork (full resolution by request)"),
-    ("assets/hero.webp", "raw", 200, "hero photo"),
+    ("assets/app.min.js", "gzip", 115, "card viewer and site code (minified)"),
+    ("assets/style.min.css", "gzip", 44, "site styles (minified)"),
+    ("assets/theater.min.js", "gzip", 15, "Highlight Theater code (only on #/theater pages)"),
+    ("assets/theater.min.css", "gzip", 7, "Highlight Theater styles (only on #/theater pages)"),
+    ("data/theater*.json", "gzip", 40, "Highlight Theater exhibits and card index (10 exhibits, as sent)"),
+    ("assets/fonts.css", "gzip", 5, "font list"),
+    ("assets/fonts/*.woff2", "raw-total", 750, "fonts, all subsets together"),
+    ("data/site.json", "gzip", 58, "collections and settings (every visit)"),
+    ("data/catalog.json", "gzip", 875, "card list (pages that show cards)"),
+    ("data/players.json", "gzip", 438, "player bios (player pages)"),
+    ("data/rainbow-wants.json", "gzip", 275, "TCDb want list (rainbow pages)"),
+    ("data/tracker.json", "gzip", 150, "completeness tracker"),
+    ("assets/home-*.jpg", "raw-total", 3750, "home page tile artwork (full resolution by request)"),
+    ("assets/hero.webp", "raw", 250, "hero photo"),
 ]
 
 
