@@ -155,6 +155,11 @@ def main():
         g = [x for x in ORDER[sport] if x in g]
         out[slug] = {"n": name, "s": sport, "g": g, "src": src}
         if not g: unknown.append((sport, name))
+    # A two-sport player (Darin Erstad: baseball, and punter in football; Ian, 2026-12-12): "slug@sport" in the overrides adds a second entry for that sport.
+    for k, g in ov.items():
+        if "@" in k:
+            slug, sp = k.split("@", 1)
+            if slug in out and sp in ORDER: out[k] = {"n": out[slug]["n"], "s": sp, "g": [x for x in ORDER[sp] if x in g], "src": "override"}
     # Players the lists have but players.json does not are not here; the page reads only what is in this file.
     res = {"_help": "Position filter groups per player (scripts/build_positions.py; hand fixes in data/position-overrides.json). n = name, s = sport, g = groups, src = where the position text came from.",
            "order": ORDER, "players": out}

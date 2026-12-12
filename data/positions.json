@@ -9508,6 +9508,14 @@
     "CO"
    ],
    "src": "coach"
+  },
+  "darin-erstad@football": {
+   "n": "Darin Erstad",
+   "s": "football",
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "override"
   }
  }
 }
