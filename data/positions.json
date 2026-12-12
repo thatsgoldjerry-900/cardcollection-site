@@ -2631,8 +2631,10 @@
   "hugh-smith": {
    "n": "Hugh Smith",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "WR/TE"
+   ],
+   "src": "override"
   },
   "laverne-torczon": {
    "n": "Laverne Torczon",
@@ -3493,8 +3495,12 @@
   "steve-stanicek": {
    "n": "Steve Stanicek",
    "s": "baseball",
-   "g": [],
-   "src": ""
+   "g": [
+    "1B",
+    "3B",
+    "OF"
+   ],
+   "src": "override"
   },
   "tim-burke": {
    "n": "Tim Burke",
@@ -4953,8 +4959,10 @@
   "byron-mccane": {
    "n": "Byron McCane",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "RB/FB"
+   ],
+   "src": "override"
   },
   "jim-baffico": {
    "n": "Jim Baffico",
@@ -6355,8 +6363,10 @@
   "bob-riley": {
    "n": "Bob Riley",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "OL"
+   ],
+   "src": "override"
   },
   "larry-tomlinson": {
    "n": "Larry Tomlinson",
@@ -6369,8 +6379,10 @@
   "jeff-atcheson": {
    "n": "Jeff Atcheson",
    "s": "football",
-   "g": [],
-   "src": ""
+   "g": [
+    "RB/FB"
+   ],
+   "src": "override"
   },
   "bill-comstock": {
    "n": "Bill Comstock",
