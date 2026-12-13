@@ -2120,6 +2120,8 @@
       const x = spans[i], m = x.lane === "p" && x.fromNote && String(x.label).match(/^(.+?)\s*\((?:XFL|USFL|UFL|CFL|AFL|AAFC|WFL|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL)\)$/);
       if (m && spans.some((y, j) => j !== i && y.lane === "p" && y.a === x.a && y.b === x.b && String(y.label).toLowerCase().startsWith(m[1].trim().toLowerCase() + " "))) spans.splice(i, 1);
     }
+    // League stops from the notes (e.g. "Saskatchewan (CFL)") take a logo too when one is saved under that label.
+    if (!mlb) spans.forEach((x) => { if (x.lane === "p" && x.fromNote && !x.eraLogo) { const nm = String(x.label).replace(/\*$/, "").trim(); if (TEAMLOGOS[nm]) x.eraLogo = { logo: TEAMLOGOS[nm] }; } });
     // Non-NFL leagues (AFL, UFL, XFL, CFL, USFL...) get their own color (Ian, 2026-12-08): a football pro stop with no NFL team behind it.
     if (!mlb) spans.forEach((x) => {
       if (x.lane !== "p") return;
