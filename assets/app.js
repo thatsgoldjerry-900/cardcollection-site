@@ -3268,6 +3268,7 @@ ${scanBox}
       <section class="st-box"><h2>College Stats</h2>${bar("Players showing college stats", csRows.filter((r) => r.collegeStats).length, csRows.length, "Players whose final season was 1962 or later.")}${sport(csRows, (r) => r.collegeStats)}${names(csRows.filter((r) => !r.collegeStats), (r) => r.sport)}</section>
       <div id="tk-hof">${(HOF && CHOF) ? extra() : ""}</div>
       <section class="st-box"><h2>Positions</h2><div id="tk-pos"><p class="muted">Counting…</p></div></section>
+      <section class="st-box"><h2>Top Pages</h2><div id="tk-pages"><p class="muted">Loading…</p></div></section>
       <section class="st-box"><h2>TCDb Collection Scanned</h2><div id="tk-tcdb"><p class="muted">Counting…</p></div></section>
       <section class="st-box"><h2>Data Checks</h2>${bar("Players with no warnings", all.length - dataChecks.length, all.length, "Wikipedia's Nebraska years versus my final year and the letter years.")}
         ${dataChecks.length ? `<details class="tk-more"><summary>${fmt(dataChecks.length)} year mismatches</summary><ul>${byLast(dataChecks).map((r) => `<li><a href="#/player/${esc(r.slug)}">${esc(r.name)}</a> <em>${esc(r.check.join("; "))}</em></li>`).join("")}</ul></details>` : ""}
@@ -3306,6 +3307,11 @@ ${scanBox}
     hofLoad.then(() => { const H = hofDone(); live.hof = [H.neb.got.length + H.col.got.length + H.pro[0].length, H.neb.pl.length + H.col.pl.length + H.pro[1].length]; $("#tk-hof").innerHTML = extra(); });
     const pe = $("#tk-pos"); if (pe) loadPositions(() => { const has = (r) => posOf(r.name, r.sport).length > 0, miss = all.filter((r) => !has(r));
         pe.innerHTML = bar("Players with a position", all.length - miss.length, all.length, "Drives the Position filter. Fix a missing one in data/position-overrides.json.") + sport(all, has) + names(miss, (r) => r.sport); });
+    fetch("data/top-pages.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => { const el = $("#tk-pages"); if (!el) return;
+      if (!d || !d.pages || !d.pages.length) { el.innerHTML = `<p class="muted">No visit counts saved yet. They appear after the nightly run once the GOATCOUNTER_TOKEN secret is set in GitHub.</p>`; return; }
+      const row = (p, i) => `<li><span class="muted">${i + 1}.</span> <a href="${esc(p.path)}">${esc((p.title || p.path).replace(/\s*·\s*IanBadeer\.com$/i, ""))}</a> <b>${fmt(p.count)}</b></li>`;
+      el.innerHTML = `<p class="muted">Most visited pages, last ${fmt(d.days)} days (${fmt(d.total)} views in all), as of ${esc(d.generated)}. From GoatCounter; the count excludes visitors who block it.</p><ol class="tk-pl" style="list-style:none;padding:0;margin:0;display:grid;gap:4px">${d.pages.slice(0, 20).map(row).join("")}</ol>`
+        + (d.pages.length > 20 ? `<details class="tk-more"><summary>Show ${fmt(d.pages.length - 20)} More</summary><ol class="tk-pl" style="list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px">${d.pages.slice(20).map((p, i) => row(p, i + 20)).join("")}</ol></details>` : ""); });
     tcdbCoverage().then((res) => { live.tcdb = [res.reduce((n, x) => n + x.got, 0), res.reduce((n, x) => n + x.total, 0)];
       const el = $("#tk-tcdb"); if (el) el.innerHTML = res.map((x) => bar(x.label, x.got, x.total, x.skip ? `${fmt(x.skip)} more can't be matched by number (no set card number).` : "")).join("") + `<p class="muted">Matched by year, set, card number, player and parallel against my scans.</p>`; });
   }

@@ -17,6 +17,7 @@ workflows, or start a run by hand. Read this before changing any workflow or scr
 
 - `GOOGLE_SERVICE_ACCOUNT_JSON`: read-only Google Drive access, used by `update-catalog.yml` and `refresh-players.yml`.
 - `CFBD_API_KEY`: College Football Data, used by `refresh-players.yml`. Without it, football stats are missing. The monthly call quota ran out on 2026-12-05: no CollegeFootballData or CollegeBasketballData calls until January 2027 (Ian).
+- `GOATCOUNTER_TOKEN`: GoatCounter API token (Settings → API, "Read statistics"), used by `update-catalog.yml` step "Top pages from GoatCounter" (`scripts/goatcounter_top.py` → `data/top-pages.json`, shown in the Top Pages box on the Site Completeness page). Without it the step does nothing and the box says no counts are saved yet. Aggregate page paths and view counts only; the file is committed by the "Save the updated card list" step.
 
 ## Rules these workflows follow (Ian's rules, see CLAUDE.md)
 
