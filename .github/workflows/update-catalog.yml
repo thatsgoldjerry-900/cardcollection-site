@@ -80,7 +80,7 @@ jobs:
           kill %1 || true
       - name: Top pages from GoatCounter (counts only; skipped without the GOATCOUNTER_TOKEN secret; never blocks the deploy)
         env:
-          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER }}
         run: python3 scripts/goatcounter_top.py || true
       - name: Save the updated card list (by-hand runs only)
         if: github.event_name != 'push'
