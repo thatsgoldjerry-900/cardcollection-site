@@ -2115,13 +2115,20 @@
     for (const L of leagues || []) {
       if (!spans.some((x) => x.lane === "p" && x.label === L.label)) spans.push({ lane: "p", a: L.a, b: L.b, label: L.label, fromNote: true });
     }
+    // A short CFL name from the notes ("Saskatchewan (CFL)", "BC (CFL)") becomes the full club name; a team already listed under its full name in the same years wins.
+    if (!mlb) { const CFLT = ["BC Lions", "Calgary Stampeders", "Edmonton Elks", "Saskatchewan Roughriders", "Winnipeg Blue Bombers", "Hamilton Tiger-Cats", "Toronto Argonauts", "Ottawa Redblacks", "Montreal Alouettes"];
+      spans.forEach((x) => { const m = x.lane === "p" && x.fromNote && String(x.label).match(/^(.+?)\s*\(CFL\)$/);
+        if (!m) return; const w = m[1].trim().toLowerCase(); if (CFLT.some((t) => t.toLowerCase() === w)) return;
+        const hit = CFLT.filter((t) => t.toLowerCase().startsWith(w + " ") || (w.length > 3 && t.toLowerCase().split(" ").some((q) => q === w)));
+        if (hit.length === 1) x.label = `${hit[0]} (CFL)`; });
+      for (let i = spans.length - 1; i >= 0; i--) if (spans[i].lane === "p" && spans[i].fromNote && spans.some((y, j) => j < i && y.lane === "p" && y.label === spans[i].label && y.a === spans[i].a && y.b === spans[i].b)) spans.splice(i, 1); }
     // "Arlington (UFL)" from the notes next to a full "Arlington Renegades" stop in the same years is one stop, not two (Ian, 2026-12-12, Austin Allen).
     for (let i = spans.length - 1; i >= 0; i--) {
       const x = spans[i], m = x.lane === "p" && x.fromNote && String(x.label).match(/^(.+?)\s*\((?:XFL|USFL|UFL|CFL|AFL|AAFC|WFL|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL)\)$/);
       if (m && spans.some((y, j) => j !== i && y.lane === "p" && y.a === x.a && y.b === x.b && String(y.label).toLowerCase().startsWith(m[1].trim().toLowerCase() + " "))) spans.splice(i, 1);
     }
     // League stops from the notes (e.g. "Saskatchewan (CFL)") take a logo too when one is saved under that label.
-    if (!mlb) spans.forEach((x) => { if (x.lane === "p" && x.fromNote && !x.eraLogo) { const nm = String(x.label).replace(/\*$/, "").trim(); if (TEAMLOGOS[nm]) x.eraLogo = { logo: TEAMLOGOS[nm] }; } });
+    if (!mlb) spans.forEach((x) => { if (x.lane === "p" && x.fromNote && !x.eraLogo) { const nm = String(x.label).replace(/\*$/, "").trim(), bare = nm.replace(/\s*\(CFL\)$/, ""); const L = TEAMLOGOS[nm] || (bare !== nm && TEAMLOGOS[bare]); if (L) x.eraLogo = { logo: L }; } });
     // Non-NFL leagues (AFL, UFL, XFL, CFL, USFL...) get their own color (Ian, 2026-12-08): a football pro stop with no NFL team behind it.
     if (!mlb) spans.forEach((x) => {
       if (x.lane !== "p") return;
