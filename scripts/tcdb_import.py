@@ -2,6 +2,11 @@
 
     python3 scripts/tcdb_import.py TCDB_Football_Wantlist-2026-11-21.csv football wantlist
     python3 scripts/tcdb_import.py TCDB_Football_2026-11-21.csv football collection
+    python3 scripts/tcdb_import.py TCDB_AllSports_collection-wants_2026-12-13.csv all     (one file, Sport and List columns; Ian, 2026-12-13)
+
+The one-file format ("all") has the columns Sport, List (collection or wants), Page, Qty, Card, Variant_Notes, Grade, Price, SetID, CardID,
+Card_URL. Baseball, Basketball, Football, Multi-Sport and Misc Sports go to the five sport files; Hockey, Soccer and Non-Sport rows are
+not imported (the site has no pages for them). Each sport's collection is written first, then its want list without those cards.
 
 kind: "wantlist" (cards I still need) or "collection" (cards I have, scanned or not).
 Only the card name and TCDb's set/card IDs are kept (no notes, grades or prices). Names keep Ian's own codes (AU, MEM,
@@ -42,10 +47,24 @@ def clean(name):
     return re.sub(r"\s+", " ", out).strip().replace("_of_", " of ")
 
 
-def main(src, sport, kind):
+SPORTS = {"baseball": "baseball", "basketball": "basketball", "football": "football", "multi-sport": "multi-sport", "misc sports": "misc-sports"}
+
+
+def main_all(src):
+    with open(src, encoding="utf-8-sig", errors="replace", newline="") as f: allrows = list(csv.DictReader(f))
+    skipped = {}
+    for sport in SPORTS.values():
+        for kind, lst in (("collection", "collection"), ("wantlist", "wants")):
+            main(src, sport, kind, [r for r in allrows if SPORTS.get((r.get("Sport") or "").strip().lower()) == sport and (r.get("List") or "").strip().lower() == lst])
+    for r in allrows:
+        if (r.get("Sport") or "").strip().lower() not in SPORTS: skipped[r.get("Sport")] = skipped.get(r.get("Sport"), 0) + 1
+    if skipped: print("not imported:", ", ".join(f"{k} {v:,}" for k, v in sorted(skipped.items())))
+
+
+def main(src, sport, kind, given=None):
     rows, seen = [], set()
     with open(src, encoding="utf-8-sig", errors="replace", newline="") as f:
-        for r in csv.DictReader(f):
+        for r in (given if given is not None else csv.DictReader(f)):
             card = clean(r.get("Card") or "")
             sid, cid = (r.get("SetID") or "").strip(), (r.get("CardID") or "").strip()
             if not card or (card, cid) in seen: continue
@@ -67,5 +86,6 @@ def main(src, sport, kind):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[2] == "all": main_all(sys.argv[1]); sys.exit()
     if len(sys.argv) != 4 or sys.argv[3] not in ("wantlist", "collection"): sys.exit(__doc__)
     main(*sys.argv[1:])

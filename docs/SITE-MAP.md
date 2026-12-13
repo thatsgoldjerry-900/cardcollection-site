@@ -71,7 +71,7 @@ Rule for all of them: **never rewrite researched data automatically.** Edit hand
 | `logos.json` | All team logos: `era` (past NFL names, other leagues), `clubs` (MLB/NBA and each player's clubs), `site` (team collection pages, Dye filter) | `build_team_logos.py` (era), `build_sports_team_logos.py` (clubs; its `MANUAL` dict holds logos Ian picked by hand, e.g. Colt .45s from `assets/logos/`, and is never pruned); site by hand | site, and `MANUAL` |
 | `hall-of-fame.json` | Nebraska Football Hall of Fame (huskers.com) and Pro Hall of Fame links | nobody (hand) | yes |
 | `card-text.json` | Transcriptions of custom card backs (Ian checks them before they go live) | nobody (hand) | yes |
-| `rainbow-wants.json`, `chases.json`, `data/tcdb/*.json` | TCDb collection and want lists; chase pages | `tcdb_import.py` (CSV in), `build_rainbow_wants.py`, `build_chases.py` | tcdb: import |
+| `rainbow-wants.json`, `chases.json`, `data/tcdb/*.json` | TCDb collection and want lists; chase pages | `tcdb_import.py` (CSV in; `all` mode reads the one-file TCDb export with Sport and List columns), `build_rainbow_wants.py`, `build_chases.py` | tcdb: import |
 | `tracker.json`, `tracker-history.json`, `launch-checks.json`, `link-check.json` | Completeness tracker; launch and link results are inputs to `build_tracker.py` (the site fetches only `tracker.json`) | `scrape_tracker.js` + `build_tracker.py`, `launch_checks.py`, `check_links.py` (CI) | no |
 | `lists-structure.json` | Shape of the private lists (no values) | `build_lists.py` | no |
 | `theater.json` | Highlight Theater exhibits: players, eras, YouTube moments, card ids (`docs/THEATER.md`) | nobody (hand) | yes |
