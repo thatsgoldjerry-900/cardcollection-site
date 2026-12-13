@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Completeness tracker data: data/players.json + data/tracker-pages.json (scripts/scrape_tracker.js) -> data/tracker.json.
 Everything is computed from what the player pages actually show. Rainbows are computed live in the browser."""
-import json, re, collections
+import json, os, re, collections
 P = json.load(open('data/players.json'))['players']
 T = json.load(open('data/tracker-pages.json'))
 LISTS = {'nfl-tier-1-huskers': 'NFL Tier 1', 'nfl-tier-2-huskers': 'NFL Tier 2', 'pro-football-huskers': 'NFL Tier 3', 'baseball-mlb': 'MLB', 'basketball-nba': 'NBA', 'college-huskers': 'College'}
@@ -40,6 +40,7 @@ def last_pro_year(pg):
     ys = [int(y) for b in pg.get('p', []) for y in re.findall(r'(?:19|20)\d{2}', b['t'].split('(', 1)[-1] if '(' in b['t'] else '')]
     return max(ys) if ys else 0
 
+POS = (json.load(open('data/positions.json')).get('players') if os.path.exists('data/positions.json') else {}) or {}
 NOW = __import__('datetime').date.today().year
 bad = sum(1 for v in T.values() if isinstance(v, dict) and (v.get('error') or not v.get('h2')))
 if bad > len(P) * 0.1: raise SystemExit(f'{bad} pages did not load; keeping the last tracker numbers')
@@ -57,6 +58,9 @@ for p in P:
     except: fin = 0
     # offensive linemen only (guards, centers, offensive tackles, long snappers); a player who also lists another position is not exempt
     oline = p['sport'] == 'football' and all(OLINE.search(x) and not DLINE.search(x) for x in re.split(r'[,/]', pos) if x.strip()) if pos.strip() else False
+    # Positions file (Ian, 2026-12-13): an OL-only player is an offensive lineman whatever the Wikipedia text says; ones with a CO tag still count.
+    og = (POS.get(p['slug']) or {}).get('g') or []
+    if p['sport'] == 'football' and 'OL' in og and all(x in ('OL', 'CO') for x in og): oline = True
     notT1 = p['sport'] == 'football' and LISTS.get(p['list'], p['list']) != 'NFL Tier 1'
     rows.append({
         'slug': p['slug'], 'name': p['name'], 'list': LISTS.get(p['list'], p['list']), 'sport': p['sport'], 'pos': pos, 'final': fin,
@@ -100,7 +104,7 @@ metrics = {
     'timelines': [sum(r['neb'] and ((r['pro'] and not r['undated']) or r['list'] == 'College') for r in pl_), len(pl_)],
     'logos': [sum(r['logoHave'] for r in pl_), sum(r['logoBars'] for r in pl_)],
     'proStats': [sum(r['proStats'] for r in pl_ if not r['proStatsExempt']), sum(1 for r in pl_ if not r['proStatsExempt'])],
-    'collegeStats': [sum(r['collegeStats'] for r in pl_ if r['final'] >= 1962 and not r['oline']), sum(1 for r in pl_ if r['final'] >= 1962 and not r['oline'])],
+    'collegeStats': [sum(r['collegeStats'] for r in pl_ if r['final'] >= 1962 and not (r['oline'] and not r['collegeStats'])), sum(1 for r in pl_ if r['final'] >= 1962 and not (r['oline'] and not r['collegeStats']))],
     'scans': [sum(r['have'] and not r['soon'] for r in pl_), sum(r['have'] for r in pl_)],
     'signatures': [SIGS, sum(r['have'] for r in pl_)],
     'phoneOk': [len(pl_) + len(T.get('_pages') or {}) - sum(1 for r in pl_ if r['wide']) - len(pages), len(pl_) + len(T.get('_pages') or {})],
@@ -130,7 +134,7 @@ print('timeline complete', sum(r['neb'] and ((r['pro'] and not r['undated']) or 
 print('logos', sum(r['logoHave'] for r in pl), '/', sum(r['logoBars'] for r in pl))
 st = [r for r in pl if not r['proStatsExempt']]
 print('pro stats', sum(r['proStats'] for r in st), '/', len(st), collections.Counter(r['proStatsExempt'] for r in pl))
-cs = [r for r in pl if r['final'] >= 1962 and not r['oline']]
+cs = [r for r in pl if r['final'] >= 1962 and not (r['oline'] and not r['collegeStats'])]
 print('college stats', sum(r['collegeStats'] for r in cs), '/', len(cs), collections.Counter((r['sport'], r['collegeStats']) for r in cs))
 
 print('checks', sum(bool(r['check']) for r in pl), 'stale', sum(r['stale'] for r in pl), 'wide', sum(bool(r['wide']) for r in pl), 'pages wide', pages)

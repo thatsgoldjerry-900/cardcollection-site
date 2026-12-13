@@ -223,6 +223,7 @@
       "driveFolderName": "Kansas City Royals",
       "alsoShow": [
         {"section": "alex-gordon", "team": "Royals"},
+        {"section": "jermaine-dye", "team": "Kansas City Royals"},
         {"player": "Ken Harvey"}
       ],
       "freshUploadDate": "2025-01-01",

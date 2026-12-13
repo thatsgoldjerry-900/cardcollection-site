@@ -323,6 +323,7 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .pmatch{margin:0 0 22px}
 .pmatch h4{font:12px var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:0 0 10px}
 .pm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pm-more{margin:6px 2px 0;font-size:13px;color:var(--muted,#b9b0a0)}
 .pm{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--husker);border-radius:10px;text-decoration:none;color:var(--fg)}
 .pm:hover,.pm:focus-visible{border-color:var(--husker);background:var(--panel-2)}
 .pm-ph{width:40px;aspect-ratio:5/7;border-radius:4px;overflow:hidden;background:var(--panel-2);flex:none}

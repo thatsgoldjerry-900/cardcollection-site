@@ -984,9 +984,47 @@
       <span class="pm-t"><b>All letterman sets</b><small>Every set by the word it spells, with the letters I still need</small></span><span class="pm-go">→</span></a></div></div>`;
   }
   // Searching a name also offers that player's NFL Huskers page.
+  // Position words in the search bar ("quarterbacks", "qbs") → a sport and its position groups (data/positions.json).
+  const POS_WORDS = [[/^(?:quarterbacks?|qbs?)$/, "football", ["QB"], "Quarterbacks"], [/^(?:wide receivers?|receivers?|wrs?)$/, "football", ["WR/TE"], "Receivers"], [/^(?:tight ends?|tes?)$/, "football", ["WR/TE"], "Tight Ends"],
+    [/^(?:running backs?|halfbacks?|rbs?)$/, "football", ["RB/FB"], "Running Backs"], [/^(?:fullbacks?|fbs?)$/, "football", ["RB/FB"], "Fullbacks"],
+    [/^(?:offensive (?:line|linemen|lineman)|o-?line(?:men|man)?|ols?)$/, "football", ["OL"], "Offensive Linemen"], [/^(?:defensive (?:line|linemen|lineman|ends?|tackles?)|d-?line(?:men|man)?|dls?)$/, "football", ["DL"], "Defensive Linemen"],
+    [/^(?:linebackers?|lbs?)$/, "football", ["LB"], "Linebackers"], [/^(?:defensive backs?|cornerbacks?|corners?|safet(?:y|ies)|dbs?|cbs?)$/, "football", ["DB"], "Defensive Backs"],
+    [/^(?:kickers?|punters?|long snappers?|snappers?|specialists?)$/, "football", ["K/P/LS"], "Kickers, Punters and Snappers"],
+    [/^(?:pitchers?)$/, "baseball", ["P"], "Pitchers"], [/^(?:catchers?)$/, "baseball", ["C"], "Catchers"], [/^(?:first basem[ae]n|1b)$/, "baseball", ["1B"], "First Basemen"], [/^(?:second basem[ae]n|2b)$/, "baseball", ["2B"], "Second Basemen"],
+    [/^(?:third basem[ae]n|3b)$/, "baseball", ["3B"], "Third Basemen"], [/^(?:shortstops?|ss)$/, "baseball", ["SS"], "Shortstops"], [/^(?:outfielders?|of)$/, "baseball", ["OF"], "Outfielders"],
+    [/^(?:guards?)$/, "basketball", ["G"], "Guards"], [/^(?:forwards?)$/, "basketball", ["F"], "Forwards"]];
+  const POS_FILLER = new Set("players player huskers husker nebraska cornhuskers all my show me the a an of nfl mlb nba".split(" "));
+  function positionAsk(q) {
+    const t = norm(q).split(" ").filter((w) => w && !POS_FILLER.has(w)).join(" "); if (!t) return null;
+    const m = POS_WORDS.find(([re]) => re.test(t)); return m ? { sport: m[1], groups: m[2], label: m[3] } : null;
+  }
+  // Every team a player had a stop with, as searchable text: Wikipedia's career history, other leagues, the teams in his research notes (NFL franchises by every name they went by).
+  let TEAMTEXT = null;
+  function teamText(teams) {
+    if (TEAMTEXT) return TEAMTEXT;
+    const out = new Map(), add = (slug, t) => { t = String(t || "").trim(); if (t) (out.get(slug) || out.set(slug, []).get(slug)).push(t); };
+    (PLAYERS.players || []).forEach((p) => {
+      const sec = (p.wiki || {}).sections || {};
+      [...(sec["Career history"] || []), ...(sec["Playing"] || []), ...(sec["Teams"] || [])].forEach((r) => add(p.slug, r.length === 1 ? r[0] : r.join(" ")));
+      (sec["Playing career"] || []).forEach((r) => r.length === 2 && String(r[1]).split("/").forEach((n) => add(p.slug, n)));
+      (TEAMCAREERS[p.slug] || []).forEach((t) => add(p.slug, t));
+      (TEAMLEAGUES[p.slug] || []).forEach((t) => add(p.slug, t.label));
+    });
+    const idx = teamIndex(teams);
+    teams.forEach((t) => (idx[t.slug] || []).forEach((e) => t.names.forEach((n) => add(e.x.slug, n))));
+    TEAMTEXT = new Map([...out].map(([k, v]) => [k, [...new Set(v)].map((t) => [t, " " + norm(t) + " "])]));
+    return TEAMTEXT;
+  }
+  const PM_SHOWN = 6;   // search results list only a handful of players per team or position
+  // Searching a name also offers that player's NFL Huskers page; a team name or a position lists players too.
   function playerMatches(q, asked = q) {
     if (norm(q).length < 2) return;
-    loadCheckQuiet().then(() => {
+    const row = (p, sub, mark) => { const sc0 = p.have ? bestScan(p.name, p.sport) : null, sc = sc0 && fanDayOf(p.slug) && playerPhotoTier(sc0, p.name) > 7 ? null : sc0;
+      return `<a class="pm" href="#/player/${p.slug}">${pmPh(sc, p.slug)}
+        <span class="pm-t"><b>${hl(p.name, mark)}${hofMarks(p)}</b><small>${sub}</small></span><span class="pm-go">→</span></a>`; };
+    const group = (title, items, total) => `<div class="pmatch"><h4>${esc(title)}</h4><div class="pm-list">${items.join("")}</div>${total > items.length ? `<p class="pm-more">${fmt(total - items.length)} more not shown</p>` : ""}</div>`;
+    const ready = Promise.all([loadCheckQuiet(), Promise.all(hubNeed()).catch(() => {})]);
+    ready.then(() => {
       const box = $("#pmatch"); if (!box || state.q !== asked) return;
       const find = (t) => { const words = norm(t).split(" ").filter(Boolean);
         return allPlayers().filter((p) => { const h = " " + norm(p.name) + " " + p.name.toLowerCase() + " "; return words.every((w) => h.includes(w)); }).slice(0, 8); };
@@ -997,12 +1035,31 @@
         const f = fixQuery(norm(q), V, (w) => names.some((n) => n.includes(w)));
         if (f) hits = find(f);
       }
-      if (!hits.length) return;
-      box.innerHTML = `<div class="pmatch"><h4>Bios</h4><div class="pm-list">${hits.map((p) => {
-        const sc0 = p.have ? bestScan(p.name, p.sport) : null, sc = sc0 && fanDayOf(p.slug) && playerPhotoTier(sc0, p.name) > 7 ? null : sc0;
-        return `<a class="pm" href="#/player/${p.slug}">${pmPh(sc, p.slug)}
-          <span class="pm-t"><b>${hl(p.name, q)}${hofMarks(p)}</b><small>${p.tagline ? esc(p.tagline) : `${p.league} Husker`}${p.year ? ` · ${/^\d/.test(p.year) ? "Nebraska through " + esc(p.year) : "On the Nebraska roster"}` : ""}</small></span><span class="pm-go">→</span></a>`;
-      }).join("")}</div></div>`;
+      const sub = (p) => `${p.tagline ? esc(p.tagline) : `${p.league} Husker`}${p.year ? ` · ${/^\d/.test(p.year) ? "Nebraska through " + esc(p.year) : "On the Nebraska roster"}` : ""}`;
+      const parts = [];
+      if (hits.length) parts.push(`<div class="pmatch"><h4>Bios</h4><div class="pm-list">${hits.map((p) => row(p, sub(p), q)).join("")}</div></div>`);
+      box.innerHTML = parts.join("");
+      const byRank = (a, b) => (b.have ? 1 : 0) - (a.have ? 1 : 0) || a.name.localeCompare(b.name);
+      // Position: "quarterbacks", "qbs" → players in that position group.
+      const pa = positionAsk(asked);
+      if (pa) loadPositions(() => {
+        if (state.q !== asked || !$("#pmatch")) return;
+        const seen = new Set(), ps = allPlayers().filter((p) => p.sport === pa.sport && posOf(p.name, p.sport).some((g) => pa.groups.includes(g)) && !seen.has(norm(p.name)) && seen.add(norm(p.name))).sort(byRank);
+        if (!ps.length) return;
+        box.insertAdjacentHTML("beforeend", group(pa.label, ps.slice(0, PM_SHOWN).map((p) => row(p, sub(p), "")), ps.length));
+      });
+      // Team: "denver", "broncos", "argonauts" → players with a stop with that team on their timeline.
+      const words = norm(asked).split(" ").filter((w) => w && !POS_FILLER.has(w) && !FILLER.has(w));
+      if (words.join("").length >= 4 && !pa) nflTeamData().then((teams) => {
+        if (state.q !== asked || !$("#pmatch")) return;
+        const tt = teamText(teams), ps = [], seen = new Set();
+        allPlayers().forEach((p) => { const m = (tt.get(p.slug) || []).find(([, h]) => words.every((w) => h.includes(" " + w)));
+          if (m && !seen.has(norm(p.name))) { seen.add(norm(p.name)); ps.push([p, m[0]]); } });
+        if (!ps.length) return;
+        ps.sort((a, b) => byRank(a[0], b[0]));
+        const label = words.map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+        box.insertAdjacentHTML("beforeend", group(`Played for ${label}`, ps.slice(0, PM_SHOWN).map(([p, t]) => row(p, esc(t.replace(/\s*\*$/, "")), words.join(" "))), ps.length));
+      });
     }).catch(() => {});
   }
   // Customs page: a slowly rotating strip of photos with the players, then the videos.
@@ -1077,7 +1134,7 @@
     if (POS) return cb();
     (POS_LOAD = POS_LOAD || fetch("data/positions.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)).then((d) => {
       if (!POS) {
-        const by = new Map(), list = Object.values((d && d.players) || {});
+        const by = new Map(), list = Object.entries((d && d.players) || {}).map(([slug, x]) => ({ ...x, slug }));
         list.forEach((x) => { const k = x.s + "|" + norm(x.n); by.set(k, [...new Set([...(by.get(k) || []), ...x.g])]); });
         POS = { order: (d && d.order) || {}, by, list: list.filter((x) => x.g.length) };
       }
@@ -2078,11 +2135,13 @@
     const d = /undrafted/i.test(String(draft || "")) ? null : String(draft || "").match(/((?:19|20)\d{2})\s*[:/]?\s*(.*)/);
     if (d) marks.push({ y: +d[1], label: draftLabel, sub: d[2].replace(/(\d+)(?:st|nd|rd|th) round,?\s*/i, "Rd $1, ").replace(/(\d+)(?:st|nd|rd|th) overall pick/i, "#$1").replace(/,\s*$/, ""), kind: "d" });
     // Dated moments from my research notes ("Signed by the Broncos on 8/24/94"), one per sentence.
+    const hadDraft = marks.some((m) => m.kind === "d");   // the draft is already a mark: a "drafted in 1975" sentence in the notes is the same fact (Ian, 2026-12-13, Marvin Crenshaw)
     if (note && TEAMIDX_NICK) {
       note.split(/(?<=[.!?])\s+|\n+/).forEach((sent) => {
         const ym = [...sent.matchAll(YEAR_RE)][0]; if (!ym) return;
         const yv = ym[1] || ym[2] || ym[3] || ym[4], y = yv.length === 4 ? +yv : (+yv <= NOW % 100 ? 2000 : 1900) + +yv;
         const w = EVENT_WORDS.find(([re]) => re.test(sent)); if (!w) return;
+        if (hadDraft && w[1] === "Drafted") { return; }
         // Ian, 2026-12-10 (Randy Poeschl): a sentence that only rules the preseason out or guesses at it is not a Preseason event.
         if (w[1] === "Preseason" && /(?:before|prior to|until|after) [^.,]{0,30}?pre-?season|n.t\b|cannot|unknown|would be|\bretired\b/i.test(sent)) return;
         const team = (sent.match(TEAMIDX_NICK) || [])[0] || "";
@@ -2793,7 +2852,10 @@
       state.list = scans;
       steadyAfter(slug, { scans, hero, name: info.name });
       // Players who went on to coach show "/ Coach" after the position (Ian, 2026-12-12; the CO tag in data/positions.json).
-      loadPositions(() => { const k = $("#app .st-main .kick"); if (k && posOf(info.name, sport).includes("CO") && !/coach/i.test(k.textContent)) k.textContent += " / Coach"; if (k && sport === "baseball" && posOf(info.name, "football").includes("K/P/LS") && !/punter/i.test(k.textContent)) k.textContent = k.textContent.replace(/( \/ Coach)?$/, " / Punter$1"); });
+      loadPositions(() => { const k = $("#app .st-main .kick"); if (k && posOf(info.name, sport).includes("CO") && !/coach/i.test(k.textContent)) k.textContent += " / Coach"; if (k && sport === "baseball" && posOf(info.name, "football").includes("K/P/LS") && !/punter/i.test(k.textContent)) k.textContent = k.textContent.replace(/( \/ Coach)?$/, " / Punter$1");
+        // Offensive linemen and long snappers with no college stats have no College Stats tab (Ian, 2026-12-13); ones with stats keep it.
+        const gs = sport === "football" ? posOf(info.name, "football") : [], pane = $("#st-p-college");
+        if (pane && pane.querySelector(".st-empty") && ((gs.includes("OL") && gs.every((g) => g === "OL" || g === "CO")) || /long snapper/i.test(String(info.position || "")))) { pane.remove(); const tb = $("#st-t-college"); if (tb) { if (tb.getAttribute("aria-selected") === "true") { const b = $("#st-t-bio"); b && b.click(); } tb.remove(); } } });
       // The photo itself becomes the watermarked copy (like the viewer's), so "Open image in new tab" or "Save image"
       // gets IANBADEER.COM too; the CSS mark shows until it's ready, then steps aside.
       const heroIm = hero && $(".pl-card .pl-ph:not(.fd-hero) img");
@@ -3212,7 +3274,7 @@
     const tlOk = (r) => r.neb && ((r.pro && !r.undated) || r.list === "College"), tlWhy = (r) => [!r.neb && "no Nebraska bar", !r.pro && r.list !== "College" && "no pro teams", r.undated && "team without a year"].filter(Boolean).join(", ");
     const logoRows = all.filter((r) => r.logoBars), logoHave = logoRows.reduce((n, r) => n + r.logoHave, 0), logoAll = logoRows.reduce((n, r) => n + r.logoBars, 0);
     const miss = new Map(); all.forEach((r) => r.logoMiss.forEach((t) => miss.set(t, (miss.get(t) || 0) + 1)));
-    const stRows = all.filter((r) => !r.proStatsExempt), csRows = all.filter((r) => r.final >= 1962);
+    const stRows = all.filter((r) => !r.proStatsExempt), csRows = all.filter((r) => r.final >= 1962 && !(r.oline && !r.collegeStats));   // offensive linemen and long snappers are listed only when they show college stats (Ian, 2026-12-13)
     const sport = (rows, ok) => ["football", "baseball", "basketball"].map((s) => { const g = rows.filter((r) => r.sport === s); return g.length ? bar(s[0].toUpperCase() + s.slice(1), g.filter(ok).length, g.length) : ""; }).join("");
     // Hall of Fame: Nebraska and College members matched to a player page; Canton members that have a page.
     const hofDone = () => { const mk = (list, college) => { const pl = list.filter((m) => !m.role), hit = new Set(all.map((r) => hofFor({ name: r.name, finalYear: r.final }, college))), got = pl.filter((m) => hit.has(m)); return { pl, got, miss: pl.filter((m) => !got.includes(m)) }; };
