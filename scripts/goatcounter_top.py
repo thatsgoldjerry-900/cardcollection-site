@@ -24,7 +24,7 @@ def main():
     try:
         d = json.load(urllib.request.urlopen(req, timeout=60))
     except Exception as e:
-        print("goatcounter_top: request failed (" + type(e).__name__ + "); top pages left as they were"); return
+        print("goatcounter_top: request failed (" + type(e).__name__ + " " + str(getattr(e, "code", "")) + " " + (e.read().decode("utf-8", "replace")[:200] if hasattr(e, "read") else str(e)) + "); top pages left as they were"); return
     pages = [{"path": h["path"], "title": (h.get("title") or "").strip(), "count": h.get("count", 0)} for h in d.get("hits", []) if not h.get("event")]
     pages.sort(key=lambda p: -p["count"])
     out = {"generated": end.strftime("%Y-%m-%d"), "days": days, "total": sum(p["count"] for p in pages), "pages": pages[:50]}
