@@ -96,8 +96,10 @@ Claude: bring this list up when Ian says he is ready to publish or switch the do
   "freshUpload" in config/site.json (it keeps the big batch from all showing as NEW).
 
 - [ ] **TCDb want list and collection on rainbow pages are live** (2026-11-21, football: want list 28,357 cards (TCDb's want list export included the collection; taken out),
-  collection 21,937). To refresh: export from TCDb as CSV and send it to Claude, who runs
-  `scripts/tcdb_import.py <csv> football collection`, then `... wantlist` (it leaves out cards in the collection) to make data/tcdb/football-<kind>.json: card names
+  collection 21,937). To refresh: export from TCDb as CSV and send it to Claude. Ian's current export is ONE file for all sports
+  (columns Sport, List = collection/wants, Card, SetID, CardID; first used 2026-12-13): `python3 scripts/tcdb_import.py <csv> all` writes all ten data/tcdb files
+  (collection first, then want lists without those cards), skipping Hockey, Soccer and Non-Sport; then run `build_rainbow_wants.py` and `build_chases.py`.
+  The older per-sport form still works (`<csv> football collection`, then `... wantlist`). Files hold card names
   and TCDb links only, with TCDb's extra tags (RC, ROO, CO, SR, UER…) dropped so names read like Ian's file names. Each Drive
   update matches them to the scans (scripts/build_rainbow_wants.py). On a rainbow page, a want list card is a red "Need it"
   (never 1/1s: Ian doesn't chase them), a collection card without a scan is a green "Have it"; a scan replaces either.
