@@ -3907,7 +3907,7 @@ ${scanBox}
   // Each #/ page counts as its own page, e.g. /cardcollection-site/#/player/ricky-simmons.
   function track() {
     const code = (DATA && DATA.site.analytics || {}).goatcounter; if (!code) return;
-    const path = location.pathname + (location.hash || "");   // pathname alone would count every #/ page as the home page
+    const path = location.pathname;
     if (window.goatcounter && window.goatcounter.count) return void setTimeout(() => window.goatcounter.count({ path, title: document.title }), 300);
     if (document.getElementById("gc-js")) return;
     window.goatcounter = { no_onload: true };
