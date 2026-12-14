@@ -522,6 +522,9 @@
     },
     "ricky-simmons": {
       "about": "Ricky is also an author. His memoir, Explosion of Redemption: Trying to Win the Game of Personal Forgiveness in Life (2017), shares his story of forgiveness and second chances, and he speaks to schools and groups about it."
+    },
+    "maurice-purify": {
+      "proStats": {"title": "Arena Football Receiving", "head": ["Season", "Team", "Recept", "Yds", "Avg", "TD"], "rows": [[2011, "Georgia", 129, 1650, 46], [2012, "Arizona", 126, 1932, 46], [2013, "Arizona", 51, 740, 9], [2014, "Arizona", 84, 1235, 30], [2015, "San Jose", 14, 195, 6], [2016, "Arizona", 84, 1017, 30]]}
     }
   },
   "_playerExtrasHelp": "\"noCollege\": true removes the College Stats tab (never competed in college). \"playerExtras\": {\"player-page-slug\": {\"about\": \"a sentence or two\"}} adds an About line to that player's page and plain page.",

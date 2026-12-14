@@ -2687,6 +2687,11 @@
           ? `<table class="kv"><tbody>${h.map((k, n) => (n === 0 && h.length > 2 ? "" : `<tr><th>${esc(k)}</th><td>${esc(rows[0][n] ?? "")}</td></tr>`)).join("")}</tbody></table>`
           : `<div class="vt-tbl"><table><thead><tr>${h.map((k) => `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
         return `<section><h2>${esc(st.title || "Stats")} <span class="star" title="From my custom card">★</span></h2>${body}<p class="note">From my custom card.</p></section>`; }).join("");
+      // Hand-entered pro stat table (config playerExtras.<slug>.proStats): rows are [season, team, Recept, Yds, TD]; Avg (Yds / Recept) and the Career row are calculated here (Ian, 2026-12-14, Maurice Purify).
+      const proExtraHTML = (() => { const x = ((DATA.site.playerExtras || {})[slug] || {}).proStats; if (!x || !x.rows || !x.rows.length) return "";
+        const n = (v) => fmt(v), av = (y, r) => (r ? (y / r).toFixed(1) : "–"), sum = (i) => x.rows.reduce((t, r) => t + (+r[i] || 0), 0);
+        const tr = (r, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${n(r[2])}</td><td>${n(r[3])}</td><td>${av(r[3], r[2])}</td><td>${n(r[4])}</td></tr>`;
+        return `<section><h2>${esc(x.title || "Pro Stats")}</h2><div class="vt-tbl"><table><thead><tr>${x.head.map((k) => `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${x.rows.map((r) => tr(r)).join("")}${tr(["Career", "", sum(2), sum(3), sum(4)], "tot")}</tbody></table></div></section>`; })();
       const tailHTML = `
         ${pc.length ? `<p class="pc-link"><a href="#/c/${SECTIONS[pcIdx].slug}">See all ${fmt(pc.length)} scans in my ${esc(SECTIONS[pcIdx].title)} collection →</a></p>` : ""}
         ${scans.length > 1 ? `<h2 class="more-h">More of ${esc(info.name)} in My Collection</h2><div class="grid small">${sortList(scans, "old").map((c) => cardHTML(c)).join("")}</div>` : ""}
@@ -2870,8 +2875,8 @@
             <aside class="st-aside">${(() => { const x = (DATA.site.playerExtras || {})[slug] || {}, c = x.clipping; return c ? `<section class="st-clip"><a href="${esc(c.href)}" target="_blank" rel="noopener" aria-label="Open the Daily Nebraskan page"><img src="${esc(c.img)}" alt="${esc(c.alt || "")}" loading="lazy"></a></section>` : x.noCollege ? "" : `<section class="st-seas" hidden data-sport="${sport}" data-years="${esc(JSON.stringify(myYears))}"></section>`; })()}${teammatesHTML(slug, sport, myYears)}</aside></div>`],
           ["college", "College Stats", sGroups.college.filter(Boolean).join("") + statSec(statX.filter(([k]) => !/\b(NFL|MLB|NBA)\b/i.test(k)))],
           ["pro", "Pro Stats", (sGroups.minor.length && sGroups.pro.length)
-            ? `<div class="st-lvl" role="group" aria-label="Pro stats level"><button type="button" class="st-lvb" data-lv="major" aria-pressed="true">Major League Stats</button><button type="button" class="st-lvb" data-lv="minor" aria-pressed="false">Minor League Stats</button></div><div class="st-lvp" data-lv="major">${[statKeyHTML, cardStatsHTML, ...sGroups.pro, pbSec, statSec(statX.filter(([k]) => /\b(NFL|MLB|NBA)\b/i.test(k)))].filter(Boolean).join("")}</div><div class="st-lvp" data-lv="minor" hidden>${sGroups.minor.join("")}</div>`
-            : [statKeyHTML, cardStatsHTML, ...sGroups.minor, ...sGroups.pro, pbSec, statSec(statX.filter(([k]) => /\b(NFL|MLB|NBA)\b/i.test(k)))].filter(Boolean).join("")],
+            ? `<div class="st-lvl" role="group" aria-label="Pro stats level"><button type="button" class="st-lvb" data-lv="major" aria-pressed="true">Major League Stats</button><button type="button" class="st-lvb" data-lv="minor" aria-pressed="false">Minor League Stats</button></div><div class="st-lvp" data-lv="major">${[statKeyHTML, cardStatsHTML, proExtraHTML, ...sGroups.pro, pbSec, statSec(statX.filter(([k]) => /\b(NFL|MLB|NBA)\b/i.test(k)))].filter(Boolean).join("")}</div><div class="st-lvp" data-lv="minor" hidden>${sGroups.minor.join("")}</div>`
+            : [statKeyHTML, cardStatsHTML, proExtraHTML, ...sGroups.minor, ...sGroups.pro, pbSec, statSec(statX.filter(([k]) => /\b(NFL|MLB|NBA)\b/i.test(k)))].filter(Boolean).join("")],
           ["cards", "Card Collection Stats", myCardsHTML],
           ["video", "Video", videoHTML + (watch ? `<div>${watch}</div>` : "")],
           ["awards", "Awards", awardsAll ? `<section class="st-awards"><h2>Awards and Highlights</h2><ul class="plain">${awardsAll}</ul></section>` : ""],
