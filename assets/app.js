@@ -1691,6 +1691,7 @@
       for (const m of (note || "").matchAll(nick)) {
         if (/\b(BC|B\.C\.)\s$/.test(note.slice(Math.max(0, m.index - 5), m.index))) continue;   // the CFL's BC Lions
         const t = byNick[m[1]]; if (!t || fromWiki.has(t.slug)) continue;
+        if (/^\s*\((?!NFL\)|AFL\)|AAFC\))[A-Z][A-Za-z ]*\)/.test(note.slice(m.index + m[0].length))) continue;   // "Jacksonville Jaguars (NAFL)" is a minor-league club, not the NFL team
         // A team named only as an opponent ("a scrimmage against the Patriots"), as a sender of letters ("I got letters from the Bears") or as a baseball club
         // ("baseball with the Lincoln Chiefs") is not a team he was on.
         const before = note.slice(0, m.index), sentence = before.slice(Math.max(before.lastIndexOf("."), before.lastIndexOf("\n"), before.lastIndexOf("!"), before.lastIndexOf("?")) + 1);
@@ -2095,14 +2096,27 @@
       if (v.length) spans.push({ lane: "p", a: Math.min(...v), b: Math.max(...v), label: t.name, team: t, soft: /offseason|practice/i.test(ys) || tier === 3, fromNote: !pfa, pfa });
       else if (!undated.includes(t)) undated.push(t);
     });
-    // Other leagues named in my notes as "St. Louis (XFL) 2023", "Houston (USFL) 2023–24", "Montreal Alouettes (CFL) 2019, 2021": one bar per stop.
+    // Other leagues named in my notes: "St. Louis (XFL) 2023", "Houston (USFL) 2023–24", "Signed with the Orlando Storm (UFL) in January 2026",
+    // "Played for the Omaha Mustangs (COFL) from 1968-1969": one bar per team. The years are the ones in the rest of the sentence, up to the next
+    // team (a year after the last of "A (USFL) and B (USFL) in 1975" is shared). A team that was only drafted ("Drafted by the Denver Gold (USFL)") is no stop.
     if (note && !mlb) {
-      const LG = "XFL|USFL|UFL|CFL|AFL|AAFC|WFL|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL";
-      for (const m of note.matchAll(new RegExp(`((?:[A-Z][\\w.'’-]*\\s+){0,3}[A-Z][\\w.'’-]*)\\s*\\((${LG})\\)\\s*,?\\s*((?:(?:19|20)\\d{2}(?:\\s*[-–]\\s*(?:19|20)?\\d{2})?(?:\\s*,\\s*)?)+)`, "g"))) {
-        const v = [...m[3].matchAll(/((?:19|20)\d{2})(?:\s*[-–]\s*((?:19|20)?\d{2}))?/g)].flatMap((q) => { const a = +q[1], b = q[2] ? (q[2].length === 2 ? Math.floor(a / 100) * 100 + +q[2] : +q[2]) : a; return [a, b]; });
-        const label = `${m[1].trim()} (${m[2]})`;
-        if (v.length && !spans.some((x) => x.lane === "p" && x.label === label)) spans.push({ lane: "p", a: Math.min(...v), b: Math.max(...v), label, fromNote: true });
-      }
+      const LG = "XFL|USFL|UFL|CFL|AFL|AAFC|WFL|WLAF|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL|COFL|PFLA|TFL|ACFL|PCFL|WIFU|NAFL|NIFL|UIF|SFL|DFL|Indoor Football League|The Spring League";
+      const CFLN = "BC Lions|Calgary Stampeders|Edmonton (?:Elks|Eskimos)|Saskatchewan Roughriders|Winnipeg Blue Bombers|Hamilton Tiger-Cats|Toronto Argonauts|Ottawa (?:Redblacks|Rough Riders)|Montreal Alouettes";
+      const TM = new RegExp(`((?:[A-Z][\\w.'’-]*\\s+){0,3}[A-Z][\\w.'’-]*)\\s*\\((${LG})\\)|\\b(${CFLN})\\b(?!\\s*\\()`, "g");
+      const hits = [...note.matchAll(TM)].map((m) => ({ i: m.index, e: m.index + m[0].length, label: m[3] ? `${m[3]} (CFL)` : `${m[1].trim()} (${m[2]})` }));
+      const yrOf = (str) => { const v = []; for (const q of str.matchAll(/(?:^|[^\d])((?:19|20)\d{2})(?:\s*[-–]\s*((?:19|20)?\d{2}))?(?!\d)/g)) { const a = +q[1], b = q[2] ? (q[2].length === 2 ? Math.floor(a / 100) * 100 + +q[2] : +q[2]) : a; v.push(a, b); } return v; };
+      const endOfSentence = (from) => { const m = note.slice(from).match(/[.!?](?=\s|$)|\n/); return m ? from + m.index : note.length; };
+      hits.forEach((h, k) => {
+        const sentEnd = endOfSentence(h.e), nxt = hits[k + 1];
+        const limit = nxt && nxt.i < sentEnd ? nxt.i : sentEnd;
+        let v = yrOf(note.slice(h.e, limit));
+        if (!v.length && nxt && nxt.i < sentEnd && /^\s*(?:,\s*)?(?:and\s+|,\s*)?(?:the\s+)?$/i.test(note.slice(h.e, nxt.i))) { for (let j = k + 1; j < hits.length && !v.length; j++) { const lim = hits[j + 1] && hits[j + 1].i < endOfSentence(hits[j].e) ? hits[j + 1].i : endOfSentence(hits[j].e); v = yrOf(note.slice(hits[j].e, lim)); } }
+        if (!v.length) { const hd = [...note.slice(0, h.i).matchAll(/(?:^|[.\n]\s*)((?:19|20)\d{2}):/g)].pop(); if (hd) v = [+hd[1]]; }
+        if (!v.length) { const ss = Math.max(note.lastIndexOf("\n", h.i) + 1, ...[...note.slice(0, h.i).matchAll(/[.!?]\s/g)].map((x) => x.index + 2)); v = yrOf(note.slice(ss, h.i)); }
+        if (/\bdrafted\s+(?:by|in)\s+(?:the\s+)?(?:[A-Z][\w.'’-]*\s+){0,3}$/i.test(note.slice(Math.max(0, h.i - 40), h.i))) return;
+        if (/\((?:AFL|AAFC)\)$/.test(h.label) && /\b(?:released|waived|cut)\s+by\b/i.test(note.slice(Math.max(0, h.i - 30), h.i))) return;
+        if (v.length && !spans.some((x) => x.lane === "p" && x.label === h.label)) spans.push({ lane: "p", a: Math.min(...v), b: Math.max(...v), label: h.label, fromNote: true });
+      });
     }
     // "Also played in the XFL in 2020", "went to play in the CFL in 1955-1956": the league as the stop.
     if (note && !mlb) {
@@ -2122,9 +2136,15 @@
         const hit = CFLT.filter((t) => t.toLowerCase().startsWith(w + " ") || (w.length > 3 && t.toLowerCase().split(" ").some((q) => q === w)));
         if (hit.length === 1) x.label = `${hit[0]} (CFL)`; });
       for (let i = spans.length - 1; i >= 0; i--) if (spans[i].lane === "p" && spans[i].fromNote && spans.some((y, j) => j < i && y.lane === "p" && y.label === spans[i].label && y.a === spans[i].a && y.b === spans[i].b)) spans.splice(i, 1); }
+    // A stop the notes give with its league ("Salt Lake Stallions (AAF) 2019") replaces the same club listed without it in overlapping years.
+    for (let i = spans.length - 1; i >= 0; i--) {
+      const x = spans[i]; if (x.lane !== "p" || x.team || String(x.label).includes("(")) continue;
+      const nm = String(x.label).replace(/\*$/, "").trim().toLowerCase();
+      if (spans.some((y, j) => j !== i && y.lane === "p" && y.fromNote && y.a <= x.b && y.b >= x.a && String(y.label).toLowerCase().replace(/\s*\([^)]*\)\s*$/, "") === nm && /\([^)]*\)\s*$/.test(y.label))) spans.splice(i, 1);
+    }
     // "Arlington (UFL)" from the notes next to a full "Arlington Renegades" stop in the same years is one stop, not two (Ian, 2026-12-12, Austin Allen).
     for (let i = spans.length - 1; i >= 0; i--) {
-      const x = spans[i], m = x.lane === "p" && x.fromNote && String(x.label).match(/^(.+?)\s*\((?:XFL|USFL|UFL|CFL|AFL|AAFC|WFL|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL)\)$/);
+      const x = spans[i], m = x.lane === "p" && x.fromNote && String(x.label).match(/^(.+?)\s*\((?:XFL|USFL|UFL|CFL|AFL|AAFC|WFL|WLAF|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL|COFL|PFLA|TFL|ACFL|PCFL|WIFU|NAFL|NIFL|UIF|SFL|DFL|Indoor Football League|The Spring League)\)$/);
       if (m && spans.some((y, j) => j !== i && y.lane === "p" && y.a === x.a && y.b === x.b && String(y.label).toLowerCase().startsWith(m[1].trim().toLowerCase() + " "))) spans.splice(i, 1);
     }
     // League stops from the notes (e.g. "Saskatchewan (CFL)") take a logo too when one is saved under that label.
