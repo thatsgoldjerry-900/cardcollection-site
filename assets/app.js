@@ -2687,7 +2687,7 @@
           ? `<table class="kv"><tbody>${h.map((k, n) => (n === 0 && h.length > 2 ? "" : `<tr><th>${esc(k)}</th><td>${esc(rows[0][n] ?? "")}</td></tr>`)).join("")}</tbody></table>`
           : `<div class="vt-tbl"><table><thead><tr>${h.map((k) => `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
         return `<section><h2>${esc(st.title || "Stats")} <span class="star" title="From my custom card">★</span></h2>${body}<p class="note">From my custom card.</p></section>`; }).join("");
-      // Hand-entered pro stat table (config playerExtras.<slug>.proStats): rows are [season, team, Recept, Yds, TD]; Avg (Yds / Recept) and the Career row are calculated here (Ian, 2026-12-14, Maurice Purify).
+      // Hand-entered pro stat table (config playerExtras.<slug>.proStats): rows are [season, team, Rec, Yds, TD]; Avg (Yds / Rec) and the Career row are calculated here (Ian, 2026-12-14, Maurice Purify).
       const proExtraHTML = (() => { const x = ((DATA.site.playerExtras || {})[slug] || {}).proStats; if (!x || !x.rows || !x.rows.length) return "";
         const n = (v) => fmt(v), av = (y, r) => (r ? (y / r).toFixed(1) : "–"), sum = (i) => x.rows.reduce((t, r) => t + (+r[i] || 0), 0);
         const tr = (r, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${n(r[2])}</td><td>${n(r[3])}</td><td>${av(r[3], r[2])}</td><td>${n(r[4])}</td></tr>`;
