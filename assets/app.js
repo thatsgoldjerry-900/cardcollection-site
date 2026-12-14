@@ -1676,6 +1676,7 @@
     }
     return String(f.length ? f[0] : bk.length ? bk[bk.length - 1] : "");
   }
+  const NOT_STOP = (e) => /^Team Texas\b/i.test(e) || /\n[^\n]*\b(coach|coordinator|assistant|scout|director)\b/i.test(e);
   function teamIndex(teams) {
     if (TEAMIDX) return TEAMIDX;
     const byName = teams.flatMap((t) => t.names.map((n) => [n.toLowerCase(), t])).sort((a, b) => b[0].length - a[0].length);
@@ -1692,6 +1693,7 @@
       const entries = [...secs["Career history"] || [], ...secs["Playing"] || []].filter((r) => r.length === 1).map((r) => r[0])
         .concat((secs["Playing career"] || []).filter((r) => r.length === 2 && /\d{4}/.test(r[0])).flatMap(([y, t]) => t.split("/").map((n) => `${n.trim()} (${y})`)));
       for (const e of entries) {
+        if (NOT_STOP(e)) continue;
         const hit = byName.find(([n]) => e.toLowerCase().startsWith(n)); if (!hit) continue;
         const yrs = (e.match(/\(([^)]*)\)/) || [])[1] || "", star = /\*\s*$/.test(e);
         (stints[hit[1].slug] = stints[hit[1].slug] || []).push(yrs + (star ? " (offseason / practice squad)" : ""));
@@ -2091,6 +2093,7 @@
     if (!spans.some((x) => x.neb) && +(info.year || info.finalYear)) marks.push({ y: +(info.year || info.finalYear), label: "Final Nebraska season", kind: "c" });
     // Pro stops from Wikipedia ("Detroit Lions (2001–2014)", "*" = offseason / practice squad).
     careerLines.forEach((e) => {
+      if (NOT_STOP(e)) return;   // coaching jobs (Wikipedia lists the role under the team) and leagues that never played (Team Texas, Ian 2026-12-14)
       const m = e.match(/^(.*?)\s*\(([^)]*)\)\s*(\*?)/); if (!m) return;
       m[2].split(/,\s*/).forEach((part) => { const v = yrs(part); if (v.length) spans.push({ lane: "p", a: v[0], b: v[v.length - 1], label: m[1].trim(), soft: !!m[3] }); });
     });
@@ -2145,6 +2148,14 @@
       for (const m of note.matchAll(/\b(?:in|with)\s+the\s+(XFL|USFL|UFL|CFL|AFL|AAFC|WFL|NFL Europe|Arena Football League|IFL|FXFL|AAF)\s+in\s+((?:19|20)\d{2})(?:\s*[-–]\s*((?:19|20)?\d{2}))?/g)) {
         const a = +m[2], b = m[3] ? (m[3].length === 2 ? Math.floor(a / 100) * 100 + +m[3] : +m[3]) : a;
         if (!spans.some((x) => x.lane === "p" && x.label.endsWith(`(${m[1]})`) && x.a === a) && !spans.some((x) => x.lane === "p" && x.label === m[1] && x.a === a)) spans.push({ lane: "p", a, b, label: m[1], fromNote: true });
+      }
+    }
+    // "Other stops: Philadelphia Bell (WFL, 1974-1975), Omaha Nighthawks (UFL, 2011)": a team, its league and years together in one bracket (Ian, 2026-12-14).
+    if (note && !mlb) {
+      const LG2 = "XFL|USFL|UFL|CFL|AFL|AAFC|WFL|WLAF|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL|COFL|PFLA|TFL|ACFL|PCFL|WIFU|NAFL|NIFL|UIF|SFL|DFL|The Spring League";
+      for (const m of note.matchAll(new RegExp(`((?:[A-Z][\\w.'’/-]*\\s+){0,3}[A-Z][\\w.'’/-]*)\\s*\\((${LG2}),\\s*((?:19|20)\\d{2})(?:\\s*[-–]\\s*((?:19|20)?\\d{2}))?\\)`, "g"))) {
+        const a = +m[3], b = m[4] ? (m[4].length === 2 ? Math.floor(a / 100) * 100 + +m[4] : +m[4]) : a, label = `${m[1].trim()} (${m[2]})`;
+        if (!spans.some((x) => x.lane === "p" && x.label === label && x.a <= b && x.b >= a)) spans.push({ lane: "p", a, b, label, fromNote: true });
       }
     }
     // Hand-checked league stops for players whose notes give no years (data/team-years.json "leagues"); a stop the note already gives wins.
