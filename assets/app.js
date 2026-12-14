@@ -2155,7 +2155,8 @@
       const LG2 = "XFL|USFL|UFL|CFL|AFL|AAFC|WFL|WLAF|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL|COFL|PFLA|TFL|ACFL|PCFL|WIFU|NAFL|NIFL|UIF|SFL|DFL|The Spring League";
       for (const m of note.matchAll(new RegExp(`((?:[A-Z][\\w.'’/-]*\\s+){0,3}[A-Z][\\w.'’/-]*)\\s*\\((${LG2}),\\s*((?:19|20)\\d{2})(?:\\s*[-–]\\s*((?:19|20)?\\d{2}))?\\)`, "g"))) {
         const a = +m[3], b = m[4] ? (m[4].length === 2 ? Math.floor(a / 100) * 100 + +m[4] : +m[4]) : a, label = `${m[1].trim()} (${m[2]})`;
-        if (!spans.some((x) => x.lane === "p" && x.label === label && x.a <= b && x.b >= a)) spans.push({ lane: "p", a, b, label, fromNote: true });
+        const bn = (t) => String(t).replace(/^→\s*/, "").replace(/\*$/, "").replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase();
+        if (!spans.some((x) => x.lane === "p" && (x.label === label || bn(x.label) === bn(label)) && x.a <= b && x.b >= a)) spans.push({ lane: "p", a, b, label, fromNote: true });
       }
     }
     // Hand-checked league stops for players whose notes give no years (data/team-years.json "leagues"); a stop the note already gives wins.
@@ -2179,6 +2180,12 @@
     for (let i = spans.length - 1; i >= 0; i--) {
       const x = spans[i], m = x.lane === "p" && x.fromNote && String(x.label).match(/^(.+?)\s*\((?:XFL|USFL|UFL|CFL|AFL|AAFC|WFL|WLAF|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL|COFL|PFLA|TFL|ACFL|PCFL|WIFU|NAFL|NIFL|UIF|SFL|DFL|Indoor Football League|The Spring League)\)$/);
       if (m && spans.some((y, j) => j !== i && y.lane === "p" && y.a === x.a && y.b === x.b && String(y.label).toLowerCase().startsWith(m[1].trim().toLowerCase() + " "))) spans.splice(i, 1);
+    }
+    // "Other stops" writes a team with its league ("San Diego Chargers (AFL), 1964"); the same club already drawn from the NFL-team notes or Wikipedia in overlapping years is one stop, not two (Ian, 2026-12-14).
+    for (let i = spans.length - 1; i >= 0; i--) {
+      const x = spans[i]; if (x.lane !== "p" || !x.fromNote || !/\([^)]*\)\s*$/.test(String(x.label))) continue;
+      const bn = (t) => String(t).replace(/^→\s*/, "").replace(/\*$/, "").replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase();
+      if (spans.some((y, j) => j !== i && y.lane === "p" && y.a <= x.b && y.b >= x.a && bn(y.label) === bn(x.label) && !/\([^)]*\)\s*$/.test(String(y.label).replace(/,.*$/, "")))) spans.splice(i, 1);
     }
     // League stops from the notes (e.g. "Saskatchewan (CFL)") take a logo too when one is saved under that label.
     if (!mlb) spans.forEach((x) => { if (x.lane === "p" && x.fromNote && !x.eraLogo) { const nm = String(x.label).replace(/\*$/, "").trim(), bare = nm.replace(/\s*\(CFL\)$/, ""); const L = TEAMLOGOS[nm] || (bare !== nm && TEAMLOGOS[bare]); if (L) x.eraLogo = { logo: L }; } });
