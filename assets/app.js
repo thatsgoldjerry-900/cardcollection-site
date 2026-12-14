@@ -1664,6 +1664,16 @@
     if (rg && +rg[2] > +rg[1] && +rg[2] - +rg[1] < 25) return rg[1] + "–" + rg[2];
     // "1978 with the Raiders, and 1980-1982 with the Broncos": the forward year belongs to the next team, so the Raiders keep 1978.
     if (f.length && bk.length && /\b(?:with|for|by|at|to)\s+(?:the\s+)?$/i.test(note.slice(e, fwdEnd)) && /\b(?:19|20)\d{2}(?:\s*(?:-|–|—|to)\s*(?:19|20)\d{2})?\s+(?:with|for)\b/i.test(note.slice(e, fwdEnd)) && fwdEnd < endS) return String(bk[bk.length - 1]);
+    if (!f.length && !bk.length) {
+      // "Mini camps with the Chiefs and San Francisco 49ers in 2025": the year after the last of a chain of teams is shared (Ian, 2026-12-14).
+      let from = e;
+      for (const [a, z] of others.filter(([a]) => a > i)) {
+        if (!/^[\s,]*(?:and\s+|or\s+)?(?:the\s+)?(?:[A-Z][\w.'’-]*\s+){0,3}$/.test(note.slice(from, a))) break;
+        const nextO = others.find(([q]) => q > a); const sh = yearsIn(note.slice(z, nextO ? nextO[0] : endS)); if (sh.length) return String(sh[0]); from = z;
+      }
+      // "1964: Signed ... Also signed and released by the Rams": a year heading before the team (Ian, 2026-12-14, Dennis Stuewe).
+      const hd = [...note.slice(0, i).matchAll(/(?:^|\n)\s*((?:19|20)\d{2}):/g)].pop(); if (hd) return hd[1];
+    }
     return String(f.length ? f[0] : bk.length ? bk[bk.length - 1] : "");
   }
   function teamIndex(teams) {
@@ -1697,6 +1707,8 @@
         const before = note.slice(0, m.index), sentence = before.slice(Math.max(before.lastIndexOf("."), before.lastIndexOf("\n"), before.lastIndexOf("!"), before.lastIndexOf("?")) + 1);
         if (/\b(?:against|vs\.?|versus)\s+(?:the\s+)?(?:[A-Z][\w.'’-]*\s+){0,2}$/.test(before.slice(-45)) || /\b(?:letters? from|baseball)\b/i.test(sentence)) continue;
         const y = noteYear(note, m.index, m.index + m[0].length, nick);
+        // "Drafted by the Buffalo Bills (AFL) and Cleveland Browns in 1966": he could sign with only one, so a drafted-by team with no year of its own is no stop (Ian, 2026-12-14, Dick Czap).
+        if (!y && /\bdrafted\s+(?:by|in)\b[^.!?\n]*$/i.test(sentence) && (sentence + note.slice(m.index).split(/[.!?\n]/)[0]).match(nick).length >= 2) continue;
         (stints[t.slug] = stints[t.slug] || []).push(y);
       }
       Object.entries(stints).forEach(([slug, yrs]) => { let y = [...new Set(yrs.filter(Boolean))].join(", "), pfa = false;
@@ -2101,12 +2113,16 @@
     // "Played for the Omaha Mustangs (COFL) from 1968-1969": one bar per team. The years are the ones in the rest of the sentence, up to the next
     // team (a year after the last of "A (USFL) and B (USFL) in 1975" is shared). A team that was only drafted ("Drafted by the Denver Gold (USFL)") is no stop.
     if (note && !mlb) {
-      const LG = "XFL|USFL|UFL|CFL|AFL|AAFC|WFL|WLAF|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL|COFL|PFLA|TFL|ACFL|PCFL|WIFU|NAFL|NIFL|UIF|SFL|DFL|Indoor Football League|The Spring League";
+      const LG = "XFL|USFL|UFL|CFL|AFL|AAFC|WFL|WLAF|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL|COFL|PFLA|TFL|ACFL|PCFL|WIFU|NAFL|NIFL|UIF|SFL|DFL|Indoor Football League|The Spring League|[Ii]ndependent";
       const CFLN = "BC Lions|Calgary Stampeders|Edmonton (?:Elks|Eskimos)|Saskatchewan Roughriders|Winnipeg Blue Bombers|Hamilton Tiger-Cats|Toronto Argonauts|Ottawa (?:Redblacks|Rough Riders)|Montreal Alouettes";
       const TM = new RegExp(`((?:[A-Z][\\w.'’-]*\\s+){0,3}[A-Z][\\w.'’-]*)\\s*\\((${LG})\\)|\\b(${CFLN})\\b(?!\\s*\\()`, "g");
-      const hits = [...note.matchAll(TM)].map((m) => ({ i: m.index, e: m.index + m[0].length, label: m[3] ? `${m[3]} (CFL)` : `${m[1].trim()} (${m[2]})` }));
+      const hits = [...note.matchAll(TM)].map((m) => ({ i: m.index, e: m.index + m[0].length, label: m[3] ? `${m[3]} (CFL)` : `${m[1].trim()} (${m[2].replace(/^independent$/i, "Independent")})` }));
       const yrOf = (str) => { const v = []; for (const q of str.matchAll(/(?:^|[^\d])((?:19|20)\d{2})(?:\s*[-–]\s*((?:19|20)?\d{2}))?(?!\d)/g)) { const a = +q[1], b = q[2] ? (q[2].length === 2 ? Math.floor(a / 100) * 100 + +q[2] : +q[2]) : a; v.push(a, b); } return v; };
       const endOfSentence = (from) => { const m = note.slice(from).match(/[.!?](?=\s|$)|\n/); return m ? from + m.index : note.length; };
+      // "Played for the Omaha Mustangs in 1968 (COFL) and 1970 (TFL)": one club, a year then its league, twice (Ian, 2026-12-14, Dennis Morrison).
+      for (const m of note.matchAll(new RegExp(`((?:[A-Z][\\w.'’-]*\\s+){1,3})in\\s+((?:19|20)\\d{2})\\s*\\((${LG})\\)\\s*and\\s+((?:19|20)\\d{2})\\s*\\((${LG})\\)`, "g"))) {
+        const nm = m[1].trim(); [[m[2], m[3]], [m[4], m[5]]].forEach(([y, lg]) => { if (!spans.some((x) => x.lane === "p" && x.label === `${nm} (${lg})`)) spans.push({ lane: "p", a: +y, b: +y, label: `${nm} (${lg})`, fromNote: true }); });
+      }
       hits.forEach((h, k) => {
         const sentEnd = endOfSentence(h.e), nxt = hits[k + 1];
         const limit = nxt && nxt.i < sentEnd ? nxt.i : sentEnd;
@@ -2114,7 +2130,12 @@
         if (!v.length && nxt && nxt.i < sentEnd && /^\s*(?:,\s*)?(?:and\s+|,\s*)?(?:the\s+)?$/i.test(note.slice(h.e, nxt.i))) { for (let j = k + 1; j < hits.length && !v.length; j++) { const lim = hits[j + 1] && hits[j + 1].i < endOfSentence(hits[j].e) ? hits[j + 1].i : endOfSentence(hits[j].e); v = yrOf(note.slice(hits[j].e, lim)); } }
         if (!v.length) { const hd = [...note.slice(0, h.i).matchAll(/(?:^|[.\n]\s*)((?:19|20)\d{2}):/g)].pop(); if (hd) v = [+hd[1]]; }
         if (!v.length) { const ss = Math.max(note.lastIndexOf("\n", h.i) + 1, ...[...note.slice(0, h.i).matchAll(/[.!?]\s/g)].map((x) => x.index + 2)); v = yrOf(note.slice(ss, h.i)); }
-        if (/\bdrafted\s+(?:by|in)\s+(?:the\s+)?(?:[A-Z][\w.'’-]*\s+){0,3}$/i.test(note.slice(Math.max(0, h.i - 40), h.i))) return;
+        if (/\bdrafted\s+(?:by|in)\s+(?:the\s+)?(?:[A-Z][\w.'’-]*\s+){0,3}$/i.test(note.slice(Math.max(0, h.i - 40), h.i))) {
+          // "Drafted by the Edmonton Eskimos (CFL) in 1992, and played for them from 1993-1994. Signed again on 3/8/1995": the draft year is not a stop, the years after "played" (and a re-signing) are (Ian, 2026-12-14, Terris Chorney).
+          const pm = note.slice(h.e, limit).match(/\b(?:played|spent|suited up)\b/i); if (!pm) return;
+          let end = limit; for (let g = 0; g < 3; g++) { const nx = note.slice(end + 1).match(/^\s*(?:Signed again|Re-?signed|Returned|Rejoined|Released|Cut|Waived)\b[^.!?\n]*/i); if (!nx || (nxt && nxt.i < end + 1 + nx[0].length)) break; end = end + 1 + nx[0].length; }
+          v = yrOf(note.slice(h.e + pm.index, end)); if (!v.length) return;
+        }
         if (/\((?:AFL|AAFC)\)$/.test(h.label) && /\b(?:released|waived|cut)\s+by\b/i.test(note.slice(Math.max(0, h.i - 30), h.i))) return;
         if (v.length && !spans.some((x) => x.lane === "p" && x.label === h.label)) spans.push({ lane: "p", a: Math.min(...v), b: Math.max(...v), label: h.label, fromNote: true });
       });
@@ -2626,7 +2647,7 @@
             .concat(football && !(sec["Playing career"] || []).length && !(sec["Career history"] || []).length ? (() => { const out = []; for (const r of sec["Football"] || []) { if (r.length !== 2 || !/^\d{4}/.test(r[0])) continue; if (/\(/.test(r[1])) break; if (!/nebraska/i.test(r[1])) out.push(`${r[1].trim()} (${r[0]})`); } return out; })() : [])
             // Basketball: Wikipedia's career history rows are [years, team]; "→" marks a G League assignment (drawn as a lighter bar).
             .concat(football ? [] : [...(sec["Career history"] || []), ...(sec["Playing"] || [])].filter((r) => r.length === 2 && /\d{4}/.test(r[0])).map(([y, t]) => `${t.replace(/^→/, "").trim()} (${y.replace(/\s*[;\n]\s*/g, ", ")})${/^→/.test(t) ? "*" : ""}`)),
-          noteTeams: NFLTEAMS_LIST && football ? (() => { const idx = teamIndex(NFLTEAMS_LIST); return NFLTEAMS_LIST.flatMap((t) => (idx[t.slug] || []).filter((e) => e.x.slug === slug).map((e) => ({ t, yrs: e.yrs, pfa: e.pfa, tier: e.tier }))); })() : [],
+          noteTeams: NFLTEAMS_LIST && football ? (() => { const idx = teamIndex(NFLTEAMS_LIST); return NFLTEAMS_LIST.flatMap((t) => (idx[t.slug] || []).filter((e) => (e.x.slug === slug || e.x.name === info.name)).map((e) => ({ t, yrs: e.yrs, pfa: e.pfa, tier: e.tier }))); })() : [],
           neb: nebStr, mlb: sport === "baseball" || sport === "basketball", draft: (pick(football ? "NFL draft" : "NBA draft") || [])[1] || (football && TEAMDRAFTS[slug]) || "", draftLabel: football ? "NFL draft" : "NBA draft", note: (() => { const l = row && CHECK.lists.find((x) => x.slug === row.listSlug); return l && (l.notes || {})[row.name]; })(), hof: football ? hof : null, pro: football ? pro : null } : null;
       const timelineHTML = tlArgs ? careerTimeline(tlArgs) : "";
       const photoHTML = (!hero || (fanDayOf(slug) && playerPhotoTier(hero, info.name) > 7)) && fanDayOf(slug) ? `<div class="pl-ph fd-hero">${fanDayCrop(fanDayOf(slug), info.name)}</div><small>${esc(fdLabel(fanDayOf(slug).c))}</small>` : hero ? `<button type="button" class="pl-ph${scans.includes(hero) ? "" : " cd"}" ${scans.includes(hero) ? `data-scan="${esc(info.name)}" data-sport="${sport}" data-k="${Math.max(0, scans.indexOf(hero))}"` : `data-i="${hero.i}"`}><img alt="${esc(hero.name)}" src="${img(hero.id, hero.rk, 900)}" onload="fitFrame(this)"></button><small>${esc(hero.name)}</small>`
