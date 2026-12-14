@@ -2,6 +2,7 @@
 """Completeness tracker data: data/players.json + data/tracker-pages.json (scripts/scrape_tracker.js) -> data/tracker.json.
 Everything is computed from what the player pages actually show. Rainbows are computed live in the browser."""
 import json, os, re, collections
+NOPRO = set(json.load(open('config/site.json')).get('noProStop') or [])
 P = json.load(open('data/players.json'))['players']
 T = json.load(open('data/tracker-pages.json'))
 LISTS = {'nfl-tier-1-huskers': 'NFL Tier 1', 'nfl-tier-2-huskers': 'NFL Tier 2', 'pro-football-huskers': 'NFL Tier 3', 'baseball-mlb': 'MLB', 'basketball-nba': 'NBA', 'college-huskers': 'College'}
@@ -65,7 +66,7 @@ for p in P:
     rows.append({
         'slug': p['slug'], 'name': p['name'], 'list': LISTS.get(p['list'], p['list']), 'sport': p['sport'], 'pos': pos, 'final': fin,
         'coach': co, 'bio': bool((p.get('wiki') or {}).get('intro')),
-        'tl': bool(pg.get('tl')), 'neb': bool(pg.get('neb')), 'pro': len(pg.get('p', [])), 'undated': bool(pg.get('undated')), 'dn': bool(pg.get('dn')),
+        'tl': bool(pg.get('tl')), 'neb': bool(pg.get('neb')), 'pro': len(pg.get('p', [])), 'undated': bool(pg.get('undated')), 'dn': bool(pg.get('dn')) or p['slug'] in NOPRO,
         'logoMiss': sorted({b['t'].split(' (')[0].strip() for b in pb if not b['logo']}), 'logoHave': sum(1 for b in pb if b['logo']), 'logoBars': len(pb),
         'games': g, 'proStats': proStatsShown, 'collegeStats': collegeStatsShown,
         'undatedTeams': pg.get('undatedTeams', []), 'pfaBars': sum(1 for x in pg.get('p', []) if x.get('pfa')), 'badName': pg.get('badName', []),

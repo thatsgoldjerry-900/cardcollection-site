@@ -8042,5 +8042,7 @@
     "2019 Panini Father's Day - Football Prospects Cracked Ice #FB15 Devine Ozigbo"
   ],
   "_chaseCollegeHelp": "Chase pages' College / Pro filter: a card whose set name matches this is College (Contenders Draft Picks, Metal Universe Champions, SAGE...); every other card is Pro. \"chaseCollegeCards\" lists college cards by name (any tags) in sets that are mostly pro, e.g. Father's Day. A chase's \"skip\" leaves cards off that page by name (e.g. Johnny Rodgers' David Lee custom, not one of Ian's commissions).",
-  "awardsAdd": {"alex-gordon": ["2× Platinum Glove Award (2014, 2020)"]}
+  "awardsAdd": {"alex-gordon": ["2× Platinum Glove Award (2014, 2020)"]},
+  "_noProStopHelp": "Players on the NFL Tier 3 list who never had a pro stop (Ian, 2026-12-14); their timeline is complete with just the Nebraska bar.",
+  "noProStop": ["bert-gissler"]
 }
