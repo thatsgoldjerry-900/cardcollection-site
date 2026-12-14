@@ -4490,6 +4490,14 @@
    ],
    "src": "pfa"
   },
+  "mike-stigge": {
+   "n": "Mike Stigge",
+   "s": "football",
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
+  },
   "kenny-wilhite": {
    "n": "Kenny Wilhite",
    "s": "football",
@@ -4715,6 +4723,22 @@
    ],
    "src": "pfa"
   },
+  "jeff-finn": {
+   "n": "Jeff Finn",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "craig-johnson": {
+   "n": "Craig Johnson",
+   "s": "football",
+   "g": [
+    "RB/FB"
+   ],
+   "src": "huskermax"
+  },
   "john-noonan": {
    "n": "John Noonan",
    "s": "football",
@@ -4770,6 +4794,14 @@
     "OL"
    ],
    "src": "pfa"
+  },
+  "tom-sorley": {
+   "n": "Tom Sorley",
+   "s": "football",
+   "g": [
+    "QB"
+   ],
+   "src": "huskermax"
   },
   "monte-anthony": {
    "n": "Monte Anthony",
@@ -4884,6 +4916,14 @@
    ],
    "src": "huskermax"
   },
+  "rich-sanger": {
+   "n": "Rich Sanger",
+   "s": "football",
+   "g": [
+    "K/P/LS"
+   ],
+   "src": "huskermax"
+  },
   "bob-wolfe": {
    "n": "Bob Wolfe",
    "s": "football",
@@ -4992,6 +5032,14 @@
   },
   "dave-theisen": {
    "n": "Dave Theisen",
+   "s": "football",
+   "g": [
+    "RB/FB"
+   ],
+   "src": "huskermax"
+  },
+  "jerry-brown": {
+   "n": "Jerry Brown",
    "s": "football",
    "g": [
     "RB/FB"
@@ -5727,6 +5775,14 @@
    ],
    "src": "huskers.com"
   },
+  "gerald-armstrong": {
+   "n": "Gerald Armstrong",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
   "lance-lundberg": {
    "n": "Lance Lundberg",
    "s": "football",
@@ -5734,6 +5790,14 @@
     "OL"
    ],
    "src": "pfa"
+  },
+  "kevin-ramaekers": {
+   "n": "Kevin Ramaekers",
+   "s": "football",
+   "g": [
+    "DL"
+   ],
+   "src": "huskermax"
   },
   "terris-chorney": {
    "n": "Terris Chorney",
@@ -5767,6 +5831,14 @@
    ],
    "src": "pfa"
   },
+  "leodis-flowers": {
+   "n": "Leodis Flowers",
+   "s": "football",
+   "g": [
+    "RB/FB"
+   ],
+   "src": "huskermax"
+  },
   "mike-jefferson": {
    "n": "Mike Jefferson",
    "s": "football",
@@ -5783,6 +5855,22 @@
    ],
    "src": "huskermax"
   },
+  "doug-glaser": {
+   "n": "Doug Glaser",
+   "s": "football",
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
+  },
+  "morgan-gregory": {
+   "n": "Morgan Gregory",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
   "pete-buchanan": {
    "n": "Pete Buchanan",
    "s": "football",
@@ -5796,6 +5884,14 @@
    "s": "football",
    "g": [
     "DB"
+   ],
+   "src": "huskermax"
+  },
+  "tyreese-knox": {
+   "n": "Tyreese Knox",
+   "s": "football",
+   "g": [
+    "RB/FB"
    ],
    "src": "huskermax"
   },
@@ -5872,6 +5968,14 @@
    ],
    "src": "players"
   },
+  "john-sherlock": {
+   "n": "John Sherlock",
+   "s": "football",
+   "g": [
+    "OL"
+   ],
+   "src": "huskermax"
+  },
   "ricky-simmons": {
    "n": "Ricky Simmons",
    "s": "football",
@@ -5919,6 +6023,14 @@
     "OL"
    ],
    "src": "pfa"
+  },
+  "sammy-sims": {
+   "n": "Sammy Sims",
+   "s": "football",
+   "g": [
+    "DB"
+   ],
+   "src": "huskermax"
   },
   "david-clark": {
    "n": "David Clark",
@@ -6093,6 +6205,14 @@
    "s": "football",
    "g": [
     "DL"
+   ],
+   "src": "huskermax"
+  },
+  "al-larson": {
+   "n": "Al Larson",
+   "s": "football",
+   "g": [
+    "DB"
    ],
    "src": "huskermax"
   },
@@ -6375,6 +6495,14 @@
    "s": "football",
    "g": [
     "WR/TE"
+   ],
+   "src": "huskermax"
+  },
+  "gene-young": {
+   "n": "Gene Young",
+   "s": "football",
+   "g": [
+    "RB/FB"
    ],
    "src": "huskermax"
   },
@@ -6838,6 +6966,14 @@
    ],
    "src": "pfa"
   },
+  "virgil-yelkin": {
+   "n": "Virgil Yelkin",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "huskermax"
+  },
   "dean-chase": {
    "n": "Dean Chase",
    "s": "football",
@@ -6845,6 +6981,14 @@
     "OL"
    ],
    "src": "pfa"
+  },
+  "lawrence-ely": {
+   "n": "Lawrence Ely",
+   "s": "football",
+   "g": [
+    "OL"
+   ],
+   "src": "huskers.com"
   },
   "clair-sloan": {
    "n": "Clair Sloan",
@@ -7280,8 +7424,8 @@
    ],
    "src": "huskermax"
   },
-  "dylan-parrot": {
-   "n": "Dylan Parrot",
+  "dylan-parrott": {
+   "n": "Dylan Parrott",
    "s": "football",
    "g": [
     "DL"
@@ -7400,8 +7544,8 @@
    ],
    "src": "huskermax"
   },
-  "bode-soukop": {
-   "n": "Bode Soukop",
+  "bode-soukup": {
+   "n": "Bode Soukup",
    "s": "football",
    "g": [
     "QB"
@@ -9354,14 +9498,6 @@
     "OL"
    ],
    "src": "config"
-  },
-  "lawrence-ely": {
-   "n": "Lawrence Ely",
-   "s": "football",
-   "g": [
-    "OL"
-   ],
-   "src": "huskers.com"
   },
   "hugo-otopalik": {
    "n": "Hugo Otopalik",

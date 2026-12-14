@@ -2450,7 +2450,7 @@
     "ernest-hausmann": {"src": "assets/signatures/ernest-hausmann.webp", "box": [0, 0, 1, 1], "ar": 1.5111, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "dylan-rogers": {"src": "assets/signatures/dylan-rogers.webp", "box": [0, 0, 1, 1], "ar": 1.5641, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "dylan-raiola": {"src": "assets/signatures/dylan-raiola.webp", "box": [0, 0, 1, 1], "ar": 1.6023, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
-    "dylan-parrot": {"src": "assets/signatures/dylan-parrot.webp", "box": [0, 0, 1, 1], "ar": 2.379, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "dylan-parrott": {"src": "assets/signatures/dylan-parrott.webp", "box": [0, 0, 1, 1], "ar": 2.379, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "dj-singleton": {"src": "assets/signatures/dj-singleton.webp", "box": [0, 0, 1, 1], "ar": 2.4803, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "derek-wacker": {"src": "assets/signatures/derek-wacker.webp", "box": [0, 0, 1, 1], "ar": 1.8904, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "donovan-jones": {"src": "assets/signatures/donovan-jones.webp", "box": [0, 0, 1, 1], "ar": 1.4041, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
@@ -5957,7 +5957,7 @@
         "ar": 1.3083
       }
     ],
-    "dylan-parrot": [
+    "dylan-parrott": [
       {
         "id": "1DuMN6HiLGWxNgWrHUWQoCoBOwnvAXFPf",
         "box": [
@@ -7187,7 +7187,7 @@
         "ar": 1.3093
       }
     ],
-    "bode-soukop": [
+    "bode-soukup": [
       {
         "id": "1CJNCulY7s-vMRI2EmEPYrT-df4dYY23Z",
         "box": [
