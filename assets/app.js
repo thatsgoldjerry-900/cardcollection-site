@@ -1943,6 +1943,7 @@
     const fit = () => { if (!h || !h.isConnected) return; h.style.fontSize = ""; let f = parseFloat(getComputedStyle(h).fontSize);
       while (h.scrollWidth > h.clientWidth + 1 && f > 30) { f -= 2; h.style.fontSize = f + "px"; } };
     fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.removeEventListener("resize", window.__fitName); window.__fitName = fit; window.addEventListener("resize", fit);   // a phone turned sideways, or a window made narrower, refits the name
     if (KEEP_Y != null) { scrollTo(0, KEEP_Y); KEEP_Y = null; }
     document.querySelectorAll("#app .st-bar .pl-nav a").forEach((a) => {
       const x = allPlayers().find((q) => "#/player/" + q.slug === a.getAttribute("href")); if (!x || !x.have) return;
@@ -2052,7 +2053,7 @@
   }
   /* ---------- Career timeline (player pages): college and pro stops as bars, events as marks, left to right ---------- */
   // No "Released" / "Waived" marks (Ian, 2026-12-06): cuts are not milestones, and they sat before the team bar of the same year.
-  const EVENT_WORDS = [[/\bsigned\b/i, "Signed"], [/\bdrafted\b/i, "Drafted"], [/\bclaimed\b/i, "Claimed"],
+  const EVENT_WORDS = [[/\bdrafted\b/i, "Drafted"], [/\bclaimed\b/i, "Claimed"],
     [/\btraded\b/i, "Traded"], [/practice squad/i, "Practice squad"], [/active roster/i, "Active roster"], [/injured reserve|\bIR\b/, "Injured reserve"], [/preseason/i, "Preseason"], [/\bretired\b/i, "Retired"]];
   const POSFULL = { football: { QB: "Quarterback", RB: "Running Back", HB: "Halfback", FB: "Fullback", WR: "Wide Receiver", SE: "Split End", TE: "Tight End", WB: "Wingback", OL: "Offensive Lineman", OT: "Offensive Tackle", OG: "Offensive Guard", G: "Guard", T: "Tackle", C: "Center", E: "End", DL: "Defensive Lineman", DE: "Defensive End", DT: "Defensive Tackle", NT: "Nose Tackle", LB: "Linebacker", ILB: "Inside Linebacker", OLB: "Outside Linebacker", MLB: "Middle Linebacker", IB: "Inside Linebacker", DB: "Defensive Back", CB: "Cornerback", S: "Safety", FS: "Free Safety", SS: "Strong Safety", K: "Kicker", P: "Punter", PK: "Placekicker", LS: "Long Snapper", B: "Back" },
     baseball: { P: "Pitcher", C: "Catcher", "1B": "First Baseman", "2B": "Second Baseman", "3B": "Third Baseman", SS: "Shortstop", IF: "Infielder", OF: "Outfielder", LF: "Left Fielder", CF: "Center Fielder", RF: "Right Fielder", DH: "Designated Hitter", RHP: "Right-Handed Pitcher", LHP: "Left-Handed Pitcher" },
@@ -2881,6 +2882,10 @@
       state.list = scans;
       steadyAfter(slug, { scans, hero, name: info.name });
       // Players who went on to coach show "/ Coach" after the position (Ian, 2026-12-12; the CO tag in data/positions.json).
+      // A player whose sources give no position text still has a Position Filter group: the top line names it instead of the generic "Nebraska Cornhusker" (Ian, 2026-12-14).
+      loadPositions(() => { const k = $("#app .st-main .kick"), G = { QB: "Quarterback", "WR/TE": "Wide Receiver / Tight End", "RB/FB": "Running Back / Fullback", OL: "Offensive Lineman", DL: "Defensive Lineman", LB: "Linebacker", DB: "Defensive Back", "K/P/LS": "Kicker / Punter", P: "Pitcher", C: "Catcher", "1B": "First Baseman", "2B": "Second Baseman", "3B": "Third Baseman", SS: "Shortstop", OF: "Outfielder", G: "Guard", F: "Forward" };
+        if (k && /^Nebraska Cornhuskers?\b/i.test(k.textContent)) { const gs = posOf(info.name, sport).filter((g) => G[g]); const co = posOf(info.name, sport).includes("CO"); if (gs.length) k.textContent = gs.slice(0, 2).map((g) => G[g]).join(" / "); else if (co) k.textContent = "Coach"; }
+      });
       loadPositions(() => { const k = $("#app .st-main .kick"); if (k && posOf(info.name, sport).includes("CO") && !/coach/i.test(k.textContent)) k.textContent += " / Coach"; if (k && sport === "baseball" && posOf(info.name, "football").includes("K/P/LS") && !/punter/i.test(k.textContent)) k.textContent = k.textContent.replace(/( \/ Coach)?$/, " / Punter$1");
         // Offensive linemen and long snappers with no college stats have no College Stats tab (Ian, 2026-12-13); ones with stats keep it.
         const gs = sport === "football" ? posOf(info.name, "football") : [], pane = $("#st-p-college");
