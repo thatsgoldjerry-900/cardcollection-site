@@ -65,7 +65,7 @@ for p in P:
     rows.append({
         'slug': p['slug'], 'name': p['name'], 'list': LISTS.get(p['list'], p['list']), 'sport': p['sport'], 'pos': pos, 'final': fin,
         'coach': co, 'bio': bool((p.get('wiki') or {}).get('intro')),
-        'tl': bool(pg.get('tl')), 'neb': bool(pg.get('neb')), 'pro': len(pg.get('p', [])), 'undated': bool(pg.get('undated')),
+        'tl': bool(pg.get('tl')), 'neb': bool(pg.get('neb')), 'pro': len(pg.get('p', [])), 'undated': bool(pg.get('undated')), 'dn': bool(pg.get('dn')),
         'logoMiss': sorted({b['t'].split(' (')[0].strip() for b in pb if not b['logo']}), 'logoHave': sum(1 for b in pb if b['logo']), 'logoBars': len(pb),
         'games': g, 'proStats': proStatsShown, 'collegeStats': collegeStatsShown,
         'undatedTeams': pg.get('undatedTeams', []), 'pfaBars': sum(1 for x in pg.get('p', []) if x.get('pfa')), 'badName': pg.get('badName', []),
@@ -101,7 +101,7 @@ SIGS = len([k for k in (json.load(open('config/site.json')).get('signatures') or
 pl_ = [r for r in rows if not r['coach']]
 metrics = {
     'bios': [sum(r['bio'] for r in pl_), len(pl_)],
-    'timelines': [sum(r['neb'] and ((r['pro'] and not r['undated']) or r['list'] == 'College') for r in pl_), len(pl_)],
+    'timelines': [sum(r['neb'] and ((r['pro'] and not r['undated']) or r['dn'] or r['list'] == 'College') for r in pl_), len(pl_)],
     'logos': [sum(r['logoHave'] for r in pl_), sum(r['logoBars'] for r in pl_)],
     'proStats': [sum(r['proStats'] for r in pl_ if not r['proStatsExempt']), sum(1 for r in pl_ if not r['proStatsExempt'])],
     'collegeStats': [sum(r['collegeStats'] for r in pl_ if r['final'] >= 1962 and not (r['oline'] and not r['collegeStats'])), sum(1 for r in pl_ if r['final'] >= 1962 and not (r['oline'] and not r['collegeStats']))],
@@ -130,7 +130,7 @@ pl = [r for r in rows if not r['coach']]
 print(len(rows), 'players;', len(rows) - len(pl), 'coach-only')
 print('bios', sum(r['bio'] for r in pl), '/', len(pl))
 tl = [r for r in pl if r['pro'] or r['tl']]
-print('timeline complete', sum(r['neb'] and ((r['pro'] and not r['undated']) or r['list'] == 'College') for r in pl), '/', len(pl))
+print('timeline complete', sum(r['neb'] and ((r['pro'] and not r['undated']) or r['dn'] or r['list'] == 'College') for r in pl), '/', len(pl))
 print('logos', sum(r['logoHave'] for r in pl), '/', sum(r['logoBars'] for r in pl))
 st = [r for r in pl if not r['proStatsExempt']]
 print('pro stats', sum(r['proStats'] for r in st), '/', len(st), collections.Counter(r['proStatsExempt'] for r in pl))

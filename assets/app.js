@@ -2114,9 +2114,9 @@
     // team (a year after the last of "A (USFL) and B (USFL) in 1975" is shared). A team that was only drafted ("Drafted by the Denver Gold (USFL)") is no stop.
     if (note && !mlb) {
       const LG = "XFL|USFL|UFL|CFL|AFL|AAFC|WFL|WLAF|NFL Europe|NFLE|Arena|IFL|FXFL|AAF|Spring League|TUFL|COFL|PFLA|TFL|ACFL|PCFL|WIFU|NAFL|NIFL|UIF|SFL|DFL|Indoor Football League|The Spring League|[Ii]ndependent";
-      const CFLN = "BC Lions|Calgary Stampeders|Edmonton (?:Elks|Eskimos)|Saskatchewan Roughriders|Winnipeg Blue Bombers|Hamilton Tiger-Cats|Toronto Argonauts|Ottawa (?:Redblacks|Rough Riders)|Montreal Alouettes";
+      const CFLN = "BC Lions|Calgary Stampeders|Edmonton (?:Elks|Eskimos)|Saskatchewan Roughriders|Winnipeg Blue Bombers|Hamilton Tiger-Cats|Toronto Argonauts|Ottawa (?:Redblacks|Rough Riders)|Montreal Alouettes|Ironton Tanks";
       const TM = new RegExp(`((?:[A-Z][\\w.'’-]*\\s+){0,3}[A-Z][\\w.'’-]*)\\s*\\((${LG})\\)|\\b(${CFLN})\\b(?!\\s*\\()`, "g");
-      const hits = [...note.matchAll(TM)].map((m) => ({ i: m.index, e: m.index + m[0].length, label: m[3] ? `${m[3]} (CFL)` : `${m[1].trim()} (${m[2].replace(/^independent$/i, "Independent")})` }));
+      const hits = [...note.matchAll(TM)].map((m) => ({ i: m.index, e: m.index + m[0].length, label: m[3] ? `${m[3]} (${/^Ironton/.test(m[3]) ? "Independent" : "CFL"})` : `${m[1].trim()} (${m[2].replace(/^independent$/i, "Independent")})` }));
       const yrOf = (str) => { const v = []; for (const q of str.matchAll(/(?:^|[^\d])((?:19|20)\d{2})(?:\s*[-–]\s*((?:19|20)?\d{2}))?(?!\d)/g)) { const a = +q[1], b = q[2] ? (q[2].length === 2 ? Math.floor(a / 100) * 100 + +q[2] : +q[2]) : a; v.push(a, b); } return v; };
       const endOfSentence = (from) => { const m = note.slice(from).match(/[.!?](?=\s|$)|\n/); return m ? from + m.index : note.length; };
       // "Played for the Omaha Mustangs in 1968 (COFL) and 1970 (TFL)": one club, a year then its league, twice (Ian, 2026-12-14, Dennis Morrison).
@@ -2192,6 +2192,12 @@
         const ym = [...sent.matchAll(YEAR_RE)][0]; if (!ym) return;
         const yv = ym[1] || ym[2] || ym[3] || ym[4], y = yv.length === 4 ? +yv : (+yv <= NOW % 100 ? 2000 : 1900) + +yv;
         const w = EVENT_WORDS.find(([re]) => re.test(sent)); if (!w) return;
+        // Drafted but never signed ("Drafted by the Boston Yanks in 1944, but did not sign"): the draft and the team's name on the timeline, no team bar, and the timeline counts as complete (Ian, 2026-12-14).
+        if (w[1] === "Drafted" && /\b(?:did\s*n[o']t|didn['’]t|never|not)\s+sign(?:ed)?\b|no evidence (?:he|she|they)\s+signed/i.test(sent)) {
+          const tm = (sent.match(/\b[Dd]rafted\s+by\s+(?:the\s+)?((?:[A-Z][\w.'’-]*\s+){0,3}[A-Z][\w.'’-]*(?:\s*\([^)]*\))?)/) || [])[1];
+          if (!hadDraft) marks.push({ y, label: "Drafted", sub: tm || "", full: sent.trim(), kind: "d dn" });
+          return;
+        }
         if (hadDraft && w[1] === "Drafted") { return; }
         // Ian, 2026-12-10 (Randy Poeschl): a sentence that only rules the preseason out or guesses at it is not a Preseason event.
         if (w[1] === "Preseason" && /(?:before|prior to|until|after) [^.,]{0,30}?pre-?season|n.t\b|cannot|unknown|would be|\bretired\b/i.test(sent)) return;
@@ -3326,7 +3332,7 @@
     const rbS = rb.reduce((n, x) => n + x.scanned, 0), rbU = rb.reduce((n, x) => n + x.unscanned, 0), rbFull = rb.filter((x) => !x.unscanned).length;
     const rbOpen = rb.filter((x) => x.unscanned).sort((x, y) => y.unscanned - x.unscanned);
     const bios = all, bioOk = (r) => r.bio;
-    const tlOk = (r) => r.neb && ((r.pro && !r.undated) || r.list === "College"), tlWhy = (r) => [!r.neb && "no Nebraska bar", !r.pro && r.list !== "College" && "no pro teams", r.undated && "team without a year"].filter(Boolean).join(", ");
+    const tlOk = (r) => r.neb && ((r.pro && !r.undated) || r.dn || r.list === "College"), tlWhy = (r) => [!r.neb && "no Nebraska bar", !r.pro && !r.dn && r.list !== "College" && "no pro teams", r.undated && "team without a year"].filter(Boolean).join(", ");
     const logoRows = all.filter((r) => r.logoBars), logoHave = logoRows.reduce((n, r) => n + r.logoHave, 0), logoAll = logoRows.reduce((n, r) => n + r.logoBars, 0);
     const miss = new Map(); all.forEach((r) => r.logoMiss.forEach((t) => miss.set(t, (miss.get(t) || 0) + 1)));
     const stRows = all.filter((r) => !r.proStatsExempt), csRows = all.filter((r) => r.final >= 1962 && !(r.oline && !r.collegeStats));   // offensive linemen and long snappers are listed only when they show college stats (Ian, 2026-12-13)
