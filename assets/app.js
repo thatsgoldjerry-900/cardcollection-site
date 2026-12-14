@@ -2094,7 +2094,7 @@
     noteTeams.forEach(({ t, yrs: ys, pfa, tier }) => {
       if (spans.some((x) => x.lane === "p" && x.team === t)) return;
       const v = yrs(ys);
-      if (v.length) spans.push({ lane: "p", a: Math.min(...v), b: Math.max(...v), label: t.name, team: t, soft: /offseason|practice/i.test(ys) || tier === 3, fromNote: !pfa, pfa });
+      if (v.length) spans.push({ lane: "p", a: Math.min(...v), b: Math.max(...v), label: (((t.eras || []).find((e) => Math.min(...v) >= e[1] && Math.min(...v) <= e[2]) || [])[0]) || t.name, team: t, soft: /offseason|practice/i.test(ys) || tier === 3, fromNote: !pfa, pfa });
       else if (!undated.includes(t)) undated.push(t);
     });
     // Other leagues named in my notes: "St. Louis (XFL) 2023", "Houston (USFL) 2023–24", "Signed with the Orlando Storm (UFL) in January 2026",

@@ -1,5 +1,5 @@
 {
- "_help": "The 32 NFL franchises with their past names, for Huskers by NFL Team. \"names\": full team names as Wikipedia writes them (career history); \"nick\": the nickname as it appears in Ian's notes (\"Released by the Broncos\"). A past name counts toward today's franchise (St. Louis Rams -> Los Angeles Rams). \"defunct\": early NFL franchises that no longer exist (1920-1952), by the name PFA and Wikipedia use; the career timeline colors a stop with one of these like any NFL team (only other leagues get the teal bar). A stop labeled with another league in parentheses, such as \"(AFL)\" or \"(AAFC)\", is never counted as NFL. \"notNfl\": stops the NFL does not recognize even though the team name is an NFL name, by name and years (the AAFC 1946-49 Browns, 49ers, Bills and Colts, the 1946-48 AAFC Brooklyn Dodgers, the 1936 AFL Cleveland Rams); a stop whose years fall wholly inside the window is teal, one that reaches past it stays NFL. The NFL does recognize the 1960-69 AFL (those teams are in \"teams\").",
+ "_help": "The 32 NFL franchises with their past names, for Huskers by NFL Team. \"names\": full team names as Wikipedia writes them (career history); \"nick\": the nickname as it appears in Ian's notes (\"Released by the Broncos\"). A past name counts toward today's franchise (St. Louis Rams -> Los Angeles Rams). \"defunct\": early NFL franchises that no longer exist (1920-1952), by the name PFA and Wikipedia use; the career timeline colors a stop with one of these like any NFL team (only other leagues get the teal bar). A stop labeled with another league in parentheses, such as \"(AFL)\" or \"(AAFC)\", is never counted as NFL. \"notNfl\": stops the NFL does not recognize even though the team name is an NFL name, by name and years (the AAFC 1946-49 Browns, 49ers, Bills and Colts, the 1946-48 AAFC Brooklyn Dodgers, the 1936 AFL Cleveland Rams); a stop whose years fall wholly inside the window is teal, one that reaches past it stays NFL. The NFL does recognize the 1960-69 AFL (those teams are in \"teams\"). \"eras\": [name, first year, last year] for teams that changed names or cities; the career timeline labels a stop from Ian's notes with the name the team used that year (Boston Redskins in 1933), while Huskers by NFL Team keeps today's name.",
  "teams": [
   {
    "slug": "arizona-cardinals",
@@ -19,6 +19,28 @@
    "colors": [
     "#97233F",
     "#FFB612"
+   ],
+   "eras": [
+    [
+     "Chicago Cardinals",
+     1920,
+     1959
+    ],
+    [
+     "St. Louis Cardinals",
+     1960,
+     1987
+    ],
+    [
+     "Phoenix Cardinals",
+     1988,
+     1993
+    ],
+    [
+     "Arizona Cardinals",
+     1994,
+     9999
+    ]
    ]
   },
   {
@@ -180,6 +202,18 @@
    "colors": [
     "#0076B6",
     "#B0B7BC"
+   ],
+   "eras": [
+    [
+     "Portsmouth Spartans",
+     1930,
+     1933
+    ],
+    [
+     "Detroit Lions",
+     1934,
+     9999
+    ]
    ]
   },
   {
@@ -229,6 +263,18 @@
    "colors": [
     "#002C5F",
     "#A2AAAD"
+   ],
+   "eras": [
+    [
+     "Baltimore Colts",
+     1953,
+     1983
+    ],
+    [
+     "Indianapolis Colts",
+     1984,
+     9999
+    ]
    ]
   },
   {
@@ -262,6 +308,18 @@
    "colors": [
     "#E31837",
     "#FFB81C"
+   ],
+   "eras": [
+    [
+     "Dallas Texans",
+     1960,
+     1962
+    ],
+    [
+     "Kansas City Chiefs",
+     1963,
+     9999
+    ]
    ]
   },
   {
@@ -280,6 +338,28 @@
    "colors": [
     "#000000",
     "#A5ACAF"
+   ],
+   "eras": [
+    [
+     "Oakland Raiders",
+     1960,
+     1981
+    ],
+    [
+     "Los Angeles Raiders",
+     1982,
+     1994
+    ],
+    [
+     "Oakland Raiders",
+     1995,
+     2019
+    ],
+    [
+     "Las Vegas Raiders",
+     2020,
+     9999
+    ]
    ]
   },
   {
@@ -297,6 +377,23 @@
    "colors": [
     "#0080C6",
     "#FFC20E"
+   ],
+   "eras": [
+    [
+     "Los Angeles Chargers",
+     1960,
+     1960
+    ],
+    [
+     "San Diego Chargers",
+     1961,
+     2016
+    ],
+    [
+     "Los Angeles Chargers",
+     2017,
+     9999
+    ]
    ]
   },
   {
@@ -315,6 +412,28 @@
    "colors": [
     "#003594",
     "#FFA300"
+   ],
+   "eras": [
+    [
+     "Cleveland Rams",
+     1937,
+     1945
+    ],
+    [
+     "Los Angeles Rams",
+     1946,
+     1994
+    ],
+    [
+     "St. Louis Rams",
+     1995,
+     2015
+    ],
+    [
+     "Los Angeles Rams",
+     2016,
+     9999
+    ]
    ]
   },
   {
@@ -364,6 +483,18 @@
    "colors": [
     "#002244",
     "#C60C30"
+   ],
+   "eras": [
+    [
+     "Boston Patriots",
+     1960,
+     1970
+    ],
+    [
+     "New England Patriots",
+     1971,
+     9999
+    ]
    ]
   },
   {
@@ -413,6 +544,18 @@
    "colors": [
     "#125740",
     "#FFFFFF"
+   ],
+   "eras": [
+    [
+     "New York Titans",
+     1960,
+     1962
+    ],
+    [
+     "New York Jets",
+     1963,
+     9999
+    ]
    ]
   },
   {
@@ -447,6 +590,18 @@
    "colors": [
     "#FFB612",
     "#101820"
+   ],
+   "eras": [
+    [
+     "Pittsburgh Pirates",
+     1933,
+     1939
+    ],
+    [
+     "Pittsburgh Steelers",
+     1940,
+     9999
+    ]
    ]
   },
   {
@@ -516,6 +671,23 @@
    "colors": [
     "#0C2340",
     "#4B92DB"
+   ],
+   "eras": [
+    [
+     "Houston Oilers",
+     1960,
+     1996
+    ],
+    [
+     "Tennessee Oilers",
+     1997,
+     1998
+    ],
+    [
+     "Tennessee Titans",
+     1999,
+     9999
+    ]
    ]
   },
   {
@@ -538,6 +710,33 @@
    "colors": [
     "#5A1414",
     "#FFB612"
+   ],
+   "eras": [
+    [
+     "Boston Braves",
+     1932,
+     1932
+    ],
+    [
+     "Boston Redskins",
+     1933,
+     1936
+    ],
+    [
+     "Washington Redskins",
+     1937,
+     2019
+    ],
+    [
+     "Washington Football Team",
+     2020,
+     2021
+    ],
+    [
+     "Washington Commanders",
+     2022,
+     9999
+    ]
    ]
   }
  ],
