@@ -24,6 +24,7 @@ def build():
     cards = {c[0]: c for c in cat["cards"] if not SOLD.search(c[2])}
     pl = load("data", "players.json")
     by_slug = {p["slug"]: p for p in pl["players"]}
+    extra_bios = {k: v for k, v in load("data", "theater-bios.json").items() if not k.startswith("_")}
     site = load("config", "site.json")
     warn, errs = [], []
     out_cards, bios = {}, {}
@@ -53,6 +54,7 @@ def build():
             rec = by_slug.get(p.get("playerPage") or s)
             intro = ((rec or {}).get("wiki") or {}).get("intro")
             if intro: bios[s] = {"text": intro, "url": rec["wiki"].get("url", "")}
+            elif s in extra_bios: bios[s] = extra_bios[s]
             else: warn.append(f"{w}: bio is wikipedia but player page {p.get('playerPage') or s} has no Wikipedia intro")
         elif bio == "dyeStory":
             if not (site.get("dyeStory") or {}).get("intro"): warn.append(f"{w}: config dyeStory has no intro")
