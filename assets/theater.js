@@ -282,9 +282,9 @@
     const box = $(".th-yt", T.el), m = T.M.slice(T.mi).find((x) => x.youtubeId) || T.M.find((x) => x.youtubeId);
     if (!m) return;
     // Our own iframe (youtube-nocookie, a referrer the embed accepts even though the site sends none), then the API attaches to it.
-    const q = new URLSearchParams({ enablejsapi: "1", playsinline: "1", rel: "0", controls: "0", disablekb: "1", iv_load_policy: "3", modestbranding: "1", autoplay: "1", start: String(Math.floor(m.startSeconds || 0)), origin: location.origin });
+    const q = new URLSearchParams({ enablejsapi: "1", playsinline: "1", rel: "0", controls: "0", disablekb: "1", iv_load_policy: "3", cc_load_policy: "0", disablepictureinpicture: "1", modestbranding: "1", autoplay: "1", start: String(Math.floor(m.startSeconds || 0)), origin: location.origin });
     if (m.endSeconds) q.set("end", String(Math.ceil(m.endSeconds)));
-    box.innerHTML = `<iframe title="${esc(m.title)}" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(m.youtubeId)}?${q}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    box.innerHTML = `<iframe title="${esc(m.title)}" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(m.youtubeId)}?${q}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     T.loaded = m.youtubeId;
     youtubeAPI().then((YT) => {
       if (!T || !T.el.contains(box)) return;
@@ -310,7 +310,7 @@
     T.playing = s === YS.PLAYING || s === YS.BUFFERING;
     T.el.classList.toggle("playing", T.playing);
     $(".th-pp", T.el).setAttribute("aria-label", T.playing ? "Pause (Space)" : "Play (Space)");
-    if (s === YS.PLAYING) { videoMsg(""); startPoll(); }
+    if (s === YS.PLAYING) { videoMsg(""); startPoll(); try { T.player.unloadModule("captions"); T.player.unloadModule("cc"); } catch (e) {} }
     else if (s !== YS.BUFFERING) clearInterval(T.poll);
     if (s === YS.ENDED) momentEnd();
   }
