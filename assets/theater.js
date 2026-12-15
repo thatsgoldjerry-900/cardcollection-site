@@ -246,7 +246,7 @@
         </section>
       </div>
       <nav class="th-strip" aria-label="Moments">${M.map((m, k) => `<button type="button" class="th-mo" data-mo="${k}" aria-label="Moment ${k + 1}: ${esc(m.title)}">
-          <span class="th-mo-pic"><img src="${esc(ytThumb(m.youtubeId))}" alt="" width="160" height="90" loading="lazy" decoding="async"><i class="th-mo-bar"></i></span>
+          <span class="th-mo-pic">${m.youtubeId ? `<img src="${esc(ytThumb(m.youtubeId))}" alt="" width="160" height="90" loading="lazy" decoding="async">` : `<b class="th-nov">Cards Only</b>`}<i class="th-mo-bar"></i></span>
           <span class="th-mo-t"><small>${esc(m.era.title)}${m.date ? " · " + esc(String(m.date).slice(0, 4)) : ""}</small>${esc(m.title)}</span></button>`).join("")}</nav>`;
     document.body.appendChild(el);
     T = { P, M, el, mi: -1, ci: 0, locked: false, lockList: null, lockK: 0, flipped: false, auto: true, loop: false, playing: false,
@@ -279,7 +279,8 @@
   const later = (fn, ms) => { const id = setTimeout(() => { if (T) T.timers.delete(id); fn(); }, ms); T.timers.add(id); return id; };
 
   function startVideo() {
-    const box = $(".th-yt", T.el), m = T.M[T.mi];
+    const box = $(".th-yt", T.el), m = T.M.slice(T.mi).find((x) => x.youtubeId) || T.M.find((x) => x.youtubeId);
+    if (!m) return;
     // Our own iframe (youtube-nocookie, a referrer the embed accepts even though the site sends none), then the API attaches to it.
     const q = new URLSearchParams({ enablejsapi: "1", playsinline: "1", rel: "0", autoplay: "1", start: String(Math.floor(m.startSeconds || 0)), origin: location.origin });
     if (m.endSeconds) q.set("end", String(Math.ceil(m.endSeconds)));
@@ -288,14 +289,15 @@
     youtubeAPI().then((YT) => {
       if (!T || !T.el.contains(box)) return;
       T.player = new YT.Player(box.firstChild, { events: {
-        onReady: () => { if (!T) return; T.ready = true; const cur = T.M[T.mi]; if (cur.youtubeId !== T.loaded || T.pendingSeek) cueMoment(true); },
+        onReady: () => { if (!T) return; T.ready = true; const cur = T.M[T.mi]; if (T.M[T.mi].youtubeId && (cur.youtubeId !== T.loaded || T.pendingSeek)) cueMoment(true); },
         onStateChange: (e) => onState(e.data),
         onError: (e) => onVideoError(e.data),
       } });
     }, () => { if (T) videoMsg("The video player couldn't load (check the connection or an ad blocker).", true); });
   }
   function cueMoment(play) {
-    if (!T || !T.ready || !T.player) { if (T) T.pendingSeek = true; return; }
+    if (!T || !T.M[T.mi].youtubeId) return;
+    if (!T.ready || !T.player) { T.pendingSeek = true; return; }
     T.pendingSeek = false;
     const m = T.M[T.mi], arg = { videoId: m.youtubeId, startSeconds: m.startSeconds || 0 };
     if (m.endSeconds) arg.endSeconds = m.endSeconds;
@@ -303,7 +305,7 @@
     try { play ? T.player.loadVideoById(arg) : T.player.cueVideoById(arg); } catch (e) {}
   }
   function onState(s) {
-    if (!T) return;
+    if (!T || !T.M[T.mi].youtubeId) return;
     const YS = window.YT.PlayerState;
     T.playing = s === YS.PLAYING || s === YS.BUFFERING;
     T.el.classList.toggle("playing", T.playing);
@@ -322,9 +324,33 @@
     const st = m.startSeconds || 0, d = T.player && T.player.getDuration ? T.player.getDuration() : 0;
     return { st, en: m.endSeconds || d || st + 60 };
   }
+  // A moment with no video ("cards only"): a clock stands in for the player and each card gets 8 seconds (or durationSeconds / cards).
+  function nvSpan(m) { return m.durationSeconds || Math.max(8, m.cards.length * 8); }
+  function nvStart() {
+    clearInterval(T.poll);
+    T.nvT0 = performance.now() - (T.nvAt || 0) * 1000; T.playing = true;
+    T.el.classList.add("playing"); $(".th-pp", T.el).setAttribute("aria-label", "Pause (Space)");
+    T.poll = setInterval(tick, 250); tick();
+  }
+  function nvStop() {
+    clearInterval(T.poll); T.playing = false;
+    T.el.classList.remove("playing"); $(".th-pp", T.el).setAttribute("aria-label", "Play (Space)");
+  }
   function tick() {
-    if (!T || !T.player || !T.player.getCurrentTime) return;
-    const m = T.M[T.mi], t = T.player.getCurrentTime(), { st, en } = span(m), f = Math.min(1, Math.max(0, (t - st) / Math.max(1, en - st)));
+    if (!T) return;
+    const m = T.M[T.mi];
+    if (!m.youtubeId) {
+      const en = nvSpan(m), t = Math.min(en, (performance.now() - T.nvT0) / 1000), f = t / en;
+      T.nvAt = t;
+      T.bar.style.transform = `scaleX(${f})`;
+      if (T.stripBar) T.stripBar.style.transform = `scaleX(${f})`;
+      T.time.textContent = `${fmtT(t)} / ${fmtT(en)}`;
+      if (!T.locked && m.cards.length > 1) { const k = Math.min(m.cards.length - 1, Math.floor(f * m.cards.length)); if (k !== T.ci) { T.ci = k; drawCard(); } }
+      if (t >= en) momentEnd();
+      return;
+    }
+    if (!T.player || !T.player.getCurrentTime) return;
+    const t = T.player.getCurrentTime(), { st, en } = span(m), f = Math.min(1, Math.max(0, (t - st) / Math.max(1, en - st)));
     T.bar.style.transform = `scaleX(${f})`;
     if (T.stripBar) T.stripBar.style.transform = `scaleX(${f})`;
     T.time.textContent = `${fmtT(t - st)} / ${fmtT(en - st)}`;
@@ -340,6 +366,11 @@
     T.ended = T.token;
     clearInterval(T.poll);
     const m = T.M[T.mi];
+    if (!m.youtubeId) {
+      if (T.loop) { T.ended = -1; T.nvAt = 0; nvStart(); return; }
+      if (T.auto && T.mi < T.M.length - 1) goMoment(T.mi + 1, true); else nvStop();
+      return;
+    }
     if (T.loop) { T.ended = -1; try { T.player.seekTo(m.startSeconds || 0, true); T.player.playVideo(); } catch (e) {} return; }
     if (T.auto && T.mi < T.M.length - 1) goMoment(T.mi + 1, true);
     else { try { T.player.pauseVideo(); } catch (e) {} }
@@ -364,13 +395,17 @@
     $(".th-date", el).textContent = m.date ? fmtDate(m.date) : "";
     $(".th-story p", el).textContent = m.story || "";
     T.bar = $(".th-vbar i", el); T.time = $(".th-time", el); T.bar.style.transform = "scaleX(0)";
-    T.time.textContent = m.endSeconds ? `0:00 / ${fmtT(m.endSeconds - (m.startSeconds || 0))}` : "0:00";
+    T.nvAt = 0;
+    $(".th-frame", el).classList.toggle("nv", !m.youtubeId);
+    if (!m.youtubeId) { try { T.player && T.player.pauseVideo(); } catch (e) {} }
+    T.time.textContent = !m.youtubeId ? `0:00 / ${fmtT(nvSpan(m))}` : m.endSeconds ? `0:00 / ${fmtT(m.endSeconds - (m.startSeconds || 0))}` : "0:00";
     el.querySelectorAll(".th-mo").forEach((b, k) => { b.classList.toggle("on", k === i); b.classList.toggle("done", k < i); if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     const cur = el.querySelector(`.th-mo[data-mo="${i}"]`);
     T.stripBar = cur && cur.querySelector(".th-mo-bar");
     el.querySelectorAll(".th-mo-bar").forEach((b) => b !== T.stripBar && (b.style.transform = ""));
     if (cur) { const s = $(".th-strip", el), x = cur.offsetLeft - (s.clientWidth - cur.offsetWidth) / 2; s.scrollTo({ left: x, behavior: reduced.matches || first ? "auto" : "smooth" }); }
-    videoMsg("");
+    if (m.youtubeId) { if (T.playing && !play) { T.playing = false; el.classList.remove("playing"); } videoMsg(""); }
+    else { videoMsg("No video for this moment: the cards tell it."); if (first && !T.auto) nvStop(); else if (play || first) nvStart(); else nvStop(); }
     $("[data-act=prev]", el).disabled = i === 0; $("[data-act=next]", el).disabled = i === T.M.length - 1;
     if (!first) cueMoment(play);
     if (!T.locked) drawCard();
@@ -597,6 +632,7 @@
     T.lockK = k; setFlip(false); drawCard();
   }
   function togglePlay() {
+    if (!T.M[T.mi].youtubeId) { T.playing ? nvStop() : nvStart(); return; }
     if (!T.player || !T.ready) return;
     try { T.playing ? T.player.pauseVideo() : T.player.playVideo(); } catch (e) {}
   }

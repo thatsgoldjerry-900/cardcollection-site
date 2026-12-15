@@ -72,7 +72,9 @@ def build():
             if not m.get("id") or m["id"] in mids: errs.append(f"{mw}: moment id missing or used twice")
             mids.add(m.get("id"))
             if m.get("era") not in era_ids: errs.append(f"{mw}: era {m.get('era')!r} is not one of this player's eras")
-            if not YT.match(str(m.get("youtubeId", ""))): errs.append(f"{mw}: youtubeId must be the 11-character id from the video's address")
+            if m.get("youtubeId") is None:
+                if not m.get("cards"): errs.append(f"{mw}: a moment with no video needs cards")
+            elif not YT.match(str(m.get("youtubeId", ""))): errs.append(f"{mw}: youtubeId must be the 11-character id from the video's address")
             st, en = m.get("startSeconds", 0), m.get("endSeconds")
             if not isinstance(st, (int, float)) or st < 0: errs.append(f"{mw}: startSeconds must be 0 or more")
             if en is not None and (not isinstance(en, (int, float)) or en <= (st or 0)): errs.append(f"{mw}: endSeconds must be after startSeconds (or null)")

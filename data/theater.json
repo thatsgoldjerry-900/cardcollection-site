@@ -22,111 +22,260 @@
       "sport": "baseball",
       "position": "Left Fielder",
       "years": "2003–2020",
-      "teams": ["Nebraska Cornhuskers", "Kansas City Royals"],
+      "teams": [
+        "Nebraska Cornhuskers",
+        "Kansas City Royals"
+      ],
       "bg": "royals",
       "bio": "wikipedia",
       "playerPage": "alex-gordon",
       "collection": "alex-gordon",
       "hero": "1lB1Z7_kal5PEUk8g8hYc_0I-9CUSvn9j",
       "milestones": [
-        { "year": "2005", "text": "Golden Spikes Award and Dick Howser Trophy at Nebraska" },
-        { "year": "2011–2020", "text": "8× Gold Glove Award, 2× Platinum Glove" },
-        { "year": "2013–2015", "text": "3× All-Star" },
-        { "year": "2015", "text": "World Series champion" },
-        { "year": "", "text": "Kansas City Royals Hall of Fame" }
+        {
+          "year": "2005",
+          "text": "Golden Spikes Award and Dick Howser Trophy at Nebraska"
+        },
+        {
+          "year": "2011–2020",
+          "text": "8× Gold Glove Award, 2× Platinum Glove"
+        },
+        {
+          "year": "2013–2015",
+          "text": "3× All-Star"
+        },
+        {
+          "year": "2015",
+          "text": "World Series champion"
+        },
+        {
+          "year": "",
+          "text": "Kansas City Royals Hall of Fame"
+        }
       ],
       "eras": [
         {
           "id": "nebraska",
-          "title": "Husker Star and Team USA",
-          "years": "2003–2005",
-          "context": "Before the pros: Nebraska team-issue cards and the 2005 Upper Deck USA Baseball autographs, his earliest certified signatures.",
+          "title": "Team USA and Husker Baseball Star",
+          "years": "2004–2005",
           "cards": [
-            { "id": "1NkRit3BJ_cgZERLCtl3oGuYn0ZiQX64j" },
-            { "id": "1mB-RSN--ToCSh6KNBygQaYhcHMNU8j09" },
-            { "id": "1-cFwoVHIPiTrjGichDOTGOa2hirUzOrZ" },
-            { "id": "1PKOaGkyUUISBPdvJ8wgvUvJPZvF_nsqg" }
+            {
+              "id": "1iocMJaqYj8TKUSZyf5Ai2co4G8vk_EXg"
+            },
+            {
+              "id": "1ucu-XWWQguY087z37Q3BI5Bi7bJwi71W"
+            },
+            {
+              "id": "1XWzu2JnjqEpCWExUKqa9EcBbHyOIsEnS"
+            },
+            {
+              "id": "1GVFmJ2RbuqRc0ChQejFw1ynsqsFLcyUZ"
+            }
           ]
         },
         {
-          "id": "arrival",
-          "title": "The Rookie Card Saga",
-          "years": "2006–2007",
-          "context": "Topps pulled 2006 Topps #297 because Gordon had not yet played in the majors. Full copies are rare; versions with the photo blanked or cut out turned up too.",
+          "id": "draft",
+          "title": "MLB Draft and Minor League Ball",
+          "years": "2005–2006",
           "cards": [
-            { "id": "1lB1Z7_kal5PEUk8g8hYc_0I-9CUSvn9j" },
-            { "id": "1b334MmKXBZmroSDeVfHb7iyyKJIY3Vdn" },
-            { "id": "16AUHz0_13KIVq6RWmD21mniNjVjKcrda" },
-            { "id": "12e_trYK2PaPvru05IEAuMTMi2DIVwhsn" }
+            {
+              "id": "1jAiZS7E43RCSW1WU4vPa4Xx2BZJ7uIBy"
+            },
+            {
+              "id": "1RtYldsX3weSD-Ei16gRHiD8XKC-4j2u3"
+            },
+            {
+              "id": "1ftirCZNBpLKpC0gez2XPUWKQjTnPj7To"
+            },
+            {
+              "id": "1W2co87R0JjzzD2HWbkIplBUM-XPAvO1k"
+            }
           ]
         },
         {
-          "id": "gold-glove",
-          "title": "Gold Glove Left Field",
-          "years": "2011–2015",
-          "context": "After the move from third base to left field, the Gold Gloves started in 2011. High-end sets of the time answered with one-of-one relics, nameplates and logo patches.",
+          "id": "debacle",
+          "title": "The Rookie Card Debacle",
+          "years": "2006",
           "cards": [
-            { "id": "10RVC8v1OLwdnIBHl3cB8s3M2K-2LRtUn" },
-            { "id": "1CSUqICEcL1pkSPb_CRjPLyLX5NQKaGbO" },
-            { "id": "1Lz-FSIMN6VNL5f3hRdnISpbs-tknmLZi" },
-            { "id": "1IO9Sifq67RACJpy2vh6ExVbJBdI3Gze0" },
-            { "id": "1n_7SYykDQpLvO1V_0dIjCzIpJm9uYP5v" }
+            {
+              "id": "1MQJHFo2kt9KfFZ-9OZhKCb1PXD8gJNVi"
+            },
+            {
+              "id": "16AUHz0_13KIVq6RWmD21mniNjVjKcrda"
+            },
+            {
+              "id": "1Ea13pAReKh9hJSqp7pUrNEiCd6_QW5bu"
+            },
+            {
+              "id": "1b334MmKXBZmroSDeVfHb7iyyKJIY3Vdn"
+            },
+            {
+              "id": "1UEDGBsPwmN4QzthyIq-VyjTIGEtcetgO"
+            }
           ]
         },
         {
-          "id": "october",
-          "title": "October Runs",
-          "years": "2014–2015",
-          "context": "Back-to-back pennants. The 2014 Series ended with Gordon on third base; a year later his ninth-inning homer opened the run to the title.",
+          "id": "fading",
+          "title": "The Fading Prospect",
+          "years": "2007–2010",
           "cards": [
-            { "id": "1Jv25XvMjt5B0s0PrqtqadUqI92HkiXlp" },
-            { "id": "1kiJKX4GLIztdvcOOsxuFfJjQ76PfsAZq" },
-            { "id": "1r-UWvblq6tylZA8Z1dNRr893rcg2ujnB" }
+            {
+              "id": "1Q_VaeVbBLuHnF4Q0R8zCymHB3PvQyzzC"
+            },
+            {
+              "id": "19xS35_uwXSbevh_3S8x-yZ5EtCS7gS5j"
+            },
+            {
+              "id": "1EQ-RlSb02dQJB8nRSG0EC2w-BOcbVkBR"
+            },
+            {
+              "id": "1RNtYdG0wWX3EY-D8kLB5VCFxjo6KaZW9"
+            }
+          ]
+        },
+        {
+          "id": "resurgence",
+          "title": "The Resurgence",
+          "years": "2011–2014",
+          "cards": [
+            {
+              "id": "10RVC8v1OLwdnIBHl3cB8s3M2K-2LRtUn"
+            },
+            {
+              "id": "1bTXEEmiAuOvo1FmIcanjJSfZE0uIQo-i"
+            },
+            {
+              "id": "1pKXOmqATCSfBVRYckCPxRg7GEVWNrv_u"
+            },
+            {
+              "id": "1Lz-FSIMN6VNL5f3hRdnISpbs-tknmLZi"
+            }
+          ]
+        },
+        {
+          "id": "hero",
+          "title": "The Hero",
+          "years": "2015–2020",
+          "cards": [
+            {
+              "id": "19Iv6Y9aXB9yMakBPVZB8myM80nIGbtXE"
+            },
+            {
+              "id": "1ZjTQHqS-2nOOt0JKgi2e95P3-ZOVl0Xr"
+            },
+            {
+              "id": "1_aWUyIa1ydmSyKjGD87sr0K8EsyKe63t"
+            },
+            {
+              "id": "1t74AFL9VejKZGg-56TDvTR0Fit06CJY7"
+            },
+            {
+              "id": "15kHoXIcSO32Tu0ClslQwJrpq2scFOPAG"
+            },
+            {
+              "id": "1Yy0XIYoTyU53c23i8BZ7RhaX9CVjjkYE"
+            }
           ]
         }
       ],
       "moments": [
         {
-          "id": "into-the-stands",
-          "era": "gold-glove",
-          "title": "Into the Stands",
+          "id": "team-usa",
+          "era": "nebraska",
+          "title": "Team USA and Husker Baseball Star",
+          "youtubeId": "ADowBDk0c3Q",
+          "startSeconds": 0,
+          "endSeconds": null,
+          "story": "He built his legend in Nebraska, then carried the red, white and blue to gold. In the summer of 2004, he played 24 games for the USA Baseball Collegiate National Team and hit .388 with four home runs and 12 runs batted in. He saved his best for the World University Championship in Tainan, Taiwan, where he led every hitter with a .524 average and helped Team USA win the gold medal. Back in Lincoln, the third baseman became the one of the top hitters in Nebraska program: a career .355 average with 44 home runs, 53 doubles and 189 runs batted in. In 2005 he hit .372 with 19 home runs and 66 runs batted in, led Nebraska to a school-record 57 wins and the program's first College World Series victory, and swept the Golden Spikes Award, the Dick Howser Trophy, the Brooks Wallace Award and National Player of the Year honors. His No. 4 jersey was retired and hangs on the walls of Haymarket Park. In 2023, he was inducted into the College Baseball Hall of Fame.",
+          "cards": [
+            "1iocMJaqYj8TKUSZyf5Ai2co4G8vk_EXg",
+            "1ucu-XWWQguY087z37Q3BI5Bi7bJwi71W",
+            "1XWzu2JnjqEpCWExUKqa9EcBbHyOIsEnS",
+            "1GVFmJ2RbuqRc0ChQejFw1ynsqsFLcyUZ"
+          ]
+        },
+        {
+          "id": "draft",
+          "era": "draft",
+          "title": "MLB Draft and Minor League Ball",
+          "story": "In 2005, he was drafted #2 overall by the Kansas City Royals. He jumped straight to the Royals AA affiliate, the Wichita Wranglers, and dominated, slashing .325/.427/.588 with 29 home runs, 101 runs batted in, and 22 stolen bases.",
+          "cards": [
+            "1jAiZS7E43RCSW1WU4vPa4Xx2BZJ7uIBy",
+            "1RtYldsX3weSD-Ei16gRHiD8XKC-4j2u3",
+            "1ftirCZNBpLKpC0gez2XPUWKQjTnPj7To",
+            "1W2co87R0JjzzD2HWbkIplBUM-XPAvO1k"
+          ]
+        },
+        {
+          "id": "rookie-card",
+          "era": "debacle",
+          "title": "The Rookie Card Debacle",
+          "story": "In February 2006, before Gordon had played a single regular-season game in the minors, Topps put his would-be rookie card in its flagship set. He was the No. 2 overall pick, there was a lot of excitement around him, and it made sense, right? The problem: 2006 was the first year of the new MLBPA rookie rule, which said that a player must be on a 25-man roster or have played in one MLB game to get a base card. He met neither. It was too late. Topps had already shipped some product to stores with his #297 card inside. Whether that happened by mistake or on purpose is an open question. Either way, Topps tried to fix it by punching the photo out of the cards on uncut sheets that had not shipped yet, which created the \"Cut Out\" variations. They also printed blank versions, with only the foil name and no photo. That let them get around the MLBPA photo rules and still feed the craze of collectors rushing to stores for a card they were not supposed to have. My estimates on print runs put the Blank Gold in the hundreds and the Blank Silver in the dozens. Topps also put a Gordon card in its Heritage product six days later, but only Cut Out copies of that card have surfaced.",
+          "cards": [
+            "1MQJHFo2kt9KfFZ-9OZhKCb1PXD8gJNVi",
+            "16AUHz0_13KIVq6RWmD21mniNjVjKcrda",
+            "1Ea13pAReKh9hJSqp7pUrNEiCd6_QW5bu",
+            "1b334MmKXBZmroSDeVfHb7iyyKJIY3Vdn",
+            "1UEDGBsPwmN4QzthyIq-VyjTIGEtcetgO"
+          ]
+        },
+        {
+          "id": "fading-prospect",
+          "era": "fading",
+          "title": "The Fading Prospect",
+          "youtubeId": "vQ0JMeBqRX8",
+          "startSeconds": 3,
+          "endSeconds": 330,
+          "story": "He opened 2007 as the Royals' everyday third baseman, and the hype was heavy. His first two years were fair but not loud: .247 with 15 home runs and 60 RBIs as a rookie, then .260 with 16 home runs and 59 RBIs in 2008. Then came the fall. A hip injury in 2009 held him to 49 games and a .232 average. He broke his thumb in spring training in 2010, and by May he was hitting .194. The Royals demoted him to Triple-A Omaha in early May 2010 and told him to learn left field. Dayton Moore's staff put him with coach Rusty Kuntz. Gordon shagged fly balls every day and hit .315 with 14 home runs in Omaha. He returned that summer, started his first game in left field in his 350th MLB game, and made an error on his first chance there. He finished 2010 at .215 in 74 games but was quoted saying: “…I’m going to dominate next year.”",
+          "cards": [
+            "1Q_VaeVbBLuHnF4Q0R8zCymHB3PvQyzzC",
+            "19xS35_uwXSbevh_3S8x-yZ5EtCS7gS5j",
+            "1EQ-RlSb02dQJB8nRSG0EC2w-BOcbVkBR",
+            "1RNtYdG0wWX3EY-D8kLB5VCFxjo6KaZW9"
+          ]
+        },
+        {
+          "id": "resurgence",
+          "era": "resurgence",
+          "title": "The Resurgence",
+          "youtubeId": "vQ0JMeBqRX8",
+          "startSeconds": 331,
+          "endSeconds": 973,
+          "story": "He answered the doubters in 2011. He hit .303 with 23 home runs, 45 doubles, 87 RBIs and 101 runs. He led the majors with 20 outfield assists, broke the Royals' club record for assists by an outfielder, and won his first Gold Glove. He kept it going. In 2012 he hit .294 with 51 doubles and won another Gold Glove. In 2013 he made his first All-Star team, hit 20 home runs with 81 RBIs, tied for the major league lead with 17 outfield assists, and won a third Gold Glove. In 2014 he made the All-Star team again, won his fourth Gold Glove in a row and the American League Platinum Glove, and helped the Royals reach the World Series for the first time since 1985. In Game 7 he tripled off Madison Bumgarner in the ninth inning, but the Royals left him at third and lost 3-2.",
+          "cards": [
+            "10RVC8v1OLwdnIBHl3cB8s3M2K-2LRtUn",
+            "1bTXEEmiAuOvo1FmIcanjJSfZE0uIQo-i",
+            "1pKXOmqATCSfBVRYckCPxRg7GEVWNrv_u",
+            "1Lz-FSIMN6VNL5f3hRdnISpbs-tknmLZi"
+          ]
+        },
+        {
+          "id": "hero",
+          "era": "hero",
+          "title": "The Hero",
           "youtubeId": "eL49CC4t1ek",
           "startSeconds": 0,
           "endSeconds": null,
-          "story": "Gordon chases a foul fly into the seats and comes up with it: the kind of play behind his Gold Gloves.",
-          "cards": ["10RVC8v1OLwdnIBHl3cB8s3M2K-2LRtUn", "1CSUqICEcL1pkSPb_CRjPLyLX5NQKaGbO"]
+          "story": "2015 brought the prize he wanted. Gordon missed about two months with an injury and played only 104 games, but he hit .271 and made his third All-Star team. The Royals won the pennant again. In Game 1 of the World Series, hit a game-tying home run off Jeurys Familia with one out in the ninth. The Royals won that game in 14 innings and took the series in five for their first title in 30 years. While he never recaptured the batting highs of his glory years, his glove did not slip. He won Gold Gloves in 2017, 2018 and 2019. He signed a one-year deal for 2020, said on September 24 that he would retire, and played his last game on September 27. In November he won his eighth Gold Glove, which tied Frank White for the most in team history, and his second Platinum Glove. He is the only outfielder with two Platinum Gloves. He finished with a .257 average, 190 home runs and 749 RBIs in 1,753 games, all with Kansas City. In 2025, he was inducted into the Royals Hall of Fame.",
+          "cards": [
+            "19Iv6Y9aXB9yMakBPVZB8myM80nIGbtXE",
+            "1ZjTQHqS-2nOOt0JKgi2e95P3-ZOVl0Xr",
+            "1_aWUyIa1ydmSyKjGD87sr0K8EsyKe63t"
+          ]
         },
         {
-          "id": "game-ending-dive",
-          "era": "gold-glove",
-          "title": "Diving Catch Ends It in Detroit",
-          "youtubeId": "e54CYTDeksk",
-          "startSeconds": 0,
-          "endSeconds": null,
-          "story": "A full-length dive in left field for the final out at Comerica Park.",
-          "cards": ["1Lz-FSIMN6VNL5f3hRdnISpbs-tknmLZi", "1IO9Sifq67RACJpy2vh6ExVbJBdI3Gze0", "1n_7SYykDQpLvO1V_0dIjCzIpJm9uYP5v"]
-        },
-        {
-          "id": "ws2014-game7",
-          "era": "october",
-          "title": "2014 World Series Game 7: Ninety Feet",
-          "date": "2014-10-29",
-          "youtubeId": "TbI54dTaFT4",
-          "startSeconds": 0,
-          "endSeconds": null,
-          "story": "Two outs in the ninth, down a run: Gordon's single gets past the center fielder and he stops at third as the tying run.",
-          "cards": ["1r-UWvblq6tylZA8Z1dNRr893rcg2ujnB"]
-        },
-        {
-          "id": "ws2015-game1",
-          "era": "october",
-          "title": "2015 World Series Game 1: The Tying Homer",
-          "date": "2015-10-27",
-          "youtubeId": "3FbiuGpTntE",
-          "startSeconds": 0,
-          "endSeconds": null,
-          "story": "One out in the ninth, down a run, Gordon homers off Jeurys Familia to tie Game 1. The Royals win it in 14 innings on the way to the title.",
-          "cards": ["1Jv25XvMjt5B0s0PrqtqadUqI92HkiXlp", "1kiJKX4GLIztdvcOOsxuFfJjQ76PfsAZq"]
+          "id": "hero-ws",
+          "era": "hero",
+          "title": "The Hero (2015 World Series)",
+          "youtubeId": "vQ0JMeBqRX8",
+          "startSeconds": 1304,
+          "endSeconds": 1408,
+          "story": "2015 brought the prize he wanted. Gordon missed about two months with an injury and played only 104 games, but he hit .271 and made his third All-Star team. The Royals won the pennant again. In Game 1 of the World Series, hit a game-tying home run off Jeurys Familia with one out in the ninth. The Royals won that game in 14 innings and took the series in five for their first title in 30 years. While he never recaptured the batting highs of his glory years, his glove did not slip. He won Gold Gloves in 2017, 2018 and 2019. He signed a one-year deal for 2020, said on September 24 that he would retire, and played his last game on September 27. In November he won his eighth Gold Glove, which tied Frank White for the most in team history, and his second Platinum Glove. He is the only outfielder with two Platinum Gloves. He finished with a .257 average, 190 home runs and 749 RBIs in 1,753 games, all with Kansas City. In 2025, he was inducted into the Royals Hall of Fame.",
+          "cards": [
+            "1t74AFL9VejKZGg-56TDvTR0Fit06CJY7",
+            "15kHoXIcSO32Tu0ClslQwJrpq2scFOPAG",
+            "1Yy0XIYoTyU53c23i8BZ7RhaX9CVjjkYE"
+          ]
         }
       ]
     },

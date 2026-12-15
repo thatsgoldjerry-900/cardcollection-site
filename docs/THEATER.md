@@ -28,6 +28,7 @@ load only when the theater opens; hovering a play button warms the connection fi
    - Moments: `youtubeId` is the 11 characters after `watch?v=`. `startSeconds` / `endSeconds` cut a range from a longer video
      (`endSeconds: null` plays to the end). Moments play in the order listed: keep them chronological. Each moment's `cards`
      cycle on the stage during the clip, each getting an equal share of it.
+   - A moment with no `youtubeId` is "cards only" (Alex Gordon's draft and rookie-card moments): a clock stands in for the video and each card gets 8 seconds (or set `durationSeconds`).
    - Check that a video allows embedding (some MLB and network uploads don't). The theater shows a "Watch on YouTube" link and moves on
      if one refuses, but a working clip is better: `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>` answers 401
      for videos that can't be embedded, but a 200 there is not enough: some owners allow embedding only on their own sites (Fryar's Hail
