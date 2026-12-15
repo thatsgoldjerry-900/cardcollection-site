@@ -247,7 +247,7 @@
         </section>
       </div>
       <nav class="th-strip" aria-label="Moments">${M.map((m, k) => `<button type="button" class="th-mo" data-mo="${k}" aria-label="Moment ${k + 1}: ${esc(m.title)}">
-          <span class="th-mo-pic">${m.youtubeId ? `<img src="${esc(ytThumb(m.youtubeId))}" alt="" width="160" height="90" loading="lazy" decoding="async">` : `<b class="th-nov">Cards Only</b>`}<i class="th-mo-bar"></i></span>
+          <span class="th-mo-pic">${m.thumb ? (() => { const c = cardOf(m.thumb); return `<img src="${esc(API.img(c.id, c.rk, 400))}" alt="" width="160" height="90" loading="lazy" decoding="async" style="object-fit:contain;background:#111">`; })() : m.youtubeId ? `<img src="${esc(ytThumb(m.youtubeId))}" alt="" width="160" height="90" loading="lazy" decoding="async">` : `<b class="th-nov">Cards Only</b>`}<i class="th-mo-bar"></i></span>
           <span class="th-mo-t">${esc(m.title)}</span></button>`).join("")}</nav>`;
     document.body.appendChild(el);
     T = { P, M, el, mi: -1, ci: 0, locked: false, lockList: null, lockK: 0, flipped: false, auto: true, loop: false, playing: false,
