@@ -128,7 +128,10 @@
 .th-yt,.th-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .th-vmsg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:rgba(5,7,11,.9);font-size:15px;line-height:1.5}
 .th-vmsg a{color:var(--acc)}
-.th-vbar{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:10px;overflow:hidden}
+.th-vbar{position:relative;flex:none;height:8px;min-height:8px;background:rgba(255,255,255,.14);border-radius:4px;margin-top:10px;overflow:hidden;cursor:pointer;touch-action:none}
+.th-vbar::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.th-vbar:focus-visible{outline:2px solid var(--tc2);outline-offset:2px}
+.th-vbar.drag i{transition:none}
 .th-vbar i{display:block;height:100%;background:var(--tc2);transform-origin:0 50%;transform:scaleX(0);transition:transform .25s linear}
 .th-ctrl{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
 .th-time{font:500 13px var(--f-m);color:var(--mu);min-width:96px}

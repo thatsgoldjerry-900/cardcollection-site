@@ -208,7 +208,7 @@
       <div class="th-m-main">
         <section class="th-video" aria-label="Highlight video">
           <div class="th-frame"><div class="th-yt"></div><div class="th-vmsg" hidden></div></div>
-          <div class="th-vbar" aria-hidden="true"><i></i></div>
+          <div class="th-vbar" role="slider" tabindex="0" aria-label="Seek within this clip" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
           <div class="th-ctrl">
             <button type="button" class="th-ic" data-act="prev" aria-label="Previous moment (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.6v14H5zM19.5 5 9 12l10.5 7z"/></svg></button>
             <button type="button" class="th-ic th-pp" data-act="play" aria-label="Play (Space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l13-7.5z"/><path class="i-pause" d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z"/></svg></button>
@@ -393,6 +393,30 @@
     $(".th-m-title", el).textContent = m.title;
     $(".th-date", el).textContent = m.date ? fmtDate(m.date) : "";
     $(".th-story p", el).textContent = m.story || "";
+    // Scrub bar: click or drag to seek within this moment's clip (or the cards-only timer); arrow keys step 5 seconds.
+    {
+      const vb = $(".th-vbar", el);
+      const seekF = (f) => {
+        if (!T) return; f = Math.min(1, Math.max(0, f));
+        const m = T.M[T.mi]; T.ended = -1;
+        if (!m.youtubeId) { const en = nvSpan(m); T.nvAt = f * en; T.nvT0 = performance.now() - T.nvAt * 1000; }
+        else if (T.player && T.player.seekTo && T.ready) { const { st, en } = span(m); try { T.player.seekTo(st + f * (en - st), true); } catch (e) {} }
+        T.bar.style.transform = `scaleX(${f})`; vb.setAttribute("aria-valuenow", String(Math.round(f * 100)));
+        tick();
+      };
+      const fromEv = (e) => { const r = vb.getBoundingClientRect(); return (e.clientX - r.left) / Math.max(1, r.width); };
+      vb.addEventListener("pointerdown", (e) => { vb.setPointerCapture(e.pointerId); vb.classList.add("drag"); seekF(fromEv(e)); });
+      vb.addEventListener("pointermove", (e) => { if (vb.classList.contains("drag")) seekF(fromEv(e)); });
+      const up = () => vb.classList.remove("drag");
+      vb.addEventListener("pointerup", up); vb.addEventListener("pointercancel", up);
+      vb.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault(); e.stopPropagation();
+        const m = T.M[T.mi], st = m.youtubeId ? span(m).st : 0, en = m.youtubeId ? span(m).en : nvSpan(m);
+        const cur = m.youtubeId ? ((T.player && T.player.getCurrentTime && T.player.getCurrentTime()) || st) - st : (T.nvAt || 0);
+        seekF((cur + (e.key === "ArrowRight" ? 5 : -5)) / Math.max(1, en - st));
+      });
+    }
     T.bar = $(".th-vbar i", el); T.time = $(".th-time", el); T.bar.style.transform = "scaleX(0)";
     T.nvAt = 0;
     $(".th-frame", el).classList.toggle("nv", !m.youtubeId);
