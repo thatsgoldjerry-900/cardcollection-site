@@ -220,6 +220,7 @@
           </div>
           <div class="th-story"><span class="th-date"></span><p></p></div>
         </section>
+        <div class="th-gal" aria-label="Cards for this moment" hidden></div>
         <section class="th-stage" aria-label="Cards for this moment">
           <div class="th-sync"><span class="th-sync-s"></span><button type="button" class="th-tg th-lock" data-act="lock"></button></div>
           <div class="th-card3d"><div class="th-zoom"><div class="th-tilt"><div class="th-flip">
@@ -324,7 +325,7 @@
     return { st, en: m.endSeconds || d || st + 60 };
   }
   // A moment with no video ("cards only"): a clock stands in for the player and each card gets 8 seconds (or durationSeconds / cards).
-  function nvSpan(m) { return m.durationSeconds || Math.max(8, m.cards.length * 8); }
+  function nvSpan(m) { return m.durationSeconds || 30; }
   function nvStart() {
     clearInterval(T.poll);
     T.nvT0 = performance.now() - (T.nvAt || 0) * 1000; T.playing = true;
@@ -344,7 +345,6 @@
       T.bar.style.transform = `scaleX(${f})`;
       if (T.stripBar) T.stripBar.style.transform = `scaleX(${f})`;
       T.time.textContent = `${fmtT(t)} / ${fmtT(en)}`;
-      if (!T.locked && m.cards.length > 1) { const k = Math.min(m.cards.length - 1, Math.floor(f * m.cards.length)); if (k !== T.ci) { T.ci = k; drawCard(); } }
       if (t >= en) momentEnd();
       return;
     }
@@ -396,6 +396,8 @@
     T.bar = $(".th-vbar i", el); T.time = $(".th-time", el); T.bar.style.transform = "scaleX(0)";
     T.nvAt = 0;
     $(".th-frame", el).classList.toggle("nv", !m.youtubeId);
+    $(".th-m-main", el).classList.toggle("gal", !m.youtubeId);
+    drawGallery(m);
     if (!m.youtubeId) { try { T.player && T.player.pauseVideo(); } catch (e) {} }
     T.time.textContent = !m.youtubeId ? `0:00 / ${fmtT(nvSpan(m))}` : m.endSeconds ? `0:00 / ${fmtT(m.endSeconds - (m.startSeconds || 0))}` : "0:00";
     el.querySelectorAll(".th-mo").forEach((b, k) => { b.classList.toggle("on", k === i); b.classList.toggle("done", k < i); if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
@@ -431,6 +433,22 @@
         if (box.classList.contains("th-front")) $(".th-card3d", T.el).classList.toggle("land", im.naturalWidth > im.naturalHeight * 1.1);
       });
     }, () => { if (T && box.dataset.key === key) box.innerHTML = `<div class="th-ph"><b>${esc(alt)}</b><span>The picture didn't load</span></div>`; });
+  }
+  // Cards-only moment: every card of the moment side by side across the whole section (no video, no single-card stage).
+  function drawGallery(m) {
+    const g = $(".th-gal", T.el); g.hidden = !!m.youtubeId;
+    if (m.youtubeId) { g.replaceChildren(); return; }
+    const tok = T.token;
+    g.innerHTML = m.cards.map((c, k) => `<figure class="th-gc"><div class="th-gp" data-k="${k}"><div class="th-ph th-wait" aria-hidden="true"></div></div>
+      <figcaption><b>${esc(c.name || c.title || "")}</b><div class="th-chips">${chips(c)}</div></figcaption></figure>`).join("");
+    m.cards.forEach((c, k) => {
+      const box = g.querySelector(`.th-gp[data-k="${k}"]`);
+      if (c.missing || !c.id) { box.innerHTML = `<div class="th-ph"><b>${esc(c.title || "")}</b><span>Scan Coming Soon</span></div>`; return; }
+      API.marked(c.id, c.rk, 1000).then((u) => {
+        const im = new Image(); im.alt = c.name || c.title || ""; im.src = u.marked;
+        (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { if (T && T.token === tok) box.replaceChildren(im); });
+      }, () => { if (T && T.token === tok) box.innerHTML = `<div class="th-ph"><span>The picture didn't load</span></div>`; });
+    });
   }
   function drawCard() {
     if (!T) return;
