@@ -167,11 +167,11 @@
    backface-visibility alone isn't enough: Safari still draws a hidden face's own layers (the picture) through the other side. */
 .th-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.45,0,.55,1)}
 .th-flip.flipped{transform:rotateY(180deg)}
-.th-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;border-radius:10px;transition:visibility 0s linear .3s}
+.th-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;border-radius:10px;transition:visibility 0s linear .3s}
 .th-flip:not(.flipped) .th-back,.th-flip.flipped .th-front{visibility:hidden}
 .th-flip.instant,.th-flip.instant .th-face{transition:none}
 .th-back{transform:rotateY(180deg)}
-.th-face img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 24px 50px -20px #000,0 0 0 1px rgba(255,255,255,.06);backface-visibility:hidden;-webkit-backface-visibility:hidden;-webkit-user-drag:none;pointer-events:none}
+.th-face img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 24px 50px -20px #000,0 0 0 1px rgba(255,255,255,.06);backface-visibility:hidden;-webkit-backface-visibility:hidden;-webkit-user-drag:none;pointer-events:none}
 .th-glare{position:absolute;inset:-30%;pointer-events:none;opacity:0;transition:opacity .4s;border-radius:50%;
   background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent 70%)}
 .th-card3d.swap{animation:th-swap .45s cubic-bezier(.2,.7,.2,1)}
