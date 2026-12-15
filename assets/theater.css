@@ -140,7 +140,11 @@
 .th-date{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--tc2)}
 .th-story p{margin:4px 0 0;color:#d5dbe6;font-size:15px;line-height:1.65}
 
-.th-stage{display:flex;flex-direction:column;align-items:center;min-height:0;gap:10px}
+.th-stage{display:flex;flex-direction:column;align-items:center;min-height:0;gap:10px;max-height:100%}
+.th-stage>*{flex:none}
+.th-stage>.th-cinfo{flex:none;height:96px;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:420px;scrollbar-width:thin}
+.th-stage>.th-cinfo:has(.th-notes:not([hidden])){flex:0 1 auto;height:auto;min-height:96px}
+.th-stage>.th-card3d{flex:0 1 auto}
 .th-sync{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mu)}
 .th-sync-s::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:7px;vertical-align:1px;box-shadow:0 0 8px var(--good)}
 .th-sync.locked .th-sync-s::before{background:var(--gold);box-shadow:0 0 8px var(--gold)}
