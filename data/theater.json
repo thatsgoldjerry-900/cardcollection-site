@@ -371,11 +371,11 @@
       "eras": [
         {"id": "debut", "title": "The Dynamite Debut", "years": "1996", "cards": [{"id": "1EyEuRSI79nqcmLcSN70AXqouAN2leWBb"}, {"id": "1w8_fWiVHZ0CLaUK-VkzUlO8tENeWzN6P"}, {"id": "1CBJC7QlEcAd6AjtZJuni8kIX_8uBn2Ux"}, {"id": "1FtsbEnnmTjn9qraZeS-vQYdsftEHrt-q"}, {"id": "1zliD1UckQEhYHsM40YAaAqRwnsceWwX4"}]},
         {"id": "royals", "title": "The Royals", "years": "1997–2001", "cards": [{"id": "1TBLkuZfl5YkPUVgMosbhV78aL9rss4aG"}, {"id": "1ENHQVDqaSak9CKOPV6GjKmb3AXTf1KQl"}, {"id": "1XV5Oe51cQg38IKDgOelxQdyuIEZzJtJR"}, {"id": "1Bbxl3a7AvSNhhHFDANpKK-Q357KtBy4r"}, {"id": "1iD0iyNRFrI9EMSbn4RIzpcEB85iLUpGd"}]},
-        {"id": "rebound", "title": "The Rebound", "years": "2001–2002", "cards": [{"id": "19TTHvdRIwBn1P0ERSq3DX9TmX_OnwPgg"}, {"id": "1QaGwbktHneZF-6ev5JRcn7QBn_lCplXC"}, {"id": "1Y4YGrRVWWIfBxKsQeJWwtRY8ljaJ4920"}, {"id": "1hGz5AWAMLoJoDXEYU7MyjotHOTXbcEeA"}, {"id": "1MZoKgrq_7upD3lOLXZuCjkDcR69TkEV2"}]},
+        {"id": "rebound", "title": "The Rebound", "years": "2001", "cards": [{"id": "19TTHvdRIwBn1P0ERSq3DX9TmX_OnwPgg"}, {"id": "1QaGwbktHneZF-6ev5JRcn7QBn_lCplXC"}, {"id": "1Y4YGrRVWWIfBxKsQeJWwtRY8ljaJ4920"}, {"id": "1hGz5AWAMLoJoDXEYU7MyjotHOTXbcEeA"}, {"id": "1MZoKgrq_7upD3lOLXZuCjkDcR69TkEV2"}]},
         {"id": "close", "title": "Close, But No Cigar", "years": "2002–2004", "cards": [{"id": "1G8_QNAC0FpUWmHES0kdAJj8FD_T1E0gf"}, {"id": "18txuGAGJ0u3TMO1zyPExS9w_q0o58bcV"}, {"id": "1VtqG6R0oa4GzhrHLA7Ym-6dvdreqOTpg"}, {"id": "1S68XRqKLLZVrIrBRNmL6g0uDFpp9ggFH"}]},
         {"id": "sox", "title": "The White Sox", "years": "2005", "cards": [{"id": "1pSFuippd5E158-Uz_qFkjN3sDWdvlvxz"}, {"id": "1qE2x20cWt2eeqBEAi-flMa-F4cKzTtDi"}, {"id": "1XylgAtWLZ9EZlpE8uFk5BdLh7toAoJlC"}, {"id": "1gQA-20s5pLyoji3-s7Xuu672Wfji_cgD"}, {"id": "1mYWgs4K8bwLD5-kvlsfP3EGp1tX26T2b"}]},
         {"id": "mvp", "title": "The MVP", "years": "2005", "cards": [{"id": "1b-SB6oUZkjwU4M6kPeHhpCJ8suruxoxd"}, {"id": "1u5PppZ0t-OvZ8JaP28JIgVU2kbecntMR"}, {"id": "1Ut9mAMkQfFx7XZ-JCyVhooDZ6zyAA8cE"}, {"id": "1K9Ir3yCdi4j7aXezQQrxdzFHeI9mqBgr"}]},
-        {"id": "slugger", "title": "The Slugger", "years": "2006–2011", "cards": [{"id": "1aUFw7YnQo1WeoeE7Fxc_ZyUArlEtVUIw"}, {"id": "12FsRQoXHQyu3Yfhp3hQsR5SR8WbZ5bDP"}, {"id": "1F9lzNRv8P-wLotG2MhzEQ_AQHB_umJ-G"}, {"id": "12SFYPQvwuKdrMupxJaZPgKJvle2tt4Eb"}]}
+        {"id": "slugger", "title": "The Slugger", "years": "2006–2009", "cards": [{"id": "1aUFw7YnQo1WeoeE7Fxc_ZyUArlEtVUIw"}, {"id": "12FsRQoXHQyu3Yfhp3hQsR5SR8WbZ5bDP"}, {"id": "1F9lzNRv8P-wLotG2MhzEQ_AQHB_umJ-G"}, {"id": "12SFYPQvwuKdrMupxJaZPgKJvle2tt4Eb"}]}
       ],
       "moments": [
         {
@@ -384,7 +384,7 @@
           "title": "The Dynamite Debut",
           "youtubeId": "TXnCcWypUuY",
           "startSeconds": 0,
-          "endSeconds": null,
+          "endSeconds": 50,
           "story": "Jermaine is part of a select group of baseball players who have hit a home run in their first ever major-league at-bat.\n\nHe connected for the notable blast on May 17, 1996, against Marcus Moore of the Reds. He entered the game as a defensive replacement in the 5th inning and then got his first turn to swing the bat in the 6th, where he made the most of his opportunity.\n\nHe made his mark in his first and only season with the Braves, playing half a season after replacing the injured David Justice and finishing 6th in the Rookie of the Year balloting. He stayed on with the team in the postseason, homering in the NLDS and helping the team make the World Series, where they lost to the Yankees in six games.",
           "cards": ["1EyEuRSI79nqcmLcSN70AXqouAN2leWBb", "1w8_fWiVHZ0CLaUK-VkzUlO8tENeWzN6P", "1CBJC7QlEcAd6AjtZJuni8kIX_8uBn2Ux", "1FtsbEnnmTjn9qraZeS-vQYdsftEHrt-q", "1zliD1UckQEhYHsM40YAaAqRwnsceWwX4"]
         },
@@ -394,7 +394,7 @@
           "title": "The Royals",
           "youtubeId": "-T16ozsa52Q",
           "startSeconds": 201,
-          "endSeconds": 240,
+          "endSeconds": 241,
           "story": "Just before the start of the 1997 season, the Atlanta Braves traded Jermaine and a relief pitcher to the Royals in exchange for Keith Lockhart and Michael Tucker.\n\nHe struggled to stay healthy in 1997 and 1998, hitting well in Triple-A Omaha but struggling mightily with the big-league club.\n\nIn 1999 it all came together: he was healthy for a full season. His hitting and fielding began to reach their potential. He slashed .294/.354/.526 and quickly became a fan favorite. The 2000 season was one of his finest efforts, as he hit .321/.390/.561 and earned the starting right-field job for the American League All-Star team.\n\n2001 was quieter from a performance standpoint, but he was still effective at the midway point of the season. Inexplicably, the Royals traded him in a three-team deal for the baseball disaster that was Neifi Perez, one of the worst trades in Royals history.",
           "cards": ["1TBLkuZfl5YkPUVgMosbhV78aL9rss4aG", "1ENHQVDqaSak9CKOPV6GjKmb3AXTf1KQl", "1XV5Oe51cQg38IKDgOelxQdyuIEZzJtJR", "1Bbxl3a7AvSNhhHFDANpKK-Q357KtBy4r", "1iD0iyNRFrI9EMSbn4RIzpcEB85iLUpGd"]
         },
