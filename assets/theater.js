@@ -28,7 +28,7 @@
   const chips = (c) => {
     if (c.missing) return `<span class="th-chip mu">Image Not Added Yet</span>`;
     const out = [`<span class="th-chip">${c.backId ? "Front + Back" : "Front Only"}</span>`];
-    out.push(`<span class="th-chip">${esc(c.condition || c.grade || "Raw")}</span>`);
+    if (c.condition || c.grade) out.push(`<span class="th-chip">${esc(c.condition || c.grade)}</span>`);
     if (c.one) out.push(`<span class="th-chip hot">1 of 1</span>`); else if (c.serial) out.push(`<span class="th-chip">/${c.serial}</span>`);
     if (c.tags.has("auto")) out.push(`<span class="th-chip au">Auto</span>`);
     if (c.tags.has("relic")) out.push(`<span class="th-chip">Relic</span>`);
@@ -128,8 +128,7 @@
         <div class="th-era-h">
           <span class="th-era-n">${String(k + 1).padStart(2, "0")}</span>
           <div class="th-era-t"><span class="th-era-y">${esc(e.years || "")}</span><h3>${esc(e.title)}</h3>${e.context ? `<p>${esc(e.context)}</p>` : ""}
-            ${ms.length ? `<div class="th-era-act"><button type="button" class="btn th-go" data-launch="${esc(P.slug)}" data-era="${esc(e.id)}">▶ Play This Era</button>
-              ${ms.map((m) => `<button type="button" class="th-mchip" data-launch="${esc(P.slug)}" data-moment="${esc(m.id)}">${esc(m.title)}</button>`).join("")}</div>`
+            ${ms.length ? `<div class="th-era-act"><button type="button" class="btn th-go" data-launch="${esc(P.slug)}" data-era="${esc(e.id)}">▶ Play This Era</button></div>`
               : `<p class="th-nomo">No highlight clips for this era yet: the cards tell it.</p>`}
           </div>
         </div>
