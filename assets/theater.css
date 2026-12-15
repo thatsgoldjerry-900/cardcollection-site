@@ -246,3 +246,8 @@
 .th-gc figcaption b{display:block;color:#fff;font-size:13px;margin-bottom:4px}
 .th-gc .th-chips{justify-content:center}
 @media(max-width:900px){.th-gal{flex-direction:column;overflow-y:auto}.th-gc{max-width:none;flex:none}.th-gp{min-height:260px}}
+.th-m-main.gal .th-video{align-items:center;max-width:980px;width:100%;margin:0 auto}
+.th-m-main.gal .th-vbar,.th-m-main.gal .th-ctrl,.th-m-main.gal .th-story{width:100%}
+.th-m-main.gal .th-ctrl{justify-content:center}
+.th-m-main.gal .th-sp{display:none}
+.th-m-main.gal .th-story{max-width:none;text-align:center}
