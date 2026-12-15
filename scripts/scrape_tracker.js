@@ -29,7 +29,7 @@ async function phoneOverflow(pg) {
     return { px: w, el: el ? el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/)[0] : "") : "" }; });
   await pg.setViewportSize(vp); return o;
 }
-const ROUTES = ["", "cards", "stats", "stats/players", "letters", "nfl-huskers", "nfl-teams", "about", "media", "rarest", "all", "customs", "recent", "dye-career", "tracker"];
+const ROUTES = ["", "cards", "stats", "stats/players", "letters", "nfl-huskers", "nfl-teams", "about", "media", "rarest", "all", "customs", "recent", "tracker"];
 (async () => {
   const b = await chromium.launch({ args: ["--no-sandbox"] }); let i = 0;
   await Promise.all(Array.from({ length: N }, async () => {

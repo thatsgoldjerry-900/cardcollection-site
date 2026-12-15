@@ -37,7 +37,7 @@ Cards come from Google Drive file names (`scripts/build_catalog.py` → `data/ca
 | `#/player-cards/<slug>`, `#/set/<id>`, `#/letters[/<id>]` | `playerCardsPage`, `setPage`, `allLettersPage` | `catalog.json` |
 | `#/rainbow/<id>`, `#/chase/<slug>` | `rainbow`, `chasePage` | `rainbow-wants.json`, `chases.json`, `data/tcdb/*.json` |
 | `#/theater`, `#/theater/<slug>` | `theaterPage` → `assets/theater.js` (loaded only there; see `docs/THEATER.md`) | `data/theater.json`, `data/theater-built.json` (never the full catalog) |
-| `#/dye-career` | `dyeCareer` | `players.json`, `logos.json`, config `dyeStory` |
+| `#/dye-career` | redirects to `#/theater/jermaine-dye` | |
 | `#/stats`, `#/stats/players`, `#/tracker` | `statsPage`, `statsPlayers`, `trackerPage` | `tracker.json` (which embeds the launch-check and link-check results), `data/lists/inventory-stats.json` (private) |
 | `#/media`, `#/about`, `#/picks` | `media`, `aboutPage`, `picksPage` | `config/site.json` |
 | `#/card/<id>` | (opens a card over its collection) | `catalog.json` |

@@ -78,7 +78,7 @@ const ok = (msg) => console.log("ok   " + msg);
     const tp = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     const terr = []; tp.on("pageerror", (e) => terr.push(String(e.message || e)));
     await tp.route(/youtube\.com\/iframe_api|youtube-nocookie\.com|ytimg\.com/, (r) => r.fulfill({ body: "", contentType: "text/plain" }));
-    await tp.goto(BASE + "#/theater/jermaine-dye", { waitUntil: "domcontentloaded" });
+    await tp.goto(BASE + "#/theater/alex-gordon", { waitUntil: "domcontentloaded" });
     await tp.waitForSelector('.th-tile-hit[data-card]', { timeout: 30000 });
     await tp.click('.th-tile-hit[data-card]');
     await tp.waitForSelector(".th-modal .th-front img", { timeout: 30000 }).catch(() => {});

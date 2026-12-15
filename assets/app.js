@@ -685,11 +685,8 @@
 
   // Home: three quick paths for different visitors, and the Jermaine Dye career story.
   function startHere() {
-    const dye = SECTIONS.find((x) => x.slug === "jermaine-dye"), st = DATA.site.dyeStory;
     const go = (h, t) => `<a href="${h}">${t} →</a>`;
     const col = (slug, t) => SECTIONS.some((x) => x.slug === slug) ? go(`#/c/${slug}`, t) : "";
-    const pick = (part) => CARDS.find((c) => dye && c.si === SECTIONS.indexOf(dye) && c.name.toLowerCase().includes(part.toLowerCase()));
-    const story = st && dye ? (st.highlights || []).map((h) => pick(h.card)).filter(Boolean).slice(0, 3) : [];
     return `<section class="start" aria-label="Start here">
       <div class="go-card"><div class="go-logos"><img class="go-logo" alt="Kansas City Royals logo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Kansas_City_Royals_Primary_Logo.svg/120px-Kansas_City_Royals_Primary_Logo.svg.png" onerror="this.remove()"></div><h3>Royals Fans</h3><p>Check out the Gordon and Dye Super Collections, or the Kansas City Royals Team Collection.</p>
         <div class="go-links">${col("alex-gordon", "Alex Gordon")}${col("jermaine-dye", "Jermaine Dye")}${col("royals", "Kansas City Royals")}</div></div>
@@ -697,9 +694,33 @@
         <div class="go-links">${go("#/checklist", "NFL Huskers Autograph List")}${go("#/nfl-huskers", "Husker Bios")}${col("husker-football", "Nebraska Football Cards &amp; Autos")}</div></div>
       <div class="go-card"><div class="go-logos"><span class="go-logo tcdb-badge" aria-label="TCDb">TCDb</span><img class="go-logo" alt="YouTube logo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/120px-YouTube_full-color_icon_%282017%29.svg.png" onerror="this.remove()"></div><h3>Collectors &amp; Traders</h3><p>Interviews, my TCDb how-to videos, the cards I'm still hunting, and my duplicates.</p>
         <div class="go-links">${(DATA.site.media?.items || []).length ? go("#/media", "Media &amp; interviews") : ""}${col("want-list", "Want List")}${DUPES.length ? go("#/duplicates", "Duplicates") : ""}${go("https://www.tcdb.com/Profile.cfm/DyeHardFan", "Trade with me on TCDb").replace("<a ", '<a class="go-tcdb" ').replace("→", "↗").replace("<a ", '<a target="_blank" rel="noopener" ')}</div></div>
-      ${story.length ? `<a class="go-story" href="#/dye-career"><div class="go-fan">${story.map((c) => `<img loading="lazy" alt="" src="${img(c.id, c.rk, 240)}">`).join("")}</div>
-        <div><span class="kick">Featured story</span><h3>${esc(st.title)}</h3><p>Jermaine's career from the Braves to World Series MVP, told through the best cards in my collection.</p><span class="go-more">Read the story →</span></div></a>` : ""}
+      <a class="go-story go-theater" href="#/theater" data-rot aria-live="off" hidden></a>
     </section>`;
+  }
+
+  // Home: a Highlight Theater player that changes every few seconds (pauses while hovered or focused; stays put for reduced motion).
+  let ROT_DATA = null;
+  function startRotator() {
+    const el = $("[data-rot]"); if (!el) return;
+    (ROT_DATA || (ROT_DATA = fetch("data/theater.json").then((r) => (r.ok ? r.json() : null)).catch(() => null))).then((d) => {
+      const list = d && (d.players || []).filter((p) => (p.moments || []).length); if (!list.length || !el.isConnected) return;
+      let i = Math.floor(Date.now() / 864e5) % list.length, timer = 0, held = false;
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const show = () => {
+        const p = list[i], ids = [p.hero, ...p.eras.flatMap((e) => (e.cards || []).map((c) => c.id))].filter((x, k, a) => x && a.indexOf(x) === k).slice(0, 3);
+        const cs = ids.map((id) => CARDS.find((c) => c.id === id)).filter(Boolean);
+        const n = p.moments.length;
+        el.href = `#/theater/${p.slug}`;
+        el.innerHTML = `<div class="go-fan">${cs.map((c) => `<img alt="" src="${img(c.id, c.rk, 240)}">`).join("")}</div>
+          <div><span class="kick">Highlight Theater</span><h3>${esc(p.name)}</h3><p>${esc([p.position, p.years].filter(Boolean).join(" · "))} · ${n} ${n === 1 ? "Stop" : "Stops"} With Video and Cards</p><span class="go-more">Enter the Theater →</span></div>`;
+        el.hidden = false;
+      };
+      const step = () => { if (!el.isConnected) return clearInterval(timer); if (held) return; el.classList.add("out"); setTimeout(() => { i = (i + 1) % list.length; show(); el.classList.remove("out"); }, reduce ? 0 : 350); };
+      show();
+      if (list.length > 1 && !reduce) timer = setInterval(step, 6000);
+      ["mouseenter", "focusin", "touchstart"].forEach((e) => el.addEventListener(e, () => { held = true; }, { passive: true }));
+      ["mouseleave", "focusout"].forEach((e) => el.addEventListener(e, () => { held = false; }));
+    });
   }
 
   // Card of the day: one card from the best of the best, the same all day. The top of the rarest list: 1 of 1s and
@@ -844,6 +865,7 @@
     // The copy only exists so the loop looks seamless; keep it out of keyboard tab order.
     document.querySelectorAll(".mq-dup .cd-hit, .mq-dup .pick").forEach((b) => (b.tabIndex = -1));
     state.list = newest;
+    startRotator();
     // Live from the checklist: share of NFL Huskers whose autograph is in the collection.
     loadCheckQuiet().then(() => {
       const t = allPlayers().filter((p) => p.listSlug === "nfl-tier-1-huskers"), el = $("#stat-nfl");
@@ -2977,59 +2999,11 @@
   }
 
 
-  /* ---------- Jermaine Dye career story: my write-up with my best cards from each team ---------- */
-  function dyeCareer() {
-    const st = DATA.site.dyeStory, si = SECTIONS.findIndex((x) => x.slug === "jermaine-dye");
-    if (!st || si < 0) return notFound();
-    setNav("jermaine-dye"); setTitle(st.title);
-    const sec = SECTIONS[si], mine = sectionCards(si);
-    const find = (part) => mine.find((c) => c.name.toLowerCase().includes(part.toLowerCase()));
-    const score = (c) => (c.one ? (c.tags.has("auto") || c.tags.has("relic") ? 60 : 15) : 0) + (c.tags.has("auto") ? 30 : 0) + (c.tags.has("relic") ? 25 : 0)
-      + (/patch|knob|logoman|nameplate|button|laundry tag/i.test(c.name) ? 15 : 0)
-      + (c.serial ? Math.max(0, 30 - Math.log10(c.serial) * 10) : 0) + (c.grade ? 3 : 0);
-    const used = new Set(), shownCards = [];
-    const pick = (ch, n) => {
-      const gi = sec.groups.findIndex((g) => g.label === ch.group);
-      const pinned = (ch.cards || []).map(find).filter(Boolean);
-      // Cards issued while he played there come first; later retro cards still compete if they're special.
-      const [y0, y1] = (ch.years.match(/\d{4}/g) || []).map(Number), era = (c) => (y0 && c.year >= y0 && c.year <= (y1 || y0) + 1 ? 40 : 0);
-      const setKey = (c) => c.name.toLowerCase().replace(/\b(donruss|topps|upper deck|fleer|panini|leaf|playoff)\b/g, " ").split(/[^a-z0-9]+/).filter(Boolean).slice(0, 3).join(" ");
-      const sets = new Set();
-      const auto = mine.filter((c) => c.gi === gi && !c.tags.has("custom") && !/printing plate/i.test(c.name) && !used.has(c.i)).sort((a, b) => score(b) + era(b) - score(a) - era(a) || a.i - b.i)
-        .filter((c) => { const k = setKey(c); if (sets.has(k)) return false; sets.add(k); return true; });
-      const out = [...pinned, ...auto.filter((c) => !pinned.includes(c))].slice(0, n);
-      out.forEach((c) => used.add(c.i));
-      return out;
-    };
-    const card = (c) => { shownCards.push(c); return cardHTML(c); };
-    const hi = (st.highlights || []).map((h) => ({ c: find(h.card), cap: h.caption })).filter((h) => h.c);
-    hi.forEach((h) => used.add(h.c.i));
-    const chapters = st.chapters.map((ch, n) => {
-      const cards = pick(ch, ch.paragraphs.length * 2), gi = sec.groups.findIndex((g) => g.label === ch.group);
-      return `<section class="ds-ch">
-        <div class="ds-ch-h"><span class="ds-num">${String(n + 1).padStart(2, "0")}</span><div><h2>${esc(ch.team)}</h2><span class="ds-yrs">${esc(ch.years)}</span></div></div>
-        ${ch.paragraphs.map((p, k) => { const two = cards.slice(k * 2, k * 2 + 2);
-          return `<div class="ds-row${k % 2 ? " flip" : ""}"><p>${esc(p)}</p>${two.length ? `<div class="ds-cards">${two.map(card).join("")}</div>` : ""}</div>`; }).join("")}
-        ${gi >= 0 ? `<a class="ds-all" href="#/c/${sec.slug}/${sec.groups[gi].slug}">See all ${fmt(sec.groups[gi].count)} scans of my ${esc(ch.group)} cards →</a>` : ""}
-      </section>`;
-    }).join("");
-    $("#app").innerHTML = `<div class="wrap ds c-royal">
-      <a class="back" href="#/c/${sec.slug}">← Jermaine Dye collection</a>
-      <div class="kick">Player collection · Career story</div>
-      <h1>${esc(st.title)}</h1>
-      <div class="ds-intro">${(st.intro || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-      ${hi.length ? `<section class="ds-hi"><h2 class="sub-h">Favorite Pieces</h2><div class="ds-hi-grid">${hi.map((h) => `<figure>${card(h.c)}<figcaption>${esc(h.cap)}</figcaption></figure>`).join("")}</div></section>` : ""}
-      ${chapters}
-      <p class="ds-end"><a href="#/c/${sec.slug}">Browse all ${fmt(mine.length)} scans of my Jermaine Dye cards →</a></p>
-    </div>`;
-    state.list = shownCards;   // the card viewer steps through the cards on this page
-  }
-
   /* ---------- Highlight Theater (#/theater, #/theater/<slug>): exhibits with YouTube highlights beside the cards ----------
      Its code (assets/theater.min.js + .min.css) and data (data/theater.json, data/theater-built.json) load only when a theater page
      is visited, so other pages download nothing extra, and it never needs the full card list. It gets the few site helpers it uses
      below (the watermarked copy for the big card, file-name reading, the card viewer). Details: docs/THEATER.md. */
-  const THEATER_V = "20261215r";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
+  const THEATER_V = "20261215s";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
   let THEATER_LOAD = null;
   const addAsset = (tag, attrs) => new Promise((ok, no) => { const el = Object.assign(document.createElement(tag), attrs); el.onload = ok; el.onerror = no; document.head.appendChild(el); });
   const loadTheater = () => THEATER_LOAD || (THEATER_LOAD = Promise.all([
@@ -4006,7 +3980,7 @@ ${scanBox}
     else if (a === "letters") (b ? lettersPage(b) : allLettersPage());
     else if (a === "word") go("#/letters", true);   // the old one-word letterman pages are gone; their links go to all letterman sets
     else if (a === "random") { cardsHome(); history.replaceState(null, "", toURL("#/")); setTimeout(() => $("#dice").click(), 50); }
-    else if (a === "dye-career") dyeCareer();
+    else if (a === "dye-career") go("#/theater/jermaine-dye", true);   // the old career-story page became his Highlight Theater
     else if (a === "theater") theaterPage(b, c);
     else if (a === "player") player(b);
     else if (a === "player-cards") playerCardsPage(b);
@@ -4052,7 +4026,7 @@ ${scanBox}
     if (document.body.classList.contains("ice-bg")) iceWall();
     const n = (NAV_NOW || "").replace(/^c\//, "");
     const dk = SLUG_TEAMS[n] && state.team ? teamKey(n, state.team) : "";
-    document.body.dataset.bg = dk === "nebraska" ? "red" : dk && dk !== "royals" && dk !== "minor" ? "team-" + dk : /^(alex-gordon|jermaine-dye|royals)/.test(n) || a === "dye-career" ? "royals"
+    document.body.dataset.bg = dk === "nebraska" ? "red" : dk && dk !== "royals" && dk !== "minor" ? "team-" + dk : /^(alex-gordon|jermaine-dye|royals)/.test(n) ? "royals"
       : /^lions/.test(n) ? "lions" : "red";
   }
   /* ---------- Analytics: GoatCounter (no cookies), when config analytics.goatcounter has my site code ---------- */

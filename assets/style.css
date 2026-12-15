@@ -602,6 +602,8 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .go-more{display:inline-block;margin-top:6px;color:var(--acc);font-size:14px;font-weight:500}
 .go-fan{display:flex;align-items:flex-end;height:120px;padding-left:4px}.go-fan img{width:78px;aspect-ratio:5/7;object-fit:cover;border-radius:5px;margin-left:-26px;box-shadow:0 8px 18px -8px rgba(0,0,0,.9);background:var(--panel-2)}
 .go-fan img:first-child{margin-left:0;transform:rotate(-6deg)}.go-fan img:nth-child(2){transform:translateY(-6px)}.go-fan img:nth-child(3){transform:rotate(6deg)}
+.go-theater{min-height:150px;transition:opacity .35s}.go-theater.out{opacity:0}.go-theater[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.go-theater{transition:none}}
 @media (max-width:900px){.start{grid-template-columns:1fr}.go-story{grid-template-columns:1fr;gap:12px}.go-fan{height:100px}}
 /* Viewer: more from this set / player */
 .v-more{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.v-more:empty{display:none}.v-more .btn{white-space:normal;text-align:left;max-width:100%}

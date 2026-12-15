@@ -369,115 +369,84 @@
         { "year": "2006", "text": "44 home runs, a career high" }
       ],
       "eras": [
-        {
-          "id": "braves",
-          "title": "Atlanta Debut",
-          "years": "1996",
-          "context": "The prospect years: Bowman, Classic and Leaf Signature Series cards from his rise through the Braves system.",
-          "cards": [
-            { "id": "1af_0ACvd8FOh5l3_8m5Cw4Ylmo4g0Ur1" },
-            { "id": "1T1r51UrIJVY8Vu6Ycqp-mLHcSOPVX7kj" },
-            { "id": "1V-gbj6APEAXjzUb1eZJ4lzl13n-ujDSq" }
-          ]
-        },
-        {
-          "id": "royals",
-          "title": "Royals Right Field",
-          "years": "1997–2001",
-          "context": "Traded to Kansas City before the 1997 season. Late-1990s inserts brought on-card autographs and the first numbered parallels.",
-          "cards": [
-            { "id": "19-jMWTvtI92iZ12OJ0pjlpImaV4yiqh1" },
-            { "id": "1bc-h-u5Y1lSqBy8mr8gCFw8bH8W89nAs" }
-          ]
-        },
-        {
-          "id": "athletics",
-          "title": "Oakland",
-          "years": "2001–2004",
-          "context": "The game-used era took over: bat relics and low-numbered signature parallels.",
-          "cards": [
-            { "id": "1gBQGXYUzvvQs6iQ0QX7-BinJJ4sTEaBj" },
-            { "id": "11dzF8hSmE67VSMaATMPOBa9RoO-6qymA" }
-          ]
-        },
-        {
-          "id": "white-sox",
-          "title": "South Side Champion",
-          "years": "2005–2009",
-          "context": "The 2005 title and his best power seasons. Topps Unique's 2009 bat knob autographs are the high point of the whole collection.",
-          "cards": [
-            { "id": "1pSFuippd5E158-Uz_qFkjN3sDWdvlvxz", "note": "The ultimate relic card for Jermaine, his 1/1 Game-Used Bat Knob" },
-            { "id": "1qE2x20cWt2eeqBEAi-flMa-F4cKzTtDi", "note": "Two is better than one! The other bat knob variation 1/1 from 2009 Topps Unique" },
-            { "id": "1QZRdMbEQdq-L9WnNHj0pZzcrOSfUJtgg" },
-            { "id": "1tSdFPXIKdvxdFMaj-dgVpGJk1MzQgXOg" }
-          ]
-        }
+        {"id": "debut", "title": "The Dynamite Debut", "years": "1996", "cards": [{"id": "1EyEuRSI79nqcmLcSN70AXqouAN2leWBb"}, {"id": "1w8_fWiVHZ0CLaUK-VkzUlO8tENeWzN6P"}, {"id": "1CBJC7QlEcAd6AjtZJuni8kIX_8uBn2Ux"}, {"id": "1FtsbEnnmTjn9qraZeS-vQYdsftEHrt-q"}, {"id": "1zliD1UckQEhYHsM40YAaAqRwnsceWwX4"}]},
+        {"id": "royals", "title": "The Royals", "years": "1997–2001", "cards": [{"id": "1TBLkuZfl5YkPUVgMosbhV78aL9rss4aG"}, {"id": "1ENHQVDqaSak9CKOPV6GjKmb3AXTf1KQl"}, {"id": "1XV5Oe51cQg38IKDgOelxQdyuIEZzJtJR"}, {"id": "1Bbxl3a7AvSNhhHFDANpKK-Q357KtBy4r"}, {"id": "1iD0iyNRFrI9EMSbn4RIzpcEB85iLUpGd"}]},
+        {"id": "rebound", "title": "The Rebound", "years": "2001–2002", "cards": [{"id": "19TTHvdRIwBn1P0ERSq3DX9TmX_OnwPgg"}, {"id": "1QaGwbktHneZF-6ev5JRcn7QBn_lCplXC"}, {"id": "1Y4YGrRVWWIfBxKsQeJWwtRY8ljaJ4920"}, {"id": "1hGz5AWAMLoJoDXEYU7MyjotHOTXbcEeA"}, {"id": "1MZoKgrq_7upD3lOLXZuCjkDcR69TkEV2"}]},
+        {"id": "close", "title": "Close, But No Cigar", "years": "2002–2004", "cards": [{"id": "1G8_QNAC0FpUWmHES0kdAJj8FD_T1E0gf"}, {"id": "18txuGAGJ0u3TMO1zyPExS9w_q0o58bcV"}, {"id": "1VtqG6R0oa4GzhrHLA7Ym-6dvdreqOTpg"}, {"id": "1S68XRqKLLZVrIrBRNmL6g0uDFpp9ggFH"}]},
+        {"id": "sox", "title": "The White Sox", "years": "2005", "cards": [{"id": "1pSFuippd5E158-Uz_qFkjN3sDWdvlvxz"}, {"id": "1qE2x20cWt2eeqBEAi-flMa-F4cKzTtDi"}, {"id": "1XylgAtWLZ9EZlpE8uFk5BdLh7toAoJlC"}, {"id": "1gQA-20s5pLyoji3-s7Xuu672Wfji_cgD"}, {"id": "1mYWgs4K8bwLD5-kvlsfP3EGp1tX26T2b"}]},
+        {"id": "mvp", "title": "The MVP", "years": "2005", "cards": [{"id": "1b-SB6oUZkjwU4M6kPeHhpCJ8suruxoxd"}, {"id": "1u5PppZ0t-OvZ8JaP28JIgVU2kbecntMR"}, {"id": "1Ut9mAMkQfFx7XZ-JCyVhooDZ6zyAA8cE"}, {"id": "1K9Ir3yCdi4j7aXezQQrxdzFHeI9mqBgr"}]},
+        {"id": "slugger", "title": "The Slugger", "years": "2006–2011", "cards": [{"id": "1aUFw7YnQo1WeoeE7Fxc_ZyUArlEtVUIw"}, {"id": "12FsRQoXHQyu3Yfhp3hQsR5SR8WbZ5bDP"}, {"id": "1F9lzNRv8P-wLotG2MhzEQ_AQHB_umJ-G"}, {"id": "12SFYPQvwuKdrMupxJaZPgKJvle2tt4Eb"}]}
       ],
       "moments": [
         {
-          "id": "first-at-bat",
-          "era": "braves",
-          "title": "Home Run in His First At-Bat",
-          "date": "1996",
+          "id": "dynamite-debut",
+          "era": "debut",
+          "title": "The Dynamite Debut",
           "youtubeId": "TXnCcWypUuY",
           "startSeconds": 0,
           "endSeconds": null,
-          "story": "Called up by Atlanta in 1996, Dye homers in his first trip to the plate in the majors.",
-          "cards": ["1af_0ACvd8FOh5l3_8m5Cw4Ylmo4g0Ur1", "1T1r51UrIJVY8Vu6Ycqp-mLHcSOPVX7kj", "1V-gbj6APEAXjzUb1eZJ4lzl13n-ujDSq"]
+          "story": "Jermaine is part of a select group of baseball players who have hit a home run in their first ever major-league at-bat.\n\nHe connected for the notable blast on May 17, 1996, against Marcus Moore of the Reds. He entered the game as a defensive replacement in the 5th inning and then got his first turn to swing the bat in the 6th, where he made the most of his opportunity.\n\nHe made his mark in his first and only season with the Braves, playing half a season after replacing the injured David Justice and finishing 6th in the Rookie of the Year balloting. He stayed on with the team in the postseason, homering in the NLDS and helping the team make the World Series, where they lost to the Yankees in six games.",
+          "cards": ["1EyEuRSI79nqcmLcSN70AXqouAN2leWBb", "1w8_fWiVHZ0CLaUK-VkzUlO8tENeWzN6P", "1CBJC7QlEcAd6AjtZJuni8kIX_8uBn2Ux", "1FtsbEnnmTjn9qraZeS-vQYdsftEHrt-q", "1zliD1UckQEhYHsM40YAaAqRwnsceWwX4"]
         },
         {
-          "id": "three-run-first-2001",
-          "era": "athletics",
-          "title": "2001: Three-Run Homer in the 1st",
-          "date": "2001-09-23",
+          "id": "the-royals",
+          "era": "royals",
+          "title": "The Royals",
+          "youtubeId": "-T16ozsa52Q",
+          "startSeconds": 201,
+          "endSeconds": 240,
+          "story": "Just before the start of the 1997 season, the Atlanta Braves traded Jermaine and a relief pitcher to the Royals in exchange for Keith Lockhart and Michael Tucker.\n\nHe struggled to stay healthy in 1997 and 1998, hitting well in Triple-A Omaha but struggling mightily with the big-league club.\n\nIn 1999 it all came together: he was healthy for a full season. His hitting and fielding began to reach their potential. He slashed .294/.354/.526 and quickly became a fan favorite. The 2000 season was one of his finest efforts, as he hit .321/.390/.561 and earned the starting right-field job for the American League All-Star team.\n\n2001 was quieter from a performance standpoint, but he was still effective at the midway point of the season. Inexplicably, the Royals traded him in a three-team deal for the baseball disaster that was Neifi Perez, one of the worst trades in Royals history.",
+          "cards": ["1TBLkuZfl5YkPUVgMosbhV78aL9rss4aG", "1ENHQVDqaSak9CKOPV6GjKmb3AXTf1KQl", "1XV5Oe51cQg38IKDgOelxQdyuIEZzJtJR", "1Bbxl3a7AvSNhhHFDANpKK-Q357KtBy4r", "1iD0iyNRFrI9EMSbn4RIzpcEB85iLUpGd"]
+        },
+        {
+          "id": "the-rebound",
+          "era": "rebound",
+          "title": "The Rebound",
           "youtubeId": "Q7d1nf46rlY",
           "startSeconds": 0,
-          "endSeconds": null,
-          "story": "Dye hits a three-run home run in the bottom of the 1st to give the A's an early lead.",
-          "cards": ["1gBQGXYUzvvQs6iQ0QX7-BinJJ4sTEaBj", "11dzF8hSmE67VSMaATMPOBa9RoO-6qymA"]
+          "endSeconds": 40,
+          "story": "The Athletics were on the favorable end of the three-team deal, and Jermaine quickly responded to the energy of a team in the thick of the playoff race. He improved every offensive and defensive statistic in the transition and helped Oakland make the ALDS right before the start of the “Moneyball” era.",
+          "cards": ["19TTHvdRIwBn1P0ERSq3DX9TmX_OnwPgg", "1QaGwbktHneZF-6ev5JRcn7QBn_lCplXC", "1Y4YGrRVWWIfBxKsQeJWwtRY8ljaJ4920", "1hGz5AWAMLoJoDXEYU7MyjotHOTXbcEeA", "1MZoKgrq_7upD3lOLXZuCjkDcR69TkEV2"]
         },
         {
-          "id": "alds-2003-game4",
-          "era": "athletics",
-          "title": "2003 ALDS Game 4: Two-Run Homer at Fenway",
-          "date": "2003-10-05",
+          "id": "close-but-no-cigar",
+          "era": "close",
+          "title": "Close, But No Cigar",
           "youtubeId": "a15WQJ3XTC4",
           "startSeconds": 0,
-          "endSeconds": null,
-          "story": "Dye's two-run home run in the top of the 6th puts Oakland ahead of the Red Sox, 4–2, in Game 4 of the ALDS.",
-          "cards": ["1gBQGXYUzvvQs6iQ0QX7-BinJJ4sTEaBj", "11dzF8hSmE67VSMaATMPOBa9RoO-6qymA"]
+          "endSeconds": 67,
+          "story": "The early 2000s were bittersweet years for A’s fans. The team routinely dominated opponents during the regular season, but could not get out of the ALDS, getting knocked out in 2001, 2002, 2003, and then missing the playoffs by just one game in 2004.\n\nIn 2002 and 2004 he hit above league average at his position, but 2003 was largely a lost year due to injuries and slumps. After the 2004 season, he became a free agent.",
+          "cards": ["1G8_QNAC0FpUWmHES0kdAJj8FD_T1E0gf", "18txuGAGJ0u3TMO1zyPExS9w_q0o58bcV", "1VtqG6R0oa4GzhrHLA7Ym-6dvdreqOTpg", "1S68XRqKLLZVrIrBRNmL6g0uDFpp9ggFH"]
         },
         {
-          "id": "walk-off-angels",
-          "era": "white-sox",
-          "title": "Walk-Off Against the Angels",
+          "id": "the-white-sox",
+          "era": "sox",
+          "title": "The White Sox",
           "youtubeId": "NlJfPu4-fuA",
           "startSeconds": 0,
-          "endSeconds": null,
-          "story": "A walk-off home run for the White Sox against the Angels.",
-          "cards": ["1tSdFPXIKdvxdFMaj-dgVpGJk1MzQgXOg"]
+          "endSeconds": 56,
+          "story": "The White Sox signed Jermaine to a two-year deal before the 2005 season, and he began to return to form. He posted his best offensive numbers since 2000, hitting .274/.333/.512 with 31 home runs and 86 runs batted in.",
+          "cards": ["1pSFuippd5E158-Uz_qFkjN3sDWdvlvxz", "1qE2x20cWt2eeqBEAi-flMa-F4cKzTtDi", "1XylgAtWLZ9EZlpE8uFk5BdLh7toAoJlC", "1gQA-20s5pLyoji3-s7Xuu672Wfji_cgD", "1mYWgs4K8bwLD5-kvlsfP3EGp1tX26T2b"]
         },
         {
-          "id": "ws2005-game4",
-          "era": "white-sox",
-          "title": "2005 World Series Game 4: The Only Run",
-          "date": "2005-10-26",
+          "id": "the-mvp",
+          "era": "mvp",
+          "title": "The MVP",
           "youtubeId": "QCc4-1OrMAE",
           "startSeconds": 0,
-          "endSeconds": null,
-          "story": "Scoreless in the eighth at Houston, Dye singles off Brad Lidge to drive in the game's only run. The White Sox win 1–0 to sweep, and Dye is the World Series MVP.",
-          "cards": ["1pSFuippd5E158-Uz_qFkjN3sDWdvlvxz", "1qE2x20cWt2eeqBEAi-flMa-F4cKzTtDi"]
+          "endSeconds": 50,
+          "story": "It had been nine years since he was part of a playoff series win, but the joy returned as the White Sox swept the Red Sox 3-0 in the ALDS, then beat the Angels 4-1 in the ALCS. He saved the best for last, hitting an outstanding .438/.526/.688 with a home run, 3 runs batted in, and the go-ahead single in the final game to sweep the Astros 4-0, winning World Series MVP in the process.",
+          "cards": ["1b-SB6oUZkjwU4M6kPeHhpCJ8suruxoxd", "1u5PppZ0t-OvZ8JaP28JIgVU2kbecntMR", "1Ut9mAMkQfFx7XZ-JCyVhooDZ6zyAA8cE", "1K9Ir3yCdi4j7aXezQQrxdzFHeI9mqBgr"]
         },
         {
-          "id": "homer-44",
-          "era": "white-sox",
-          "title": "Home Run No. 44 of 2006",
-          "date": "2006-09-29",
+          "id": "the-slugger",
+          "era": "slugger",
+          "title": "The Slugger",
           "youtubeId": "IMFspxnJ1NQ",
           "startSeconds": 0,
-          "endSeconds": null,
-          "story": "A first-inning solo shot at Minnesota: his 44th home run of 2006, a career high.",
-          "cards": ["1QZRdMbEQdq-L9WnNHj0pZzcrOSfUJtgg"]
+          "endSeconds": 44,
+          "story": "He produced the best power output of his career in 2006. 44 home runs, 120 runs batted in, and a 1.006 OPS landed him an All-Star and Home Run Derby nod, a Silver Slugger, and a fifth-place finish in the AL MVP race, getting a 40% share of the vote.\n\nFrom 2007 to 2009, he hit 89 more home runs, with 255 runs batted in, garnering additional MVP votes in 2008.\n\nHe finished his career with the White Sox, announcing his retirement on March 31, 2011.",
+          "cards": ["1aUFw7YnQo1WeoeE7Fxc_ZyUArlEtVUIw", "12FsRQoXHQyu3Yfhp3hQsR5SR8WbZ5bDP", "1F9lzNRv8P-wLotG2MhzEQ_AQHB_umJ-G", "12SFYPQvwuKdrMupxJaZPgKJvle2tt4Eb"]
         }
       ]
     },
