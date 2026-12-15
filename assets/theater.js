@@ -395,7 +395,7 @@
     const m = T.M[i], el = T.el;
     if (history.state && history.state.th) history.replaceState(history.state, "", `#/theater/${T.P.slug}/${m.id}`);
     clearInterval(T.poll);
-    $(".th-m-era", el).textContent = [m.era.title, m.era.years].filter(Boolean).join(" · ");
+    $(".th-m-era", el).textContent = [m.era.title === m.title ? "" : m.era.title, m.era.years].filter(Boolean).join(" · ");
     $(".th-m-title", el).textContent = m.title;
     $(".th-date", el).textContent = m.date ? fmtDate(m.date) : "";
     $(".th-story p", el).textContent = m.story || "";
