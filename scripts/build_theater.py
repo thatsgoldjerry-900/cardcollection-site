@@ -22,6 +22,9 @@ def build():
     th = load("data", "theater.json")
     cat = load("data", "catalog.json")
     cards = {c[0]: c for c in cat["cards"] if not SOLD.search(c[2])}
+    # An exhibit may name a hidden 2nd/3rd copy on purpose (Ian, 2026-12-15); same row layout.
+    for c in cat.get("dupes", []):
+        if c[0] not in cards and not SOLD.search(c[2]): cards[c[0]] = c
     pl = load("data", "players.json")
     by_slug = {p["slug"]: p for p in pl["players"]}
     extra_bios = {k: v for k, v in load("data", "theater-bios.json").items() if not k.startswith("_")}
