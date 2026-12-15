@@ -133,7 +133,7 @@
           </div>
         </div>
         <div class="th-era-cards">${cards.map((c) => `<figure class="th-tile">
-          <button type="button" class="th-tile-hit" data-launch="${esc(P.slug)}" data-card="${esc(c.id)}" aria-label="Play highlights with ${esc(c.name || c.title)}">${thumb(c)}<span class="th-tile-play" aria-hidden="true">▶</span></button>
+          <button type="button" class="th-tile-hit" data-launch="${esc(P.slug)}" data-card="${esc(c.id)}" aria-label="Play highlights with ${esc(c.name || c.title)}">${thumb(c)}</button>
           <figcaption><b>${esc(c.title)}</b>${c.sub ? `<span class="th-sub">${esc(c.sub)}${c.par ? " · " + esc(c.par) : ""}</span>` : ""}
             <div class="th-chips">${chips(c)}</div>
             ${c.note ? `<p class="th-note">${esc(c.note)}</p>` : ""}${c.provenance ? `<p class="th-prov"><b>Provenance</b> ${esc(c.provenance)}</p>` : ""}
