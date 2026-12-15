@@ -216,6 +216,7 @@
             <button type="button" class="th-ic" data-act="next" aria-label="Next moment (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 5H19v14h-2.6zM4.5 5 15 12 4.5 19z"/></svg></button>
             <span class="th-time">0:00</span>
             <span class="th-sp"></span>
+            <span class="th-vol"><button type="button" class="th-ic" data-act="mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="i-wave" d="M15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-x" d="M15 9.5l5 5M20 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><input type="range" class="th-vsl" min="0" max="100" step="1" value="100" aria-label="Volume"></span>
             <button type="button" class="th-tg" data-act="auto" aria-pressed="true">Auto-Advance</button>
             <button type="button" class="th-tg" data-act="loop" aria-pressed="false">Loop Moment</button>
           </div>
@@ -294,7 +295,7 @@
     youtubeAPI().then((YT) => {
       if (!T || !T.el.contains(box)) return;
       T.player = new YT.Player(box.firstChild, { events: {
-        onReady: () => { if (!T) return; T.ready = true; const cur = T.M[T.mi]; if (T.M[T.mi].youtubeId && (cur.youtubeId !== T.loaded || T.pendingSeek)) cueMoment(true); },
+        onReady: () => { if (!T) return; T.ready = true; T.applyVol && T.applyVol(); const cur = T.M[T.mi]; if (T.M[T.mi].youtubeId && (cur.youtubeId !== T.loaded || T.pendingSeek)) cueMoment(true); },
         onStateChange: (e) => onState(e.data),
         onError: (e) => onVideoError(e.data),
       } });
@@ -308,6 +309,7 @@
     if (m.endSeconds) arg.endSeconds = m.endSeconds;
     T.loaded = m.youtubeId;
     try { play ? T.player.loadVideoById(arg) : T.player.cueVideoById(arg); } catch (e) {}
+    T.applyVol && T.applyVol();
   }
   function onState(s) {
     if (!T || !T.M[T.mi].youtubeId) return;
@@ -399,6 +401,18 @@
     $(".th-m-title", el).textContent = m.title;
     $(".th-date", el).textContent = m.date ? fmtDate(m.date) : "";
     $(".th-story p", el).textContent = m.story || "";
+    // Volume slider and mute button (remembered per device); applied to the YouTube player on ready and on every cue.
+    {
+      const sl = $(".th-vsl", el), mb = $(".th-vol [data-act=mute]", el);
+      const paint = () => { sl.value = String(T.muted ? 0 : T.vol); sl.style.setProperty("--p", sl.value + "%"); mb.setAttribute("aria-pressed", String(!!T.muted || T.vol === 0)); mb.setAttribute("aria-label", T.muted || T.vol === 0 ? "Unmute" : "Mute"); mb.classList.toggle("off", !!T.muted || T.vol === 0); };
+      T.applyVol = () => { try { const p = T.player; if (p && T.ready && p.setVolume) { p.setVolume(T.vol); T.muted ? p.mute() : p.unMute(); } } catch (e) {} paint(); };
+      if (T.vol == null) { let v = 100, mu = false; try { v = parseInt(localStorage.getItem("thVol"), 10); mu = localStorage.getItem("thMute") === "1"; } catch (e) {} T.vol = isNaN(v) ? 100 : Math.min(100, Math.max(0, v)); T.muted = mu; }
+      const save = () => { try { localStorage.setItem("thVol", String(T.vol)); localStorage.setItem("thMute", T.muted ? "1" : "0"); } catch (e) {} };
+      sl.addEventListener("input", () => { T.vol = +sl.value; T.muted = T.vol === 0; save(); T.applyVol(); });
+      mb.addEventListener("click", (e) => { e.stopPropagation(); if (T.muted || T.vol === 0) { T.muted = false; if (T.vol === 0) T.vol = 60; } else T.muted = true; save(); T.applyVol(); });
+      sl.addEventListener("keydown", (e) => e.stopPropagation());
+      paint(); T.applyVol();
+    }
     // Scrub bar: click or drag to seek within this moment's clip (or the cards-only timer); arrow keys step 5 seconds.
     {
       const vb = $(".th-vbar", el);
