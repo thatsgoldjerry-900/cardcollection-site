@@ -52,6 +52,7 @@
     const P = o.slug && DATA.players.find((p) => p.slug === o.slug);
     if (o.slug && !P) return void (el.innerHTML = `<div class="wrap th"><a class="back" href="#/theater">← Highlight Theater</a><p class="empty">There's no exhibit at this address.</p></div>`);
     P ? exhibit(P) : lobby();
+    if (P && o.moment && (P.moments || []).some((m) => m.id === o.moment)) openTheater(P.slug, { moment: o.moment, from: null });
   }
   function unmount() {
     closeTheater(true);
@@ -259,12 +260,15 @@
     T.off.push(on(el, "load", (e) => { if (e.target.tagName === "IMG") e.target.classList.add("ok"); }, true));
     stageSetup();
     // Back button / swipe-back closes the theater instead of leaving the page.
+    // Each stop has its own address (#/theater/<player>/<moment>); the page underneath keeps the plain exhibit address.
+    history.replaceState(history.state, "", exhibitURL(P));
     history.pushState({ ...(history.state || {}), th: 1 }, "", location.href);
     requestAnimationFrame(() => { if (T) { el.classList.add("in"); $(".th-x", el).focus({ preventScroll: true }); } });
     goMoment(mi, true);
     if (lockCard) lockOn([lockCard], 0);
     startVideo();
   }
+  const exhibitURL = (P) => `#/theater/${P.slug}`;
   function closeTheater(silent) {
     if (!T) return;
     const t = T; T = null;
@@ -274,6 +278,7 @@
     t.el.remove();
     document.body.style.overflow = t.overflow;
     if (!silent && history.state && history.state.th) history.back();
+    else if (history.state && history.state.th) history.replaceState({ ...history.state, th: 0 }, "", exhibitURL(t.P));
     if (t.from && t.from.isConnected && t.from.focus) t.from.focus({ preventScroll: true });
   }
   const later = (fn, ms) => { const id = setTimeout(() => { if (T) T.timers.delete(id); fn(); }, ms); T.timers.add(id); return id; };
@@ -388,6 +393,7 @@
     const first = T.mi < 0;
     T.mi = i; T.ci = 0; T.token++; T.ended = -1;
     const m = T.M[i], el = T.el;
+    if (history.state && history.state.th) history.replaceState(history.state, "", `#/theater/${T.P.slug}/${m.id}`);
     clearInterval(T.poll);
     $(".th-m-era", el).textContent = [m.era.title, m.era.years].filter(Boolean).join(" · ");
     $(".th-m-title", el).textContent = m.title;

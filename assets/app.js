@@ -3029,7 +3029,7 @@
      Its code (assets/theater.min.js + .min.css) and data (data/theater.json, data/theater-built.json) load only when a theater page
      is visited, so other pages download nothing extra, and it never needs the full card list. It gets the few site helpers it uses
      below (the watermarked copy for the big card, file-name reading, the card viewer). Details: docs/THEATER.md. */
-  const THEATER_V = "20261215n";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
+  const THEATER_V = "20261215o";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
   let THEATER_LOAD = null;
   const addAsset = (tag, attrs) => new Promise((ok, no) => { const el = Object.assign(document.createElement(tag), attrs); el.onload = ok; el.onerror = no; document.head.appendChild(el); });
   const loadTheater = () => THEATER_LOAD || (THEATER_LOAD = Promise.all([
@@ -3044,11 +3044,11 @@
     // "Open Full Scan": the site's own card viewer (zoom, back, save); the card list loads first if it hasn't yet.
     openScans: (ids, k) => loadCards().then(() => { const list = ids.map((x) => CARDS.find((c) => c.id === x)).filter(Boolean); if (list.length) openViewer(Math.max(0, Math.min(k, list.length - 1)), list); }),
   };
-  function theaterPage(slug) {
+  function theaterPage(slug, moment) {
     setNav("theater"); setTitle("Highlight Theater");
     const here = HASH().split("?")[0];
     if (!window.IBTheater && !$("#sk")) $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>';
-    loadTheater().then(({ data, built }) => { if (HASH().split("?")[0] === here) window.IBTheater.mount($("#app"), { data, built, slug: slug || "", api: THEATER_API }); },
+    loadTheater().then(({ data, built }) => { if (HASH().split("?")[0] === here) window.IBTheater.mount($("#app"), { data, built, slug: slug || "", moment: moment || "", api: THEATER_API }); },
       () => { if (HASH().split("?")[0] === here) $("#app").innerHTML = '<p class="empty">The Highlight Theater didn\'t load. Refresh the page to try again.</p>'; });
   }
 
@@ -4007,7 +4007,7 @@ ${scanBox}
     else if (a === "word") go("#/letters", true);   // the old one-word letterman pages are gone; their links go to all letterman sets
     else if (a === "random") { cardsHome(); history.replaceState(null, "", toURL("#/")); setTimeout(() => $("#dice").click(), 50); }
     else if (a === "dye-career") dyeCareer();
-    else if (a === "theater") theaterPage(b);
+    else if (a === "theater") theaterPage(b, c);
     else if (a === "player") player(b);
     else if (a === "player-cards") playerCardsPage(b);
     else if (a === "search") { state.q = h.slice(1).join("/"); $("#q").value = state.q; collection("search"); }
