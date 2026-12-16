@@ -31,6 +31,7 @@ Full details, finished items and feature notes: docs/CHECKLIST-DETAILS.md (read 
 ## No rush
 - [ ] Short huskers.com summaries for Tier 2/3 players with no Wikipedia article (305).
 - [ ] Neon signatures (108 live): add only from signatures Ian cleans up or cards he names.
+- [ ] Daily Instagram post of one card (Ian, 2026-12-16; try later). A GitHub Action picks a card (skip "sold"/"gifted to", 2nd/3rd copies, private items), puts the unaltered watermarked scan on a 1080x1350 scarlet/cream canvas, writes the caption from the card's name/set/player plus its page link (no custom bios), and posts through Instagram's official publishing API; a log keeps picks from repeating. Ian's one-time setup: Business/Creator account, linked Facebook Page, Meta developer app and token saved as a GitHub secret (refresh every 60 days). Start with the image and caption builder plus a preview/approve step; decide later on fully automatic and on which cards (random vs highlights).
 
 ## Signatures to Redo
 - **Tristan Gebbia** (`assets/signatures/tristan-gebbia.webp`, from his 2018 Autographed Custom card): the left side is awful (Ian, 2026-12-11). The loop tip and lower-stroke start over the dark-red CORNHUSKERS bar were recovered by a darker-red threshold plus short hand-drawn joins. Redo the left side properly, ideally from a better scan or a careful hand trace of the pen path.
