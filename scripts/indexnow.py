@@ -9,7 +9,7 @@
 The key is the name of the one 32-character hex .txt file in the repo root (it must contain the same key; keys are public
 by design). Dates (YYYY-MM-DD) are ignored when hashing, so a page whose only change is its "updated" date is not resent.
 Only public sitemap pages are ever sent. Nothing here reads private data."""
-import glob, hashlib, json, os, re, sys, urllib.request
+import glob, hashlib, json, os, re, sys, time, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "data", "indexnow-state.json")
@@ -51,10 +51,27 @@ def ping(path):
     urls = [l.strip() for l in open(path) if l.strip()] if os.path.exists(path) else []
     if not urls: print("IndexNow: nothing changed."); return
     base = site_url(); host = base.split("//")[1].rstrip("/"); k = key()
+    wait_for_key(base, k)
     for i in range(0, len(urls), 10000):
-        body = json.dumps({"host": host, "key": k, "keyLocation": f"{base}{k}.txt", "urlList": urls[i:i + 10000]}).encode()
-        req = urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
-        with urllib.request.urlopen(req, timeout=60) as r: print(f"IndexNow: sent {len(urls[i:i + 10000])} addresses, answer {r.status}")
+        chunk = urls[i:i + 10000]
+        body = json.dumps({"host": host, "key": k, "keyLocation": f"{base}{k}.txt", "urlList": chunk}).encode()
+        for attempt in range(1, 6):
+            req = urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    print(f"IndexNow: sent {len(chunk)} addresses, answer {r.status}"); break
+            except urllib.error.HTTPError as e:
+                print(f"IndexNow: attempt {attempt}, HTTP {e.code} {e.read()[:200]!r}")
+                if e.code not in (403, 429, 500, 502, 503, 504) or attempt == 5: sys.exit(1)
+                time.sleep(60 * attempt)
+
+def wait_for_key(base, k):
+    """The deploy can finish before the key file is served everywhere; IndexNow answers 403 until it can read it."""
+    for _ in range(20):
+        try:
+            if urllib.request.urlopen(f"{base}{k}.txt", timeout=30).read().decode().strip() == k: return
+        except Exception as e: print(f"IndexNow: key file not served yet ({e})")
+        time.sleep(30)
 
 if __name__ == "__main__":
     if len(sys.argv) != 3 or sys.argv[1] not in ("plan", "ping"): sys.exit(__doc__)
