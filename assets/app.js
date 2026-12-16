@@ -2930,6 +2930,7 @@
           <div class="st-main">
             <div class="kick">${kickText}</div>
             <h1 class="st-name">${esc(info.name)}</h1>
+            <a class="th-pill" data-th="${esc(slug)}" href="#/theater/${esc(slug)}" hidden>▶ Highlight Theater<span> · Watch the Highlights With the Cards</span></a>
             <div class="st-sig">${signatureHTML(slug, info.name)}</div>
           </div>
           <aside class="st-rail" aria-label="${esc(bdg.head)}">
@@ -2951,6 +2952,11 @@
       </div>`;
       };
       $("#app").innerHTML = steadyHTML();
+      // A published Highlight Theater (not private, with at least one stop) adds this pill under the player's name (Ian, 2026-12-17).
+      (ROT_DATA || (ROT_DATA = fetch("data/theater.json").then((r) => (r.ok ? r.json() : null)).catch(() => null))).then((d) => {
+        const t = d && (d.players || []).find((x) => x.slug === slug && (x.moments || []).length && (PRIV || !x.private)), el = $(".th-pill[data-th]");
+        if (t && el && el.dataset.th === slug) el.hidden = false;
+      });
       state.list = scans;
       steadyAfter(slug, { scans, hero, name: info.name });
       // Players who went on to coach show "/ Coach" after the position (Ian, 2026-12-12; the CO tag in data/positions.json).
@@ -3003,7 +3009,7 @@
      Its code (assets/theater.min.js + .min.css) and data (data/theater.json, data/theater-built.json) load only when a theater page
      is visited, so other pages download nothing extra, and it never needs the full card list. It gets the few site helpers it uses
      below (the watermarked copy for the big card, file-name reading, the card viewer). Details: docs/THEATER.md. */
-  const THEATER_V = "20261216f";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
+  const THEATER_V = "20261216g";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
   let THEATER_LOAD = null;
   const addAsset = (tag, attrs) => new Promise((ok, no) => { const el = Object.assign(document.createElement(tag), attrs); el.onload = ok; el.onerror = no; document.head.appendChild(el); });
   const loadTheater = () => THEATER_LOAD || (THEATER_LOAD = Promise.all([

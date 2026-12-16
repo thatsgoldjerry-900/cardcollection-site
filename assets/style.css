@@ -1927,3 +1927,5 @@ a.st-bdg:hover{border-color:var(--acc)}
 /* Position filter (Ian, 2026-12-12) */
 select[hidden]{display:none}
 #pos,#hub-pos,#ck-pos{max-width:11em}
+
+.th-pill{display:inline-flex;align-items:center;gap:4px;margin:10px 0 0;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:inherit;font-weight:700;font-size:14px;text-decoration:none;max-width:100%}.th-pill[hidden]{display:none}.th-pill span{font-weight:400;opacity:.85}.th-pill:hover{background:rgba(255,255,255,.2)}@media(max-width:640px){.th-pill span{display:none}}
