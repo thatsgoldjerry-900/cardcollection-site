@@ -119,6 +119,6 @@ sm = os.path.join(ROOT, "sitemap.xml")
 if os.path.exists(sm):
     t = open(sm, encoding="utf-8").read()
     have = set(re.findall(r"<loc>([^<]+)</loc>", t))
-    add = "".join(f"<url><loc>{e(base + r)}</loc></url>\n" for r in made if base + r not in have)
+    add = "".join(f"<url><loc>{e(base + r)}</loc></url>\n" for r in dict.fromkeys(made) if base + r not in have)
     open(sm, "w", encoding="utf-8").write(t.replace("</urlset>", add + "</urlset>"))
 print(f"{len(made)} page addresses written")

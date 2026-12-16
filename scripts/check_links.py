@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'link-check.json')
 SKIP = re.compile(r'(pro-football-reference|sports-reference|baseball-reference|basketball-reference|footballdb)\.', re.I)
-UA = {'User-Agent': 'IanBadeerCardSite/1.0 (link check, https://thatsgoldjerry-900.github.io/cardcollection-site/) python-urllib'}
+UA = {'User-Agent': 'IanBadeerCardSite/1.0 (link check, https://ianbadeer.com/) python-urllib'}
 today = datetime.date.today()
 P = json.load(open(os.path.join(ROOT, 'data/players.json')))['players']
 H = json.load(open(os.path.join(ROOT, 'data/hall-of-fame.json')))
