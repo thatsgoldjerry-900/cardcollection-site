@@ -18,8 +18,8 @@ import logos_file
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAYERS = os.path.join(ROOT, "data", "players.json")
-UA = {"User-Agent": "IanBadeerCardSite/1.0 (https://thatsgoldjerry-900.github.io/cardcollection-site/; team logos, cached) python-urllib",
-      "Api-User-Agent": "IanBadeerCardSite/1.0 (https://thatsgoldjerry-900.github.io/cardcollection-site/)"}
+UA = {"User-Agent": "IanBadeerCardSite/1.0 (https://ianbadeer.com/; team logos, cached) python-urllib",
+      "Api-User-Agent": "IanBadeerCardSite/1.0 (https://ianbadeer.com/)"}
 
 # Club names as they appear in the career tables -> the club's name as Wikipedia's article is titled.
 MLB = {

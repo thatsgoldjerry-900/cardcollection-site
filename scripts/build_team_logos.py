@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import logos_file
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UA = {"User-Agent": "IanBadeerCardSite/1.0 (https://thatsgoldjerry-900.github.io/cardcollection-site/; team logos, cached) python-urllib", "Api-User-Agent": "IanBadeerCardSite/1.0 (https://thatsgoldjerry-900.github.io/cardcollection-site/)"}
+UA = {"User-Agent": "IanBadeerCardSite/1.0 (https://ianbadeer.com/; team logos, cached) python-urllib", "Api-User-Agent": "IanBadeerCardSite/1.0 (https://thatsgoldjerry-900.github.io/cardcollection-site/)"}
 teams = json.load(open(os.path.join(ROOT, "data", "nfl-teams.json")))["teams"]
 players = json.load(open(os.path.join(ROOT, "data", "players.json")))["players"]
 cache = logos_file.load_part("era", {"byName": {}, "tried": []})

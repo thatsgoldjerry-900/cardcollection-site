@@ -1,6 +1,6 @@
 {
   "title": "IanBadeer.com",
-  "siteUrl": "https://thatsgoldjerry-900.github.io/cardcollection-site/",
+  "siteUrl": "https://ianbadeer.com/",
   "_siteUrlHelp": "\"siteUrl\": the site's public address, used in sitemap.xml. Change to https://ianbadeer.com/ at the domain switch.",
   "tagline": "Alex Gordon & Jermaine Dye super collector · Kansas City Royals & Nebraska Cornhuskers team collector",
   "intro": "My name is Ian and my passion is collecting! Within this site you'll find thousands of high resolution scans of my cards (with a few game-used items as well). Every image is labeled with its database name. If you have a rare card of either player, have a Husker autograph I need, or see a card here you want to trade for, let me know!",
@@ -423,7 +423,7 @@
         "type": "article",
         "title": "My story in The Kansas City Star",
         "outlet": "The Kansas City Star",
-        "url": "https://thatsgoldjerry-900.github.io/cardcollection-site/assets/kc-star-article.pdf",
+        "url": "https://ianbadeer.com/assets/kc-star-article.pdf",
         "note": "A feature on my Kansas City Royals collection.",
         "date": "June 2020"
       }
