@@ -22,7 +22,6 @@ Full details, finished items and feature notes: docs/CHECKLIST-DETAILS.md (read 
 - [ ] A plain crawlable page for every player; keep old `#/` links working.
 
 ## The switch
-- [ ] Update links still using thatsgoldjerry-900.github.io: Instagram bios and the TCDb profile (README is done). Ian's to do.
 
 ## After the switch
 - [ ] Google Search Console + Bing Webmaster Tools: submit sitemap (incl. /nfl-huskers/ pages).
