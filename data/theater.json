@@ -824,8 +824,8 @@
       "name": "Irving Fryar",
       "sport": "football",
       "position": "Wide Receiver",
-      "years": "1981–1998",
-      "teams": ["Nebraska Cornhuskers", "New England Patriots", "Miami Dolphins", "Philadelphia Eagles"],
+      "years": "1980–2000",
+      "teams": ["Nebraska Cornhuskers", "New England Patriots", "Miami Dolphins", "Philadelphia Eagles", "Washington Redskins"],
       "bg": "red",
       "bio": "wikipedia",
       "playerPage": "irving-fryar",
@@ -839,81 +839,62 @@
         { "year": "2023", "text": "Philadelphia Sports Hall of Fame" }
       ],
       "eras": [
-        {
-          "id": "nebraska",
-          "title": "Big Red Receiver",
-          "years": "1981–1983",
-          "context": "Fryar was a unanimous All-American in 1983. Topps revisited his Husker days with chrome refractor autographs in 2005.",
-          "cards": [
-            { "id": "1HGiW6zdgs_QQn3D4UptjG0ilTGxaUtrd" }
-          ]
-        },
-        {
-          "id": "patriots",
-          "title": "The No. 1 Pick",
-          "years": "1984–1992",
-          "context": "New England took him first overall in 1984, and he played in Super Bowl XX in his second season. His signed Patriots cards came decades later.",
-          "cards": [
-            { "id": "1Zhun9xwieXqt13sjiT9hwWHf7Pi62knl", "note": "We're No. 1: signed for a set of No. 1 draft picks" },
-            { "id": "1vC8cl3SyTMhdfP4Yf2bWZN5RNFgdZj3W" },
-            { "id": "1umrUx4lJuVg1gma6NvZnHtIlrsOpqhuS" }
-          ]
-        },
-        {
-          "id": "dolphins",
-          "title": "Miami Pro Bowls",
-          "years": "1993–1995",
-          "context": "Traded to Miami, he made the Pro Bowl in 1993 and 1994. Pro Line's 1995 set carried certified autographs.",
-          "cards": [
-            { "id": "1NIu6CR9EhC0aK-1W8aDLpBjG4S03jtEW" },
-            { "id": "1WByiZ-RYBCzvZcCkDD5H6SjWl7-ft3x_" },
-            { "id": "1Tg_BCpzeTalQXAkoDTkq4bxztziz2OZs" }
-          ]
-        },
-        {
-          "id": "eagles",
-          "title": "Philadelphia",
-          "years": "1996–1998",
-          "context": "Two more Pro Bowls followed in Philadelphia, the years that put him in the Philadelphia Sports Hall of Fame. Late-1990s parallels like Precious Metal Gems and Atomic Refractors were made in small numbers.",
-          "cards": [
-            { "id": "1MN8eJiGpa4U5GCUzkZEOMttD4k3anr16" },
-            { "id": "1nghlfMakDJawsyXoUcZ1x3kfdJTKr7_4" },
-            { "id": "12BfURGuKhBGtw7QvXsap8F3Q6F_DTrxH" }
-          ]
-        }
+        {"id": "nebraska", "title": "Nebraska Star", "years": "1980–1983", "cards": [{"id": "1HGiW6zdgs_QQn3D4UptjG0ilTGxaUtrd"}]},
+        {"id": "patriots", "title": "The #1 Draft Pick – Spite Fuel", "years": "1984–1992", "cards": [{"id": "1Zhun9xwieXqt13sjiT9hwWHf7Pi62knl"}, {"id": "1-Xl-7SOqJkgrpsXHsKjGlb9AazEM2IK0"}, {"id": "1dR2hBqjlbFimoySlvCjH58yU6ltNUtM0"}, {"id": "1vC8cl3SyTMhdfP4Yf2bWZN5RNFgdZj3W"}, {"id": "1PN6OIY0hsbt_WfenUEI3tPBCUYaLVYxP"}, {"id": "1rlxKEZbm1rcQcjVqC4E3ilrJvBJr-8Jd"}, {"id": "1auO2m5dxe011evBLHbDztTo6Yv1iG5-P"}]},
+        {"id": "dolphins", "title": "Miami Revival", "years": "1993–1995", "cards": [{"id": "1mzjc_Ctf7HqDHuvvE704aIDJPhioUHBu"}, {"id": "1Tg_BCpzeTalQXAkoDTkq4bxztziz2OZs"}, {"id": "1_HJgHu6TuzvxBzk1j6OsAHZzBPo1SO3i"}, {"id": "1dd1bpK90PRra4g1f-YSVdxJvMR99rtH2"}, {"id": "1cITEl3s81za9ylbTK5ZeEjOb45vBozcE"}, {"id": "1xbe2jKY9MRYF0rIhnzigt9uVQzrqf96_"}, {"id": "1NIu6CR9EhC0aK-1W8aDLpBjG4S03jtEW"}, {"id": "15U4HyLe4DXq30zmH77-OCt2GidOpARMx"}, {"id": "1A5WMhs5GY8JMCjOs3D80ePvQ71GLhgNO"}]},
+        {"id": "eagles", "title": "Second Wind", "years": "1996–1998", "cards": [{"id": "1nghlfMakDJawsyXoUcZ1x3kfdJTKr7_4"}, {"id": "1Ovi7uTi2pNohNuql-0kbSOaGQQo6cUTB"}, {"id": "1kS_5UEcsgOjDD8wfxDMYBKUJAZNe6lyS"}, {"id": "12BfURGuKhBGtw7QvXsap8F3Q6F_DTrxH"}, {"id": "1h-77vyxyvWrZhLRXHxWl6XtNdlP_dFF-"}, {"id": "1HVlC0tjHdzj6TV6KWbZ-BOhIHOMaQwSf"}, {"id": "15yrmrwnQpVg9UUgTqA8c3R3DRQ1UXNtP"}, {"id": "1Ma0CZy4LWz80vxKFsUsZw5jOj9wLjldy"}]},
+        {"id": "redskins", "title": "Final Chapter", "years": "1999–2000", "cards": []}
       ],
       "moments": [
         {
-          "id": "colorado-1983",
+          "id": "nebraska-star",
           "era": "nebraska",
-          "title": "1983: 54 Yards vs Colorado",
-          "date": "1983",
+          "title": "Nebraska Star",
           "youtubeId": "iTfUmlgkoFA",
-          "startSeconds": 0,
+          "startSeconds": 10,
           "endSeconds": null,
-          "story": "Fryar goes 54 yards against Colorado in his All-American season.",
+          "story": "Irving Fryar grew up in Mount Holly, New Jersey, and became a Cornhusker star in Lincoln. He played in Coach Tom Osborne's run-first offense, yet he still set records as a receiver. He formed the famous \"Triplets\" with quarterback Turner Gill and Heisman winner Mike Rozier. Fryar's senior year was his best: 40 catches for 780 yards and 8 touchdowns. That earned him consensus All-American honors in 1983. He finished his Nebraska career with 67 catches for 1,196 yards and 11 touchdowns. He also returned kicks and ran the ball, rushing for 615 yards and 5 touchdowns with an incredible average of 11.8 yards per carry. The Huskers played in the Orange Bowl after the 1982 and 1983 seasons and went a combined 24-2 those years.",
           "cards": ["1HGiW6zdgs_QQn3D4UptjG0ilTGxaUtrd"]
         },
         {
-          "id": "oklahoma-1983",
-          "era": "nebraska",
-          "title": "1983: The Reverse vs Oklahoma",
-          "date": "1983",
-          "youtubeId": "AreV982RNLg",
+          "id": "spite-fuel",
+          "era": "patriots",
+          "title": "The #1 Draft Pick – Spite Fuel",
+          "youtubeId": "pSNaOxhtqPg",
           "startSeconds": 0,
           "endSeconds": null,
-          "story": "Fryar runs a reverse against Oklahoma in 1983.",
-          "cards": ["1HGiW6zdgs_QQn3D4UptjG0ilTGxaUtrd"]
+          "story": "New England made Fryar the No. 1 overall pick in 1984. He was the first wide receiver ever taken first overall. His early years were uneven, but his speed made him a threat every time he touched the ball. In 1985 he caught 39 passes for 670 yards and 7 touchdowns, and he returned 37 punts for 520 yards and 2 more scores. That earned him his first Pro Bowl and helped New England reach Super Bowl XX. Fryar scored the Patriots' only touchdown in the 46–10 loss to the Chicago Bears. He became a reliable starter and had his best New England year in 1991 with 68 catches for 1,014 yards. That year also gave him extra fuel. After the 1990 season, announcer Cris Collinsworth said Fryar's seventh year would be his last. \"I took it personal, and I played another 10 years, just to spite Cris Collinsworth,\" Fryar said. In nine seasons with the Patriots he caught 363 passes for 5,726 yards and 38 touchdowns.",
+          "cards": ["1Zhun9xwieXqt13sjiT9hwWHf7Pi62knl", "1-Xl-7SOqJkgrpsXHsKjGlb9AazEM2IK0", "1dR2hBqjlbFimoySlvCjH58yU6ltNUtM0", "1vC8cl3SyTMhdfP4Yf2bWZN5RNFgdZj3W", "1PN6OIY0hsbt_WfenUEI3tPBCUYaLVYxP", "1rlxKEZbm1rcQcjVqC4E3ilrJvBJr-8Jd", "1auO2m5dxe011evBLHbDztTo6Yv1iG5-P"]
         },
         {
-          "id": "eagles-reel",
+          "id": "miami-revival",
+          "era": "dolphins",
+          "title": "Miami Revival",
+          "youtubeId": "xE0H9JVlEXY",
+          "startSeconds": 252,
+          "endSeconds": null,
+          "story": "Miami coach Don Shula traded two high draft picks to New England to get Fryar in 1993. Shula wanted a big-play receiver for Dan Marino, and Fryar fit the role at once. He had 64 catches for 1,010 yards in 1993 and made the Pro Bowl. In 1994 he set a career high with 73 catches for 1,270 yards, and he made the Pro Bowl again. In 1995 he caught 62 passes for 910 yards and 8 touchdowns. In three seasons in Miami he had 199 catches for 3,190 yards and 20 touchdowns. His speed and veteran skill gave the Dolphins a deep threat that defenses had to respect.",
+          "cards": ["1mzjc_Ctf7HqDHuvvE704aIDJPhioUHBu", "1Tg_BCpzeTalQXAkoDTkq4bxztziz2OZs", "1_HJgHu6TuzvxBzk1j6OsAHZzBPo1SO3i", "1dd1bpK90PRra4g1f-YSVdxJvMR99rtH2", "1cITEl3s81za9ylbTK5ZeEjOb45vBozcE", "1xbe2jKY9MRYF0rIhnzigt9uVQzrqf96_", "1NIu6CR9EhC0aK-1W8aDLpBjG4S03jtEW", "15U4HyLe4DXq30zmH77-OCt2GidOpARMx", "1A5WMhs5GY8JMCjOs3D80ePvQ71GLhgNO"]
+        },
+        {
+          "id": "second-wind",
           "era": "eagles",
-          "title": "Eagles Highlights",
-          "youtubeId": "pj5Odym7f7Y",
+          "title": "Second Wind",
+          "youtubeId": "dD-ezSJSXCQ",
           "startSeconds": 0,
-          "endSeconds": 120,
-          "story": "Fryar's years as a Philadelphia receiver, 1996–1998.",
-          "cards": ["1MN8eJiGpa4U5GCUzkZEOMttD4k3anr16", "1nghlfMakDJawsyXoUcZ1x3kfdJTKr7_4", "12BfURGuKhBGtw7QvXsap8F3Q6F_DTrxH"]
+          "endSeconds": null,
+          "story": "Fryar signed with Philadelphia in 1996 and proved he was not finished. He set a club record with 88 catches for 1,195 yards and 11 touchdowns, and made the Pro Bowl. Against the Dolphins he scored four touchdowns in one game. At 34, he became the oldest player in NFL history to score four touchdowns in a game. In 1997 he made the Pro Bowl again after a career-high 1,316 yards on 86 catches. He gave the Eagles steady production and veteran leadership for a young receiving group. His numbers fell in 1998 to 48 catches for 556 yards and 2 touchdowns. Even so, his two Pro Bowl seasons made his Philadelphia years a late-career high point.",
+          "cards": ["1nghlfMakDJawsyXoUcZ1x3kfdJTKr7_4", "1Ovi7uTi2pNohNuql-0kbSOaGQQo6cUTB", "1kS_5UEcsgOjDD8wfxDMYBKUJAZNe6lyS", "12BfURGuKhBGtw7QvXsap8F3Q6F_DTrxH", "1h-77vyxyvWrZhLRXHxWl6XtNdlP_dFF-", "1HVlC0tjHdzj6TV6KWbZ-BOhIHOMaQwSf", "15yrmrwnQpVg9UUgTqA8c3R3DRQ1UXNtP", "1Ma0CZy4LWz80vxKFsUsZw5jOj9wLjldy"]
+        },
+        {
+          "id": "final-chapter",
+          "era": "redskins",
+          "title": "Final Chapter",
+          "youtubeId": "vjyoOUGvtPs",
+          "startSeconds": 119,
+          "endSeconds": 132,
+          "story": "He joined Washington in 1999 and played 30 games in his last two seasons. He was now a veteran leader and a reliable target on a team with playoff hopes. In 1999 he caught 26 passes for 254 yards and 2 touchdowns. In 2000 he played 14 games and had 41 catches for 548 yards and 5 touchdowns. He retired after the 2000 season at age 38. He finished his 17-year NFL career with 851 catches for 12,785 yards and 84 touchdowns. He made five Pro Bowls and caught touchdown passes from an NFL-record 19 different quarterbacks.",
+          "cards": []
         }
       ]
     },
