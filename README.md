@@ -61,7 +61,7 @@ python3 -m http.server 8000         # then open http://localhost:8000
 them from the live site:
 
 ```bash
-mkdir -p data/lists && for f in husker-pros inventory-stats; do curl -sf -o data/lists/$f.json https://thatsgoldjerry-900.github.io/cardcollection-site/data/lists/$f.json; done
+mkdir -p data/lists && for f in husker-pros inventory-stats; do curl -sf -o data/lists/$f.json https://ianbadeer.com/data/lists/$f.json; done
 ```
 
 ## College stats for Husker football players

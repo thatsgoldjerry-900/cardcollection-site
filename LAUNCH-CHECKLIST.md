@@ -22,10 +22,8 @@ Full details, finished items and feature notes: docs/CHECKLIST-DETAILS.md (read 
 - [ ] A plain crawlable page for every player; keep old `#/` links working.
 
 ## The switch
-- [ ] Point ianbadeer.com at GitHub Pages (DNS, `CNAME` file, HTTPS).
 - [ ] Redirect old Google Sites addresses (list in details file).
-- [ ] Update links using thatsgoldjerry-900.github.io (README, Instagram, TCDb).
-- [ ] Set `siteUrl` in config/site.json to https://ianbadeer.com/; check robots.txt at the domain root.
+- [ ] Update links still using thatsgoldjerry-900.github.io: Instagram bios and the TCDb profile (README is done). Ian's to do.
 
 ## After the switch
 - [ ] Google Search Console + Bing Webmaster Tools: submit sitemap (incl. /nfl-huskers/ pages).
