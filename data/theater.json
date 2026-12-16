@@ -839,11 +839,11 @@
         { "year": "2023", "text": "Philadelphia Sports Hall of Fame" }
       ],
       "eras": [
-        {"id": "nebraska", "title": "Nebraska Star", "years": "1980–1983", "cards": [{"id": "1HGiW6zdgs_QQn3D4UptjG0ilTGxaUtrd"}]},
+        {"id": "nebraska", "title": "Nebraska Star", "years": "1980–1983", "cards": [{"id": "1HGiW6zdgs_QQn3D4UptjG0ilTGxaUtrd"}, {"id": "1FTP-3g3KmrBKZ-8eNnpvRaxDBPOA5XrD"}, {"id": "1-tb7wuKOS34EnEygxAhL-32Hx0KzxFJF"}, {"id": "1DnCGK-rLITEOXIANv-vxX_5pNqz6DDfH"}]},
         {"id": "patriots", "title": "The #1 Draft Pick – Spite Fuel", "years": "1984–1992", "cards": [{"id": "1Zhun9xwieXqt13sjiT9hwWHf7Pi62knl"}, {"id": "1-Xl-7SOqJkgrpsXHsKjGlb9AazEM2IK0"}, {"id": "1dR2hBqjlbFimoySlvCjH58yU6ltNUtM0"}, {"id": "1vC8cl3SyTMhdfP4Yf2bWZN5RNFgdZj3W"}, {"id": "1PN6OIY0hsbt_WfenUEI3tPBCUYaLVYxP"}, {"id": "1rlxKEZbm1rcQcjVqC4E3ilrJvBJr-8Jd"}, {"id": "1auO2m5dxe011evBLHbDztTo6Yv1iG5-P"}]},
         {"id": "dolphins", "title": "Miami Revival", "years": "1993–1995", "cards": [{"id": "1mzjc_Ctf7HqDHuvvE704aIDJPhioUHBu"}, {"id": "1Tg_BCpzeTalQXAkoDTkq4bxztziz2OZs"}, {"id": "1_HJgHu6TuzvxBzk1j6OsAHZzBPo1SO3i"}, {"id": "1dd1bpK90PRra4g1f-YSVdxJvMR99rtH2"}, {"id": "1cITEl3s81za9ylbTK5ZeEjOb45vBozcE"}, {"id": "1xbe2jKY9MRYF0rIhnzigt9uVQzrqf96_"}, {"id": "1NIu6CR9EhC0aK-1W8aDLpBjG4S03jtEW"}, {"id": "15U4HyLe4DXq30zmH77-OCt2GidOpARMx"}, {"id": "1A5WMhs5GY8JMCjOs3D80ePvQ71GLhgNO"}]},
         {"id": "eagles", "title": "Second Wind", "years": "1996–1998", "cards": [{"id": "1nghlfMakDJawsyXoUcZ1x3kfdJTKr7_4"}, {"id": "1Ovi7uTi2pNohNuql-0kbSOaGQQo6cUTB"}, {"id": "1kS_5UEcsgOjDD8wfxDMYBKUJAZNe6lyS"}, {"id": "12BfURGuKhBGtw7QvXsap8F3Q6F_DTrxH"}, {"id": "1h-77vyxyvWrZhLRXHxWl6XtNdlP_dFF-"}, {"id": "1HVlC0tjHdzj6TV6KWbZ-BOhIHOMaQwSf"}, {"id": "15yrmrwnQpVg9UUgTqA8c3R3DRQ1UXNtP"}, {"id": "1Ma0CZy4LWz80vxKFsUsZw5jOj9wLjldy"}]},
-        {"id": "redskins", "title": "Final Chapter", "years": "1999–2000", "cards": []}
+        {"id": "redskins", "title": "Final Chapter", "years": "1999–2000", "cards": [{"id": "1Y3b_0ACH5Qrg5kWCwonwHyP2TmQ1_Xdb"}, {"id": "1pSlf_bVnpmGawzbVFC2tMy2nKmXBd002"}, {"id": "1ZIOVGKdNnin3h7kmfkEAspu-OlUu4V5N"}]}
       ],
       "moments": [
         {
@@ -854,7 +854,7 @@
           "startSeconds": 10,
           "endSeconds": null,
           "story": "Irving Fryar grew up in Mount Holly, New Jersey, and became a Cornhusker star in Lincoln. He played in Coach Tom Osborne's run-first offense, yet he still set records as a receiver. He formed the famous \"Triplets\" with quarterback Turner Gill and Heisman winner Mike Rozier. Fryar's senior year was his best: 40 catches for 780 yards and 8 touchdowns. That earned him consensus All-American honors in 1983. He finished his Nebraska career with 67 catches for 1,196 yards and 11 touchdowns. He also returned kicks and ran the ball, rushing for 615 yards and 5 touchdowns with an incredible average of 11.8 yards per carry. The Huskers played in the Orange Bowl after the 1982 and 1983 seasons and went a combined 24-2 those years.",
-          "cards": ["1HGiW6zdgs_QQn3D4UptjG0ilTGxaUtrd"]
+          "cards": ["1HGiW6zdgs_QQn3D4UptjG0ilTGxaUtrd", "1FTP-3g3KmrBKZ-8eNnpvRaxDBPOA5XrD", "1-tb7wuKOS34EnEygxAhL-32Hx0KzxFJF", "1DnCGK-rLITEOXIANv-vxX_5pNqz6DDfH"]
         },
         {
           "id": "spite-fuel",
@@ -894,7 +894,7 @@
           "startSeconds": 119,
           "endSeconds": 132,
           "story": "He joined Washington in 1999 and played 30 games in his last two seasons. He was now a veteran leader and a reliable target on a team with playoff hopes. In 1999 he caught 26 passes for 254 yards and 2 touchdowns. In 2000 he played 14 games and had 41 catches for 548 yards and 5 touchdowns. He retired after the 2000 season at age 38. He finished his 17-year NFL career with 851 catches for 12,785 yards and 84 touchdowns. He made five Pro Bowls and caught touchdown passes from an NFL-record 19 different quarterbacks.",
-          "cards": []
+          "cards": ["1Y3b_0ACH5Qrg5kWCwonwHyP2TmQ1_Xdb", "1pSlf_bVnpmGawzbVFC2tMy2nKmXBd002", "1ZIOVGKdNnin3h7kmfkEAspu-OlUu4V5N"]
         }
       ]
     },
