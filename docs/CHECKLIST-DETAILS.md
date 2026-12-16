@@ -207,7 +207,7 @@ Claude: bring this list up when Ian says he is ready to publish or switch the do
   title, description and link-preview picture (scripts/build_route_pages.py, run by the Action; also added to sitemap.xml).
   Other addresses (searches, cards) go through 404.html to the site. Old #/ links still work.
   - [ ] Keep old `#/` links working.
-- [x] **Link previews** (2026-11-22): site-wide preview image (assets/preview.jpg), title and description in index.html; the plain
+- [x] **Link previews** (2026-11-22): site-wide preview image (assets/preview.jpg, 2400x1260 "Pro Huskers", 2026-12-16; rebuilt by scripts/make_site_preview.py; bump ?v= on og:image to force re-fetches), title and description in index.html; the plain
   player and list pages have their own title, description and card picture. Collections have their own previews too (2026-11-22):
   the Share button on a collection gives a c/<slug>/ link with that collection's picture (assets/previews/, remake with
   scripts/make_preview_images.py). Media and player pages share the site preview until pages have real addresses. At the switch, update the addresses in index.html's preview tags.

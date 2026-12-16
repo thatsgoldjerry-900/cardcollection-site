@@ -108,7 +108,7 @@ def page(title, desc, body, updated, ld, image=""):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE}">
-<meta property="og:image" content="{esc(image or _base() + 'assets/preview.jpg')}">
+<meta property="og:image" content="{esc(image or _base() + 'assets/preview.jpg?v=2')}">
 <meta name="twitter:card" content="{'summary_large_image' if not image else 'summary'}">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 <style>{CSS}</style>
