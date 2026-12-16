@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""IndexNow: tell Bing and other participating search engines which pages changed (https://www.indexnow.org).
+
+  python3 scripts/indexnow.py plan <urls-file>   after the pages are built: hash every sitemap page, compare with
+                                                 data/indexnow-state.json, save the new state, and write the changed
+                                                 page addresses to <urls-file> (the first run lists every page)
+  python3 scripts/indexnow.py ping <urls-file>   after the deploy: send those addresses to IndexNow
+
+The key is the name of the one 32-character hex .txt file in the repo root (it must contain the same key; keys are public
+by design). Dates (YYYY-MM-DD) are ignored when hashing, so a page whose only change is its "updated" date is not resent.
+Only public sitemap pages are ever sent. Nothing here reads private data."""
+import glob, hashlib, json, os, re, sys, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE = os.path.join(ROOT, "data", "indexnow-state.json")
+DATE = re.compile(rb"\d{4}-\d{2}-\d{2}")
+
+def site_url():
+    return (json.load(open(os.path.join(ROOT, "config", "site.json"))).get("siteUrl") or "").rstrip("/") + "/"
+
+def key():
+    ks = [os.path.basename(p)[:-4] for p in glob.glob(os.path.join(ROOT, "*.txt")) if re.fullmatch(r"[0-9a-f]{32}\.txt", os.path.basename(p))]
+    if len(ks) != 1: sys.exit(f"IndexNow: expected exactly one key file in the repo root, found {len(ks)}")
+    k = ks[0]
+    if open(os.path.join(ROOT, k + ".txt")).read().strip() != k: sys.exit("IndexNow: the key file does not contain its own name")
+    return k
+
+def page_file(base, url):
+    rel = url[len(base):]
+    if rel == "" or rel.endswith("/"): rel += "index.html"
+    return os.path.join(ROOT, rel)
+
+def plan(out):
+    base = site_url()
+    sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+    urls = list(dict.fromkeys(re.findall(r"<loc>([^<]+)</loc>", sm)))
+    urls = [u for u in urls if u.startswith(base)]
+    old = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    new, changed = {}, []
+    for u in urls:
+        f = page_file(base, u)
+        if not os.path.isfile(f): continue
+        h = hashlib.sha1(DATE.sub(b"", open(f, "rb").read())).hexdigest()[:10]
+        new[u[len(base):]] = h
+        if old.get(u[len(base):]) != h: changed.append(u)
+    json.dump(new, open(STATE, "w"), indent=0, sort_keys=True)
+    open(out, "w").write("\n".join(changed) + ("\n" if changed else ""))
+    print(f"IndexNow plan: {len(new)} pages, {len(changed)} new or changed.")
+
+def ping(path):
+    urls = [l.strip() for l in open(path) if l.strip()] if os.path.exists(path) else []
+    if not urls: print("IndexNow: nothing changed."); return
+    base = site_url(); host = base.split("//")[1].rstrip("/"); k = key()
+    for i in range(0, len(urls), 10000):
+        body = json.dumps({"host": host, "key": k, "keyLocation": f"{base}{k}.txt", "urlList": urls[i:i + 10000]}).encode()
+        req = urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
+        with urllib.request.urlopen(req, timeout=60) as r: print(f"IndexNow: sent {len(urls[i:i + 10000])} addresses, answer {r.status}")
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3 or sys.argv[1] not in ("plan", "ping"): sys.exit(__doc__)
+    (plan if sys.argv[1] == "plan" else ping)(sys.argv[2])

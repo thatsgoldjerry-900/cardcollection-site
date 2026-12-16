@@ -82,6 +82,15 @@ jobs:
         env:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER }}
         run: python3 scripts/goatcounter_top.py || true
+      - name: IndexNow, list the pages that changed since the last run (by-hand and nightly runs; saved in data/indexnow-state.json by the step below)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python3 scripts/indexnow.py plan "$RUNNER_TEMP/indexnow-urls.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the changed-page list for the deploy job
+        if: github.event_name != 'push'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with: { name: indexnow-urls, path: "${{ runner.temp }}/indexnow-urls.txt", if-no-files-found: ignore, retention-days: 3 }
       - name: Save the updated card list (by-hand runs only)
         if: github.event_name != 'push'
         run: |
@@ -108,3 +117,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Tell Bing and other IndexNow search engines which pages changed (never fails the deploy; sends public sitemap addresses only).
+      - uses: actions/checkout@v4
+        if: github.event_name != 'push'
+      - uses: actions/download-artifact@v4
+        if: github.event_name != 'push'
+        continue-on-error: true
+        with: { name: indexnow-urls, path: "${{ runner.temp }}" }
+      - name: IndexNow ping
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python3 scripts/indexnow.py ping "$RUNNER_TEMP/indexnow-urls.txt"
