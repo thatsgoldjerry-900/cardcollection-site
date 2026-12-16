@@ -119,12 +119,6 @@
           "match": "white sox"
         }
       ],
-      "extraLinks": [
-        {
-          "label": "Watch His Highlight Theater",
-          "url": "#/theater/jermaine-dye"
-        }
-      ],
       "driveFolderName": "Jermaine Dye",
       "_help": "Read from the Drive folder named 'Jermaine Dye' (found by name); each group is a team subfolder (\"match\"). The re-upload is finished (2026-11-25), so new scans show as NEW again."
     },

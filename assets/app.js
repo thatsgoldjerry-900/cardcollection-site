@@ -406,6 +406,20 @@
       <thead><tr><th>${esc(head[0])}</th><th>${esc(head[1] || "")}</th></tr></thead>
       ${part(cut < 0 ? body : body.slice(0, cut), "got")}${cut < 0 ? "" : part(body.slice(cut), "left")}</table></aside>`;
   }
+  // Super Collection pages whose player has a Highlight Theater get a condensed preview box on the right (Ian, 2026-12-17); the section slug is the theater slug.
+  const THEATER_SECS = new Set(["alex-gordon", "jermaine-dye"]);
+  const theaterPrev = (slug) => THEATER_SECS.has(slug) ? `<a class="go-story th-prev" href="#/theater/${esc(slug)}" data-th-prev="${esc(slug)}" hidden></a>` : "";
+  function fillTheaterPrev() {
+    const el = $(".th-prev[data-th-prev]"); if (!el) return; const slug = el.dataset.thPrev;
+    (ROT_DATA || (ROT_DATA = fetch("data/theater.json").then((r) => (r.ok ? r.json() : null)).catch(() => null))).then((d) => {
+      const p = d && (d.players || []).find((x) => x.slug === slug && (x.moments || []).length && (PRIV || !x.private)); if (!p || !el.isConnected) return;
+      const ids = [p.hero, ...p.eras.flatMap((e) => (e.cards || []).map((c) => c.id))].filter((x, k, a) => x && a.indexOf(x) === k).slice(0, 3);
+      const cs = ids.map((id) => CARDS.find((c) => c.id === id)).filter(Boolean), n = p.moments.length;
+      el.innerHTML = `<div class="go-fan">${cs.map((c) => `<img alt="" src="${img(c.id, c.rk, 240)}">`).join("")}</div>
+        <div><span class="kick">Highlight Theater</span><h3>${esc(p.name)}</h3><p>${n} ${n === 1 ? "Stop" : "Stops"} With Video and Cards</p><span class="go-more">Enter the Theater →</span></div>`;
+      el.hidden = false;
+    });
+  }
   // A section with a teamTag (Detroit Lions) shows its own Drive folder plus every card tagged with that team elsewhere
   // (e.g. the "Detroit Lions" subfolder in Nebraska Football Cards & Autos); each card is still filed once, in its home collection.
   // "alsoShow" (Royals): Alex Gordon's Royals-tagged cards and Ken Harvey's cards also show there (Ian, 2026-11-28).
@@ -926,7 +940,7 @@
     $("#app").innerHTML = `<div class="wrap coll c-${color}">
       <aside class="side">${side}${others}</aside>
       <div style="min-width:0">
-        <div class="c-top${sec && invBox(sec.slug) ? " with-inv" : ""}${slug === "customs" && customVideos() ? " with-inv with-vid" : ""}"><div class="c-head"><div class="kick">${kick}${gi >= 0 ? " · " + esc(groups[gi].label) : ""}</div><h1>${title}</h1>${blurb ? `<p>${blurb}</p>` : ""}<div class="c-logos" id="c-logos"></div>${prog}</div>${sec ? invBox(sec.slug) : ""}${slug === "customs" ? customVideos() : ""}</div>
+        <div class="c-top${sec && (invBox(sec.slug) || theaterPrev(sec.slug)) ? " with-inv" : ""}${slug === "customs" && customVideos() ? " with-inv with-vid" : ""}"><div class="c-head"><div class="kick">${kick}${gi >= 0 ? " · " + esc(groups[gi].label) : ""}</div><h1>${title}</h1>${blurb ? `<p>${blurb}</p>` : ""}<div class="c-logos" id="c-logos"></div>${prog}</div>${sec ? (theaterPrev(sec.slug) ? `<div class="c-right">${invBox(sec.slug)}${theaterPrev(sec.slug)}</div>` : invBox(sec.slug)) : ""}${slug === "customs" ? customVideos() : ""}</div>
         ${mg}
         ${slug === "search" && parseQuery(q).said.length ? `<p class="fixnote smart">Showing ${parseQuery(q).words.length ? `<b>${esc(parseQuery(q).words.join(" "))}</b> · ` : ""}${parseQuery(q).said.map((x) => `<span class="sq">${esc(x)}</span>`).join(" ")}</p>` : ""}
         ${fixed ? `<p class="fixnote">Nothing matched “${esc(state.q)}”, so these are results for <b>${esc(fixed)}</b>.</p>` : ""}
@@ -941,6 +955,7 @@
         </div>
         <div class="grid" id="grid"></div><div class="sentinel" id="sentinel"></div><p class="c-logo-cr" id="c-logo-cr"></p>
       </div></div>`;
+    fillTheaterPrev();
     const apply = () => {
       let list = search(base, q);
       if (state.pq) list = search(list, state.pq);   // the search box set to "This page"
@@ -3009,7 +3024,7 @@
      Its code (assets/theater.min.js + .min.css) and data (data/theater.json, data/theater-built.json) load only when a theater page
      is visited, so other pages download nothing extra, and it never needs the full card list. It gets the few site helpers it uses
      below (the watermarked copy for the big card, file-name reading, the card viewer). Details: docs/THEATER.md. */
-  const THEATER_V = "20261216h";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
+  const THEATER_V = "20261216i";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
   let THEATER_LOAD = null;
   const addAsset = (tag, attrs) => new Promise((ok, no) => { const el = Object.assign(document.createElement(tag), attrs); el.onload = ok; el.onerror = no; document.head.appendChild(el); });
   const loadTheater = () => THEATER_LOAD || (THEATER_LOAD = Promise.all([
