@@ -2,6 +2,7 @@
   "_help": "Highlight Theater (#/theater): a few players shown as museum exhibits, with YouTube highlights playing beside the cards. Edit by hand; then run `python3 scripts/build_theater.py --strict` (checks this file and writes data/theater-built.json, the small card and bio index the theater reads). Full how-to: docs/THEATER.md.",
   "_schema": {
     "players[]": "One exhibit wing each, shown in this order on the lobby (2 to 10 work well).",
+    "private": "true hides the exhibit unless Private Pages are on (tap Data Saver 5 times). Currently shown to everyone: Alex Gordon, Jermaine Dye, Irving Fryar, Eric Crouch.",
     "slug": "Address of the exhibit: #/theater/<slug>. Lowercase letters, digits and dashes.",
     "name, sport, position, years, teams[]": "Shown on the lobby wing and exhibit header. sport is a lowercase word (it becomes a lobby filter).",
     "bg": "Page color: \"royals\" (blue and gold), \"red\" (Husker scarlet) or \"lions\".",
@@ -452,6 +453,7 @@
     },
     {
       "slug": "tommie-frazier",
+      "private": true,
       "name": "Tommie Frazier",
       "sport": "football",
       "position": "Quarterback",
@@ -554,6 +556,7 @@
     },
     {
       "slug": "johnny-rodgers",
+      "private": true,
       "name": "Johnny Rodgers",
       "sport": "football",
       "position": "Wingback, Return Specialist",
@@ -647,6 +650,7 @@
     },
     {
       "slug": "roger-craig",
+      "private": true,
       "name": "Roger Craig",
       "sport": "football",
       "position": "Running Back",
@@ -717,6 +721,7 @@
     },
     {
       "slug": "mike-rozier",
+      "private": true,
       "name": "Mike Rozier",
       "sport": "football",
       "position": "Running Back",
@@ -940,6 +945,7 @@
     },
     {
       "slug": "roy-helu",
+      "private": true,
       "name": "Roy Helu",
       "sport": "football",
       "position": "Running Back",
@@ -1023,6 +1029,7 @@
     },
     {
       "slug": "ameer-abdullah",
+      "private": true,
       "name": "Ameer Abdullah",
       "sport": "football",
       "position": "Running Back",

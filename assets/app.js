@@ -703,7 +703,7 @@
   function startRotator() {
     const el = $("[data-rot]"); if (!el) return;
     (ROT_DATA || (ROT_DATA = fetch("data/theater.json").then((r) => (r.ok ? r.json() : null)).catch(() => null))).then((d) => {
-      const list = d && (d.players || []).filter((p) => (p.moments || []).length); if (!list.length || !el.isConnected) return;
+      const list = d && (d.players || []).filter((p) => (p.moments || []).length && (PRIV || !p.private)); if (!list.length || !el.isConnected) return;
       let i = Math.floor(Date.now() / 864e5) % list.length, timer = 0, held = false;
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const show = () => {
@@ -3003,7 +3003,7 @@
      Its code (assets/theater.min.js + .min.css) and data (data/theater.json, data/theater-built.json) load only when a theater page
      is visited, so other pages download nothing extra, and it never needs the full card list. It gets the few site helpers it uses
      below (the watermarked copy for the big card, file-name reading, the card viewer). Details: docs/THEATER.md. */
-  const THEATER_V = "20261216e";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
+  const THEATER_V = "20261216f";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
   let THEATER_LOAD = null;
   const addAsset = (tag, attrs) => new Promise((ok, no) => { const el = Object.assign(document.createElement(tag), attrs); el.onload = ok; el.onerror = no; document.head.appendChild(el); });
   const loadTheater = () => THEATER_LOAD || (THEATER_LOAD = Promise.all([
@@ -3011,7 +3011,7 @@
     addAsset("script", { src: `assets/theater.min.js?v=${THEATER_V}` }),
     fetch("data/theater.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error("theater")))),
     fetch("data/theater-built.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)])
-    .then(([, , data, built]) => ({ data, built })).catch((err) => { THEATER_LOAD = null; throw err; }));
+    .then(([, , data, built]) => ({ data: { ...data, players: (data.players || []).filter((p) => PRIV || !p.private) }, built })).catch((err) => { THEATER_LOAD = null; throw err; }));
   const THEATER_API = {
     esc, parse, setTitle, img: (id, rk, w) => img(id, rk, w), marked: (id, rk, w) => marked(id, rk, w), site: () => DATA.site,
     card: (id) => (CARDS_READY ? CARDS.find((c) => c.id === id) || null : null),
