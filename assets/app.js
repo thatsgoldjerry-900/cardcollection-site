@@ -552,7 +552,7 @@
   $("#nav").addEventListener("scroll", closeDD, { passive: true });
   function renderFoot() {
     const s = DATA.site;
-    $("#foot").innerHTML = `<div class="wrap"><span>Trades, questions, or a card I need? ${gform() ? `<button type="button" class="linkish" data-form data-item="" data-body="">Send me a message</button> · ` : ""}<button type="button" class="linkish" data-mail data-subject="Hello from IanBadeer.com">Email me</button> · <button type="button" class="linkish" data-copymail>Copy my email</button></span><span>${fmt(CARDS.length)} scans · updated ${esc(DATA.generated.slice(0, 10))} · <a href="#/about">About &amp; sharing</a> · <a href="site-map/">Site map</a></span></div>`;
+    $("#foot").innerHTML = `<div class="wrap"><span>Trades, questions, or a card I need? ${gform() ? `<button type="button" class="linkish" data-form data-item="" data-body="">Send me a message</button> · ` : ""}<button type="button" class="linkish" data-mail data-subject="Hello from IanBadeer.com">Email me</button> · <button type="button" class="linkish" data-copymail>Copy my email</button></span><span>Site Updated ${esc(DATA.generated.slice(5, 7) + "-" + DATA.generated.slice(0, 4))} · <a href="#/about">About &amp; sharing</a> · <a href="site-map/">Site map</a></span></div>`;
   }
   // Each page gets its own browser-tab title, so tabs, bookmarks and shared links say where they go.
   function setTitle(t) { document.title = t ? `${t} · IanBadeer.com` : "IanBadeer.com"; }
@@ -3009,7 +3009,7 @@
      Its code (assets/theater.min.js + .min.css) and data (data/theater.json, data/theater-built.json) load only when a theater page
      is visited, so other pages download nothing extra, and it never needs the full card list. It gets the few site helpers it uses
      below (the watermarked copy for the big card, file-name reading, the card viewer). Details: docs/THEATER.md. */
-  const THEATER_V = "20261216g";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
+  const THEATER_V = "20261216h";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
   let THEATER_LOAD = null;
   const addAsset = (tag, attrs) => new Promise((ok, no) => { const el = Object.assign(document.createElement(tag), attrs); el.onload = ok; el.onerror = no; document.head.appendChild(el); });
   const loadTheater = () => THEATER_LOAD || (THEATER_LOAD = Promise.all([
