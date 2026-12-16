@@ -52,6 +52,9 @@ for p in P:
     h2 = pg.get('h2', [])
     proStatsShown = any(re.search(r'statistics|pro stats', h, re.I) and not re.search(r'college', h, re.I) for h in h2)
     collegeStatsShown = any(re.search(r'college\b.*\bstats', h, re.I) for h in h2)
+    # Football: the College Stats heading always renders, even over "Not available yet." (Ian, 2026-12-16), so count only players
+    # who really have stat tables (CollegeFootballData / record book / Wikipedia tables).
+    if p['sport'] == 'football': collegeStatsShown = collegeStatsShown and bool(p.get('college') or p.get('collegeTables'))
     pb = [b for b in pg.get('p', []) if not SKIP_LOGO.search(b['t'])]
     co = coach_only(p, pg)
     fin = p.get('finalYear') or 0
