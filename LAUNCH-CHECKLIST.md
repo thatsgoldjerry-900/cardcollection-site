@@ -24,7 +24,7 @@ Full details, finished items and feature notes: docs/CHECKLIST-DETAILS.md (read 
 ## The switch
 
 ## After the switch
-- [ ] Google Search Console + Bing Webmaster Tools: submit sitemap (incl. /nfl-huskers/ pages).
+- [ ] Bing Webmaster Tools (optional; Google Search Console is done 2026-12-16, sitemap accepted): submit the sitemap (incl. /nfl-huskers/ pages).
 - [ ] IndexNow ping when pages change.
 - [ ] Get linked (podcasts, Instagram, TCDb, Husker communities, nflhuskers.com); test shared links (text, Facebook, Instagram).
 - [ ] Archive the old Google Site.
