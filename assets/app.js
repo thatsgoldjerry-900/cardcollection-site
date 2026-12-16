@@ -940,7 +940,7 @@
     $("#app").innerHTML = `<div class="wrap coll c-${color}">
       <aside class="side">${side}${others}</aside>
       <div style="min-width:0">
-        <div class="c-top${sec && (invBox(sec.slug) || theaterPrev(sec.slug)) ? " with-inv" : ""}${slug === "customs" && customVideos() ? " with-inv with-vid" : ""}"><div class="c-head"><div class="kick">${kick}${gi >= 0 ? " · " + esc(groups[gi].label) : ""}</div><h1>${title}</h1>${blurb ? `<p>${blurb}</p>` : ""}<div class="c-logos" id="c-logos"></div>${prog}</div>${sec ? (theaterPrev(sec.slug) ? `<div class="c-right">${invBox(sec.slug)}${theaterPrev(sec.slug)}</div>` : invBox(sec.slug)) : ""}${slug === "customs" ? customVideos() : ""}</div>
+        <div class="c-top${sec && (invBox(sec.slug) || theaterPrev(sec.slug)) ? " with-inv" : ""}${sec && theaterPrev(sec.slug) ? " with-th" : ""}${slug === "customs" && customVideos() ? " with-inv with-vid" : ""}"><div class="c-head"><div class="kick">${kick}${gi >= 0 ? " · " + esc(groups[gi].label) : ""}</div><h1>${title}</h1>${blurb ? `<p>${blurb}</p>` : ""}<div class="c-logos" id="c-logos"></div>${prog}</div>${sec ? (theaterPrev(sec.slug) ? `<div class="c-right">${invBox(sec.slug)}${theaterPrev(sec.slug)}</div>` : invBox(sec.slug)) : ""}${slug === "customs" ? customVideos() : ""}</div>
         ${mg}
         ${slug === "search" && parseQuery(q).said.length ? `<p class="fixnote smart">Showing ${parseQuery(q).words.length ? `<b>${esc(parseQuery(q).words.join(" "))}</b> · ` : ""}${parseQuery(q).said.map((x) => `<span class="sq">${esc(x)}</span>`).join(" ")}</p>` : ""}
         ${fixed ? `<p class="fixnote">Nothing matched “${esc(state.q)}”, so these are results for <b>${esc(fixed)}</b>.</p>` : ""}
@@ -3024,7 +3024,7 @@
      Its code (assets/theater.min.js + .min.css) and data (data/theater.json, data/theater-built.json) load only when a theater page
      is visited, so other pages download nothing extra, and it never needs the full card list. It gets the few site helpers it uses
      below (the watermarked copy for the big card, file-name reading, the card viewer). Details: docs/THEATER.md. */
-  const THEATER_V = "20261216i";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
+  const THEATER_V = "20261216j";   // bump with any change to assets/theater.js or theater.css (after scripts/minify_assets.sh)
   let THEATER_LOAD = null;
   const addAsset = (tag, attrs) => new Promise((ok, no) => { const el = Object.assign(document.createElement(tag), attrs); el.onload = ok; el.onerror = no; document.head.appendChild(el); });
   const loadTheater = () => THEATER_LOAD || (THEATER_LOAD = Promise.all([
