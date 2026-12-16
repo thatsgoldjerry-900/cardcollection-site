@@ -173,7 +173,7 @@
    backface-visibility alone isn't enough: Safari still draws a hidden face's own layers (the picture) through the other side. */
 .th-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.45,0,.55,1)}
 .th-flip.flipped{transform:rotateY(180deg)}
-.th-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;border-radius:10px;transition:visibility 0s linear .3s}
+.th-face{position:absolute;inset:0;overflow:hidden;grid-template:minmax(0,1fr)/minmax(0,1fr);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;border-radius:10px;transition:visibility 0s linear .3s}
 .th-flip:not(.flipped) .th-back,.th-flip.flipped .th-front{visibility:hidden}
 .th-flip.instant,.th-flip.instant .th-face{transition:none}
 .th-back{transform:rotateY(180deg)}
