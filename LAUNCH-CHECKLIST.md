@@ -22,7 +22,7 @@ Full details, finished items and feature notes: docs/CHECKLIST-DETAILS.md (read 
 - [ ] A plain crawlable page for every player; keep old `#/` links working.
 
 ## The switch
-- [ ] Redirect old Google Sites addresses (list in details file).
+- [ ] Add a "We've moved to ianbadeer.com" banner or link on the old Google Site (it can't be redirected from here: the domain only ever forwarded to sites.google.com, so no old ianbadeer.com paths exist). Ian's to do in Google Sites.
 - [ ] Update links still using thatsgoldjerry-900.github.io: Instagram bios and the TCDb profile (README is done). Ian's to do.
 
 ## After the switch

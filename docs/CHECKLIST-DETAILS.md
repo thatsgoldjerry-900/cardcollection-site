@@ -215,8 +215,7 @@ Claude: bring this list up when Ian says he is ready to publish or switch the do
 
 ## The switch
 - [x] (done 2026-12-16: A records, www CNAME, domain verified, HTTPS on) Point ianbadeer.com at GitHub Pages (Ian changes the DNS records at the registrar; add a `CNAME` file and turn on HTTPS in the repo settings).
-- [ ] Send old Google Sites page addresses to their new pages:
-  - home, alex-gordon-pc and its year pages, jermaine-dye-pc, nebraska-cornhuskers, custom-cards, kc-royals, detroit-lions, want-list, friends-of-interest.
+- [x] (not needed, Ian 2026-12-16: ianbadeer.com only ever forwarded to sites.google.com, so no old ianbadeer.com addresses exist to redirect.) Old Google Sites page addresses: leave the old site up with a "moved to ianbadeer.com" banner (Ian's to do in Google Sites) until the new site is confirmed, then archive it.
 - [ ] Update any links that still use `thatsgoldjerry-900.github.io` (README, Instagram bios, TCDb profile).
 - [x] (done 2026-12-16) Change `siteUrl` in `config/site.json` to `https://ianbadeer.com/` so the sitemap lists the new addresses.
 - [x] (done 2026-12-16: 200 at the root) Check `robots.txt` is served at ianbadeer.com/robots.txt (it only counts at a domain's root, so the AI-crawler opt-out starts with the switch).
