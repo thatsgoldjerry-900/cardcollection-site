@@ -3,7 +3,7 @@
 
   python3 scripts/instagram_post.py stage OUTDIR     pick a card, write OUTDIR/post.jpg (watermarked, 4:5), caption.txt, pick.json
   python3 scripts/instagram_post.py publish OUTDIR URL   post OUTDIR's card to Instagram from the public image URL; needs IG_USER_ID, IG_ACCESS_TOKEN
-  python3 scripts/instagram_post.py record OUTDIR    add the card to data/instagram-log.json
+  python3 scripts/instagram_post.py record OUTDIR    add the card to the account's log (config "log", default data/instagram-log.json)
 
 The card list is data/catalog.json, which already leaves out sold/gifted cards and extra copies. The scan is never altered: it is
 shown whole on the site's dark Husker-page canvas (#0b0b0c) (Instagram only takes 4:5 to 1.91:1) with the IANBADEER.COM mark drawn as on the site.
@@ -15,8 +15,9 @@ import requests
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-CFG = json.load(open(ROOT / "config/instagram.json"))
-LOG = ROOT / "data/instagram-log.json"
+CFG_PATH = ROOT / os.environ.get("IG_CONFIG", "config/instagram.json")   # one config per Instagram account
+CFG = json.load(open(CFG_PATH))
+LOG = ROOT / CFG.get("log", "data/instagram-log.json")   # each account keeps its own no-repeat log
 GRAPH = os.environ.get("IG_GRAPH", "https://graph.facebook.com/v21.0")   # EAA tokens from the Unified login setup (no Facebook Page needed)
 W, H, PAD = 1080, 1350, 60
 

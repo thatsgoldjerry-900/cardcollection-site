@@ -40,5 +40,10 @@
     ]
   },
   "canvas": false,
-  "background": "#0b0b0c"
+  "background": "#0b0b0c",
+  "crons": [
+    "17 14 * * *",
+    "43 0 * * *"
+  ],
+  "log": "data/instagram-log.json"
 }

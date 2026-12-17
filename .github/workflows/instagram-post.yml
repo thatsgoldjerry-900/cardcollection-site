@@ -1,10 +1,11 @@
-# Posts one Husker card to Instagram, twice a day (Ian, 2026-12-17). Settings: config/instagram.json. Notes: docs/AUTOMATION.md.
+# Posts one card per account (config/instagram*.json: each lists its own "crons") to Instagram, twice a day (Ian, 2026-12-17). Settings: config/instagram.json. Notes: docs/AUTOMATION.md.
 # Without the IG_USER_ID and IG_ACCESS_TOKEN secrets it only builds the post and saves it as an artifact (a dry run): nothing is published.
 name: Post a card to Instagram
 on:
   schedule:
     - cron: "17 14 * * *"     # about 8:17am Central
     - cron: "43 0 * * *"      # about 6:43pm Central
+    - cron: "11 19 * * *"     # about 1:11pm Central (Alex Gordon account)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -15,6 +16,10 @@ on:
         description: "With dry_run off: ask Instagram to accept the image, but do not publish or log it"
         type: boolean
         default: false
+      config:
+        description: "Which account's config to run (path, or all)"
+        type: string
+        default: "all"
       card_id:
         description: "Optional: post this exact card (Drive file id from data/catalog.json) instead of a random one"
         type: string
@@ -25,38 +30,60 @@ concurrency: { group: instagram-post, cancel-in-progress: false }
 jobs:
   post:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cfg: [config/instagram.json, config/instagram-gordon.json]
     env:
       GH_TOKEN: ${{ github.token }}
-      # One pair per account; config/instagram.json "account" picks which pair posts. Add a second account by adding its pair here.
+      IG_CONFIG: ${{ matrix.cfg }}
+      # One pair per account; each config's "account" picks which pair posts. Add an account by adding its pair here and a config file to the matrix.
       IG_USER_ID_HUSKERCARDCOLLECTOR: ${{ secrets.IG_USER_ID_HUSKERCARDCOLLECTOR }}
       IG_ACCESS_TOKEN_HUSKERCARDCOLLECTOR: ${{ secrets.IG_ACCESS_TOKEN_HUSKERCARDCOLLECTOR }}
+      IG_USER_ID_ALEXGORDONCOLLECTOR: ${{ secrets.IG_USER_ID_ALEXGORDONCOLLECTOR }}
+      IG_ACCESS_TOKEN_ALEXGORDONCOLLECTOR: ${{ secrets.IG_ACCESS_TOKEN_ALEXGORDONCOLLECTOR }}
       IG_GRAPH: ${{ vars.IG_GRAPH || 'https://graph.facebook.com/v21.0' }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
+      - name: Does this account post now?
+        id: gate
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          c = json.load(open(os.environ["IG_CONFIG"]))
+          ev, sched, want = "${{ github.event_name }}", "${{ github.event.schedule }}", "${{ inputs.config }}"
+          ok = c.get("enabled", True) and ((sched in c.get("crons", [])) if ev == "schedule" else (want in ("", "all", os.environ["IG_CONFIG"])))
+          print("run=1" if ok else "run=0")
+          PY
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == '1'
         with: { python-version: "3.12" }
-      - run: pip install --quiet pillow requests
+      - if: steps.gate.outputs.run == '1'
+        run: pip install --quiet pillow requests
       - name: Pick a card and build the image and caption
+        if: steps.gate.outputs.run == '1'
         env:
           IG_CARD_ID: ${{ inputs.card_id }}
         run: python3 scripts/instagram_post.py stage "$RUNNER_TEMP/ig"
       - name: Save the post (dry-run check)
+        if: steps.gate.outputs.run == '1'
         uses: actions/upload-artifact@v4
-        with: { name: instagram-post, path: "${{ runner.temp }}/ig", retention-days: 14 }
+        with: { name: "instagram-post-${{ strategy.job-index }}", path: "${{ runner.temp }}/ig", retention-days: 14 }
       - name: Decide whether to publish
+        if: steps.gate.outputs.run == '1'
         id: live
         run: |
-          tag=$(python3 -c "import json;print(json.load(open('config/instagram.json')).get('account',''))")
+          tag=$(python3 -c "import json,os;print(json.load(open(os.environ['IG_CONFIG'])).get('account',''))")
           u="IG_USER_ID_$tag"; t="IG_ACCESS_TOKEN_$tag"
           if [ -n "${!u}" ] && [ -n "${!t}" ] && [ "${{ inputs.dry_run }}" != "true" ]; then echo "go=1" >> "$GITHUB_OUTPUT"
-          else echo "Dry run: nothing published." >> "$GITHUB_STEP_SUMMARY"; fi
+          else echo "Dry run ($tag): nothing published." >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Host the image for a moment (a release asset; Instagram fetches it from a public link)
         if: steps.live.outputs.go == '1'
         id: host
         run: |
-          gh release view ig-queue >/dev/null 2>&1 || gh release create ig-queue --title "Instagram queue" --notes "Temporary image links for the Instagram poster. Files are deleted right after each post."
-          n=$(date +%s); name="post-$n.jpg"; name2="post-$n-canvas.jpg"
+          gh release view ig-queue >/dev/null 2>&1 || gh release create ig-queue --title "Instagram queue" --notes "Temporary image links for the Instagram poster. Files are deleted right after each post." || true
+          n="$(date +%s)-${{ strategy.job-index }}"; name="post-$n.jpg"; name2="post-$n-canvas.jpg"
           cp "$RUNNER_TEMP/ig/post.jpg" "$RUNNER_TEMP/$name"; cp "$RUNNER_TEMP/ig/post-canvas.jpg" "$RUNNER_TEMP/$name2"
           gh release upload ig-queue "$RUNNER_TEMP/$name" "$RUNNER_TEMP/$name2"
           echo "name=$name" >> "$GITHUB_OUTPUT"; echo "name2=$name2" >> "$GITHUB_OUTPUT"
@@ -77,5 +104,5 @@ jobs:
         run: |
           python3 scripts/instagram_post.py record "$RUNNER_TEMP/ig"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/instagram-log.json && git commit -m "Instagram: log posted card [skip ci]"
+          git add data/instagram-log*.json && git commit -m "Instagram: log posted card [skip ci]"
           for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && break || sleep $((i*5)); done

@@ -1,0 +1,45 @@
+{
+  "_help": "Settings for the automatic Instagram poster (scripts/instagram_post.py, .github/workflows/instagram-post.yml; docs/AUTOMATION.md). Edit by hand.",
+  "enabled": true,
+  "_accountHelp": "Which Instagram account posts. Its secrets are IG_USER_ID_<TAG> and IG_ACCESS_TOKEN_<TAG> (repo Settings > Secrets), and the workflow must list them in its env block.",
+  "account": "ALEXGORDONCOLLECTOR",
+  "_poolHelp": "The pool, first rule that applies: cardIds (a hand-picked list of Drive file ids from data/catalog.json) -> players (names; every card whose name contains one) -> sections. Then the filters below narrow it.",
+  "pool": {
+    "cardIds": [],
+    "players": [],
+    "sections": [
+      "alex-gordon"
+    ]
+  },
+  "onlyAutos": false,
+  "excludeWords": [
+    "Want",
+    "Custom"
+  ],
+  "_repeatHelp": "A card is not posted again until every card in the pool has been posted once; then the cycle starts over.",
+  "caption": {
+    "intro": "",
+    "footer": "View My Entire Collection: link in bio",
+    "hashtags": [
+      "#AlexGordon",
+      "#KCRoyals",
+      "#Royals",
+      "#RoyalsBaseball",
+      "#Nebraska",
+      "#Huskers",
+      "#Cornhuskers",
+      "#BaseballCards",
+      "#SportsCards",
+      "#CardCollection",
+      "#SuperCollection",
+      "#TradingCards",
+      "#Cards"
+    ]
+  },
+  "canvas": false,
+  "background": "#0b0b0c",
+  "crons": [
+    "11 19 * * *"
+  ],
+  "log": "data/instagram-log-gordon.json"
+}
