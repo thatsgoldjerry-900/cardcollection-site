@@ -4055,11 +4055,27 @@ ${scanBox}
   // Each #/ page counts as its own page, e.g. /cardcollection-site/#/player/ricky-simmons.
   // Some pages set their title after loading data, so the count waits (up to 3s) for the title to change from the previous page's before sending it.
   let PREV_TITLE = "";
+  // Time on site (Ian, 2026-12-17): GoatCounter events fired once per visit when a visitor's active time (tab visible) first reaches 10s, 30s, 1, 3 and 10 minutes.
+  // Each event's count is the number of visits that stayed at least that long. Read them in GoatCounter under Pages (events), "time-on-site/...". No visitor data is sent.
+  let TIME_ON = false;
+  function timeOnSite() {
+    if (TIME_ON) return; TIME_ON = true;
+    const marks = [[10, "10s", "10 Seconds"], [30, "30s", "30 Seconds"], [60, "1m", "1 Minute"], [180, "3m", "3 Minutes"], [600, "10m", "10 Minutes"]];
+    let active = 0, next = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      active++;
+      while (next < marks.length && active >= marks[next][0]) {
+        const m = marks[next++];
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "time-on-site/" + m[1], title: "Time on Site: " + m[2] + " or More", event: true });
+      }
+    }, 1000);
+  }
   function track(tries) {
     if (tries === undefined && document.title === PREV_TITLE && PREV_TITLE) { let n = 0; const w = setInterval(() => { if (document.title !== PREV_TITLE || ++n > 20) { clearInterval(w); track(0); } }, 150); return; }
     const code = (DATA && DATA.site.analytics || {}).goatcounter; if (!code) return;
     const path = location.pathname;
-    if (window.goatcounter && window.goatcounter.count) return void setTimeout(() => window.goatcounter.count({ path, title: document.title }), 300);
+    if (window.goatcounter && window.goatcounter.count) { timeOnSite(); return void setTimeout(() => window.goatcounter.count({ path, title: document.title }), 300); }
     if (document.getElementById("gc-js")) return;
     window.goatcounter = { no_onload: true };
     const sc = document.createElement("script");
