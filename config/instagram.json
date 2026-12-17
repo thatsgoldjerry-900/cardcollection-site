@@ -7,15 +7,38 @@
   "pool": {
     "cardIds": [],
     "players": [],
-    "sections": ["husker-football", "husker-baseball", "husker-basketball", "husker-other"]
+    "sections": [
+      "husker-football",
+      "husker-baseball",
+      "husker-basketball",
+      "husker-other"
+    ]
   },
   "onlyAutos": false,
-  "excludeWords": ["Want", "Custom"],
+  "excludeWords": [
+    "Want",
+    "Custom"
+  ],
   "_repeatHelp": "A card is not posted again until every card in the pool has been posted once; then the cycle starts over.",
   "caption": {
     "intro": "From the collection:",
     "footer": "View My Entire Collection: link in bio",
-    "hashtags": ["#Nebraska", "#Cornhuskers", "#Husker", "#Huskers", "#HuskerCards", "#GBR", "#GoBigRed", "#ProBigRed", "#Cards", "#CardCollection", "#SportsCards", "#SuperCollection", "#TradingCards"]
+    "hashtags": [
+      "#Nebraska",
+      "#Cornhuskers",
+      "#Husker",
+      "#Huskers",
+      "#HuskerCards",
+      "#GBR",
+      "#GoBigRed",
+      "#ProBigRed",
+      "#Cards",
+      "#CardCollection",
+      "#SportsCards",
+      "#SuperCollection",
+      "#TradingCards"
+    ]
   },
+  "canvas": false,
   "background": "#0b0b0c"
 }

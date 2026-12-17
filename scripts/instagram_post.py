@@ -79,17 +79,22 @@ def stage(out):
     r = requests.get(f"https://lh3.googleusercontent.com/d/{c[0]}=w1600{rk}", timeout=60); r.raise_for_status()
     card = watermark(Image.open(io.BytesIO(r.content)).convert("RGB"))
     box = (W - 2 * PAD, H - 2 * PAD); k = min(box[0] / card.width, box[1] / card.height)
-    card = card.resize((round(card.width * k), round(card.height * k)), Image.LANCZOS)
+    on_canvas = card.resize((round(card.width * k), round(card.height * k)), Image.LANCZOS)
     canvas = Image.new("RGB", (W, H), hexrgb(CFG.get("background", "#0b0b0c")))
-    canvas.paste(card, ((W - card.width) // 2, (H - card.height) // 2))
-    canvas.save(out / "post.jpg", "JPEG", quality=90, optimize=True)
+    canvas.paste(on_canvas, ((W - on_canvas.width) // 2, (H - on_canvas.height) // 2))
+    canvas.save(out / "post-canvas.jpg", "JPEG", quality=90, optimize=True)
+    if CFG.get("canvas", True):
+        canvas.save(out / "post.jpg", "JPEG", quality=90, optimize=True)
+    else:   # Ian, 2026-12-17: the whole card at its own shape, no canvas (the fallback is the canvas version)
+        k2 = min(1, 1350 / card.height); full = card.resize((round(card.width * k2), round(card.height * k2)), Image.LANCZOS) if k2 < 1 else card
+        full.save(out / "post.jpg", "JPEG", quality=92, optimize=True)
     cap = CFG["caption"]
     text = "\n\n".join(x for x in [cap.get("intro", ""), caption_name(c[2]), cap.get("footer", ""), " ".join(cap.get("hashtags", []))] if x)
     (out / "caption.txt").write_text(text)
     json.dump({"id": c[0], "name": c[2], "poolSize": total, "unposted": left}, open(out / "pick.json", "w"))
-    print(f"picked: {c[2]} ({left} of {total} not yet posted)")
+    print(f"picked: {c[2]} ({left} of {total} not yet posted); image {Image.open(out / 'post.jpg').size}")
 
-def publish(out, url):
+def publish(out, url, fallback=None):
     tag = CFG.get("account", "")
     sfx = f"_{tag}" if tag else ""
     uid, tok = os.environ.get("IG_USER_ID" + sfx), os.environ.get("IG_ACCESS_TOKEN" + sfx)
@@ -102,12 +107,22 @@ def publish(out, url):
         if r.status_code >= 400 or "error" in j:
             e = j.get("error", {}); sys.exit(f"Instagram error {e.get('code')}/{e.get('error_subcode')}: {e.get('message')}")
         return j
-    cid = call("post", f"{uid}/media", image_url=url, caption=cap)["id"]
-    for _ in range(20):   # wait until Instagram has fetched the image
-        s = call("get", cid, fields="status_code").get("status_code")
-        if s == "FINISHED": break
-        if s in ("ERROR", "EXPIRED"): sys.exit(f"Instagram could not use the image (status {s})")
-        time.sleep(3)
+    def make(u):
+        try: cid = call("post", f"{uid}/media", image_url=u, caption=cap)["id"]
+        except SystemExit as e: return None, str(e)
+        for _ in range(20):   # wait until Instagram has fetched the image
+            st = call("get", cid, fields="status_code").get("status_code")
+            if st == "FINISHED": return cid, ""
+            if st in ("ERROR", "EXPIRED"): return None, f"Instagram could not use the image (status {st})"
+            time.sleep(3)
+        return None, "Instagram took too long to process the image"
+    cid, err = make(url)
+    if not cid and fallback:
+        print(f"Original-shape image refused ({err}); using the canvas version instead.")
+        cid, err = make(fallback)
+    if not cid: sys.exit(err)
+    if os.environ.get("IG_PROBE") == "1":
+        print("probe: Instagram accepted the image; nothing published"); return
     mid = call("post", f"{uid}/media_publish", creation_id=cid)["id"]
     (Path(out) / "media.txt").write_text(mid)
     print("published, media id", mid)
@@ -121,6 +136,6 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if not CFG.get("enabled", True): sys.exit("Instagram posting is turned off in config/instagram.json")
     if a[:1] == ["stage"]: stage(a[1])
-    elif a[:1] == ["publish"]: publish(a[1], a[2])
+    elif a[:1] == ["publish"]: publish(a[1], a[2], a[3] if len(a) > 3 else None)
     elif a[:1] == ["record"]: record(a[1])
     else: sys.exit(__doc__)

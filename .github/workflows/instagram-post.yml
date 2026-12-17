@@ -11,6 +11,10 @@ on:
         description: "Build the post and save it as an artifact, but do not publish"
         type: boolean
         default: true
+      probe:
+        description: "With dry_run off: ask Instagram to accept the image, but do not publish or log it"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: { group: instagram-post, cancel-in-progress: false }
@@ -46,18 +50,24 @@ jobs:
         id: host
         run: |
           gh release view ig-queue >/dev/null 2>&1 || gh release create ig-queue --title "Instagram queue" --notes "Temporary image links for the Instagram poster. Files are deleted right after each post."
-          name="post-$(date +%s).jpg"; cp "$RUNNER_TEMP/ig/post.jpg" "$RUNNER_TEMP/$name"
-          gh release upload ig-queue "$RUNNER_TEMP/$name"
-          echo "name=$name" >> "$GITHUB_OUTPUT"
-          echo "url=https://github.com/${{ github.repository }}/releases/download/ig-queue/$name" >> "$GITHUB_OUTPUT"
+          n=$(date +%s); name="post-$n.jpg"; name2="post-$n-canvas.jpg"
+          cp "$RUNNER_TEMP/ig/post.jpg" "$RUNNER_TEMP/$name"; cp "$RUNNER_TEMP/ig/post-canvas.jpg" "$RUNNER_TEMP/$name2"
+          gh release upload ig-queue "$RUNNER_TEMP/$name" "$RUNNER_TEMP/$name2"
+          echo "name=$name" >> "$GITHUB_OUTPUT"; echo "name2=$name2" >> "$GITHUB_OUTPUT"
+          base="https://github.com/${{ github.repository }}/releases/download/ig-queue"
+          echo "url=$base/$name" >> "$GITHUB_OUTPUT"; echo "url2=$base/$name2" >> "$GITHUB_OUTPUT"
       - name: Publish to Instagram
         if: steps.live.outputs.go == '1'
-        run: python3 scripts/instagram_post.py publish "$RUNNER_TEMP/ig" "${{ steps.host.outputs.url }}"
+        env:
+          IG_PROBE: ${{ inputs.probe == true && '1' || '0' }}
+        run: python3 scripts/instagram_post.py publish "$RUNNER_TEMP/ig" "${{ steps.host.outputs.url }}" "${{ steps.host.outputs.url2 }}"
       - name: Remove the temporary image
         if: always() && steps.host.outputs.name != ''
-        run: gh release delete-asset ig-queue "${{ steps.host.outputs.name }}" --yes || true
+        run: |
+          gh release delete-asset ig-queue "${{ steps.host.outputs.name }}" --yes || true
+          gh release delete-asset ig-queue "${{ steps.host.outputs.name2 }}" --yes || true
       - name: Remember the card (no repeats until the whole pool is used)
-        if: steps.live.outputs.go == '1'
+        if: steps.live.outputs.go == '1' && inputs.probe != true
         run: |
           python3 scripts/instagram_post.py record "$RUNNER_TEMP/ig"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
