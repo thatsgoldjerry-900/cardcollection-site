@@ -3949,6 +3949,7 @@ ${scanBox}
     });
   }
   function route() {
+    PREV_TITLE = document.title;
     LAST_HASH = HASH(); $("#app").classList.remove("from-card");
     requestAnimationFrame(() => requestAnimationFrame(readyMarquees));
     const bpage = +(new URLSearchParams(HASH().split("?")[1] || "").get("binder") || 0), base = withBinder(HASH(), 0);
@@ -4052,7 +4053,10 @@ ${scanBox}
   }
   /* ---------- Analytics: GoatCounter (no cookies), when config analytics.goatcounter has my site code ---------- */
   // Each #/ page counts as its own page, e.g. /cardcollection-site/#/player/ricky-simmons.
-  function track() {
+  // Some pages set their title after loading data, so the count waits (up to 3s) for the title to change from the previous page's before sending it.
+  let PREV_TITLE = "";
+  function track(tries) {
+    if (tries === undefined && document.title === PREV_TITLE && PREV_TITLE) { let n = 0; const w = setInterval(() => { if (document.title !== PREV_TITLE || ++n > 20) { clearInterval(w); track(0); } }, 150); return; }
     const code = (DATA && DATA.site.analytics || {}).goatcounter; if (!code) return;
     const path = location.pathname;
     if (window.goatcounter && window.goatcounter.count) return void setTimeout(() => window.goatcounter.count({ path, title: document.title }), 300);
@@ -4061,7 +4065,7 @@ ${scanBox}
     const sc = document.createElement("script");
     sc.id = "gc-js"; sc.async = true; sc.src = "https://gc.zgo.at/count.js";
     sc.dataset.goatcounter = `https://${encodeURIComponent(code)}.goatcounter.com/count`;
-    sc.onload = () => track();
+    sc.onload = () => track(0);
     document.head.appendChild(sc);
   }
   function syncURL() {
