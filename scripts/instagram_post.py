@@ -43,6 +43,11 @@ def pool(cat):
     return out
 
 def pick(cat):
+    want = os.environ.get("IG_CARD_ID", "").strip()   # a hand-picked card (workflow input card_id), for tests
+    if want:
+        for c in cat["cards"]:
+            if c[0] == want: return c, 1, 1
+        sys.exit("card_id not found in the catalog")
     cards = pool(cat)
     if not cards: sys.exit("The pool is empty: check config/instagram.json")
     done = {p["id"] for p in load_log()["posted"]}
