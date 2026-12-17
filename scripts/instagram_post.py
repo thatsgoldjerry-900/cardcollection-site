@@ -74,6 +74,8 @@ def hexrgb(s): s = s.lstrip("#"); return tuple(int(s[i:i + 2], 16) for i in (0, 
 
 def caption_name(name):
     # Ian, 2026-12-17: keep the tag codes (AU, MEM, SN25...) in the caption
+    # card numbers like #164 or #RBM-HP would become Instagram hashtags: write "No. 164" instead
+    name = re.sub(r"(?<!\w)#(?=[A-Za-z0-9])", "No. ", name)
     return re.sub(r"\s{2,}", " ", name).strip(" ,")
 
 def stage(out):
