@@ -22,7 +22,7 @@ jobs:
       # One pair per account; config/instagram.json "account" picks which pair posts. Add a second account by adding its pair here.
       IG_USER_ID_HUSKERCARDCOLLECTOR: ${{ secrets.IG_USER_ID_HUSKERCARDCOLLECTOR }}
       IG_ACCESS_TOKEN_HUSKERCARDCOLLECTOR: ${{ secrets.IG_ACCESS_TOKEN_HUSKERCARDCOLLECTOR }}
-      IG_GRAPH: ${{ vars.IG_GRAPH || 'https://graph.instagram.com/v21.0' }}
+      IG_GRAPH: ${{ vars.IG_GRAPH || 'https://graph.facebook.com/v21.0' }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }

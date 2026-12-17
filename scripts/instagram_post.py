@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.load(open(ROOT / "config/instagram.json"))
 LOG = ROOT / "data/instagram-log.json"
-GRAPH = os.environ.get("IG_GRAPH", "https://graph.instagram.com/v21.0")   # Instagram API with Instagram Login: no Facebook Page needed
+GRAPH = os.environ.get("IG_GRAPH", "https://graph.facebook.com/v21.0")   # EAA tokens from the Unified login setup (no Facebook Page needed)
 W, H, PAD = 1080, 1350, 60
 
 def load_log():
