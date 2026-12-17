@@ -68,9 +68,8 @@ def watermark(card):
 def hexrgb(s): s = s.lstrip("#"); return tuple(int(s[i:i + 2], 16) for i in (0, 2, 4))
 
 def caption_name(name):
-    n = re.sub(r",?\s*\b(?:AU|MEM|MANU|RC|SP|SSP|SN\d+|PR\d+|VAR)\b", "", name)
-    n = re.sub(r"\s{2,}", " ", n).replace(" ,", ",").strip(" ,")
-    return n
+    # Ian, 2026-12-17: keep the tag codes (AU, MEM, SN25...) in the caption
+    return re.sub(r"\s{2,}", " ", name).strip(" ,")
 
 def stage(out):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
