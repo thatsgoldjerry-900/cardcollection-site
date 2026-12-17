@@ -1,0 +1,61 @@
+# Posts one Husker card to Instagram, twice a day (Ian, 2026-12-17). Settings: config/instagram.json. Notes: docs/AUTOMATION.md.
+# Without the IG_USER_ID and IG_ACCESS_TOKEN secrets it only builds the post and saves it as an artifact (a dry run): nothing is published.
+name: Post a card to Instagram
+on:
+  schedule:
+    - cron: "17 14 * * *"     # about 8:17am Central
+    - cron: "43 0 * * *"      # about 6:43pm Central
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build the post and save it as an artifact, but do not publish"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: { group: instagram-post, cancel-in-progress: false }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet pillow requests
+      - name: Pick a card and build the image and caption
+        run: python3 scripts/instagram_post.py stage "$RUNNER_TEMP/ig"
+      - name: Save the post (dry-run check)
+        uses: actions/upload-artifact@v4
+        with: { name: instagram-post, path: "${{ runner.temp }}/ig", retention-days: 14 }
+      - name: Decide whether to publish
+        id: live
+        run: |
+          if [ -n "$IG_USER_ID" ] && [ -n "$IG_ACCESS_TOKEN" ] && [ "${{ inputs.dry_run }}" != "true" ]; then echo "go=1" >> "$GITHUB_OUTPUT"
+          else echo "Dry run: nothing published." >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Host the image for a moment (a release asset; Instagram fetches it from a public link)
+        if: steps.live.outputs.go == '1'
+        id: host
+        run: |
+          gh release view ig-queue >/dev/null 2>&1 || gh release create ig-queue --title "Instagram queue" --notes "Temporary image links for the Instagram poster. Files are deleted right after each post."
+          name="post-$(date +%s).jpg"; cp "$RUNNER_TEMP/ig/post.jpg" "$RUNNER_TEMP/$name"
+          gh release upload ig-queue "$RUNNER_TEMP/$name"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "url=https://github.com/${{ github.repository }}/releases/download/ig-queue/$name" >> "$GITHUB_OUTPUT"
+      - name: Publish to Instagram
+        if: steps.live.outputs.go == '1'
+        run: python3 scripts/instagram_post.py publish "$RUNNER_TEMP/ig" "${{ steps.host.outputs.url }}"
+      - name: Remove the temporary image
+        if: always() && steps.host.outputs.name != ''
+        run: gh release delete-asset ig-queue "${{ steps.host.outputs.name }}" --yes || true
+      - name: Remember the card (no repeats until the whole pool is used)
+        if: steps.live.outputs.go == '1'
+        run: |
+          python3 scripts/instagram_post.py record "$RUNNER_TEMP/ig"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/instagram-log.json && git commit -m "Instagram: log posted card [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && break || sleep $((i*5)); done

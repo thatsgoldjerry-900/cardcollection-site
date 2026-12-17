@@ -1,0 +1,19 @@
+{
+  "_help": "Settings for the automatic Instagram poster (scripts/instagram_post.py, .github/workflows/instagram-post.yml; docs/AUTOMATION.md). Edit by hand.",
+  "enabled": true,
+  "_poolHelp": "The pool, first rule that applies: cardIds (a hand-picked list of Drive file ids from data/catalog.json) -> players (names; every card whose name contains one) -> sections. Then the filters below narrow it.",
+  "pool": {
+    "cardIds": [],
+    "players": [],
+    "sections": ["husker-football", "husker-baseball", "husker-basketball", "husker-other"]
+  },
+  "onlyAutos": false,
+  "excludeWords": ["Want", "Custom"],
+  "_repeatHelp": "A card is not posted again until every card in the pool has been posted once; then the cycle starts over.",
+  "caption": {
+    "intro": "From the collection:",
+    "footer": "More at ianbadeer.com",
+    "hashtags": ["#Huskers", "#GoBigRed", "#Nebraska", "#CardCollection", "#SportsCards", "#TradingCards"]
+  },
+  "background": "#CC0000"
+}
