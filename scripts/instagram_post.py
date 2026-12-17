@@ -6,7 +6,7 @@
   python3 scripts/instagram_post.py record OUTDIR    add the card to data/instagram-log.json
 
 The card list is data/catalog.json, which already leaves out sold/gifted cards and extra copies. The scan is never altered: it is
-shown whole on a plain scarlet canvas (Instagram only takes 4:5 to 1.91:1) with the IANBADEER.COM mark drawn as on the site.
+shown whole on the site's dark Husker-page canvas (#0b0b0c) (Instagram only takes 4:5 to 1.91:1) with the IANBADEER.COM mark drawn as on the site.
 Never prints the token. Prints card names only (public data).
 """
 import json, os, random, re, sys, time, io
@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.load(open(ROOT / "config/instagram.json"))
 LOG = ROOT / "data/instagram-log.json"
-GRAPH = "https://graph.facebook.com/v21.0"
+GRAPH = os.environ.get("IG_GRAPH", "https://graph.instagram.com/v21.0")   # Instagram API with Instagram Login: no Facebook Page needed
 W, H, PAD = 1080, 1350, 60
 
 def load_log():
@@ -81,7 +81,7 @@ def stage(out):
     card = watermark(Image.open(io.BytesIO(r.content)).convert("RGB"))
     box = (W - 2 * PAD, H - 2 * PAD); k = min(box[0] / card.width, box[1] / card.height)
     card = card.resize((round(card.width * k), round(card.height * k)), Image.LANCZOS)
-    canvas = Image.new("RGB", (W, H), hexrgb(CFG.get("background", "#CC0000")))
+    canvas = Image.new("RGB", (W, H), hexrgb(CFG.get("background", "#0b0b0c")))
     canvas.paste(card, ((W - card.width) // 2, (H - card.height) // 2))
     canvas.save(out / "post.jpg", "JPEG", quality=90, optimize=True)
     cap = CFG["caption"]
