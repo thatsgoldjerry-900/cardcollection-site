@@ -91,8 +91,10 @@ def stage(out):
     print(f"picked: {c[2]} ({left} of {total} not yet posted)")
 
 def publish(out, url):
-    uid, tok = os.environ.get("IG_USER_ID"), os.environ.get("IG_ACCESS_TOKEN")
-    if not (uid and tok): sys.exit("IG_USER_ID / IG_ACCESS_TOKEN missing")
+    tag = CFG.get("account", "")
+    sfx = f"_{tag}" if tag else ""
+    uid, tok = os.environ.get("IG_USER_ID" + sfx), os.environ.get("IG_ACCESS_TOKEN" + sfx)
+    if not (uid and tok): sys.exit(f"IG_USER_ID{sfx} / IG_ACCESS_TOKEN{sfx} missing")
     cap = (Path(out) / "caption.txt").read_text()
     def call(method, path, **data):
         data["access_token"] = tok

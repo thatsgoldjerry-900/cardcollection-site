@@ -1,6 +1,8 @@
 {
   "_help": "Settings for the automatic Instagram poster (scripts/instagram_post.py, .github/workflows/instagram-post.yml; docs/AUTOMATION.md). Edit by hand.",
   "enabled": true,
+  "_accountHelp": "Which Instagram account posts. Its secrets are IG_USER_ID_<TAG> and IG_ACCESS_TOKEN_<TAG> (repo Settings > Secrets), and the workflow must list them in its env block.",
+  "account": "HUSKERCARDCOLLECTOR",
   "_poolHelp": "The pool, first rule that applies: cardIds (a hand-picked list of Drive file ids from data/catalog.json) -> players (names; every card whose name contains one) -> sections. Then the filters below narrow it.",
   "pool": {
     "cardIds": [],

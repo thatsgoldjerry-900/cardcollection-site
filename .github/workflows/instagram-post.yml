@@ -19,8 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      IG_USER_ID: ${{ secrets.IG_USER_ID }}
-      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      # One pair per account; config/instagram.json "account" picks which pair posts. Add a second account by adding its pair here.
+      IG_USER_ID_HUSKERCARDCOLLECTOR: ${{ secrets.IG_USER_ID_HUSKERCARDCOLLECTOR }}
+      IG_ACCESS_TOKEN_HUSKERCARDCOLLECTOR: ${{ secrets.IG_ACCESS_TOKEN_HUSKERCARDCOLLECTOR }}
       IG_GRAPH: ${{ vars.IG_GRAPH || 'https://graph.instagram.com/v21.0' }}
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +37,9 @@ jobs:
       - name: Decide whether to publish
         id: live
         run: |
-          if [ -n "$IG_USER_ID" ] && [ -n "$IG_ACCESS_TOKEN" ] && [ "${{ inputs.dry_run }}" != "true" ]; then echo "go=1" >> "$GITHUB_OUTPUT"
+          tag=$(python3 -c "import json;print(json.load(open('config/instagram.json')).get('account',''))")
+          u="IG_USER_ID_$tag"; t="IG_ACCESS_TOKEN_$tag"
+          if [ -n "${!u}" ] && [ -n "${!t}" ] && [ "${{ inputs.dry_run }}" != "true" ]; then echo "go=1" >> "$GITHUB_OUTPUT"
           else echo "Dry run: nothing published." >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Host the image for a moment (a release asset; Instagram fetches it from a public link)
         if: steps.live.outputs.go == '1'
