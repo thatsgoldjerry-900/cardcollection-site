@@ -12,7 +12,7 @@
   // Private pages (Ian, 2026-12-10): Cracked Ice, Precious Metal Gems and Site Completeness stay out of menus and answer "not found" until
   // the Data saver button is tapped 5 times quickly on this device (tap 5 times again to lock). Hides them from visitors; it is not security.
   let PRIV = false; try { PRIV = localStorage.getItem("priv") === "1"; } catch (e) {}
-  const PRIV_PAGES = new Set(["chase/cracked-ice", "chase/precious-metal-gems", "tracker"]);
+  const PRIV_PAGES = new Set(["chase/cracked-ice", "chase/precious-metal-gems", "tracker", "huskers-in-the-nfl", "husker-faq"]);   // the NFL Huskers main page and FAQ: private until Ian says they are done (2026-12-18)
   const img = (id, rk, w) => imgSrc(id, rk, SAVER ? Math.round(w * 0.6) : w);
 
   let DATA, SECTIONS, NEW_CUTOFF, CARDS = [];
@@ -539,7 +539,7 @@
       if (!r.ok || $('#dd-menu a[data-s="checklist"]')) return;
       $("#dd-menu").insertAdjacentHTML("beforeend", `${CK_PAGES.map((x, k) => `<a href="#/checklist${x.path}" data-s="checklist${x.path}"${k === 0 ? ' class="sep"' : ""}>${x.label}</a>`).join("")}
         <a href="#/nfl-huskers" data-s="nfl-huskers" class="sep">Husker Bios</a>
-        <a href="#/nfl-teams" data-s="nfl-teams">Huskers by NFL Team</a>`);
+        <a href="#/nfl-teams" data-s="nfl-teams">Huskers by NFL Team</a>${PRIV ? `<a href="#/huskers-in-the-nfl" data-s="huskers-in-the-nfl">Nebraska Huskers in the NFL</a><a href="#/husker-faq" data-s="husker-faq">Husker Pros FAQ</a>` : ""}`);
       setNav(NAV_NOW);
     }).catch(() => {});
   }
@@ -617,7 +617,7 @@
     const now = Date.now(); saverTaps = saverTaps.filter((x) => now - x < 2500); saverTaps.push(now);
     if (saverTaps.length >= 5) {   // the 4 earlier taps toggled Data saver back to where it started, so this one only flips the private pages
       saverTaps = []; PRIV = !PRIV; try { localStorage.setItem("priv", PRIV ? "1" : "0"); } catch (e) {}
-      toast(PRIV ? "Private Pages On" : "Private Pages Off"); setTimeout(() => { if (!PRIV && /^#\/(chase\/(cracked-ice|precious-metal-gems)|tracker)/.test(location.hash)) location.hash = "#/"; location.reload(); }, 700);
+      toast(PRIV ? "Private Pages On" : "Private Pages Off"); setTimeout(() => { if (!PRIV && /^#\/(chase\/(cracked-ice|precious-metal-gems)|tracker|huskers-in-the-nfl|husker-faq)/.test(location.hash)) location.hash = "#/"; location.reload(); }, 700);
       return;
     }
     setSaver(!SAVER);
@@ -1825,6 +1825,110 @@
     }));
   }
 
+  /* Nebraska Huskers in the NFL (#/huskers-in-the-nfl) and the Husker Pros FAQ (#/husker-faq), Ian 2026-12-18: a main page for searches like
+     "Huskers in the NFL", "NFL Huskers", "pro Huskers", and questions whose answers are counted from the site's own lists and player files,
+     so they stay current as the lists change. Private Pages until Ian says they are done (PRIV_PAGES). */
+  const POS_PLURAL = { QB: "Quarterbacks", "WR/TE": "Receivers and Tight Ends", "RB/FB": "Running Backs and Fullbacks", OL: "Offensive Linemen", DL: "Defensive Linemen",
+    LB: "Linebackers", DB: "Defensive Backs", "K/P/LS": "Kickers, Punters and Long Snappers" };
+  const ordN = (n) => n + (/1[123]$/.test(n) ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
+  const andList = (a) => (a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+  function prosFacts() {
+    const all = allPlayers(), info = new Map(((PLAYERS && PLAYERS.players) || []).map((p) => [p.slug, p]));
+    const on = (l) => all.filter((x) => x.listSlug === l);
+    const t1 = on("nfl-tier-1-huskers"), t2 = on("nfl-tier-2-huskers"), t3 = on("pro-football-huskers"), mlb = on("baseball-mlb"), nba = on("basketball-nba");
+    const nfl = [...t1, ...t2, ...t3], ii = (x) => info.get(x.slug) || {};
+    const lastPro = (x) => +ii(x).proLast || 0;
+    const season = Math.min(new Date().getFullYear(), Math.max(0, ...all.map(lastPro)));
+    // The NFL draft line from the player's Wikipedia box ("2010: 1st round, 2nd overall pick"), else Pro Football Archives (data/team-years.json "drafts").
+    const draftOf = (x) => { const r = Object.values((ii(x).wiki || {}).sections || {}).flat().find((q) => q.length === 2 && q[0] === "NFL draft");
+      const s = (r && r[1]) || TEAMDRAFTS[x.slug] || ""; const m = s.match(/^((?:19|20)\d{2})\b\s*:?\s*(.*)$/); if (!m) return null;
+      const rd = m[2].match(/(\d+)(?:st|nd|rd|th) round/i), pk = m[2].match(/(\d+)(?:st|nd|rd|th) overall/i);
+      return { y: +m[1], undrafted: /undrafted/i.test(m[2]), round: rd ? +rd[1] : 0, pick: pk ? +pk[1] : 0 }; };
+    const drafts = [...t1, ...t2, ...t3].map((x) => ({ x, d: draftOf(x) })).filter((e) => e.d);
+    const picked = drafts.filter((e) => !e.d.undrafted && e.d.pick);
+    const draftYear = Math.max(0, ...picked.map((e) => e.d.y));
+    const games = (x) => { const n = parseInt(x.games); return isNaN(n) ? 0 : n; };
+    const byGames = t1.filter((x) => games(x) > 0).sort((a, b) => games(b) - games(a) || a.name.localeCompare(b.name));
+    const proHof = Object.entries(PROHOF || {}).map(([slug, y]) => ({ x: all.find((p) => p.slug === slug), y })).filter((e) => e.x).sort((a, b) => a.y - b.y);
+    const posCount = new Map(); t1.forEach((x) => posOf(x.name, "football").filter((g) => g !== "CO").forEach((g) => posCount.set(g, (posCount.get(g) || 0) + 1)));
+    return { all, t1, t2, t3, mlb, nba, nfl, season,
+      nowNfl: [...t1, ...t2].filter((x) => lastPro(x) === season), nowMlb: mlb.filter((x) => lastPro(x) === season), nowNba: nba.filter((x) => lastPro(x) === season),
+      draftYear, draftClass: picked.filter((e) => e.d.y === draftYear).sort((a, b) => a.d.pick - b.d.pick),
+      undraftedClass: drafts.filter((e) => e.d.undrafted && e.d.y === draftYear).sort((a, b) => a.x.name.localeCompare(b.x.name)),
+      firstRound: picked.filter((e) => e.d.round === 1).sort((a, b) => b.d.y - a.d.y), top: picked.slice().sort((a, b) => a.d.pick - b.d.pick || a.d.y - b.d.y),
+      byGames, games, proHof, positions: [...posCount].sort((a, b) => b[1] - a[1]), have: (l) => l.filter((x) => x.have).length };
+  }
+  const plink = (x) => `<a href="#/player/${x.slug}">${esc(x.name)}</a>`;
+  const pickTxt = (d) => `${ordN(d.round)} round, ${ordN(d.pick)} overall`;
+  function prosLoad(then) {
+    setNav("huskers-in-the-nfl");
+    loadHub(() => Promise.all([nflTeamData(), new Promise((ok) => loadPositions(ok))]).then(([teams]) => then(prosFacts(), teams)), false);
+  }
+  // The questions, each answered from prosFacts(); the main page shows the first few, the FAQ page all of them.
+  function prosQA(F, teams) {
+    const qa = [];
+    qa.push(["How Many Nebraska Huskers Have Played in the NFL?", `<b>${fmt(F.t1.length)}</b> Nebraska Cornhuskers have played in at least one NFL game. Another
+      <b>${fmt(F.t2.length)}</b> made an NFL active roster, preseason roster, injured reserve or practice squad without playing in a game, and <b>${fmt(F.t3.length)}</b>
+      more were drafted, went to camp or tried out with an NFL team, or played in another pro league. That makes <b>${fmt(F.nfl.length)}</b> Huskers in pro football.
+      The <a href="#/checklist">NFL Tier 1</a>, <a href="#/checklist/tier-2">Tier 2</a> and <a href="#/checklist/tier-3">Tier 3</a> lists name every one.`]);
+    if (F.nowNfl.length) qa.push([`Which Huskers Are in the NFL Right Now?`, `<b>${fmt(F.nowNfl.length)}</b> Huskers were with an NFL team in the ${F.season} season: ${andList(F.nowNfl.slice().sort((a, b) => a.name.localeCompare(b.name)).map(plink))}.`]);
+    if (F.draftClass.length || F.undraftedClass.length) qa.push([`Which Huskers Were Picked in the ${F.draftYear} NFL Draft?`,
+      (F.draftClass.length ? `${F.draftClass.length === 1 ? "One Husker was" : `<b>${F.draftClass.length}</b> Huskers were`} drafted in ${F.draftYear}: ${andList(F.draftClass.map((e) => `${plink(e.x)} (${pickTxt(e.d)})`))}.` : "")
+      + (F.undraftedClass.length ? ` ${andList(F.undraftedClass.map((e) => plink(e.x)))} signed as undrafted free agent${F.undraftedClass.length === 1 ? "" : "s"}.` : "")]);
+    if (F.top.length) { const best = F.top.filter((e) => e.d.pick === F.top[0].d.pick);
+      qa.push(["Who Is the Highest-Drafted Husker?", `${andList(best.map((e) => `${plink(e.x)} (${e.d.y})`))} ${best.length === 1 ? "was" : "were each"} the ${ordN(best[0].d.pick)} overall pick${best[0].d.pick === 1 ? ", the first player taken in the draft" : ""}.
+        <b>${fmt(F.firstRound.length)}</b> Huskers have been first-round picks, most recently ${andList(F.firstRound.filter((e) => e.d.y === F.firstRound[0].d.y).map((e) => `${plink(e.x)} (${e.d.y})`))}.`]); }
+    if (F.byGames.length) { const top = F.byGames.slice(0, 5);
+      qa.push(["Which Husker Has Played the Most NFL Games?", `${plink(top[0])} has the most, with <b>${fmt(F.games(top[0]))}</b> NFL games. Next come ${andList(top.slice(1).map((x) => `${plink(x)} (${fmt(F.games(x))})`))}.`]); }
+    if (F.proHof.length) qa.push(["Which Huskers Are in the Pro Football Hall of Fame?", `<b>${F.proHof.length}</b> Huskers are in the Pro Football Hall of Fame in Canton: ${andList(F.proHof.map((e) => `${plink(e.x)} (${e.y})`))}.`]);
+    if (teams && teams.length) { const idx = teamIndex(teams), rows = teams.map((t) => ({ t, n: idx[t.slug].length })).sort((a, b) => b.n - a.n || a.t.name.localeCompare(b.t.name)).slice(0, 3);
+      if (rows[0].n) qa.push(["Which NFL Team Has Had the Most Huskers?", `The <a href="#/nfl-teams/${rows[0].t.slug}">${esc(rows[0].t.name)}</a>, with <b>${fmt(rows[0].n)}</b> Huskers from my NFL lists, counting the team's past names.
+        Next are the ${andList(rows.slice(1).map((r) => `<a href="#/nfl-teams/${r.t.slug}">${esc(r.t.name)}</a> (${fmt(r.n)})`))}. See <a href="#/nfl-teams">Huskers by NFL Team</a> for all 32.`]); }
+    if (F.positions.length) qa.push(["Which Position Has Sent the Most Huskers to the NFL?", `${POS_PLURAL[F.positions[0][0]] || F.positions[0][0]}: <b>${fmt(F.positions[0][1])}</b> of the Huskers who played in NFL games.
+      Then ${andList(F.positions.slice(1, 4).map(([g, n]) => `${(POS_PLURAL[g] || g).toLowerCase()} (${fmt(n)})`))}.`]);
+    qa.push(["How Many Huskers Have Played in MLB and the NBA?", `<b>${fmt(F.mlb.length)}</b> Huskers have played in the major leagues (<a href="#/checklist/mlb">MLB list</a>) and <b>${fmt(F.nba.length)}</b> in the NBA (<a href="#/checklist/nba">NBA list</a>).`
+      + (F.nowMlb.length ? ` In ${F.season}: ${andList(F.nowMlb.map(plink))} in MLB` : "") + (F.nowNba.length ? `${F.nowMlb.length ? ";" : ` In ${F.season}:`} ${andList(F.nowNba.map(plink))} in the NBA` : "") + (F.nowMlb.length || F.nowNba.length ? "." : "")]);
+    qa.push(["What Are the NFL Tier 1, Tier 2 and Tier 3 Lists?", CK_PAGES.slice(0, 3).map((p, k) => `<b>Tier ${k + 1}:</b> ${esc(p.blurb.replace(/^One autograph of every Husker who /, "every Husker who ").replace(/^./, (c) => c.toUpperCase()))}`).join("<br>")]);
+    const hv = F.have(F.nfl);
+    qa.push(["How Many of These Huskers' Autographs Do I Have?", `<b>${fmt(hv)}</b> of the ${fmt(F.nfl.length)} pro football Huskers (${Math.round((hv / (F.nfl.length || 1)) * 100)}%), including <b>${fmt(F.have(F.t1))}</b> of the ${fmt(F.t1.length)} who played in NFL games.
+      Each list shows who I still need.`]);
+    return qa;
+  }
+  const qaHTML = (qa) => qa.map(([q, a]) => `<section class="faq-q"><h2>${esc(q)}</h2><p>${a}</p></section>`).join("");
+  function prosPage() {
+    setTitle("Nebraska Huskers in the NFL");
+    prosLoad((F, teams) => {
+      const card = (x, sub) => `<a class="pm" href="#/player/${x.slug}">${pmPh(pmScan(x, x.sport), x.slug)}<span class="pm-t"><b>${esc(x.name)}${hofMarks(x)}</b>${sub ? `<small>${sub}</small>` : ""}</span><span class="pm-go">→</span></a>`;
+      const tile = (href, n, t) => `<a class="pros-tile" href="${href}"><b>${fmt(n)}</b><span>${t}</span></a>`;
+      const qa = prosQA(F, teams);
+      $("#app").innerHTML = `<div class="wrap pros c-husker">
+        <div class="c-head"><div class="kick">Nebraska Cornhuskers</div><div class="c-title"><h1>Nebraska Huskers in the NFL</h1><div class="c-logos" id="c-logos"></div></div>
+          <p>Every Nebraska Cornhusker who made it to pro football: the Huskers who played in NFL games, the ones who made a roster or practice squad, and the ones who were drafted,
+          went to camp or played in another pro league, plus the Huskers who played professionally in MLB and the NBA. Each has a bio page, and the numbers here are counted from my lists, so they stay current.</p></div>
+        <div class="pros-tiles">${tile("#/checklist", F.t1.length, "Played in NFL Games")}${tile("#/checklist/tier-2", F.t2.length, "Made an NFL Roster or Practice Squad")}
+          ${tile("#/checklist/tier-3", F.t3.length, "Drafted, in Camp or in Other Pro Leagues")}${tile("#/checklist/mlb", F.mlb.length, "Played in MLB")}${tile("#/checklist/nba", F.nba.length, "Played in the NBA")}</div>
+        ${F.nowNfl.length ? `<h2 class="more-h">Huskers in the NFL in ${F.season} · ${fmt(F.nowNfl.length)}</h2><div class="pm-list">${F.nowNfl.map((x) => card(x, esc(ii0(x).position || ""))).join("")}</div>` : ""}
+        ${F.draftClass.length ? `<h2 class="more-h">${F.draftYear} NFL Draft</h2><div class="pm-list">${F.draftClass.map((e) => card(e.x, pickTxt(e.d))).join("")}</div>` : ""}
+        ${F.byGames.length ? `<h2 class="more-h">Most NFL Games by a Husker</h2><div class="pm-list">${F.byGames.slice(0, 10).map((x) => card(x, `${fmt(F.games(x))} games`)).join("")}</div>` : ""}
+        ${F.proHof.length ? `<h2 class="more-h">Pro Football Hall of Fame</h2><div class="pm-list">${F.proHof.map((e) => card(e.x, `Inducted ${e.y}`)).join("")}</div>` : ""}
+        <h2 class="more-h">Questions</h2><div class="faq">${qaHTML(qa.slice(0, 3))}</div><p class="pros-more"><a class="btn" href="#/husker-faq">More Questions and Answers →</a></p>
+        <h2 class="more-h">Explore</h2><div class="pros-go">${CK_PAGES.map((p) => `<a href="#/checklist${p.path}"><b>${esc(p.label)}</b><span>${esc(p.blurb)}</span></a>`).join("")}
+          <a href="#/nfl-huskers"><b>Husker Bios</b><span>A page for every Husker who made the pros, with careers, stats, timelines and autographs.</span></a>
+          <a href="#/nfl-teams"><b>Huskers by NFL Team</b><span>Every Husker by the NFL franchise he was with.</span></a></div></div>`;
+      drawLogos("husker-football");
+    });
+  }
+  const ii0 = (x) => ((PLAYERS && PLAYERS.players) || []).find((p) => p.slug === x.slug) || {};
+  function faqPage() {
+    setTitle("Husker Pros FAQ");
+    prosLoad((F, teams) => {
+      $("#app").innerHTML = `<div class="wrap pros c-husker"><a class="back" href="#/huskers-in-the-nfl">← Nebraska Huskers in the NFL</a>
+        <div class="c-head"><div class="kick">Nebraska Huskers in the NFL</div><div class="c-title"><h1>Husker Pros FAQ</h1><div class="c-logos" id="c-logos"></div></div>
+          <p>Common questions about Nebraska Cornhuskers in the NFL and other pro leagues. The answers are counted from this site's lists and player pages, so they update when the lists do.</p></div>
+        <div class="faq">${qaHTML(prosQA(F, teams))}</div></div>`;
+      drawLogos("husker-football");
+    });
+  }
   function hub() {
     setNav("nfl-huskers"); setTitle("Husker Bios");
     // Phones have no filter buttons (Ian, 2026-12-07), so they start on Everyone and the search box looks at every bio.
@@ -3996,6 +4100,8 @@ ${scanBox}
     else if (a === "picks") picksPage(b || "");
     else if (!PRIV && PRIV_PAGES.has(a === "chase" ? "chase/" + b : a)) notFound();
     else if (a === "tracker") trackerPage();
+    else if (a === "huskers-in-the-nfl") prosPage();
+    else if (a === "husker-faq") faqPage();
     else if (a === "stats") (b === "players" ? statsPlayers() : statsPage());
     else if (a === "rainbow") rainbow(b);
     else if (a === "chase") chasePage(b);

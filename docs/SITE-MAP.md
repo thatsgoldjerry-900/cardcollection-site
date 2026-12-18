@@ -34,6 +34,7 @@ A collection's `driveFolderName` is a folder the robot finds by name; a path suc
 | `#/checklist[/tier-2 \| tier-3 \| mlb \| nba]` | `checklist` | `data/lists/husker-pros.json` (private, CI only), `players.json`, `logos.json` ("clubs") |
 | `#/nfl-huskers` | `hub` | same lists, `players.json` |
 | `#/nfl-teams[/<team>]` | `nflTeams` | `nfl-teams.json`, `team-years.json`, `logos.json` ("era") |
+| `#/huskers-in-the-nfl`, `#/husker-faq` (Private Pages until Ian approves; no real address or sitemap entry yet) | `prosPage`, `faqPage` (answers from `prosFacts`/`prosQA`, counted at runtime) | the private lists, `players.json` (proLast, NFL draft line, positions), `hall-of-fame.json` ("pro"), `team-years.json` ("drafts"), `positions.json`, `nfl-teams.json` |
 | `#/player/<slug>` | `player` | `players.json`, `hall-of-fame.json`, `card-text.json`, `catalog.json`, `logos.json`, `team-years.json`, `nfl-teams.json`, the private lists (ProBallers ids, notes) |
 | `#/player-cards/<slug>`, `#/set/<id>`, `#/letters[/<id>]` | `playerCardsPage`, `setPage`, `allLettersPage` | `catalog.json` |
 | `#/rainbow/<id>`, `#/chase/<slug>` | `rainbow`, `chasePage` | `rainbow-wants.json`, `chases.json`, `data/tcdb/*.json` |
@@ -150,3 +151,7 @@ Ian, 2026-12-07: one-off sweep of the huskers.com roster pages linked in the lis
 Saved once by `scripts/pfa_bio.py` (one page per second, needs the private list for the links; do not re-run unless players are added): for every player whose list row links to a Pro Football Archives page, the born date and place, died, height, weight, position, high school, draft, college years, pro seasons and transactions (`pageText`, `seasons`). `assets/app.js` (`PFABIO`) uses it only where the bio has no value of its own (Born, Died, Height / weight, Position, High school, NFL draft); Wikipedia, Ian's checklist and the hand-checked files always win. Players whose link is FootballDB, huskers.com, Baseball Cube or Sports Reference are not covered (those sites are linked only, never scraped). Checked by `data_drift_check.py`.
 
 **Time on site (Ian, 2026-12-17):** `timeOnSite()` in assets/app.js sends GoatCounter events `time-on-site/10s`, `30s`, `1m`, `3m`, `10m` once per visit when active time (tab visible) first reaches each mark. Each event count = visits that stayed at least that long. `goatcounter_top.py` skips events, so Top Pages is unaffected.
+
+## Structured data (JSON-LD)
+
+scripts/build_route_pages.py adds labels for search engines to the real addresses: an ItemList of the players on each `checklist/` page, and a Person (with Wikipedia as sameAs) plus a BreadcrumbList on each `player/<slug>/` page. index.html carries a WebSite label (`id="ld-site"`) that only the home page keeps. Public facts only: never notes or list columns. When the FAQ goes public, give it a real address and a FAQPage label built from the same answers.

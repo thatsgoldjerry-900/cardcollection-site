@@ -1935,3 +1935,14 @@ select[hidden]{display:none}
 .th-prev h3{font-size:19px;margin:2px 0}.th-prev p{font-size:12.5px}.th-prev .go-more{display:inline-block;margin-top:4px;font-size:13px;color:var(--acc)}
 @media (max-width:980px){.th-prev{grid-template-columns:auto minmax(0,1fr);max-width:420px}}
 @media (min-width:1500px){.c-top.with-th.with-inv{grid-template-columns:minmax(0,1fr) minmax(250px,320px)}.c-top.with-th:has(.inv){grid-template-columns:minmax(0,1fr) minmax(250px,300px) minmax(250px,320px)}.c-top.with-th .c-right{display:contents}.c-top.with-th .th-prev{grid-column:2;grid-row:1;align-self:start;margin-top:2px}.c-top.with-th .inv{grid-column:3;grid-row:1}}
+/* Nebraska Huskers in the NFL and the Husker Pros FAQ (Ian, 2026-12-18; private for now) */
+.pros-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:16px}
+.pros-tile{display:flex;flex-direction:column;gap:4px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--husker);border-radius:10px;text-decoration:none;color:var(--fg)}
+.pros-tile:hover{border-color:var(--acc)}.pros-tile b{font-size:26px;line-height:1.1}.pros-tile span{font-size:13px;color:var(--mu)}
+.pros-go{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pros-go a{display:flex;flex-direction:column;gap:4px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--fg)}
+.pros-go a:hover{border-color:var(--acc)}.pros-go b{font-size:15px}.pros-go span{font-size:12.5px;color:var(--mu)}
+.faq{display:flex;flex-direction:column;gap:10px;max-width:860px}
+.faq-q{padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.faq-q h2{font-size:17px;margin:0 0 6px}.faq-q p{margin:0;line-height:1.55}
+.pros-more{margin-top:12px}

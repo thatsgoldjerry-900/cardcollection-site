@@ -21,8 +21,11 @@ def meta(t, name, val, attr="property"):
 BASE_PATH = urlparse(base).path or "/"
 STATIC_BASE = re.compile(r"<script>(?:(?!</script>).)*?document\.write\('<base href=(?:(?!</script>).)*?</script>", re.S)
 made = []
-def write(rel, title, desc, image=None, large=True):
+def ldjson(ld):   # structured data ("labels" for search engines, Ian 2026-12-18): public facts only, never notes or list columns
+    return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
+def write(rel, title, desc, image=None, large=True, ld=None):
     t = STATIC_BASE.sub(f'<base href="{BASE_PATH}">', TEMPLATE)   # crawlers that don't run scripts need the base written out
+    t = re.sub(r'<script type="application/ld\+json" id="ld-site">.*?</script>\n?', "", t, count=1, flags=re.S)   # the WebSite label belongs on the home page only
     full = f"{title} · IanBadeer.com" if title else "IanBadeer.com"
     t = re.sub(r"<title>[^<]*</title>", f"<title>{e(full)}</title>", t, count=1)
     t = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(desc)}">', t, count=1)
@@ -32,7 +35,7 @@ def write(rel, title, desc, image=None, large=True):
         if not large:
             t = re.sub(r'\s*<meta property="og:image:(width|height)" content="[^"]*">', "", t)
             t = meta(t, "twitter:card", "summary", "name")
-    t = t.replace("</head>", f'<link rel="canonical" href="{e(base + rel)}">\n</head>', 1)
+    t = t.replace("</head>", f'<link rel="canonical" href="{e(base + rel)}">\n' + (ldjson(ld) if ld else "") + "</head>", 1)
     d = os.path.join(ROOT, rel); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(t); made.append(rel)
 prev = lambda slug: base + f"assets/previews/{slug}.jpg" if os.path.exists(os.path.join(ROOT, "assets", "previews", slug + ".jpg")) else None
@@ -75,9 +78,14 @@ for _p in _th["players"]: write(f"theater/{_p['slug']}/", f"{_p['name']} · High
 write("nfl-teams/", "Huskers by NFL Team", "Every Nebraska Cornhusker on each NFL team, with their years.")
 for rel in ("husker-bios/", "player-pages/"):   # player-pages/ was the first address; kept so early links work
     write(rel, "Husker Bios", "A page for every Nebraska Cornhusker who made the pros: career, cards and autographs.")
+_players_all = json.load(open(os.path.join(ROOT, "data", "players.json")))["players"]
+_LIST_OF = {"": "nfl-tier-1-huskers", "tier-2/": "nfl-tier-2-huskers", "tier-3/": "pro-football-huskers", "mlb/": "baseball-mlb", "nba/": "basketball-nba"}
 for path, label in (("", "NFL Tier 1 Huskers Autograph List"), ("tier-2/", "NFL Tier 2 Huskers Autograph List"), ("tier-3/", "NFL Tier 3 Huskers Autograph List"),
                     ("mlb/", "MLB Huskers Autograph List"), ("nba/", "NBA Huskers Autograph List")):
-    write("checklist/" + path, label, "Ian Badeer's autograph list: one autograph of every Husker who made the pros.")
+    _items = [p for p in _players_all if p.get("list") == _LIST_OF[path]]
+    write("checklist/" + path, label, "Ian Badeer's autograph list: one autograph of every Husker who made the pros.",
+          ld={"@context": "https://schema.org", "@type": "ItemList", "name": label, "url": base + "checklist/" + path, "numberOfItems": len(_items),
+              "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": p["name"], "url": f"{base}player/{p['slug']}/"} for k, p in enumerate(_items)]})
 # Player pages: the slugs the site uses (data/players.json, plus config cardPlayers)
 norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
 AU = re.compile(r"\bAU\b|autograph|signature|signed", re.I)
@@ -95,7 +103,14 @@ for p in players + extra:
     pos = p.get("position") or ""
     league = {"baseball": "MLB", "basketball": "NBA"}.get(p.get("sport"), "")
     desc = f"{p['name']}{', ' + pos if pos else ''}: Nebraska Cornhusker{' in the ' + league if league else ''}. Career, cards and autographs from Ian Badeer's collection."
-    write(f"player/{p['slug']}/", p["name"], desc, img(x[0], x[1]) if x else None, large=False)
+    url = f"{base}player/{p['slug']}/"
+    person = {"@type": "Person", "name": p["name"], "url": url, "description": desc, "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Nebraska–Lincoln"}}
+    if pos: person["jobTitle"] = pos
+    if (p.get("wiki") or {}).get("url"): person["sameAs"] = [p["wiki"]["url"]]
+    if x: person["image"] = img(x[0], x[1])
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IanBadeer.com", "item": base},
+              {"@type": "ListItem", "position": 2, "name": "Husker Bios", "item": base + "husker-bios/"}, {"@type": "ListItem", "position": 3, "name": p["name"], "item": url}]}
+    write(f"player/{p['slug']}/", p["name"], desc, img(x[0], x[1]) if x else None, large=False, ld={"@context": "https://schema.org", "@graph": [person, crumbs]})
 # HTML site map (site-map/): a plain page of links to every main part of the site, for people and for crawlers that skip scripts.
 # Public pages only (no lists, notes or card details); links are relative, so it works at any siteUrl.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
