@@ -1029,11 +1029,11 @@
     "page": "https://en.wikipedia.org/wiki/Anaheim_Amigos"
    },
    "Denver Rockets": {
-    "logo": null,
+    "logo": "assets/logos/denver-rockets.webp",
     "page": "https://en.wikipedia.org/wiki/Denver_Nuggets"
    },
    "Pittsburgh Pipers": {
-    "logo": null,
+    "logo": "assets/logos/pittsburgh-pipers.webp",
     "page": "https://en.wikipedia.org/wiki/Pittsburgh_Condors"
    }
   },

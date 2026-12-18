@@ -71,10 +71,9 @@ MANUAL = {
     "New Jersey Nets": {"logo": "assets/logos/new-jersey-nets.webp", "page": "https://en.wikipedia.org/wiki/Brooklyn_Nets"},
     "LA Clippers": {"logo": "assets/logos/la-clippers.webp", "page": "https://en.wikipedia.org/wiki/Los_Angeles_Clippers"},
     # ABA clubs (Ian, 2026-12-18: the two ABA Huskers, Grant Simmons and Herschell Turner). Anaheim Amigos has its own Wikipedia logo.
-    # Denver Rockets and Pittsburgh Pipers have none of their own on Wikipedia: their article infoboxes show the Nuggets and the Condors.
-    # No logo for these two: Wikipedia has none of their own (the articles show the Nuggets and Condors logos), so the timeline shows the name.
-    "Denver Rockets": {"logo": None, "page": "https://en.wikipedia.org/wiki/Denver_Nuggets"},
-    "Pittsburgh Pipers": {"logo": None, "page": "https://en.wikipedia.org/wiki/Pittsburgh_Condors"},
+    # Denver Rockets and Pittsburgh Pipers have no logo of their own on Wikipedia (the articles show the Nuggets and Condors), so Ian's picks (2026-12-18) are used.
+    "Denver Rockets": {"logo": "assets/logos/denver-rockets.webp", "page": "https://en.wikipedia.org/wiki/Denver_Nuggets"},
+    "Pittsburgh Pipers": {"logo": "assets/logos/pittsburgh-pipers.webp", "page": "https://en.wikipedia.org/wiki/Pittsburgh_Condors"},
     "Anaheim Amigos": {"logo": "https://upload.wikimedia.org/wikipedia/en/thumb/9/9a/AmigosStars.svg/250px-AmigosStars.svg.png", "page": "https://en.wikipedia.org/wiki/Anaheim_Amigos"},
 }
 
