@@ -93,6 +93,19 @@ jobs:
         run: python3 scripts/privacy_check.py
       - name: Before and after report
         run: python3 scripts/players_diff.py "$RUNNER_TEMP/players-before.json" data/players.json "$RUNNER_TEMP/refresh-out"
+      - name: Named players only, their Wikipedia fields in the log for hand review (no list or spreadsheet fields)
+        if: inputs.slugs != ''
+        env:
+          SLUGS: ${{ inputs.slugs }}
+        run: |
+          python3 - <<'PY'
+          import json, os, gzip, base64
+          want = set(os.environ["SLUGS"].replace(" ", "").split(","))
+          keep = ("slug", "sport", "wiki", "collegeTables", "position", "checked", "proLast")
+          rows = [{k: p[k] for k in keep if k in p} for p in json.load(open("data/players.json"))["players"] if p.get("slug") in want]
+          blob = base64.b64encode(gzip.compress(json.dumps(rows).encode())).decode()
+          print("NAMED-PLAYERS-BEGIN"); [print(blob[i:i + 1000]) for i in range(0, len(blob), 1000)]; print("NAMED-PLAYERS-END")
+          PY
       - name: Save the refreshed file and report (nothing is committed automatically)
         run: cp data/players.json "$RUNNER_TEMP/refresh-out/players.json"
       - name: Upload the report and the refreshed file
