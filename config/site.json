@@ -277,18 +277,14 @@
       "kind": "want",
       "color": "gold",
       "blurb": "Cards I'm still hunting. If you know where to find one, please get in touch.",
+      "driveFolderName": "Wantlist/Alex Gordon",
       "groups": [
         {
           "slug": "all",
-          "label": "All",
-          "folders": [
-            [
-              "0B9zOOzkfqijNZVdQUkl6Tmx4cVk",
-              "0-J6mN-2-TOH3NFcLVM2aA3A"
-            ]
-          ]
+          "label": "All"
         }
-      ]
+      ],
+      "_help": "Alex Gordon want list, read by the robot from the Drive folder Wantlist / Alex Gordon (a path, since the Alex Gordon collection folder has the same name; Ian, 2026-12-18). Replaced the old shared-link folder."
     }
   ],
   "driveRoot": {

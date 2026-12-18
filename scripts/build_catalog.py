@@ -171,8 +171,20 @@ DUP_FOLDER = re.compile(r"^duplicates?$", re.I)
 
 def images_by_name(get, name, prefer=None, avoid=(), skip=()):
     """All scans in the Drive folder called `name` (found by the robot by name), skipping Sold/Pending/Cut/Extra folders."""
-    q = f"name = '{name.replace(chr(39), chr(92) + chr(39))}' and mimeType = '{FOLDER}' and trashed = false"
-    found = get({"q": q, "fields": "files(id, name, parents)", "supportsAllDrives": "true", "includeItemsFromAllDrives": "true"}).get("files", [])
+    def named(nm):
+        q = f"name = '{nm.replace(chr(39), chr(92) + chr(39))}' and mimeType = '{FOLDER}' and trashed = false"
+        return get({"q": q, "fields": "files(id, name, parents)", "supportsAllDrives": "true", "includeItemsFromAllDrives": "true"}).get("files", [])
+    if "/" in name:
+        # A path ("Wantlist/Alex Gordon"): the folder with the last name that sits inside a folder with the name before
+        # it, for a folder whose own name is shared with another collection (the Alex Gordon collection).
+        parts = [p.strip() for p in name.split("/") if p.strip()]
+        found = named(parts[0])
+        for part in parts[1:]:
+            found = [k for f in found for k in drive_children(get, f["id"])
+                     if k["mimeType"] == FOLDER and k["name"].strip().lower() == part.lower()]
+        avoid = ()
+    else:
+        found = named(name)
     if len(found) > 1 and avoid:
         # A subfolder of another collection with the same name (e.g. "Kansas City Royals" inside "Jermaine Dye") isn't
         # this collection's folder: drop folders whose parent is another collection's folder.
@@ -216,6 +228,9 @@ def sections_from_config(cfg):
     out, get = [], drive_session()
     # Every collection's folder name, so a same-named subfolder inside another collection is never mistaken for it.
     others = {n.strip().lower() for x in cfg["sections"] for n in ([x["driveFolderName"]] if isinstance(x.get("driveFolderName"), str) else x.get("driveFolderName") or [])}
+    # A path name ("Wantlist/Alex Gordon") counts by its top folder: a same-named folder inside it ("Alex Gordon") is
+    # never another collection's folder.
+    others = {n.split("/")[0].strip() for n in others}
     _refs.extend(images_by_name(get, REFS_FOLDER))
     for sec in cfg["sections"]:
         if sec.get("driveFolderName"):

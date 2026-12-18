@@ -23,6 +23,7 @@ address to the site.
 
 Cards come from Google Drive file names (`scripts/build_catalog.py` → `data/catalog.json`); `scripts/split_catalog.py` writes the small
 `data/site.json` (settings, collections, photos) that the first screen needs.
+A collection's `driveFolderName` is a folder the robot finds by name; a path such as `Wantlist/Alex Gordon` (the Want List page) picks a folder inside another, for a name shared with another collection.
 
 ### Pages (hash routes in `assets/app.js`, the `route()` function near the end of the file)
 
