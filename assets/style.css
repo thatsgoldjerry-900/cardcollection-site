@@ -1946,3 +1946,10 @@ select[hidden]{display:none}
 .faq-q{padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .faq-q h2{font-size:17px;margin:0 0 6px}.faq-q p{margin:0;line-height:1.55}
 .pros-more{margin-top:12px}
+/* Nebraska Huskers in MLB: the League Level filter and the Coming Soon box (Ian, 2026-12-18) */
+.pros-lvl{margin:14px 0 4px}
+.pros-lvl .chip{text-decoration:none;display:inline-flex;gap:6px;align-items:baseline}
+.pros-lvl .chip small{font-size:11px;opacity:.8}
+.pros-soon{margin:16px 0;padding:16px 18px;background:var(--panel);border:1px dashed var(--line);border-left:3px solid var(--husker);border-radius:10px}
+.pros-soon b{font-size:16px}
+.pros-soon p{margin:6px 0 0;color:var(--mu)}

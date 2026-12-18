@@ -35,6 +35,7 @@ A collection's `driveFolderName` is a folder the robot finds by name; a path suc
 | `#/nfl-huskers` | `hub` | same lists, `players.json` |
 | `#/nfl-teams[/<team>]` | `nflTeams` | `nfl-teams.json`, `team-years.json`, `logos.json` ("era") |
 | `#/huskers-in-the-nfl`, `#/husker-faq` (Private Pages until Ian approves; no real address or sitemap entry yet) | `prosPage`, `faqPage` (answers from `prosFacts`/`prosQA`, counted at runtime) | the private lists, `players.json` (proLast, NFL draft line, positions), `hall-of-fame.json` ("pro"), `team-years.json` ("drafts"), `positions.json`, `nfl-teams.json` |
+| `#/huskers-in-mlb`, `#/huskers-in-mlb/minors` (Private Pages until Ian approves) | `mlbPage` (facts from `mlbFacts`, FAQ answers `mlbQA`, also shown in `#/husker-faq`) | the MLB list (Ian's "MLB Teams" column first, else Wikipedia Teams lines), `players.json` (MLB debut, stats, awards), `logos.json` clubs, `positions.json`; the minors view reads a future `baseball-minors` list (`MINOR_LIST`) and shows Coming Soon until it exists |
 | `#/player/<slug>` | `player` | `players.json`, `hall-of-fame.json`, `card-text.json`, `catalog.json`, `logos.json`, `team-years.json`, `nfl-teams.json`, the private lists (ProBallers ids, notes) |
 | `#/player-cards/<slug>`, `#/set/<id>`, `#/letters[/<id>]` | `playerCardsPage`, `setPage`, `allLettersPage` | `catalog.json` |
 | `#/rainbow/<id>`, `#/chase/<slug>` | `rainbow`, `chasePage` | `rainbow-wants.json`, `chases.json`, `data/tcdb/*.json` |

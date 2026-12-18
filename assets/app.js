@@ -12,7 +12,7 @@
   // Private pages (Ian, 2026-12-10): Cracked Ice, Precious Metal Gems and Site Completeness stay out of menus and answer "not found" until
   // the Data saver button is tapped 5 times quickly on this device (tap 5 times again to lock). Hides them from visitors; it is not security.
   let PRIV = false; try { PRIV = localStorage.getItem("priv") === "1"; } catch (e) {}
-  const PRIV_PAGES = new Set(["chase/cracked-ice", "chase/precious-metal-gems", "tracker", "huskers-in-the-nfl", "husker-faq"]);   // the NFL Huskers main page and FAQ: private until Ian says they are done (2026-12-18)
+  const PRIV_PAGES = new Set(["chase/cracked-ice", "chase/precious-metal-gems", "tracker", "huskers-in-the-nfl", "husker-faq", "huskers-in-mlb"]);   // the NFL Huskers main page and FAQ: private until Ian says they are done (2026-12-18)
   const img = (id, rk, w) => imgSrc(id, rk, SAVER ? Math.round(w * 0.6) : w);
 
   let DATA, SECTIONS, NEW_CUTOFF, CARDS = [];
@@ -539,7 +539,7 @@
       if (!r.ok || $('#dd-menu a[data-s="checklist"]')) return;
       $("#dd-menu").insertAdjacentHTML("beforeend", `${CK_PAGES.map((x, k) => `<a href="#/checklist${x.path}" data-s="checklist${x.path}"${k === 0 ? ' class="sep"' : ""}>${x.label}</a>`).join("")}
         <a href="#/nfl-huskers" data-s="nfl-huskers" class="sep">Husker Bios</a>
-        <a href="#/nfl-teams" data-s="nfl-teams">Huskers by NFL Team</a>${PRIV ? `<a href="#/huskers-in-the-nfl" data-s="huskers-in-the-nfl">Nebraska Huskers in the NFL</a><a href="#/husker-faq" data-s="husker-faq">Husker Pros FAQ</a>` : ""}`);
+        <a href="#/nfl-teams" data-s="nfl-teams">Huskers by NFL Team</a>${PRIV ? `<a href="#/huskers-in-the-nfl" data-s="huskers-in-the-nfl">Nebraska Huskers in the NFL</a><a href="#/huskers-in-mlb" data-s="huskers-in-mlb">Nebraska Huskers in MLB</a><a href="#/husker-faq" data-s="husker-faq">Husker Pros FAQ</a>` : ""}`);
       setNav(NAV_NOW);
     }).catch(() => {});
   }
@@ -617,7 +617,7 @@
     const now = Date.now(); saverTaps = saverTaps.filter((x) => now - x < 2500); saverTaps.push(now);
     if (saverTaps.length >= 5) {   // the 4 earlier taps toggled Data saver back to where it started, so this one only flips the private pages
       saverTaps = []; PRIV = !PRIV; try { localStorage.setItem("priv", PRIV ? "1" : "0"); } catch (e) {}
-      toast(PRIV ? "Private Pages On" : "Private Pages Off"); setTimeout(() => { if (!PRIV && /^#\/(chase\/(cracked-ice|precious-metal-gems)|tracker|huskers-in-the-nfl|husker-faq)/.test(location.hash)) location.hash = "#/"; location.reload(); }, 700);
+      toast(PRIV ? "Private Pages On" : "Private Pages Off"); setTimeout(() => { if (!PRIV && /^#\/(chase\/(cracked-ice|precious-metal-gems)|tracker|huskers-in-the-nfl|husker-faq|huskers-in-mlb)/.test(location.hash)) location.hash = "#/"; location.reload(); }, 700);
       return;
     }
     setSaver(!SAVER);
@@ -1937,11 +1937,121 @@
   const ii0 = (x) => ((PLAYERS && PLAYERS.players) || []).find((p) => p.slug === x.slug) || {};
   function faqPage() {
     setTitle("Husker Pros FAQ");
-    prosLoad((F, teams) => {
+    prosLoad((F, teams) => mlbLoad((M) => {
       $("#app").innerHTML = `<div class="wrap pros c-husker"><a class="back" href="#/huskers-in-the-nfl">← Nebraska Huskers in the NFL</a>
         <div class="c-head"><div class="kick">Nebraska Huskers in the NFL</div><div class="c-title"><h1>Husker Pros FAQ</h1><div class="c-logos" id="c-logos"></div></div>
           <p>Common questions about Nebraska Cornhuskers in the NFL and other pro leagues. The answers are counted from this site's lists and player pages, so they update when the lists do.</p></div>
-        <div class="faq">${qaHTML(prosQA(F, teams))}</div></div>`;
+        <h2 class="more-h">Huskers in the NFL</h2><div class="faq">${qaHTML(prosQA(F, teams))}</div>
+        <h2 class="more-h" id="mlb-faq">Huskers in MLB</h2><div class="faq">${qaHTML(mlbQA(M))}</div></div>`;
+      drawLogos("husker-football");
+      if (/mlb/.test(location.search + location.hash)) document.getElementById("mlb-faq")?.scrollIntoView();
+    }, true));
+  }
+  /* Nebraska Huskers in MLB (#/huskers-in-mlb, Ian 2026-12-18): the baseball twin of the NFL page, private until Ian says it is done (PRIV_PAGES).
+     Everything is counted at runtime from the MLB list and players.json (Wikipedia's MLB debut, statistics, teams and awards lines).
+     MLB stints come from Ian's checklist "MLB Teams" column first (sheetTeams), else Wikipedia's Teams lines for major-league clubs.
+     The League Level filter has Minor Leagues ready for a future list (MINOR_LIST, add it to SPORT_LISTS when it exists); until then it says Coming Soon. */
+  const MINOR_LIST = "baseball-minors";
+  const MLB_FRANCHISE = { "Montreal Expos": "Washington Nationals", "Cleveland Indians": "Cleveland Guardians", "Florida Marlins": "Miami Marlins", "Tampa Bay Devil Rays": "Tampa Bay Rays",
+    "Anaheim Angels": "Los Angeles Angels", "California Angels": "Los Angeles Angels", "Oakland Athletics": "Athletics", "Kansas City Athletics": "Athletics", "Philadelphia Athletics": "Athletics",
+    "Houston Colt .45s": "Houston Astros", "Seattle Pilots": "Milwaukee Brewers", "St. Louis Browns": "Baltimore Orioles", "Brooklyn Dodgers": "Los Angeles Dodgers",
+    "New York Giants": "San Francisco Giants", "Boston Braves": "Atlanta Braves", "Milwaukee Braves": "Atlanta Braves", "Los Angeles Angels of Anaheim": "Los Angeles Angels" };
+  const MLB_CLUBS = new Set(["Arizona Diamondbacks", "Atlanta Braves", "Baltimore Orioles", "Boston Red Sox", "Chicago Cubs", "Chicago White Sox", "Cincinnati Reds", "Cleveland Guardians",
+    "Colorado Rockies", "Detroit Tigers", "Houston Astros", "Kansas City Royals", "Los Angeles Angels", "Los Angeles Dodgers", "Miami Marlins", "Milwaukee Brewers", "Minnesota Twins",
+    "New York Mets", "New York Yankees", "Athletics", "Philadelphia Phillies", "Pittsburgh Pirates", "San Diego Padres", "San Francisco Giants", "Seattle Mariners", "St. Louis Cardinals",
+    "Tampa Bay Rays", "Texas Rangers", "Toronto Blue Jays", "Washington Nationals", "Washington Senators", ...Object.keys(MLB_FRANCHISE)]);
+  const BB_POS = { C: "Catcher", "1B": "First baseman", "2B": "Second baseman", "3B": "Third baseman", SS: "Shortstop", OF: "Outfielder", P: "Pitcher", CO: "Coach" };
+  const POS_PLURAL_BB = { C: "Catchers", "1B": "First Basemen", "2B": "Second Basemen", "3B": "Third Basemen", SS: "Shortstops", OF: "Outfielders", P: "Pitchers" };
+  function mlbFacts() {
+    const all = allPlayers(), on = (l) => all.filter((x) => x.listSlug === l), mlb = on("baseball-mlb"), minors = on(MINOR_LIST), cy = new Date().getFullYear();
+    const sec = (x) => (ii0(x).wiki || {}).sections || {};
+    const row1 = (x, key) => { const r = (sec(x)[key] || [])[0]; return r ? r.join(" ") : ""; };
+    const stat = (x, k) => { for (const [key, rows] of Object.entries(sec(x))) if (/^MLB statistics/.test(key)) { const r = rows.find((q) => q[0] === k); if (r) return r[1]; } return ""; };
+    const num = (v) => { const n = parseFloat(String(v).replace(/,/g, "")); return isNaN(n) ? 0 : n; };
+    const stints = (x) => {
+      const sheet = x.chkTeams ? sheetTeams(x.chkTeams, (SPORTLOGOS || {}).teams).map((t) => ({ club: t.full, yrs: t.yrs })) : [];
+      if (sheet.length) return sheet;
+      return (sec(x).Teams || []).map((r) => String(r[0] || "")).map((e) => { const m = e.match(/^(.*?)\s*\(([^)]*)\)/); return m ? { club: m[1].trim(), yrs: m[2] } : null; })
+        .filter((t) => t && MLB_CLUBS.has(t.club));
+    };
+    const ST = new Map(mlb.map((x) => [x.slug, stints(x)]));
+    const yearsOf = (x) => (ST.get(x.slug) || []).flatMap((t) => stintYears(t.yrs));
+    const season = Math.min(cy, Math.max(0, ...mlb.flatMap(yearsOf)));
+    const clubsIn = (x, y) => (ST.get(x.slug) || []).filter((t) => stintYears(t.yrs).includes(y)).map((t) => t.club);
+    const when = (s) => { const m = s.match(/^([A-Z][a-z]+ \d{1,2}, (\d{4})),?\s*(?:for the (.*))?$/); return m ? { date: m[1], y: +m[2], t: +new Date(m[1]) || 0, club: m[3] || "" } : null; };
+    const debut = (x) => when(row1(x, "MLB debut")), last = (x) => when(row1(x, "Last MLB appearance"));
+    const debuts = mlb.map((x) => ({ x, d: debut(x) })).filter((e) => e.d).sort((a, b) => a.d.t - b.d.t);
+    const lead = (k) => mlb.map((x) => ({ x, n: num(stat(x, k)), v: stat(x, k) })).filter((e) => e.n > 0).sort((a, b) => b.n - a.n || a.x.name.localeCompare(b.x.name));
+    const wins = mlb.map((x) => { const m = stat(x, "Win–loss record").match(/(\d+)\s*[–-]\s*(\d+)/); return m ? { x, n: +m[1], v: m[1] + "–" + m[2] } : null; })
+      .filter((e) => e && e.n > 0).sort((a, b) => b.n - a.n || a.x.name.localeCompare(b.x.name));
+    const awards = (x) => (sec(x)["Career highlights and awards"] || []).map((r) => String(r[0] || ""));
+    const award = (re) => mlb.map((x) => { const a = awards(x).find((l) => re.test(l)); return a ? { x, yrs: (a.match(/\(([^)]*)\)/) || [])[1] || "", n: +(a.match(/^(\d+)×/) || [0, 1])[1] } : null; })
+      .filter(Boolean).sort((a, b) => b.n - a.n || String(a.yrs).localeCompare(String(b.yrs)));
+    const clubCount = new Map(); mlb.forEach((x) => new Set((ST.get(x.slug) || []).map((t) => MLB_FRANCHISE[t.club] || t.club)).forEach((c) => clubCount.set(c, (clubCount.get(c) || 0) + 1)));
+    const posCount = new Map(); mlb.forEach((x) => posOf(x.name, "baseball").filter((g) => g !== "CO").forEach((g) => posCount.set(g, (posCount.get(g) || 0) + 1)));
+    const span = debuts.map((e) => { const l = last(e.x); const end = l ? l.y : yearsOf(e.x).includes(cy) || /present/.test(JSON.stringify(ST.get(e.x.slug))) ? cy : 0; return end ? { x: e.x, n: end - e.d.y + 1, a: e.d.y, b: end } : null; })
+      .filter(Boolean).sort((a, b) => b.n - a.n || a.a - b.a);
+    return { all, mlb, minors, season, clubsIn, now: mlb.filter((x) => clubsIn(x, season).length), debuts, hr: lead("Home runs"), so: lead("Strikeouts"), wins, span,
+      allStar: award(/^(\d+× )?All-Star/), ws: award(/^(\d+× )?World Series champion/), roy: award(/Rookie of the Year/), gg: award(/^(\d+× )?Gold Glove/),
+      clubs: [...clubCount].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])), positions: [...posCount].sort((a, b) => b[1] - a[1]),
+      have: (l) => l.filter((x) => x.have).length, posTxt: (x) => posOf(x.name, "baseball").filter((g) => g !== "CO").map((g) => BB_POS[g] || g).join(", ") };
+  }
+  function mlbLoad(then, quiet) {
+    if (!quiet) setNav("huskers-in-mlb");
+    loadHub(() => Promise.all([sportLogosData(), new Promise((ok) => loadPositions(ok))]).then(() => then(mlbFacts())), false);
+  }
+  function mlbQA(M) {
+    const qa = [], yr = (e) => (e.yrs ? ` (${esc(e.yrs)})` : "");
+    qa.push(["How Many Nebraska Huskers Have Played in MLB?", `<b>${fmt(M.mlb.length)}</b> Nebraska Cornhuskers have played in the major leagues. The <a href="#/checklist/mlb">MLB list</a> names every one, and each has a bio page.`]);
+    if (M.now.length) qa.push(["Which Huskers Are in MLB Right Now?", `<b>${fmt(M.now.length)}</b> Huskers were with a major-league club in the ${M.season} season: ${andList(M.now.slice().sort((a, b) => a.name.localeCompare(b.name)).map((x) => `${plink(x)} (${esc(M.clubsIn(x, M.season).join(", "))})`))}.`]);
+    if (M.debuts.length) { const f = M.debuts[0], n = M.debuts[M.debuts.length - 1];
+      qa.push(["Who Was the First Husker to Play in MLB?", `${plink(f.x)}, who debuted on ${esc(f.d.date)}${f.d.club ? ` for the ${esc(f.d.club)}` : ""}. The most recent Husker to debut is ${plink(n.x)}, on ${esc(n.d.date)}${n.d.club ? ` for the ${esc(n.d.club)}` : ""}.`]); }
+    if (M.hr.length) { const t = M.hr.slice(0, 4); qa.push(["Which Husker Has Hit the Most MLB Home Runs?", `${plink(t[0].x)}, with <b>${fmt(t[0].n)}</b>. Next come ${andList(t.slice(1).map((e) => `${plink(e.x)} (${fmt(e.n)})`))}.`]); }
+    if (M.wins.length) { const t = M.wins.slice(0, 4); qa.push(["Which Husker Pitcher Has the Most MLB Wins?", `${plink(t[0].x)}, with <b>${fmt(t[0].n)}</b> wins (${t[0].v}). Next come ${andList(t.slice(1).map((e) => `${plink(e.x)} (${fmt(e.n)})`))}.`
+      + (M.so.length ? ` The strikeout leader is ${plink(M.so[0].x)}, with <b>${fmt(M.so[0].n)}</b>.` : "")]); }
+    if (M.allStar.length) qa.push(["Which Huskers Have Been MLB All-Stars?", `<b>${M.allStar.length}</b> Huskers: ${andList(M.allStar.map((e) => `${plink(e.x)}${yr(e)}`))}.`]);
+    if (M.ws.length) qa.push(["Which Huskers Have Won the World Series?", `<b>${M.ws.length}</b> Huskers: ${andList(M.ws.map((e) => `${plink(e.x)}${yr(e)}`))}.`
+      + (M.gg.length ? ` ${andList(M.gg.map((e) => plink(e.x)))} won Gold Glove Awards${M.roy.length ? `, and ${andList(M.roy.map((e) => `${plink(e.x)}${yr(e)}`))} ${M.roy.length === 1 ? "was" : "were"} Rookie of the Year` : ""}.` : "")]);
+    if (M.clubs.length) { const t = M.clubs.slice(0, 4); qa.push(["Which MLB Team Has Had the Most Huskers?", `The ${esc(t[0][0])}, with <b>${fmt(t[0][1])}</b> Huskers, counting the team's past names. Next are the ${andList(t.slice(1).map(([c, n]) => `${esc(c)} (${fmt(n)})`))}.`]); }
+    if (M.positions.length) qa.push(["Which Position Has Sent the Most Huskers to MLB?", `${POS_PLURAL_BB[M.positions[0][0]] || M.positions[0][0]}: <b>${fmt(M.positions[0][1])}</b>. Then ${andList(M.positions.slice(1, 4).map(([g, n]) => `${(POS_PLURAL_BB[g] || g).toLowerCase()} (${fmt(n)})`))}.`]);
+    if (M.span.length) qa.push(["Which Husker Had the Longest MLB Career?", `${plink(M.span[0].x)}: <b>${M.span[0].n}</b> seasons, ${M.span[0].a}–${M.span[0].b}.`]);
+    qa.push(["What About Huskers in the Minor Leagues?", M.minors.length ? `<b>${fmt(M.minors.length)}</b> more Huskers played in the minor leagues without reaching MLB. Pick Minor Leagues on the <a href="#/huskers-in-mlb/minors">Huskers in MLB</a> page to see them.`
+      : `A list of the Huskers who played in the minor leagues without reaching MLB is coming. For now, the major leaguers' minor-league years are on their bio pages.`]);
+    qa.push(["How Many of These Huskers' Autographs Do I Have?", `<b>${fmt(M.have(M.mlb))}</b> of the ${fmt(M.mlb.length)} Huskers who played in MLB (${Math.round((M.have(M.mlb) / (M.mlb.length || 1)) * 100)}%). The <a href="#/checklist/mlb">MLB list</a> shows who I still need.`]);
+    return qa;
+  }
+  function mlbPage(level) {
+    const minor = level === "minors";
+    setTitle(minor ? "Nebraska Huskers in the Minor Leagues" : "Nebraska Huskers in MLB");
+    mlbLoad((M) => {
+      const card = (x, sub) => `<a class="pm" href="#/player/${x.slug}">${pmPh(pmScan(x, x.sport), x.slug)}<span class="pm-t"><b>${esc(x.name)}${hofMarks(x)}</b>${sub ? `<small>${sub}</small>` : ""}</span><span class="pm-go">→</span></a>`;
+      const tile = (href, n, t) => href ? `<a class="pros-tile" href="${href}"><b>${fmt(n)}</b><span>${t}</span></a>` : `<div class="pros-tile"><b>${fmt(n)}</b><span>${t}</span></div>`;
+      const sect = (h, rows, sub) => rows.length ? `<h2 class="more-h">${h}</h2><div class="pm-list">${rows.map((e) => card(e.x || e, sub(e))).join("")}</div>` : "";
+      const qa = mlbQA(M);
+      const levels = `<div class="chips pros-lvl" role="group" aria-label="League Level">${[["", "Major Leagues", M.mlb.length], ["minors", "Minor Leagues", M.minors.length]]
+        .map(([k, t, n]) => `<a class="chip" href="#/huskers-in-mlb${k ? "/" + k : ""}" aria-pressed="${(k === "minors") === minor}">${t} <small>${n ? fmt(n) : "Coming Soon"}</small></a>`).join("")}</div>`;
+      const body = minor
+        ? (M.minors.length ? `<div class="pros-tiles">${tile("", M.minors.length, "Played in the Minor Leagues")}${tile("", M.have(M.minors), "Autographs I Have")}</div>
+            ${sect(`Huskers in the Minor Leagues · ${fmt(M.minors.length)}`, M.minors.slice().sort((a, b) => a.name.localeCompare(b.name)), (x) => esc(M.posTxt(x)))}`
+          : `<div class="pros-soon"><b>Coming Soon</b><p>A list of every Husker who played in the minor leagues without reaching MLB is being built. Until then, the
+              ${fmt(M.mlb.length)} major leaguers' minor-league years are on their bio pages, and the <a href="#/huskers-in-mlb">Major Leagues</a> view has all of them.</p></div>`)
+        : `<div class="pros-tiles">${tile("#/checklist/mlb", M.mlb.length, "Played in MLB")}${M.now.length ? tile("", M.now.length, `In MLB in ${M.season}`) : ""}
+            ${M.allStar.length ? tile("", M.allStar.length, "All-Stars") : ""}${M.ws.length ? tile("", M.ws.length, "World Series Champions") : ""}${tile("#/checklist/mlb", M.have(M.mlb), "Autographs I Have")}</div>
+          ${sect(`Huskers in MLB in ${M.season} · ${fmt(M.now.length)}`, M.now, (x) => esc([M.posTxt(x), M.clubsIn(x, M.season).map((c) => c.replace(/^(?:\S+ )+(?=(?:Red Sox|White Sox|Blue Jays)$)|^(?:\S+ )+(?=\S+$)/, "")).join(", ")].filter(Boolean).join(" · ")))}
+          ${sect("Most Recent MLB Debuts", M.debuts.slice(-5).reverse(), (e) => `Debuted ${esc(e.d.date)}`)}
+          ${sect("Most MLB Home Runs by a Husker", M.hr.slice(0, 10), (e) => `${fmt(e.n)} home runs`)}
+          ${sect("Most MLB Wins by a Husker", M.wins.slice(0, 10), (e) => `${fmt(e.n)} wins · ${e.v}`)}
+          ${sect("MLB All-Stars", M.allStar, (e) => `${e.n > 1 ? e.n + "× " : ""}All-Star${e.yrs ? " · " + esc(e.yrs) : ""}`)}
+          ${sect("World Series Champions", M.ws, (e) => `Won ${esc(e.yrs)}`)}
+          <h2 class="more-h">Questions</h2><div class="faq">${qaHTML(qa.slice(0, 3))}</div><p class="pros-more"><a class="btn" href="#/husker-faq?mlb">More Questions and Answers →</a></p>`;
+      $("#app").innerHTML = `<div class="wrap pros c-husker">
+        <div class="c-head"><div class="kick">Nebraska Cornhuskers</div><div class="c-title"><h1>${minor ? "Nebraska Huskers in the Minor Leagues" : "Nebraska Huskers in MLB"}</h1><div class="c-logos" id="c-logos"></div></div>
+          <p>Every Nebraska Cornhusker who made it to Major League Baseball, with the ones playing now, the home run and pitching leaders, the All-Stars and the World Series champions.
+          Each has a bio page with his career, stats and autographs, and the numbers here are counted from my lists, so they stay current.</p></div>
+        ${levels}${body}
+        <h2 class="more-h">Explore</h2><div class="pros-go"><a href="#/checklist/mlb"><b>MLB Huskers Autograph List</b><span>One autograph of every Husker who played in the major leagues.</span></a>
+          <a href="#/nfl-huskers"><b>Husker Bios</b><span>A page for every Husker who made the pros, with careers, stats, timelines and autographs.</span></a>
+          <a href="#/huskers-in-the-nfl"><b>Nebraska Huskers in the NFL</b><span>The Huskers in pro football: who is playing now, the draft, games leaders and the Hall of Fame.</span></a></div></div>`;
       drawLogos("husker-football");
     });
   }
@@ -4118,6 +4228,7 @@ ${scanBox}
     else if (a === "tracker") trackerPage();
     else if (a === "huskers-in-the-nfl") prosPage();
     else if (a === "husker-faq") faqPage();
+    else if (a === "huskers-in-mlb") mlbPage(b);
     else if (a === "stats") (b === "players" ? statsPlayers() : statsPage());
     else if (a === "rainbow") rainbow(b);
     else if (a === "chase") chasePage(b);
