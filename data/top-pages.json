@@ -1,116 +1,156 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-18",
  "days": 30,
- "total": 530,
+ "total": 848,
  "pages": [
   {
    "path": "/",
    "title": "IanBadeer.com",
-   "count": 156
+   "count": 253
   },
   {
    "path": "/c/royals",
    "title": "Kansas City Royals · IanBadeer.com",
-   "count": 46
+   "count": 64
   },
   {
    "path": "/c/alex-gordon",
    "title": "Alex Gordon · IanBadeer.com",
-   "count": 29
+   "count": 47
   },
   {
    "path": "/c/husker-football",
    "title": "Nebraska Football Cards & Autos · IanBadeer.com",
-   "count": 24
-  },
-  {
-   "path": "/cards",
-   "title": "IanBadeer.com",
-   "count": 20
+   "count": 42
   },
   {
    "path": "/checklist",
    "title": "NFL Tier 1 Huskers Autograph List · IanBadeer.com",
-   "count": 20
+   "count": 39
   },
   {
    "path": "/c/want-list",
    "title": "Want List · IanBadeer.com",
-   "count": 18
+   "count": 36
+  },
+  {
+   "path": "/cards",
+   "title": "IanBadeer.com",
+   "count": 34
   },
   {
    "path": "/husker-bios",
    "title": "Husker Bios · IanBadeer.com",
-   "count": 16
-  },
-  {
-   "path": "/customs",
-   "title": "Custom Cards · IanBadeer.com",
-   "count": 15
-  },
-  {
-   "path": "/c/jermaine-dye",
-   "title": "Jermaine Dye · IanBadeer.com",
-   "count": 15
+   "count": 28
   },
   {
    "path": "/duplicates",
    "title": "Duplicates · IanBadeer.com",
-   "count": 13
+   "count": 23
+  },
+  {
+   "path": "/c/jermaine-dye",
+   "title": "Jermaine Dye · IanBadeer.com",
+   "count": 23
+  },
+  {
+   "path": "/customs",
+   "title": "Custom Cards · IanBadeer.com",
+   "count": 21
   },
   {
    "path": "/c/lions",
    "title": "Detroit Lions · IanBadeer.com",
-   "count": 10
-  },
-  {
-   "path": "/nfl-teams",
-   "title": "Custom Cards · IanBadeer.com",
-   "count": 7
-  },
-  {
-   "path": "/theater",
-   "title": "Highlight Theater · IanBadeer.com",
-   "count": 7
-  },
-  {
-   "path": "/recent",
-   "title": "Recent Additions · IanBadeer.com",
-   "count": 7
-  },
-  {
-   "path": "/checklist/tier-3",
-   "title": "NFL Tier 3 Huskers Autograph List · IanBadeer.com",
-   "count": 5
-  },
-  {
-   "path": "/c/husker-baseball",
-   "title": "Nebraska Baseball Cards & Autos · IanBadeer.com",
-   "count": 5
-  },
-  {
-   "path": "/media",
-   "title": "Media · IanBadeer.com",
-   "count": 4
-  },
-  {
-   "path": "/checklist/mlb",
-   "title": "MLB Huskers Autograph List · IanBadeer.com",
-   "count": 4
+   "count": 19
   },
   {
    "path": "/checklist/tier-2",
    "title": "NFL Tier 2 Huskers Autograph List · IanBadeer.com",
-   "count": 4
+   "count": 13
+  },
+  {
+   "path": "/checklist/tier-3",
+   "title": "NFL Tier 3 Huskers Autograph List · IanBadeer.com",
+   "count": 12
+  },
+  {
+   "path": "/c/husker-baseball",
+   "title": "Nebraska Baseball Cards & Autos · IanBadeer.com",
+   "count": 11
+  },
+  {
+   "path": "/theater",
+   "title": "Highlight Theater · IanBadeer.com",
+   "count": 11
+  },
+  {
+   "path": "/nfl-teams",
+   "title": "Custom Cards · IanBadeer.com",
+   "count": 10
+  },
+  {
+   "path": "/recent",
+   "title": "Recent Additions · IanBadeer.com",
+   "count": 10
+  },
+  {
+   "path": "/media",
+   "title": "Media · IanBadeer.com",
+   "count": 8
   },
   {
    "path": "/c/husker-other",
    "title": "Nebraska Other Sports Cards & Autos · IanBadeer.com",
-   "count": 4
+   "count": 8
+  },
+  {
+   "path": "/checklist/mlb",
+   "title": "MLB Huskers Autograph List · IanBadeer.com",
+   "count": 7
+  },
+  {
+   "path": "/checklist/nba",
+   "title": "NBA Huskers Autograph List · IanBadeer.com",
+   "count": 5
   },
   {
    "path": "/c/husker-basketball",
    "title": "Nebraska Basketball Cards & Autos · IanBadeer.com",
+   "count": 4
+  },
+  {
+   "path": "/player/emmett-johnson",
+   "title": "Emmett Johnson · IanBadeer.com",
+   "count": 3
+  },
+  {
+   "path": "/player/zach-miller",
+   "title": "Zach Miller · IanBadeer.com",
+   "count": 3
+  },
+  {
+   "path": "/player/don-purcell",
+   "title": "Don Purcell · IanBadeer.com",
+   "count": 3
+  },
+  {
+   "path": "/player/jeff-lee",
+   "title": "Jeff Lee · IanBadeer.com",
+   "count": 3
+  },
+  {
+   "path": "/player/dane-key",
+   "title": "Dane Key · IanBadeer.com",
+   "count": 3
+  },
+  {
+   "path": "/rarest",
+   "title": "Rarest Cards · IanBadeer.com",
+   "count": 3
+  },
+  {
+   "path": "/player/ty-robinson",
+   "title": "Ty Robinson · IanBadeer.com",
    "count": 3
   },
   {
@@ -119,18 +159,48 @@
    "count": 3
   },
   {
+   "path": "/player/willie-amos",
+   "title": "Willie Amos · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/pat-ricketts",
+   "title": "Pat Ricketts · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/deangelo-evans",
+   "title": "DeAngelo Evans · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/george-sauer",
+   "title": "George Sauer · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/corey-cooper",
+   "title": "Corey Cooper · IanBadeer.com",
+   "count": 2
+  },
+  {
    "path": "/player/oliver-martin",
    "title": "Oliver Martin · IanBadeer.com",
    "count": 2
   },
   {
-   "path": "/player/don-purcell",
-   "title": "Don Purcell · IanBadeer.com",
+   "path": "/player/mike-anderson",
+   "title": "Mike Anderson · IanBadeer.com",
    "count": 2
   },
   {
-   "path": "/checklist/nba",
-   "title": "NBA Huskers Autograph List · IanBadeer.com",
+   "path": "/player/wan-dale-robinson",
+   "title": "Wan'Dale Robinson · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/brandon-reilly",
+   "title": "Brandon Reilly · IanBadeer.com",
    "count": 2
   },
   {
@@ -139,13 +209,18 @@
    "count": 2
   },
   {
-   "path": "/player/jeff-lee",
-   "title": "Jeff Lee · IanBadeer.com",
+   "path": "/player/tommi-hill",
+   "title": "Tommi Hill · IanBadeer.com",
    "count": 2
   },
   {
-   "path": "/player/tommi-hill",
-   "title": "Tommi Hill · IanBadeer.com",
+   "path": "/player/joshua-kalu",
+   "title": "Joshua Kalu · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/roger-craig",
+   "title": "Roger Craig · IanBadeer.com",
    "count": 2
   },
   {
@@ -154,104 +229,29 @@
    "count": 2
   },
   {
+   "path": "/player/carl-nicks",
+   "title": "Carl Nicks · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/tyler-hoppes",
+   "title": "Tyler Hoppes · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/deontai-williams",
+   "title": "Deontai Williams · IanBadeer.com",
+   "count": 2
+  },
+  {
    "path": "/player/tamon-lynum",
    "title": "Tamon Lynum · IanBadeer.com",
    "count": 2
   },
   {
-   "path": "/player/dasan-mccullough",
-   "title": "Dasan McCullough · IanBadeer.com",
+   "path": "/player/jahmal-banks",
+   "title": "Jahmal Banks · IanBadeer.com",
    "count": 2
-  },
-  {
-   "path": "/player/dane-key",
-   "title": "Dane Key · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/rarest",
-   "title": "Rarest Cards · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/ty-robinson",
-   "title": "Ty Robinson · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/ray-richards",
-   "title": "Ray Richards · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/guy-chamberlin",
-   "title": "Guy Chamberlin · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/jojo-domann",
-   "title": "JoJo Domann · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/isaiah-neyor",
-   "title": "Isaiah Neyor · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/theater/alex-gordon",
-   "title": "Alex Gordon · Highlight Theater · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/alex-gordon",
-   "title": "Alex Gordon · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/zach-miller",
-   "title": "Zach Miller · IanBadeer.com",
-   "count": 1
-  },
-  {
-   "path": "/player/lloyd-cardwell",
-   "title": "Lloyd Cardwell · IanBadeer.com",
-   "count": 1
-  },
-  {
-   "path": "/player/steve-hokuf",
-   "title": "Steve Hokuf · IanBadeer.com",
-   "count": 1
-  },
-  {
-   "path": "/player/george-sauer",
-   "title": "George Sauer · IanBadeer.com",
-   "count": 1
-  },
-  {
-   "path": "/player/lawrence-ely",
-   "title": "Lawrence Ely · IanBadeer.com",
-   "count": 1
-  },
-  {
-   "path": "/player/frank-collopy",
-   "title": "Frank Collopy · IanBadeer.com",
-   "count": 1
-  },
-  {
-   "path": "/player/bobby-reynolds",
-   "title": "Bobby Reynolds · IanBadeer.com",
-   "count": 1
-  },
-  {
-   "path": "/player/ad-liska",
-   "title": "Ad Liska · IanBadeer.com",
-   "count": 1
-  },
-  {
-   "path": "/player/damon-benning",
-   "title": "Damon Benning · IanBadeer.com",
-   "count": 1
   }
  ]
 }
