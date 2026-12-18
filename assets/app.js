@@ -1868,6 +1868,9 @@
     const posCount = new Map(); t1.forEach((x) => posOf(x.name, "football").filter((g) => g !== "CO").forEach((g) => posCount.set(g, (posCount.get(g) || 0) + 1)));
     return { all, t1, t2, t3, mlb, nba, nfl, season,
       nowNfl: [...t1, ...t2].filter((x) => nflTeamsIn(x, season).length), nflTeamsIn,
+      // Played at least one NFL game this season (null = no season data, so the page keeps one list).
+      playedNow: (x) => { const d = NFLSEASON && +NFLSEASON.season === season && NFLSEASON.players; if (!d) return null; const r = d[x.slug]; return !!(r && (r.games > 0 || r.played)); },
+      seasonGames: (x) => { const r = NFLSEASON && +NFLSEASON.season === season && (NFLSEASON.players || {})[x.slug]; return r && r.games > 0 ? r.games : 0; },
       otherSeason, nowMlb: mlb.filter((x) => lastPro(x) === otherSeason), nowNba: nba.filter((x) => lastPro(x) === otherSeason),
       draftYear, draftClass: picked.filter((e) => e.d.y === draftYear).sort((a, b) => a.d.pick - b.d.pick),
       undraftedClass: drafts.filter((e) => e.d.undrafted && e.d.y === draftYear).sort((a, b) => a.x.name.localeCompare(b.x.name)),
@@ -1876,9 +1879,13 @@
   }
   const plink = (x) => `<a href="#/player/${x.slug}">${esc(x.name)}</a>`;
   const pickTxt = (d) => `${ordN(d.round)} round, ${ordN(d.pick)} overall`;
+  // This season's NFL games per player (data/nfl-season.json, scripts/nfl_season_games.py: Wikipedia infobox totals now minus
+  // before the season opened). {season, players: {slug: {games} or {played}}}; missing file = no split.
+  let NFLSEASON = null;
+  const nflSeasonData = () => NFLSEASON ? Promise.resolve(NFLSEASON) : fetch("data/nfl-season.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => (NFLSEASON = d));
   function prosLoad(then) {
     setNav("huskers-in-the-nfl");
-    loadHub(() => Promise.all([nflTeamData(), new Promise((ok) => loadPositions(ok))]).then(([teams]) => then(prosFacts(teams), teams)), false);
+    loadHub(() => Promise.all([nflTeamData(), new Promise((ok) => loadPositions(ok)), nflSeasonData()]).then(([teams]) => then(prosFacts(teams), teams)), false);
   }
   // The questions, each answered from prosFacts(); the main page shows the first few, the FAQ page all of them.
   function prosQA(F, teams) {
@@ -1887,7 +1894,7 @@
       <b>${fmt(F.t2.length)}</b> made an NFL active roster, preseason roster, injured reserve or practice squad without playing in a game, and <b>${fmt(F.t3.length)}</b>
       more were drafted, went to camp or tried out with an NFL team, or played in another pro league. That makes <b>${fmt(F.nfl.length)}</b> Huskers in pro football.
       The <a href="#/checklist">NFL Tier 1</a>, <a href="#/checklist/tier-2">Tier 2</a> and <a href="#/checklist/tier-3">Tier 3</a> lists name every one.`]);
-    if (F.nowNfl.length) qa.push([`Which Huskers Are in the NFL Right Now?`, `<b>${fmt(F.nowNfl.length)}</b> Huskers were with an NFL team in the ${F.season} season: ${andList(F.nowNfl.slice().sort((a, b) => a.name.localeCompare(b.name)).map(plink))}.`]);
+    if (F.nowNfl.length) qa.push([`Which Huskers Are in the NFL Right Now?`, `<b>${fmt(F.nowNfl.length)}</b> Huskers were with an NFL team in the ${F.season} season: ${andList(F.nowNfl.slice().sort((a, b) => a.name.localeCompare(b.name)).map(plink))}.${F.playedNow(F.nowNfl[0]) === null ? "" : ` <b>${fmt(F.nowNfl.filter(F.playedNow).length)}</b> of them have played in at least one NFL game this season; the others were on a preseason roster, practice squad or injured reserve, or have not played yet.`}`]);
     if (F.draftClass.length || F.undraftedClass.length) qa.push([`Which Huskers Were Picked in the ${F.draftYear} NFL Draft?`,
       (F.draftClass.length ? `${F.draftClass.length === 1 ? "One Husker was" : `<b>${F.draftClass.length}</b> Huskers were`} drafted in ${F.draftYear}: ${andList(F.draftClass.map((e) => `${plink(e.x)} (${pickTxt(e.d)})`))}.` : "")
       + (F.undraftedClass.length ? ` ${andList(F.undraftedClass.map((e) => plink(e.x)))} signed as undrafted free agent${F.undraftedClass.length === 1 ? "" : "s"}.` : "")]);
@@ -1923,7 +1930,13 @@
           went to camp or played in another pro league, plus the Huskers who played professionally in MLB and the NBA. Each has a bio page, and the numbers here are counted from my lists, so they stay current.</p></div>
         <div class="pros-tiles">${tile("#/checklist", F.t1.length, "Played in NFL Games")}${tile("#/checklist/tier-2", F.t2.length, "Made an NFL Roster or Practice Squad")}
           ${tile("#/checklist/tier-3", F.t3.length, "Drafted, in Camp or in Other Pro Leagues")}${tile("#/checklist/mlb", F.mlb.length, "Played in MLB")}${tile("#/checklist/nba", F.nba.length, "Played in the NBA")}</div>
-        ${F.nowNfl.length ? `<h2 class="more-h">Huskers in the NFL in ${F.season} · ${fmt(F.nowNfl.length)}</h2><div class="pm-list">${F.nowNfl.map((x) => card(x, esc([ii0(x).position, F.nflTeamsIn(x, F.season).map((t) => { const e = (t.eras || []).find((r) => F.season >= r[1] && F.season <= r[2]); return (e ? e[0] : t.name).split(" ").pop(); }).join(", ")].filter(Boolean).join(" · ")))).join("")}</div>` : ""}
+        ${(() => { if (!F.nowNfl.length) return "";
+          const sub = (x) => esc([ii0(x).position, F.nflTeamsIn(x, F.season).map((t) => { const e = (t.eras || []).find((r) => F.season >= r[1] && F.season <= r[2]); return (e ? e[0] : t.name).split(" ").pop(); }).join(", "), F.seasonGames(x) ? `${F.seasonGames(x)} game${F.seasonGames(x) === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · "));
+          const list = (h, xs) => xs.length ? `<h2 class="more-h">${h} · ${fmt(xs.length)}</h2><div class="pm-list">${xs.map((x) => card(x, sub(x))).join("")}</div>` : "";
+          if (F.playedNow(F.nowNfl[0]) === null) return list(`Huskers in the NFL in ${F.season}`, F.nowNfl);
+          const played = F.nowNfl.filter(F.playedNow).sort((a, b) => F.seasonGames(b) - F.seasonGames(a));
+          return list(`Played in the NFL in ${F.season}`, played) + list(`Also With an NFL Team in ${F.season}`, F.nowNfl.filter((x) => !F.playedNow(x)))
+            + `<p class="note">The second list is everyone else with an NFL team this season: preseason, practice squad, injured reserve or not yet in a game. Games this season are from Wikipedia.</p>`; })()}
         ${F.draftClass.length ? `<h2 class="more-h">${F.draftYear} NFL Draft</h2><div class="pm-list">${F.draftClass.map((e) => card(e.x, pickTxt(e.d))).join("")}</div>` : ""}
         ${F.byGames.length ? `<h2 class="more-h">Most NFL Games by a Husker</h2><div class="pm-list">${F.byGames.slice(0, 10).map((x) => card(x, `${fmt(F.games(x))} games`)).join("")}</div>` : ""}
         ${F.proHof.length ? `<h2 class="more-h">Pro Football Hall of Fame</h2><div class="pm-list">${F.proHof.map((e) => card(e.x, `Inducted ${e.y}`)).join("")}</div>` : ""}
