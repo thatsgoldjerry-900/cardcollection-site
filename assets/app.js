@@ -1832,13 +1832,28 @@
     LB: "Linebackers", DB: "Defensive Backs", "K/P/LS": "Kickers, Punters and Long Snappers" };
   const ordN = (n) => n + (/1[123]$/.test(n) ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
   const andList = (a) => (a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
-  function prosFacts() {
+  // The NFL teams a player was on in a given season, from the same stints as Huskers by NFL Team (Wikipedia career history, Ian's notes,
+  // Pro Football Archives), so CFL, USFL, XFL and UFL years never count as NFL years (Ian, 2026-12-18).
+  const stintYears = (s) => { const cy = new Date().getFullYear(), out = [];
+    for (const m of String(s || "").replace(/present/gi, String(cy)).matchAll(/((?:19|20)\d{2})(?:\s*[–—-]\s*((?:19|20)\d{2}))?/g)) { const a = +m[1], b = m[2] ? +m[2] : a; for (let y = a; y <= b && y - a < 30; y++) out.push(y); }
+    return out; };
+  function nflSeasons(teams) {
+    const by = new Map(); if (!teams || !teams.length) return by;
+    const idx = teamIndex(teams);
+    teams.forEach((t) => (idx[t.slug] || []).forEach((e) => stintYears(e.yrs).forEach((y) => {
+      const k = e.x.slug + "|" + y; if (!by.has(k)) by.set(k, []); if (!by.get(k).includes(t)) by.get(k).push(t); })));
+    return by;
+  }
+  function prosFacts(teams) {
     const all = allPlayers(), info = new Map(((PLAYERS && PLAYERS.players) || []).map((p) => [p.slug, p]));
     const on = (l) => all.filter((x) => x.listSlug === l);
     const t1 = on("nfl-tier-1-huskers"), t2 = on("nfl-tier-2-huskers"), t3 = on("pro-football-huskers"), mlb = on("baseball-mlb"), nba = on("basketball-nba");
     const nfl = [...t1, ...t2, ...t3], ii = (x) => info.get(x.slug) || {};
     const lastPro = (x) => +ii(x).proLast || 0;
-    const season = Math.min(new Date().getFullYear(), Math.max(0, ...all.map(lastPro)));
+    const nflBy = nflSeasons(teams), nflYears = [...nflBy.keys()].map((k) => +k.split("|")[1]);
+    const season = Math.min(new Date().getFullYear(), Math.max(0, ...nflYears));
+    const nflTeamsIn = (x, y) => nflBy.get(x.slug + "|" + y) || [];
+    const otherSeason = Math.min(new Date().getFullYear(), Math.max(0, ...[...mlb, ...nba].map(lastPro)));
     // The NFL draft line from the player's Wikipedia box ("2010: 1st round, 2nd overall pick"), else Pro Football Archives (data/team-years.json "drafts").
     const draftOf = (x) => { const r = Object.values((ii(x).wiki || {}).sections || {}).flat().find((q) => q.length === 2 && q[0] === "NFL draft");
       const s = (r && r[1]) || TEAMDRAFTS[x.slug] || ""; const m = s.match(/^((?:19|20)\d{2})\b\s*:?\s*(.*)$/); if (!m) return null;
@@ -1852,7 +1867,8 @@
     const proHof = Object.entries(PROHOF || {}).map(([slug, y]) => ({ x: all.find((p) => p.slug === slug), y })).filter((e) => e.x).sort((a, b) => a.y - b.y);
     const posCount = new Map(); t1.forEach((x) => posOf(x.name, "football").filter((g) => g !== "CO").forEach((g) => posCount.set(g, (posCount.get(g) || 0) + 1)));
     return { all, t1, t2, t3, mlb, nba, nfl, season,
-      nowNfl: [...t1, ...t2].filter((x) => lastPro(x) === season), nowMlb: mlb.filter((x) => lastPro(x) === season), nowNba: nba.filter((x) => lastPro(x) === season),
+      nowNfl: [...t1, ...t2].filter((x) => nflTeamsIn(x, season).length), nflTeamsIn,
+      otherSeason, nowMlb: mlb.filter((x) => lastPro(x) === otherSeason), nowNba: nba.filter((x) => lastPro(x) === otherSeason),
       draftYear, draftClass: picked.filter((e) => e.d.y === draftYear).sort((a, b) => a.d.pick - b.d.pick),
       undraftedClass: drafts.filter((e) => e.d.undrafted && e.d.y === draftYear).sort((a, b) => a.x.name.localeCompare(b.x.name)),
       firstRound: picked.filter((e) => e.d.round === 1).sort((a, b) => b.d.y - a.d.y), top: picked.slice().sort((a, b) => a.d.pick - b.d.pick || a.d.y - b.d.y),
@@ -1862,7 +1878,7 @@
   const pickTxt = (d) => `${ordN(d.round)} round, ${ordN(d.pick)} overall`;
   function prosLoad(then) {
     setNav("huskers-in-the-nfl");
-    loadHub(() => Promise.all([nflTeamData(), new Promise((ok) => loadPositions(ok))]).then(([teams]) => then(prosFacts(), teams)), false);
+    loadHub(() => Promise.all([nflTeamData(), new Promise((ok) => loadPositions(ok))]).then(([teams]) => then(prosFacts(teams), teams)), false);
   }
   // The questions, each answered from prosFacts(); the main page shows the first few, the FAQ page all of them.
   function prosQA(F, teams) {
@@ -1887,7 +1903,7 @@
     if (F.positions.length) qa.push(["Which Position Has Sent the Most Huskers to the NFL?", `${POS_PLURAL[F.positions[0][0]] || F.positions[0][0]}: <b>${fmt(F.positions[0][1])}</b> of the Huskers who played in NFL games.
       Then ${andList(F.positions.slice(1, 4).map(([g, n]) => `${(POS_PLURAL[g] || g).toLowerCase()} (${fmt(n)})`))}.`]);
     qa.push(["How Many Huskers Have Played in MLB and the NBA?", `<b>${fmt(F.mlb.length)}</b> Huskers have played in the major leagues (<a href="#/checklist/mlb">MLB list</a>) and <b>${fmt(F.nba.length)}</b> in the NBA (<a href="#/checklist/nba">NBA list</a>).`
-      + (F.nowMlb.length ? ` In ${F.season}: ${andList(F.nowMlb.map(plink))} in MLB` : "") + (F.nowNba.length ? `${F.nowMlb.length ? ";" : ` In ${F.season}:`} ${andList(F.nowNba.map(plink))} in the NBA` : "") + (F.nowMlb.length || F.nowNba.length ? "." : "")]);
+      + (F.nowMlb.length ? ` In ${F.otherSeason}: ${andList(F.nowMlb.map(plink))} in MLB` : "") + (F.nowNba.length ? `${F.nowMlb.length ? ";" : ` In ${F.otherSeason}:`} ${andList(F.nowNba.map(plink))} in the NBA` : "") + (F.nowMlb.length || F.nowNba.length ? "." : "")]);
     qa.push(["What Are the NFL Tier 1, Tier 2 and Tier 3 Lists?", CK_PAGES.slice(0, 3).map((p, k) => `<b>Tier ${k + 1}:</b> ${esc(p.blurb.replace(/^One autograph of every Husker who /, "every Husker who ").replace(/^./, (c) => c.toUpperCase()))}`).join("<br>")]);
     const hv = F.have(F.nfl);
     qa.push(["How Many of These Huskers' Autographs Do I Have?", `<b>${fmt(hv)}</b> of the ${fmt(F.nfl.length)} pro football Huskers (${Math.round((hv / (F.nfl.length || 1)) * 100)}%), including <b>${fmt(F.have(F.t1))}</b> of the ${fmt(F.t1.length)} who played in NFL games.
@@ -1907,7 +1923,7 @@
           went to camp or played in another pro league, plus the Huskers who played professionally in MLB and the NBA. Each has a bio page, and the numbers here are counted from my lists, so they stay current.</p></div>
         <div class="pros-tiles">${tile("#/checklist", F.t1.length, "Played in NFL Games")}${tile("#/checklist/tier-2", F.t2.length, "Made an NFL Roster or Practice Squad")}
           ${tile("#/checklist/tier-3", F.t3.length, "Drafted, in Camp or in Other Pro Leagues")}${tile("#/checklist/mlb", F.mlb.length, "Played in MLB")}${tile("#/checklist/nba", F.nba.length, "Played in the NBA")}</div>
-        ${F.nowNfl.length ? `<h2 class="more-h">Huskers in the NFL in ${F.season} · ${fmt(F.nowNfl.length)}</h2><div class="pm-list">${F.nowNfl.map((x) => card(x, esc(ii0(x).position || ""))).join("")}</div>` : ""}
+        ${F.nowNfl.length ? `<h2 class="more-h">Huskers in the NFL in ${F.season} · ${fmt(F.nowNfl.length)}</h2><div class="pm-list">${F.nowNfl.map((x) => card(x, esc([ii0(x).position, F.nflTeamsIn(x, F.season).map((t) => { const e = (t.eras || []).find((r) => F.season >= r[1] && F.season <= r[2]); return (e ? e[0] : t.name).split(" ").pop(); }).join(", ")].filter(Boolean).join(" · ")))).join("")}</div>` : ""}
         ${F.draftClass.length ? `<h2 class="more-h">${F.draftYear} NFL Draft</h2><div class="pm-list">${F.draftClass.map((e) => card(e.x, pickTxt(e.d))).join("")}</div>` : ""}
         ${F.byGames.length ? `<h2 class="more-h">Most NFL Games by a Husker</h2><div class="pm-list">${F.byGames.slice(0, 10).map((x) => card(x, `${fmt(F.games(x))} games`)).join("")}</div>` : ""}
         ${F.proHof.length ? `<h2 class="more-h">Pro Football Hall of Fame</h2><div class="pm-list">${F.proHof.map((e) => card(e.x, `Inducted ${e.y}`)).join("")}</div>` : ""}
