@@ -2982,7 +2982,8 @@
       loadPositions(() => { const k = $("#app .st-main .kick"); if (k && posOf(info.name, sport).includes("CO") && !/coach/i.test(k.textContent)) k.textContent += " / Coach"; if (k && sport === "baseball" && posOf(info.name, "football").includes("K/P/LS") && !/punter/i.test(k.textContent)) k.textContent = k.textContent.replace(/( \/ Coach)?$/, " / Punter$1");
         // Offensive linemen and long snappers with no college stats have no College Stats tab (Ian, 2026-12-13); ones with stats keep it.
         const gs = sport === "football" ? posOf(info.name, "football") : [], pane = $("#st-p-college");
-        if (pane && pane.querySelector(".st-empty") && ((gs.includes("OL") && gs.every((g) => g === "OL" || g === "CO")) || /long snapper/i.test(String(info.position || "")))) { pane.remove(); const tb = $("#st-t-college"); if (tb) { if (tb.getAttribute("aria-selected") === "true") { const b = $("#st-t-bio"); b && b.click(); } tb.remove(); } } });
+        const noStats = pane && (pane.querySelector(".st-empty") || (!pane.querySelector("table, img, iframe, .pb-sec") && /^\s*(College Stats)?\s*(Not available yet\.)?\s*$/i.test(pane.textContent)));   // "Not available yet." counts as empty too (Doug Glaser; Ian, 2026-12-18)
+        if (noStats && ((gs.includes("OL") && gs.every((g) => g === "OL" || g === "CO")) || /long snapper/i.test(String(info.position || "")))) { pane.remove(); const tb = $("#st-t-college"); if (tb) { if (tb.getAttribute("aria-selected") === "true") { const b = $("#st-t-bio"); b && b.click(); } tb.remove(); } } });
       // The photo itself becomes the watermarked copy (like the viewer's), so "Open image in new tab" or "Save image"
       // gets IANBADEER.COM too; the CSS mark shows until it's ready, then steps aside.
       const heroIm = hero && $(".pl-card .pl-ph:not(.fd-hero) img");
