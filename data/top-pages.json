@@ -1,17 +1,17 @@
 {
  "generated": "2026-12-18",
  "days": 30,
- "total": 858,
+ "total": 901,
  "pages": [
   {
    "path": "/",
    "title": "IanBadeer.com",
-   "count": 256
+   "count": 265
   },
   {
    "path": "/c/royals",
    "title": "Kansas City Royals · IanBadeer.com",
-   "count": 64
+   "count": 65
   },
   {
    "path": "/c/alex-gordon",
@@ -21,32 +21,32 @@
   {
    "path": "/c/husker-football",
    "title": "Nebraska Football Cards & Autos · IanBadeer.com",
-   "count": 43
+   "count": 46
   },
   {
    "path": "/checklist",
    "title": "NFL Tier 1 Huskers Autograph List · IanBadeer.com",
-   "count": 41
+   "count": 44
   },
   {
    "path": "/c/want-list",
    "title": "Want List · IanBadeer.com",
-   "count": 37
+   "count": 40
   },
   {
    "path": "/cards",
    "title": "IanBadeer.com",
-   "count": 34
+   "count": 36
   },
   {
    "path": "/husker-bios",
    "title": "Husker Bios · IanBadeer.com",
-   "count": 28
+   "count": 29
   },
   {
    "path": "/duplicates",
    "title": "Duplicates · IanBadeer.com",
-   "count": 23
+   "count": 24
   },
   {
    "path": "/c/jermaine-dye",
@@ -56,7 +56,7 @@
   {
    "path": "/customs",
    "title": "Custom Cards · IanBadeer.com",
-   "count": 21
+   "count": 22
   },
   {
    "path": "/c/lions",
@@ -76,21 +76,21 @@
   {
    "path": "/c/husker-baseball",
    "title": "Nebraska Baseball Cards & Autos · IanBadeer.com",
-   "count": 11
+   "count": 12
   },
   {
    "path": "/theater",
    "title": "Highlight Theater · IanBadeer.com",
-   "count": 11
-  },
-  {
-   "path": "/nfl-teams",
-   "title": "Custom Cards · IanBadeer.com",
-   "count": 10
+   "count": 12
   },
   {
    "path": "/recent",
    "title": "Recent Additions · IanBadeer.com",
+   "count": 12
+  },
+  {
+   "path": "/nfl-teams",
+   "title": "Custom Cards · IanBadeer.com",
    "count": 10
   },
   {
@@ -99,29 +99,29 @@
    "count": 8
   },
   {
+   "path": "/checklist/mlb",
+   "title": "MLB Huskers Autograph List · IanBadeer.com",
+   "count": 8
+  },
+  {
    "path": "/c/husker-other",
    "title": "Nebraska Other Sports Cards & Autos · IanBadeer.com",
    "count": 8
   },
   {
-   "path": "/checklist/mlb",
-   "title": "MLB Huskers Autograph List · IanBadeer.com",
-   "count": 7
-  },
-  {
    "path": "/checklist/nba",
    "title": "NBA Huskers Autograph List · IanBadeer.com",
-   "count": 5
+   "count": 6
   },
   {
    "path": "/c/husker-basketball",
    "title": "Nebraska Basketball Cards & Autos · IanBadeer.com",
-   "count": 4
+   "count": 5
   },
   {
    "path": "/player/emmett-johnson",
    "title": "Emmett Johnson · IanBadeer.com",
-   "count": 3
+   "count": 4
   },
   {
    "path": "/player/zach-miller",
@@ -149,6 +149,11 @@
    "count": 3
   },
   {
+   "path": "/player/lawrence-phillips",
+   "title": "Lawrence Phillips · IanBadeer.com",
+   "count": 3
+  },
+  {
    "path": "/player/ty-robinson",
    "title": "Ty Robinson · IanBadeer.com",
    "count": 3
@@ -159,8 +164,38 @@
    "count": 3
   },
   {
+   "path": "/theater/alex-gordon",
+   "title": "Alex Gordon · Highlight Theater · IanBadeer.com",
+   "count": 3
+  },
+  {
+   "path": "/player/alex-gordon",
+   "title": "Alex Gordon · IanBadeer.com",
+   "count": 3
+  },
+  {
+   "path": "/player/fred-shirey",
+   "title": "Fred Shirey · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/russell-thompson",
+   "title": "Russell Thompson · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/eric-johnson",
+   "title": "Eric Johnson · IanBadeer.com",
+   "count": 2
+  },
+  {
    "path": "/player/josh-bullocks",
    "title": "Josh Bullocks · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/christian-peter",
+   "title": "Christian Peter · IanBadeer.com",
    "count": 2
   },
   {
@@ -176,6 +211,11 @@
   {
    "path": "/player/deangelo-evans",
    "title": "DeAngelo Evans · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/steve-hokuf",
+   "title": "Steve Hokuf · IanBadeer.com",
    "count": 2
   },
   {
@@ -204,53 +244,13 @@
    "count": 2
   },
   {
+   "path": "/player/bryce-mcgowens",
+   "title": "Bryce McGowens · IanBadeer.com",
+   "count": 2
+  },
+  {
    "path": "/player/brandon-reilly",
    "title": "Brandon Reilly · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/dahrran-diedrick",
-   "title": "Dahrran Diedrick · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/tommi-hill",
-   "title": "Tommi Hill · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/joshua-kalu",
-   "title": "Joshua Kalu · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/roger-craig",
-   "title": "Roger Craig · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/nfl-teams/las-vegas-raiders",
-   "title": "Huskers on the Las Vegas Raiders · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/carl-nicks",
-   "title": "Carl Nicks · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/joe-arenas",
-   "title": "Joe Arenas · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/tyler-hoppes",
-   "title": "Tyler Hoppes · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/deontai-williams",
-   "title": "Deontai Williams · IanBadeer.com",
    "count": 2
   }
  ]
