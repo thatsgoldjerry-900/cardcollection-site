@@ -105,7 +105,7 @@ _map = [("Collections", [(f"c/{sl}/", t) for sl, t in colls] + [("customs/", "Cu
         ("Chases", [(f"chase/{ch['slug']}/", ch["title"]) for ch in site.get("chases", []) if ch["slug"] not in PRIVATE_CHASES]),
         ("Huskers in the pros", [("husker-bios/", "Husker Bios: a page for every Husker who made the pros"), ("nfl-teams/", "Huskers by NFL Team")]
             + [("checklist/" + pth, lb) for pth, lb in (("", "NFL Tier 1 Huskers Autograph List"), ("tier-2/", "NFL Tier 2 Huskers Autograph List"), ("tier-3/", "NFL Tier 3 Huskers Autograph List"), ("mlb/", "MLB Huskers Autograph List"), ("nba/", "NBA Huskers Autograph List"))]
-            + [("nfl-huskers/", "Plain versions of the NFL lists")]),
+            + [("nfl-huskers/?plain", "Plain versions of the NFL lists")]),
         ("About the site", [("cards/", "The Cards"), ("theater/", "Highlight Theater"), ("stats/", "Scanned Collection Stats"), ("media/", "Media"), ("about/", "About & sharing"), ("picks/", "My picks")])]
 _body = '<div class="kick"><a href="../">IanBadeer.com</a></div>\n<h1>Site map</h1>\n<p class="lead">Every main part of IanBadeer.com in one list.</p>\n' + "".join(f"<h2>{e(h)}</h2>\n{_ul(r)}\n" for h, r in _map if r)
 _when = datetime.date.today().isoformat()

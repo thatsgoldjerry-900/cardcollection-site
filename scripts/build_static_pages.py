@@ -94,7 +94,14 @@ def paras(t):
     return "".join(f"<p>{esc(p.strip()).replace(chr(10), '<br>')}</p>" for p in re.split(r"\n\s*\n", t or "") if p.strip())
 
 
-def page(title, desc, body, updated, ld, image=""):
+def page(title, desc, body, updated, ld, image="", real=None):
+    # real: the site's own page for the same thing ("player/<slug>/", "checklist/"). Search results must open that page, not
+    # this plain copy (Ian, 2026-12-18: Google was sending visitors here): the copy names it as canonical and sends browsers on
+    # to it. Crawlers that don't run scripts (AI answer tools) still read this copy. "?plain" keeps a person here.
+    to = _base() + real if real else ""
+    head = (f'<link rel="canonical" href="{esc(to)}">\n<script>if(!/[?&]plain\\b/.test(location.search))location.replace({json.dumps(to)})</script>\n'
+            if real else "")
+    full = f'<p class="mu"><a href="{esc(to)}">Open the full page with card scans on {SITE} →</a></p>\n' if real else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -110,11 +117,11 @@ def page(title, desc, body, updated, ld, image=""):
 <meta property="og:site_name" content="{SITE}">
 <meta property="og:image" content="{esc(image or _base() + 'assets/preview.jpg?v=2')}">
 <meta name="twitter:card" content="{'summary_large_image' if not image else 'summary'}">
-<script type="application/ld+json">{json.dumps(ld)}</script>
+{head}<script type="application/ld+json">{json.dumps(ld)}</script>
 <style>{CSS}</style>
 </head>
 <body><main>
-{body}
+{full}{body}
 <footer><p><a href="../">{SITE}</a> · Updated {esc(updated)}</p></footer>
 </main></body></html>
 """
@@ -318,7 +325,7 @@ def player_page(p, row, info, l, idx, updated):
           "mainEntity": {"@type": "Person", "name": name, "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Nebraska–Lincoln"},
                          **({"jobTitle": pos} if pos else {}), **({"sameAs": [u for u in (w.get("url"), w.get("pfr")) if u]} if w.get("url") else {})}}
     title = f"{name}, Nebraska Cornhuskers" + (f" {pos.lower()}" if pos and sport == "football" else "") + f" · {label}"
-    return page(title, desc, body, updated, ld, img_url(card, 800) if card else "")
+    return page(title, desc, body, updated, ld, img_url(card, 800) if card else "", real=f"player/{p['slug']}/")
 
 
 def list_page(slug, info, l, slug_of, updated):
@@ -350,7 +357,8 @@ newspaper archives and media guides.</p><p class="mu">{QUOTE_HTML}</p></div>
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": name, "description": meaning, "creator": ian(),
           "dateModified": updated, "isAccessibleForFree": True, "usageInfo": QUOTE, "license": LICENSE,
           "keywords": ["Nebraska Cornhuskers", "Huskers", "NFL", "football"]}
-    return page(name, f"{len(rows)} {meaning}", body, updated, ld), len(rows)
+    real = {"tier-1.html": "checklist/", "tier-2.html": "checklist/tier-2/", "tier-3.html": "checklist/tier-3/"}.get(fname)
+    return page(name, f"{len(rows)} {meaning}", body, updated, ld, real=real), len(rows)
 
 
 def main():
@@ -365,7 +373,7 @@ def main():
     updated = datetime.date.today().isoformat()
     idx = scans_index()
     PLAYER_NAMES[:] = sorted({norm(p["name"]) for p in players if len(norm(p["name"]).split()) > 1})
-    urls = ["", "nfl-huskers/"]
+    urls = [""]   # the plain copies stay out of the sitemap: their real pages (player/, checklist/) are listed by build_route_pages.py
     for folder in ("nfl-huskers", "players"): os.makedirs(os.path.join(ROOT, folder), exist_ok=True)
     # tier tables + overview
     items = []
@@ -373,7 +381,6 @@ def main():
         if not info[1] or slug not in by: continue
         html_, n = list_page(slug, info, by[slug], slug_of, updated)
         open(os.path.join(ROOT, info[0], info[1]), "w", encoding="utf-8").write(html_)
-        urls.append(f"{info[0]}/{info[1]}")
         items.append(f'<li><a href="{info[1]}">{esc(info[2])}</a> <span class="mu">· {n} players</span><p>{esc(info[3])}</p></li>')
     intro = ("Every Nebraska Cornhusker who reached pro football, sorted into three tiers by how far he got in the NFL. "
              "Ian Badeer built these lists while collecting an autograph from every Husker who made it to the NFL, "
@@ -386,7 +393,7 @@ def main():
 <p class="mu">Browse the lists with card scans at <a href="../#/checklist">{SITE}</a>.</p>"""
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "Nebraska Cornhuskers in the NFL", "description": intro,
           "creator": ian(), "dateModified": updated, "isAccessibleForFree": True, "usageInfo": QUOTE, "license": LICENSE}
-    open(os.path.join(ROOT, "nfl-huskers", "index.html"), "w", encoding="utf-8").write(page("Nebraska Cornhuskers in the NFL", intro, body, updated, ld))
+    open(os.path.join(ROOT, "nfl-huskers", "index.html"), "w", encoding="utf-8").write(page("Nebraska Cornhuskers in the NFL", intro, body, updated, ld, real="checklist/"))
     # one page per player
     made = 0
     for slug, info in LISTS_INFO.items():
@@ -396,7 +403,7 @@ def main():
         for p in players:
             if p["list"] != slug or p["name"] not in rows: continue
             open(os.path.join(ROOT, info[0], p["slug"] + ".html"), "w", encoding="utf-8").write(player_page(p, rows[p["name"]], info, l, idx, updated))
-            urls.append(f"{info[0]}/{p['slug']}.html"); made += 1
+            made += 1
     sm = "".join(f"<url><loc>{esc(base + u)}</loc><lastmod>{updated}</lastmod></url>\n" for u in urls)
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')

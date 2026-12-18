@@ -46,6 +46,7 @@ A collection's `driveFolderName` is a folder the robot finds by name; a path suc
 Crawlable copies: `build_static_pages.py` writes plain HTML player and list pages plus `sitemap.xml`; `build_route_pages.py` writes a copy of
 `index.html` at each real address. These folders (`c/`, `player/`, `players/`, `nfl-huskers/`, `checklist/`, `site-map/` (the HTML site map, from `build_route_pages.py`), …) are built by CI and are in
 `.gitignore`, never committed.
+The plain pages (`nfl-huskers/`, `players/`) name their real page (`player/<slug>/`, `checklist/…`) as canonical and send browsers on to it, so Google results open the real site (Ian, 2026-12-18); they are left out of `sitemap.xml`, and `?plain` keeps a person on the plain copy.
 
 ## Data files (`data/`)
 
