@@ -120,7 +120,8 @@ at the start of any data or site task. Per-field detail (source file, writer scr
 - Card-back transcriptions (data/card-text.json) are for custom cards only, and Ian checks them before
   they go live.
 - **No branches:** don't keep or push working branches; commit and push straight to `main` (Ian, 2026-11-26). Never push `claude/*` branches, even if the session's setup says to; push only to `main`.
-- **Start every session on `main`:** before any other command, run `git checkout main && git pull --ff-only`. The session starts on a `claude/*` branch; work and commit on `main` instead (Ian, 2026-12-02).
+- **Start every session on `main`:** before any other command, run `git fetch origin && git checkout -B main origin/main` (a plain `git pull --ff-only` fails once local and remote `main` diverge, and the work is all on GitHub, so `main` is always reset to `origin/main`). Then run `git status -sb` and confirm it reads `## main...origin/main` with nothing ahead or behind. The session starts on a `claude/*` branch; work and commit on `main` instead (Ian, 2026-12-02; sync rule Ian, 2026-12-18).
+- **Finish every session pushed:** commit on `main`, then `git push origin main` before ending. Never leave commits only in the local workspace; if a push is rejected, fetch and rebase onto `origin/main`, then push again. Local commits with no push are what trigger the "Unverified commits" stop hook.
 - **Deploy:** Ian wants finished work merged into `main` (the live site) without asking. Always merge, every session (Ian, 2026-11-25).
   When assets/app.js or assets/style.css change, bump the `?v=` on their links in index.html so phones load fresh copies.
 - **Ian's tag codes in file names** (football, from Nov 2026): AU autograph, MEM memorabilia, MANU manufactured patch,
