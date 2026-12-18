@@ -4697,6 +4697,7 @@
     "marques-buford": {"src": "assets/signatures/marques-buford.webp", "box": [0, 0, 1, 1], "ar": 1.7778, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "cethan-carter": {"src": "assets/signatures/cethan-carter.webp", "box": [0, 0, 1, 1], "ar": 3.306, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "aj-bush": {"src": "assets/signatures/aj-bush.webp", "box": [0, 0, 1, 1], "ar": 2.3387, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "pete-elliott": {"src": "assets/signatures/pete-elliott.webp", "box": [0, 0, 1, 1], "ar": 3.2672, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "aaron-green": {"src": "assets/signatures/aaron-green.webp", "box": [0, 0, 1, 1], "ar": 2.2549, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "dejon-gomes": {"src": "assets/signatures/dejon-gomes.webp", "box": [0, 0, 1, 1], "ar": 1.0179, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "ricky-henry": {"src": "assets/signatures/ricky-henry.webp", "box": [0, 0, 1, 1], "ar": 0.8073, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
