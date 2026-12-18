@@ -1023,6 +1023,18 @@
    "Washington Wizards": {
     "logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/02/Washington_Wizards_logo.svg/250px-Washington_Wizards_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://en.wikipedia.org/wiki/Washington_Wizards"
+   },
+   "Anaheim Amigos": {
+    "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/9/9a/AmigosStars.svg/250px-AmigosStars.svg.png",
+    "page": "https://en.wikipedia.org/wiki/Anaheim_Amigos"
+   },
+   "Denver Rockets": {
+    "logo": null,
+    "page": "https://en.wikipedia.org/wiki/Denver_Nuggets"
+   },
+   "Pittsburgh Pipers": {
+    "logo": null,
+    "page": "https://en.wikipedia.org/wiki/Pittsburgh_Condors"
    }
   },
   "players": {
@@ -1308,6 +1320,13 @@
     "Detroit Pistons",
     "New Orleans Jazz",
     "Los Angeles Lakers"
+   ],
+   "Grant Simmons": [
+    "Denver Rockets"
+   ],
+   "Herschell Turner": [
+    "Pittsburgh Pipers",
+    "Anaheim Amigos"
    ]
   },
   "alias": {
