@@ -138,7 +138,7 @@ def extract_side_by_side(xlsx_bytes, spec):
         m = re.match(r"^(.*?)\s*\((.*)\)\s*$", full)
         title, sub = (m.group(1), m.group(2)) if m else (full, "")
         pr_state = {}
-        groups, cur, links, notes, proballers = [], {"title": "", "rows": []}, {}, {}, {}
+        groups, cur, links, notes, proballers, leagues = [], {"title": "", "rows": []}, {}, {}, {}, {}
         for ri in range(spec["headerRow"], len(rows)):
             r = rows[ri]
             vals = [r[i] if i < len(r) else "" for i in cols]
@@ -147,6 +147,10 @@ def extract_side_by_side(xlsx_bytes, spec):
                 continue
             if not any(vals[1:]):                    # only a name: a subheading
                 groups.append(cur); cur = {"title": vals[0], "rows": []}; continue
+            # A league tag after the name, "Grant Simmons (ABA)" (Ian, 2026-12-18): the row keeps the plain name (so page
+            # addresses and Wikipedia matching use it) and the list's "leagues" map keeps the tag.
+            lm = re.match(r"^(.*?)\s*\(([A-Z]{2,5})\)\s*$", str(vals[0]))
+            if lm: vals[0] = lm.group(1); leagues[vals[0]] = lm.group(2)
             cur["rows"].append(vals)
             if link_at(ri, cols[0]): links[vals[0]] = link_at(ri, cols[0])
             if note_at(ri, cols[0]): notes[vals[0]] = note_at(ri, cols[0])
@@ -175,6 +179,7 @@ def extract_side_by_side(xlsx_bytes, spec):
                       "columns": [headers[i] for i in cols], "groups": groups,
                       "links": {n: u for n, u in links.items() if n in kept},
                       **({"proballers": {n: i for n, i in proballers.items() if n in kept}} if proballers else {}),
+                      **({"leagues": {n: t for n, t in leagues.items() if n in kept}} if leagues else {}),
                       # Notes on the player-name cells, only for lists approved in "notesLists".
                       **({"notes": {n: t for n, t in notes.items() if n in kept and n not in spec.get("hideNotes", [])}} if slug in spec.get("notesLists", []) else {})})
     return {"title": rows[0][0] if rows and rows[0] else spec["name"], "lists": lists}

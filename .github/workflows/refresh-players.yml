@@ -11,6 +11,10 @@ on:
         description: "How many players to refresh this run"
         type: number
         default: 25
+      slugs:
+        description: "Only these players (comma-separated page slugs, e.g. grant-simmons,herschell-turner). Wikipedia only: no College Football Data calls"
+        type: string
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -49,7 +53,14 @@ jobs:
       - name: Pick this week's batch (the players checked longest ago, never-checked first)
         env:
           BATCH: ${{ inputs.batch_size || 25 }}
+          SLUGS: ${{ inputs.slugs || '' }}
         run: |
+          if [ -n "$SLUGS" ]; then
+            # Named players (Ian, 2026-12-18): a new player added to a list, built now rather than waiting for the weekly batch.
+            echo "$SLUGS" | tr -d ' ' > "$RUNNER_TEMP/batch.txt"
+            echo "Batch (named): $SLUGS" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           python3 - <<'PY' > "$RUNNER_TEMP/batch.txt"
           import json, os, time
           n = int(os.environ["BATCH"])
@@ -67,7 +78,8 @@ jobs:
           echo "Batch: $(tr ',' '\n' < "$RUNNER_TEMP/batch.txt" | wc -l) players" >> "$GITHUB_STEP_SUMMARY"
       - name: Refresh the batch (Wikipedia, College Football Data)
         env:
-          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          # A named-player run makes no College Football Data calls (API quota, Ian 2026-12-05).
+          CFBD_API_KEY: ${{ inputs.slugs == '' && secrets.CFBD_API_KEY || '' }}
         run: python3 scripts/build_players.py --slugs="$(cat "$RUNNER_TEMP/batch.txt")"
       - name: Re-add the letter years, college fills, baseball stats and college stats (build_players rewrites its file)
         run: python3 scripts/build_letter_years.py && python3 scripts/build_college_fills.py --merge && python3 scripts/build_baseball_stats.py --merge && python3 scripts/build_college_stats.py --merge

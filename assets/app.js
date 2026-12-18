@@ -1415,7 +1415,7 @@
         const have = r[ai] === "Yes", scans = have ? scansFor(r[0], SPORT_OF_LIST[l.slug]) : [];
         const hero = have && photos ? bestScan(r[0], SPORT_OF_LIST[l.slug]) : null, heroK = hero ? Math.max(0, scans.indexOf(hero)) : 0;
         return `<tr class="${have ? "have" : "need"}"${scans.length ? ` data-peek="${esc(r[0])}" data-sport="${SPORT_OF_LIST[l.slug]}"` : ""}><td><span class="st ${have ? "have" : "need"}">${have ? "Have" : "Need"}</span>${(l.notes || {})[r[0]] ? `<button type="button" class="nt-btn nt-m" data-note="${esc(r[0])}" aria-expanded="false" aria-label="Why ${esc(r[0])} is on this list">i</button>` : ""}</td>
-          ${shown.map((i, k) => `<td class="${k === 0 ? "nm" : ""}${opt(cols[i])}">${i === mlbCol && photos ? `<div class="tms-in">${mlbCell(r[0])}</div>` : k === 0 ? (hasPages ? `<a class="pl-link" href="#/player/${slugFor(l.slug, r[i])}">${hl(r[i], fixedQ || CK.q)}</a>` : hl(r[i], fixedQ || CK.q)) + ((l.notes || {})[r[i]] ? ` <button type="button" class="nt-btn nt-d" data-note="${esc(r[i])}" aria-expanded="false" aria-label="Why ${esc(r[i])} is on this list" title="Why he's on this list">i</button>` : "") : esc(r[i])}</td>`).join("")}
+          ${shown.map((i, k) => `<td class="${k === 0 ? "nm" : ""}${opt(cols[i])}">${i === mlbCol && photos ? `<div class="tms-in">${mlbCell(r[0])}</div>` : k === 0 ? (hasPages ? `<a class="pl-link" href="#/player/${slugFor(l.slug, r[i])}">${hl(r[i], fixedQ || CK.q)}</a>` : hl(r[i], fixedQ || CK.q)) + ((l.leagues || {})[r[i]] ? ` <span class="lg-tag">${esc(l.leagues[r[i]])}</span>` : "") + ((l.notes || {})[r[i]] ? ` <button type="button" class="nt-btn nt-d" data-note="${esc(r[i])}" aria-expanded="false" aria-label="Why ${esc(r[i])} is on this list" title="Why he's on this list">i</button>` : "") : esc(r[i])}</td>`).join("")}
           ${clubsCol ? `<td class="tms"><div class="tms-in">${clubLogos(r[0])}</div></td>` : ""}
           ${photos ? `<td class="ph">${hero ? `<button type="button" class="ck-ph" data-scan="${esc(r[0])}" data-sport="${SPORT_OF_LIST[l.slug]}" data-k="${heroK}" aria-label="View ${esc(r[0])}'s card: ${esc(hero.title || hero.name)}"><img alt="" loading="lazy" src="${img(hero.id, hero.rk, 240)}" onload="thumbFit(this)"></button>` : ""}</td>` : ""}
           <td class="sc">${scans.length ? `<button type="button" class="btn sm" data-scan="${esc(r[0])}" data-sport="${SPORT_OF_LIST[l.slug]}">${scans.length === 1 ? "Scan" : scans.length + " scans"}</button>` : ""}</td></tr>`;
@@ -1609,6 +1609,7 @@
     // College-only Huskers (Ian, 2026-11-28): a page each, but no list page of their own.
     ["football", "college-huskers", "College", "#/nfl-huskers", "Husker Bios", "college"]];
   let ALL = null;
+  const TAG_RE = /^(.*?)\s*\(([A-Z]{2,5})\)\s*$/, untag = (n) => String(n).trim().replace(TAG_RE, "$1");
   function allPlayers() {
     if (ALL) return ALL;
     const used = new Set(); ALL = [];
@@ -1616,12 +1617,13 @@
       const l = CHECK.lists.find((x) => x.slug === listSlug); if (!l) return;
       const c = Object.fromEntries(l.columns.map((k, i) => [k, i]));
       l.groups.flatMap((g) => g.rows).forEach((r) => {
-        const name = r[0].trim(); let slug = pslug(name);
+        // "Grant Simmons (ABA)": the list's "leagues" map (scripts/build_lists.py) or a tag still on the name marks a player of another league (Ian, 2026-12-18).
+        const name = untag(r[0]), lg = (l.leagues || {})[name] || ((r[0].match(TAG_RE) || [])[2] || ""); let slug = pslug(name);
         if (used.has(slug)) slug += "-" + suffix;
         used.add(slug);
-        ALL.push({ sport, league, listSlug, back, backLabel, name, slug, year: r[c["Last Year"]], have: r[c["Autograph"]] === "Yes",
+        ALL.push({ sport, league: lg || league, listSlug, back, backLabel, name, slug, year: r[c["Last Year"]], have: r[c["Autograph"]] === "Yes",
           games: c["NFL Games Played"] >= 0 ? r[c["NFL Games Played"]] : "", notes: c["Career Notes"] >= 0 && listSlug !== "college-huskers" ? r[c["Career Notes"]] : "",
-          signed: c["Signed"] >= 0 ? r[c["Signed"]] : "", link: (l.links || {})[r[0]] || "",
+          signed: c["Signed"] >= 0 ? r[c["Signed"]] : "", link: (l.links || {})[r[0]] || (l.links || {})[name] || "",
           // Ian's checklist columns (2026-12-04): his Nebraska years and other schools rank first for the page's range and timeline.
           chkTeams: c["MLB Teams"] >= 0 ? r[c["MLB Teams"]] : "", chkNeb: c["Nebraska Years"] >= 0 ? r[c["Nebraska Years"]] : "", chkSchools: c["Other Schools"] >= 0 ? r[c["Other Schools"]] : "" });
       });
@@ -1647,7 +1649,7 @@
     const mine = hits.filter((p) => names.has(norm(p.name)));
     return mine.find((p) => p.sport === sport && !p.card) || mine.find((p) => !p.card) || mine[0];
   }
-  const slugFor = (listSlug, name) => (allPlayers().find((p) => p.listSlug === listSlug && p.name === name.trim()) || {}).slug || pslug(name);
+  const slugFor = (listSlug, name) => (allPlayers().find((p) => p.listSlug === listSlug && p.name === untag(name)) || {}).slug || pslug(untag(name));
   function tier1() {
     const l = CHECK.lists.find((x) => x.slug === "nfl-tier-1-huskers");
     const c = Object.fromEntries(l.columns.map((k, i) => [k, i]));
