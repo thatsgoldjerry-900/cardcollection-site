@@ -43,9 +43,13 @@ def plan(out):
         h = hashlib.sha1(DATE.sub(b"", open(f, "rb").read())).hexdigest()[:10]
         new[u[len(base):]] = h
         if old.get(u[len(base):]) != h: changed.append(u)
+    # Pages that were sent before but left the sitemap (e.g. the plain nfl-huskers/ copies, which now point to their real
+    # page; Ian, 2026-12-18) are sent once more, so Bing re-reads them and sees the redirect, then dropped from the state.
+    gone = [base + r for r in old if r not in new and os.path.isfile(page_file(base, base + r))]
+    changed += gone
     json.dump(new, open(STATE, "w"), indent=0, sort_keys=True)
     open(out, "w").write("\n".join(changed) + ("\n" if changed else ""))
-    print(f"IndexNow plan: {len(new)} pages, {len(changed)} new or changed.")
+    print(f"IndexNow plan: {len(new)} pages, {len(changed) - len(gone)} new or changed, {len(gone)} left the sitemap.")
 
 def ping(path):
     urls = [l.strip() for l in open(path) if l.strip()] if os.path.exists(path) else []
