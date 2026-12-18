@@ -1,12 +1,12 @@
 {
  "generated": "2026-12-18",
  "days": 30,
- "total": 848,
+ "total": 858,
  "pages": [
   {
    "path": "/",
    "title": "IanBadeer.com",
-   "count": 253
+   "count": 256
   },
   {
    "path": "/c/royals",
@@ -21,17 +21,17 @@
   {
    "path": "/c/husker-football",
    "title": "Nebraska Football Cards & Autos · IanBadeer.com",
-   "count": 42
+   "count": 43
   },
   {
    "path": "/checklist",
    "title": "NFL Tier 1 Huskers Autograph List · IanBadeer.com",
-   "count": 39
+   "count": 41
   },
   {
    "path": "/c/want-list",
    "title": "Want List · IanBadeer.com",
-   "count": 36
+   "count": 37
   },
   {
    "path": "/cards",
@@ -61,7 +61,7 @@
   {
    "path": "/c/lions",
    "title": "Detroit Lions · IanBadeer.com",
-   "count": 19
+   "count": 20
   },
   {
    "path": "/checklist/tier-2",
@@ -159,6 +159,11 @@
    "count": 3
   },
   {
+   "path": "/player/josh-bullocks",
+   "title": "Josh Bullocks · IanBadeer.com",
+   "count": 2
+  },
+  {
    "path": "/player/willie-amos",
    "title": "Willie Amos · IanBadeer.com",
    "count": 2
@@ -234,6 +239,11 @@
    "count": 2
   },
   {
+   "path": "/player/joe-arenas",
+   "title": "Joe Arenas · IanBadeer.com",
+   "count": 2
+  },
+  {
    "path": "/player/tyler-hoppes",
    "title": "Tyler Hoppes · IanBadeer.com",
    "count": 2
@@ -241,16 +251,6 @@
   {
    "path": "/player/deontai-williams",
    "title": "Deontai Williams · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/tamon-lynum",
-   "title": "Tamon Lynum · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/jahmal-banks",
-   "title": "Jahmal Banks · IanBadeer.com",
    "count": 2
   }
  ]
