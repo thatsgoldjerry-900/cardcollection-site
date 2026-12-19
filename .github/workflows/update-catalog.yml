@@ -120,7 +120,24 @@ jobs:
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.deployment.outputs.page_url }}" }
     steps:
+      # A push run builds from the commit it was started on. If main has moved on since (a newer push, or a Drive run's data
+      # commit), that newer run publishes, so this one must not overwrite it with older data (Ian, 2026-12-19: a push run
+      # republished an 83-card list after the 99-card run had published). Scheduled and by-hand runs always publish.
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push'
+        with: { fetch-depth: 1 }
+      - id: current
+        if: github.event_name == 'push'
+        run: |
+          git fetch --quiet --depth=1 origin main
+          if [ "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA" ]; then
+            echo "stale=" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=1" >> "$GITHUB_OUTPUT"
+            echo "::notice::main moved on since this push ($GITHUB_SHA); the newer run publishes instead, so this one is not deployed." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - id: deployment
+        if: steps.current.outputs.stale != '1'
         uses: actions/deploy-pages@v4
       # Tell Bing and other IndexNow search engines which pages changed (never fails the deploy; sends public sitemap addresses only).
       - uses: actions/checkout@v4
