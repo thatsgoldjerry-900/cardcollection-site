@@ -3701,7 +3701,8 @@ ${scanBox}
       const vis = V ? `<p><b>Visits:</b> ${fmt(V.visits)} &middot; <b>Bounce rate:</b> ${V.bounce}% (left before 10 seconds) &middot; <b>Pages per visit:</b> ${V.pagesPerVisit} &middot; <b>Average time on site:</b> about ${mm(V.avgSeconds)} (estimated from the time marks). Stayed 30 sec: ${fmt(V.stay["30s"])}, 1 min: ${fmt(V.stay["1m"])}, 3 min: ${fmt(V.stay["3m"])}, 10 min: ${fmt(V.stay["10m"])}.</p>` : "";
       const SN = { direct: "Direct or Unknown", facebook: "Facebook", reddit: "Reddit", instagram: "Instagram", search: "Search", x: "X", other: "Other" };
       const src = (d.sources || []).length ? `<p><b>Bounce Rate by Source:</b> ${d.sources.map((r) => `${esc(SN[r.source] || r.source)} ${r.bounce}% (${fmt(r.visits)} visits)`).join(" &middot; ")}. Apps like Facebook often hide where a visit came from, so those land under Direct or Unknown.</p>` : "";
-      el.innerHTML = vis + src + `<p class="muted">Most visited pages, last ${fmt(d.days)} days (${fmt(d.total)} views in all), as of ${esc(d.generated)}. From GoatCounter; the count excludes visitors who block it.</p><ol class="tk-pl" style="list-style:none;padding:0;margin:0;display:grid;gap:4px">${d.pages.slice(0, 20).map(row).join("")}</ol>`
+      const dev = (d.devices || []).length ? `<p><b>Bounce Rate by Device:</b> ${d.devices.map((r) => `${esc(r.source[0].toUpperCase() + r.source.slice(1))} ${r.bounce}% (${fmt(r.visits)} visits)`).join(" &middot; ")}.</p>` : "";
+      el.innerHTML = vis + src + dev + `<p class="muted">Most visited pages, last ${fmt(d.days)} days (${fmt(d.total)} views in all), as of ${esc(d.generated)}. From GoatCounter; the count excludes visitors who block it.</p><ol class="tk-pl" style="list-style:none;padding:0;margin:0;display:grid;gap:4px">${d.pages.slice(0, 20).map(row).join("")}</ol>`
         + (d.pages.length > 20 ? `<details class="tk-more"><summary>Show ${fmt(d.pages.length - 20)} More</summary><ol class="tk-pl" style="list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px">${d.pages.slice(20).map((p, i) => row(p, i + 20)).join("")}</ol></details>` : ""); });
     tcdbCoverage().then((res) => { live.tcdb = [res.reduce((n, x) => n + x.got, 0), res.reduce((n, x) => n + x.total, 0)];
       const el = $("#tk-tcdb"); if (el) el.innerHTML = res.map((x) => bar(x.label, x.got, x.total, x.skip ? `${fmt(x.skip)} more can't be matched by number (no set card number).` : "")).join("") + `<p class="muted">Matched by year, set, card number, player and parallel against my scans.</p>`; });
@@ -4335,6 +4336,7 @@ ${scanBox}
     if (!h || h === location.hostname) return "direct";
     return /facebook\.com$|^fb\.com$/.test(h) ? "facebook" : /reddit\.com$/.test(h) ? "reddit" : /instagram\.com$/.test(h) ? "instagram" : /(^|\.)(google|bing|duckduckgo|yahoo)\./.test(h) ? "search" : /^(t\.co|twitter\.com|x\.com)$/.test(h) ? "x" : "other";
   }
+  const deviceKind = () => { const m = Math.min(screen.width, screen.height); return m < 600 ? "phone" : m < 1000 && matchMedia("(pointer:coarse)").matches ? "tablet" : "computer"; };
   function timeOnSite() {
     if (TIME_ON) return; TIME_ON = true;
     const marks = [[10, "10s", "10 Seconds"], [30, "30s", "30 Seconds"], [60, "1m", "1 Minute"], [180, "3m", "3 Minutes"], [600, "10m", "10 Minutes"]];
@@ -4343,12 +4345,14 @@ ${scanBox}
     ev("time-on-site/0s", "Time on Site: Visit Started"); // one per visit: the bounce-rate and average-time baseline
     const SRC = trafficSource(), srcEv = (k, t) => ev("source/" + SRC + "/" + k, "Source " + SRC + ": " + t);
     srcEv("0s", "Visit Started");
+    const DEV = deviceKind(), devEv = (k, t) => ev("device/" + DEV + "/" + k, "Device " + DEV + ": " + t);
+    devEv("0s", "Visit Started");
     setInterval(() => {
       if (document.hidden) return;
       active++;
       while (next < marks.length && active >= marks[next][0]) {
         const m = marks[next++];
-        if (m[1] === "10s") srcEv("10s", "10 Seconds or More");
+        if (m[1] === "10s") { srcEv("10s", "10 Seconds or More"); devEv("10s", "10 Seconds or More"); }
         if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "time-on-site/" + m[1], title: "Time on Site: " + m[2] + " or More", event: true });
       }
     }, 1000);
