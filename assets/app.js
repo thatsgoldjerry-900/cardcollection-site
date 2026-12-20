@@ -3697,7 +3697,9 @@ ${scanBox}
     fetch("data/top-pages.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => { const el = $("#tk-pages"); if (!el) return;
       if (!d || !d.pages || !d.pages.length) { el.innerHTML = `<p class="muted">No visit counts saved yet. They appear after the nightly run once the GOATCOUNTER_TOKEN secret is set in GitHub.</p>`; return; }
       const row = (p, i) => `<li><span class="muted">${i + 1}.</span> <a href="${esc(p.path)}">${esc((p.title || p.path).replace(/\s*·\s*IanBadeer\.com$/i, ""))}</a> <b>${fmt(p.count)}</b></li>`;
-      el.innerHTML = `<p class="muted">Most visited pages, last ${fmt(d.days)} days (${fmt(d.total)} views in all), as of ${esc(d.generated)}. From GoatCounter; the count excludes visitors who block it.</p><ol class="tk-pl" style="list-style:none;padding:0;margin:0;display:grid;gap:4px">${d.pages.slice(0, 20).map(row).join("")}</ol>`
+      const V = d.visitStats, mm = (n) => (n >= 60 ? Math.floor(n / 60) + " min " + (n % 60) + " sec" : n + " sec");
+      const vis = V ? `<p><b>Visits:</b> ${fmt(V.visits)} &middot; <b>Bounce rate:</b> ${V.bounce}% (left before 10 seconds) &middot; <b>Pages per visit:</b> ${V.pagesPerVisit} &middot; <b>Average time on site:</b> about ${mm(V.avgSeconds)} (estimated from the time marks). Stayed 30 sec: ${fmt(V.stay["30s"])}, 1 min: ${fmt(V.stay["1m"])}, 3 min: ${fmt(V.stay["3m"])}, 10 min: ${fmt(V.stay["10m"])}.</p>` : "";
+      el.innerHTML = vis + `<p class="muted">Most visited pages, last ${fmt(d.days)} days (${fmt(d.total)} views in all), as of ${esc(d.generated)}. From GoatCounter; the count excludes visitors who block it.</p><ol class="tk-pl" style="list-style:none;padding:0;margin:0;display:grid;gap:4px">${d.pages.slice(0, 20).map(row).join("")}</ol>`
         + (d.pages.length > 20 ? `<details class="tk-more"><summary>Show ${fmt(d.pages.length - 20)} More</summary><ol class="tk-pl" style="list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px">${d.pages.slice(20).map((p, i) => row(p, i + 20)).join("")}</ol></details>` : ""); });
     tcdbCoverage().then((res) => { live.tcdb = [res.reduce((n, x) => n + x.got, 0), res.reduce((n, x) => n + x.total, 0)];
       const el = $("#tk-tcdb"); if (el) el.innerHTML = res.map((x) => bar(x.label, x.got, x.total, x.skip ? `${fmt(x.skip)} more can't be matched by number (no set card number).` : "")).join("") + `<p class="muted">Matched by year, set, card number, player and parallel against my scans.</p>`; });
@@ -4322,11 +4324,15 @@ ${scanBox}
   let PREV_TITLE = "";
   // Time on site (Ian, 2026-12-17): GoatCounter events fired once per visit when a visitor's active time (tab visible) first reaches 10s, 30s, 1, 3 and 10 minutes.
   // Each event's count is the number of visits that stayed at least that long. Read them in GoatCounter under Pages (events), "time-on-site/...". No visitor data is sent.
-  let TIME_ON = false;
+  let TIME_ON = false, PAGES_SEEN = 0;
+  // Pages per visit (Ian, 2026-12-20): events "pages-per-visit/2" ... fire once per visit when it reaches that many pages.
+  function pageDepth() { PAGES_SEEN++; if ([2, 3, 5, 10].includes(PAGES_SEEN) && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "pages-per-visit/" + PAGES_SEEN, title: "Pages per Visit: " + PAGES_SEEN + " or More", event: true }); }
   function timeOnSite() {
     if (TIME_ON) return; TIME_ON = true;
     const marks = [[10, "10s", "10 Seconds"], [30, "30s", "30 Seconds"], [60, "1m", "1 Minute"], [180, "3m", "3 Minutes"], [600, "10m", "10 Minutes"]];
     let active = 0, next = 0;
+    const ev = (path, title) => { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); };
+    ev("time-on-site/0s", "Time on Site: Visit Started"); // one per visit: the bounce-rate and average-time baseline
     setInterval(() => {
       if (document.hidden) return;
       active++;
@@ -4340,7 +4346,7 @@ ${scanBox}
     if (tries === undefined && document.title === PREV_TITLE && PREV_TITLE) { let n = 0; const w = setInterval(() => { if (document.title !== PREV_TITLE || ++n > 20) { clearInterval(w); track(0); } }, 150); return; }
     const code = (DATA && DATA.site.analytics || {}).goatcounter; if (!code) return;
     const path = location.pathname;
-    if (window.goatcounter && window.goatcounter.count) { timeOnSite(); return void setTimeout(() => window.goatcounter.count({ path, title: document.title }), 300); }
+    if (window.goatcounter && window.goatcounter.count) { timeOnSite(); pageDepth(); return void setTimeout(() => window.goatcounter.count({ path, title: document.title }), 300); }
     if (document.getElementById("gc-js")) return;
     window.goatcounter = { no_onload: true };
     const sc = document.createElement("script");
