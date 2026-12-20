@@ -25,6 +25,7 @@ def ldjson(ld):   # structured data ("labels" for search engines, Ian 2026-12-18
     return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
 def write(rel, title, desc, image=None, large=True, ld=None):
     t = STATIC_BASE.sub(f'<base href="{BASE_PATH}">', TEMPLATE)   # crawlers that don't run scripts need the base written out
+    t = re.sub(r'<link rel="canonical" href="[^"]*">\n?', "", t)   # the home page's own canonical (index.html) must not repeat on the copies
     t = re.sub(r'<script type="application/ld\+json" id="ld-site">.*?</script>\n?', "", t, count=1, flags=re.S)   # the WebSite label belongs on the home page only
     full = f"{title} · IanBadeer.com" if title else "IanBadeer.com"
     t = re.sub(r"<title>[^<]*</title>", f"<title>{e(full)}</title>", t, count=1)
