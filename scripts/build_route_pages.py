@@ -23,7 +23,7 @@ STATIC_BASE = re.compile(r"<script>(?:(?!</script>).)*?document\.write\('<base h
 made = []
 def ldjson(ld):   # structured data ("labels" for search engines, Ian 2026-12-18): public facts only, never notes or list columns
     return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
-def write(rel, title, desc, image=None, large=True, ld=None):
+def write(rel, title, desc, image=None, large=True, ld=None, body=None):
     t = STATIC_BASE.sub(f'<base href="{BASE_PATH}">', TEMPLATE)   # crawlers that don't run scripts need the base written out
     t = re.sub(r'<link rel="canonical" href="[^"]*">\n?', "", t)   # the home page's own canonical (index.html) must not repeat on the copies
     t = re.sub(r'<script type="application/ld\+json" id="ld-site">.*?</script>\n?', "", t, count=1, flags=re.S)   # the WebSite label belongs on the home page only
@@ -37,6 +37,8 @@ def write(rel, title, desc, image=None, large=True, ld=None):
             t = re.sub(r'\s*<meta property="og:image:(width|height)" content="[^"]*">', "", t)
             t = meta(t, "twitter:card", "summary", "name")
     t = t.replace("</head>", f'<link rel="canonical" href="{e(base + rel)}">\n' + (ldjson(ld) if ld else "") + "</head>", 1)
+    if body:   # plain text for crawlers (Search Console soft 404s, 2026-12-20): sits beside the loading outline and is replaced when the page draws; visually hidden
+        t = t.replace('<main id="app" tabindex="-1">', '<main id="app" tabindex="-1">\n<div class="seo-text" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">' + body + "</div>", 1)
     d = os.path.join(ROOT, rel); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(t); made.append(rel)
 prev = lambda slug: base + f"assets/previews/{slug}.jpg" if os.path.exists(os.path.join(ROOT, "assets", "previews", slug + ".jpg")) else None
@@ -75,7 +77,9 @@ for ch in site.get("chases", []):   # chase pages (config "chases"), e.g. Nebras
 write("about/", "About & sharing", "About IanBadeer.com, sharing the research, and using the images.")
 _th = json.load(open(os.path.join(ROOT, "data", "theater.json")))   # Highlight Theater: the lobby and one page per exhibit
 write("theater/", "Highlight Theater", _th.get("intro", ""))
-for _p in _th["players"]: write(f"theater/{_p['slug']}/", f"{_p['name']} · Highlight Theater", f"{_p['name']}: career highlights played beside the cards from Ian Badeer's collection.")
+for _p in _th["players"]:
+    if _p.get("private"): continue   # private exhibits stay out of the addresses and the sitemap (they read "not found" to Google: soft 404)
+    write(f"theater/{_p['slug']}/", f"{_p['name']} · Highlight Theater", f"{_p['name']}: career highlights played beside the cards from Ian Badeer's collection.")
 write("nfl-teams/", "Huskers by NFL Team", "Every Nebraska Cornhusker on each NFL team, with their years.")
 for rel in ("husker-bios/", "player-pages/"):   # player-pages/ was the first address; kept so early links work
     write(rel, "Husker Bios", "A page for every Nebraska Cornhusker who made the pros: career, cards and autographs.")
@@ -111,7 +115,9 @@ for p in players + extra:
     if x: person["image"] = img(x[0], x[1])
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IanBadeer.com", "item": base},
               {"@type": "ListItem", "position": 2, "name": "Husker Bios", "item": base + "husker-bios/"}, {"@type": "ListItem", "position": 3, "name": p["name"], "item": url}]}
-    write(f"player/{p['slug']}/", p["name"], desc, img(x[0], x[1]) if x else None, large=False, ld={"@context": "https://schema.org", "@graph": [person, crumbs]})
+    yrs = p.get("finalYear"); g = p.get("nflGames")
+    body = f"<h1>{e(p['name'])}</h1><p>{e(desc)}</p>" + (f"<p>Position: {e(pos)}.</p>" if pos else "") + (f"<p>Final season at Nebraska: {e(yrs)}.</p>" if yrs else "") + (f"<p>NFL games played: {e(g)}.</p>" if g else "") + f'<p><a href="{BASE_PATH}husker-bios/">All Husker bios</a> · <a href="{BASE_PATH}">IanBadeer.com</a></p>'
+    write(f"player/{p['slug']}/", p["name"], desc, img(x[0], x[1]) if x else None, large=False, body=body, ld={"@context": "https://schema.org", "@graph": [person, crumbs]})
 # HTML site map (site-map/): a plain page of links to every main part of the site, for people and for crawlers that skip scripts.
 # Public pages only (no lists, notes or card details); links are relative, so it works at any siteUrl.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
