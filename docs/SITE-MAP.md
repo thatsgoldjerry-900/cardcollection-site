@@ -78,6 +78,7 @@ Rule for all of them: **never rewrite researched data automatically.** Edit hand
 | `rainbow-wants.json`, `chases.json`, `data/tcdb/*.json` | TCDb collection and want lists; chase pages | `tcdb_import.py` (CSV in; `all` mode reads the one-file TCDb export with Sport and List columns), `build_rainbow_wants.py`, `build_chases.py` | tcdb: import |
 | `tracker.json`, `tracker-history.json`, `launch-checks.json`, `link-check.json` | Completeness tracker; launch and link results are inputs to `build_tracker.py` (the site fetches only `tracker.json`) | `scrape_tracker.js` + `build_tracker.py`, `launch_checks.py`, `check_links.py` (CI) | no |
 | `lists-structure.json` | Shape of the private lists (no values) | `build_lists.py` | no |
+| `logo-patches.json` | Ian's Logo Patches list for the private `#/chase/logo-patches` page (group, Have, logo, note); scans match by name, Have = owned but unscanned, No = needed | `logo_patches_from_xlsx.py` (manual, from his workbook) | no |
 | `theater.json` | Highlight Theater exhibits: players, eras, YouTube moments, card ids (`docs/THEATER.md`) | nobody (hand) | yes |
 | `theater-built.json` | The theater's card and bio index, from `theater.json` + `catalog.json` + `players.json` | `build_theater.py` (nightly, after the catalog) | no |
 
