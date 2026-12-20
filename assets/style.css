@@ -1955,3 +1955,8 @@ select[hidden]{display:none}
 .pros-soon p{margin:6px 0 0;color:var(--mu)}
 /* League tag on a checklist name, "ABA" (Ian, 2026-12-18) */
 .lg-tag{display:inline-block;margin-left:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted,#999);vertical-align:1px}
+
+/* Logo Patches page: section headings (college I have, pro I have, still needed, optional) */
+.lp-h { grid-column: 1 / -1; margin: 22px 0 2px; font: 700 1.35rem/1.2 "Barlow Condensed", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--cream, #f6efe0); border-bottom: 2px solid rgba(214, 40, 57, .55); padding-bottom: 6px; }
+.lp-h small { font-size: .8rem; font-weight: 600; opacity: .7; margin-left: 6px; letter-spacing: .02em; }
+.lp-h:first-child { margin-top: 4px; }

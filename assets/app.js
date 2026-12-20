@@ -4131,7 +4131,7 @@ ${scanBox}
     $("#app").innerHTML = `<div class="wrap coll c-husker"><div style="grid-column:1/-1;min-width:0">
       <div class="c-head"><div class="kick">Nebraska chase</div><div class="c-title-row"><h1>${esc(ch.title)}</h1><div class="c-logos" id="c-logos"></div></div><p id="ch-sum"></p><div class="prog" id="ch-prog"></div></div>
       <div class="chips ch-chips">${SPORTS.length > 1 ? `<span class="ch-grp" role="group" aria-label="Sport">${[["", "All sports"], ...SPORTS].map(([k, l]) => `<button type="button" class="chip" data-g="sport" data-v="${k}" aria-pressed="${!k}">${l}</button>`).join("")}</span>` : ""}
-        <span class="ch-grp" role="group" aria-label="${lk ? "Set" : "College or pro"}">${(lk ? [["", "All Logo Patches"], ["college", "College Logo"], ["pro", "Pro Logo"], ["optional", "Optional Cards"]] : [["", "College & pro"], ["college", "College"], ["pro", "Pro"]]).map(([k, l]) => `<button type="button" class="chip" data-g="level" data-v="${k}" aria-pressed="${!k}">${l}</button>`).join("")}</span>
+        ${lk ? "" : `<span class="ch-grp" role="group" aria-label="College or pro">${[["", "College & pro"], ["college", "College"], ["pro", "Pro"]].map(([k, l]) => `<button type="button" class="chip" data-g="level" data-v="${k}" aria-pressed="${!k}">${l}</button>`).join("")}</span>`}
         <span class="ch-grp"><button type="button" class="chip" data-g="auto" data-v="1" aria-pressed="false">Autographs</button></span></div>
       <div class="b-row">${binderBtn()}</div><div class="grid" id="grid"></div>
       <p class="lt-tip">${lk ? "The cards I haven't scanned or still need come from my own Logo Patches list. Tap a card for its details." : "The want list and the cards I haven't scanned come from my TCDb lists. Tap a card for its details."}</p><p class="c-logo-cr" id="c-logo-cr"></p></div></div>`;
@@ -4142,13 +4142,21 @@ ${scanBox}
       const sp = f.sport;
       const pick = (l) => l.filter((x) => (!sp || x.chaseSport === sp) && (!f.level || x.chaseLevel === f.level) && (!f.auto || x.tags.has("auto")));
       const sc = pick(scans), hv = pick(have), nd = pick(need), all = pick(every);
-      const owned = sc.length + hv.length, total = owned + nd.length, pct = total ? (owned / total) * 100 : 0;
-      $("#ch-sum").textContent = `${ch.blurb || ""} ${fmt(sc.length)} scanned${hv.length ? `, ${fmt(hv.length)} more I have but haven't scanned yet` : ""}${nd.length ? `, ${fmt(nd.length)} still needed` : ""}, oldest first.`;
+      // Logo Patches: Optional Cards are shown last and left out of the progress total.
+      const opt = (x) => x.chaseLevel === "optional", cnt = (l) => (lk ? l.filter((x) => !opt(x)) : l);
+      const owned = cnt(sc).length + cnt(hv).length, total = owned + cnt(nd).length, pct = total ? (owned / total) * 100 : 0;
+      $("#ch-sum").textContent = `${ch.blurb || ""} ${fmt(cnt(sc).length)} scanned${cnt(hv).length ? `, ${fmt(cnt(hv).length)} more I have but haven't scanned yet` : ""}${cnt(nd).length ? `, ${fmt(cnt(nd).length)} still needed` : ""}${lk ? ". Optional cards are shown at the bottom and not counted" : ", oldest first"}.`;
       const label = [sp && (SPORTS.find(([k]) => k === sp) || [, ""])[1], f.level && { college: lk ? "College Logo" : "College", pro: lk ? "Pro Logo" : "Pro", optional: "Optional Cards" }[f.level], f.auto && "Autographs"].filter(Boolean).join(" · ");
-      $("#ch-prog").innerHTML = total ? `<b>${nd.length ? Math.floor(pct) : 100}%</b><div class="bar"><i style="width:${pct}%"></i></div><small>${fmt(owned)} of ${fmt(total)} cards${label ? ` · ${esc(label)}` : ""}</small>` : `<small>No cards match these filters.</small>`;
-      $("#grid").innerHTML = all.map((x) => (x.tw || x.th ? tile(x) : cardHTML(x))).join("");
-      state.list = sc;
-      state.binderItems = all.map((x) => (x.tw || x.th ? { empty: true, sub: x.th ? "No Scan Yet" : "", label: x.th ? "Have" : x.serial ? "/" + x.serial : "Need" } : x));
+      $("#ch-prog").innerHTML = total ? `<b>${cnt(nd).length ? Math.floor(pct) : 100}%</b><div class="bar"><i style="width:${pct}%"></i></div><small>${fmt(owned)} of ${fmt(total)} cards${label ? ` · ${esc(label)}` : ""}</small>` : `<small>No cards match these filters.</small>`;
+      let shown = all;
+      if (lk) {   // three sections (college I have, pro I have, still needed), then the optional cards
+        const mine = (x) => !x.tw, secs = [["College Patches I Have", (x) => !opt(x) && mine(x) && x.chaseLevel === "college"], ["Pro Patches I Have", (x) => !opt(x) && mine(x) && x.chaseLevel !== "college"], ["Patches I Still Need", (x) => !opt(x) && !mine(x)], ["Optional Cards (Not Counted)", opt]];
+        const parts = secs.map(([t, fn]) => [t, all.filter(fn)]).filter(([, l]) => l.length);
+        shown = parts.flatMap(([, l]) => l);
+        $("#grid").innerHTML = parts.map(([t, l]) => `<h2 class="lp-h">${t} <small>${l.length}</small></h2>${l.map((x) => (x.tw || x.th ? tile(x) : cardHTML(x))).join("")}`).join("");
+      } else $("#grid").innerHTML = all.map((x) => (x.tw || x.th ? tile(x) : cardHTML(x))).join("");
+      state.list = shown.filter((x) => !x.tw && !x.th);
+      state.binderItems = shown.map((x) => (x.tw || x.th ? { empty: true, sub: x.th ? "No Scan Yet" : "", label: x.th ? "Have" : x.serial ? "/" + x.serial : "Need" } : x));
     };
     draw();
     $(".ch-chips").addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (!b) return;
