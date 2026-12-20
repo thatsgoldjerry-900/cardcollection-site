@@ -67,7 +67,7 @@ write("cards/", "Cards", "Browse every card collection on the site.")
 write("picks/", "My picks", "Cards starred on this device, ready to share as a link.")
 write("media/", "Media", "Interviews, podcasts and videos about the collection.")
 write("letters/", "All letterman sets", "Every letterman set in the collection, by the word it spells, with the letters still needed.")
-PRIVATE_CHASES = {"cracked-ice", "precious-metal-gems"}   # unlock-only pages (app.js PRIV_PAGES): no crawlable copy, not in the site map
+PRIVATE_CHASES = {"cracked-ice", "logo-patches", "precious-metal-gems"}   # unlock-only pages (app.js PRIV_PAGES): no crawlable copy, not in the site map
 for ch in site.get("chases", []):   # chase pages (config "chases"), e.g. Nebraska Cracked Ice
     if ch["slug"] in PRIVATE_CHASES: continue
     write(f"chase/{ch['slug']}/", ch["title"], ch.get("blurb", ""))

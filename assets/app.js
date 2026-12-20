@@ -12,7 +12,7 @@
   // Private pages (Ian, 2026-12-10): Cracked Ice, Precious Metal Gems and Site Completeness stay out of menus and answer "not found" until
   // the Data saver button is tapped 5 times quickly on this device (tap 5 times again to lock). Hides them from visitors; it is not security.
   let PRIV = false; try { PRIV = localStorage.getItem("priv") === "1"; } catch (e) {}
-  const PRIV_PAGES = new Set(["chase/cracked-ice", "chase/precious-metal-gems", "tracker", "huskers-in-the-nfl", "husker-faq", "huskers-in-mlb"]);   // the NFL Huskers main page and FAQ: private until Ian says they are done (2026-12-18)
+  const PRIV_PAGES = new Set(["chase/cracked-ice", "chase/logo-patches", "chase/precious-metal-gems", "tracker", "huskers-in-the-nfl", "husker-faq", "huskers-in-mlb"]);   // the NFL Huskers main page and FAQ: private until Ian says they are done (2026-12-18)
   const img = (id, rk, w) => imgSrc(id, rk, SAVER ? Math.round(w * 0.6) : w);
 
   let DATA, SECTIONS, NEW_CUTOFF, CARDS = [];
@@ -617,7 +617,7 @@
     const now = Date.now(); saverTaps = saverTaps.filter((x) => now - x < 2500); saverTaps.push(now);
     if (saverTaps.length >= 5) {   // the 4 earlier taps toggled Data saver back to where it started, so this one only flips the private pages
       saverTaps = []; PRIV = !PRIV; try { localStorage.setItem("priv", PRIV ? "1" : "0"); } catch (e) {}
-      toast(PRIV ? "Private Pages On" : "Private Pages Off"); setTimeout(() => { if (!PRIV && /^#\/(chase\/(cracked-ice|precious-metal-gems)|tracker|huskers-in-the-nfl|husker-faq|huskers-in-mlb)/.test(location.hash)) location.hash = "#/"; location.reload(); }, 700);
+      toast(PRIV ? "Private Pages On" : "Private Pages Off"); setTimeout(() => { if (!PRIV && /^#\/(chase\/(cracked-ice|logo-patches|precious-metal-gems)|tracker|huskers-in-the-nfl|husker-faq|huskers-in-mlb)/.test(location.hash)) location.hash = "#/"; location.reload(); }, 700);
       return;
     }
     setSaver(!SAVER);
@@ -4087,6 +4087,8 @@ ${scanBox}
      Nebraska collections and Alex Gordon's, plus TCDb collection cards not scanned yet ("Have it") and TCDb want list cards
      ("Need it", never 1/1s) from data/chases.json (scripts/build_chases.py). A TCDb card I have a scan of drops off. */
   let CHASES = null, CHLOAD = null;
+  let LOGOP = null;   // Logo Patches: Ian's hand-fed list (data/logo-patches.json, scripts/logo_patches_from_xlsx.py)
+  const logoData = () => LOGOP || (LOGOP = fetch("data/logo-patches.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => (LOGOP = d.cards || [])));
   const chaseData = () => CHLOAD || (CHLOAD = fetch("data/chases.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => (CHASES = d.chases || {})));
   // Same card whatever the tags: year, set and insert, card number, player's first two words, plus a photo variation
   // written Ian's way (", VAR - Ball in one hand"), so a variation and the main design count as two cards.
@@ -4096,37 +4098,43 @@ ${scanBox}
     return [m[1], norm(m[2]).replace(/national sports collectors convention( wrapper redemption)?/, "national convention"), m[3].toLowerCase().replace(/[^a-z0-9]/g, ""), norm(m[4].replace(/\([^)]*\)/g, " ")).split(" ").slice(0, 2).join(" "), v ? norm(v[1]) : ""].join("|"); };
   function chasePage(slug) {
     const ch = (DATA.site.chases || []).find((x) => x.slug === slug); if (!ch) return notFound();
-    if (!CHASES) { $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>'; return void chaseData().then(() => HASH().startsWith("#/chase/") && chasePage(slug)); }
-    const rx = new RegExp(ch.match, "i"), ex = ch.exclude ? new RegExp(ch.exclude, "i") : null, d = CHASES[slug] || {};
+    if (!CHASES || (ch.list && !Array.isArray(LOGOP))) { $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>'; return void Promise.all([chaseData(), ch.list ? logoData() : 0]).then(() => HASH().startsWith("#/chase/") && chasePage(slug)); }
+    const L = ch.list ? LOGOP : null, lk = L ? new Map(L.map((c) => [chaseKey(c.name), c])) : null;
+    const rx = new RegExp(ch.match || "$^", "i"), ex = ch.exclude ? new RegExp(ch.exclude, "i") : null, d = CHASES[slug] || {};
     // "skip": cards left off this page by name (e.g. someone else's custom card), matched whatever the tags.
     const skip = new Set((ch.skip || []).map(chaseKey));
-    const fits = (n) => rx.test(n) && !(ex && ex.test(n)) && !skip.has(chaseKey(n));
+    const fits = (n) => (lk ? lk.has(chaseKey(n)) : rx.test(n)) && !(ex && ex.test(n)) && !skip.has(chaseKey(n));
     // A scan's sport is its Nebraska collection (Alex Gordon: baseball); a TCDb card's comes with it (data/chases.json).
     const sportOf = (c) => (SECTIONS[c.si].slug === "alex-gordon" ? "baseball" : SECTIONS[c.si].slug.replace(/^husker-/, ""));
     const scans = CARDS.filter((c) => fits(c.name) && /^husker-|^alex-gordon$/.test(SECTIONS[c.si].slug)).map((c) => Object.assign(c, { chaseSport: sportOf(c) }));
     const seen = new Set(scans.map((c) => chaseKey(c.name)));
     const mk = (flag) => ([name, ids, sp]) => { const n = name.replace(/\s+VAR(?:VAR)?:.*$/, "").trim(); return { ...parse(n), name: n, [flag]: true, tcdb: ids, i: -1, chaseSport: sp || "other" }; };
     const keep = (x) => { if (!fits(x.name)) return false; const k = chaseKey(x.name); if (seen.has(k)) return false; seen.add(k); return true; };
-    const have = (d.have || []).map(mk("th")).filter(keep), need = (d.need || []).map(mk("tw")).filter(keep);
+    // Logo Patches: Ian's own list decides what belongs, and his Have column what is owned but not scanned yet.
+    const fromList = (yes) => (L || []).filter((c) => c.have === yes).map((c) => ({ ...mk(yes ? "th" : "tw")([c.name, "", c.sport]), chaseLevel: c.group, par: c.logo || "", note: c.note || "" }));
+    // Same card number and player with different logos (the Honors Recollection Suh cards) are separate entries here.
+    const dupKeys = L ? new Set(L.map((c) => chaseKey(c.name)).filter((k, i, a) => a.indexOf(k) !== i)) : null;
+    const keepL = (x) => { const k = chaseKey(x.name); if (!dupKeys.has(k)) return keep(x); const kk = k + "|" + x.par; if (seen.has(kk)) return false; seen.add(kk); return true; };
+    const have = L ? fromList(true).filter(keepL) : (d.have || []).map(mk("th")).filter(keep), need = L ? fromList(false).filter(keepL) : (d.need || []).map(mk("tw")).filter(keep);
     // Oldest at the top, newest at the bottom.
     const every = [...scans, ...have, ...need].sort((a, b) => (a.year || 0) - (b.year || 0) || setOrder(a, b) || a.name.localeCompare(b.name));
     // College or pro card, from the set's name (config "chaseCollege": Contenders Draft Picks, Metal Universe Champions...),
     // or listed by name in "chaseCollegeCards" (college cards in mostly pro sets, e.g. Father's Day).
     const colRx = new RegExp(DATA.site.chaseCollege || "draft picks|collegiate|\\bcollege\\b", "i"), colCards = new Set((DATA.site.chaseCollegeCards || []).map(chaseKey));
-    every.forEach((x) => { x.chaseLevel = colRx.test(x.name.replace(/\s+#.*$/, "")) || colCards.has(chaseKey(x.name)) ? "college" : "pro"; });
+    every.forEach((x) => { if (lk) { x.chaseLevel = (lk.get(chaseKey(x.name)) || {}).group || "college"; if (!x.par && lk.get(chaseKey(x.name))) x.par = lk.get(chaseKey(x.name)).logo || ""; return; } x.chaseLevel = colRx.test(x.name.replace(/\s+#.*$/, "")) || colCards.has(chaseKey(x.name)) ? "college" : "pro"; });
     const SPORTS = [["football", "Football"], ["baseball", "Baseball"], ["basketball", "Basketball"], ["other", "Other"]].filter(([k]) => every.some((x) => x.chaseSport === k));
     const tile = (x) => `<${x.tcdb ? `a href="https://www.tcdb.com/ViewCard.cfm/sid/${x.tcdb.split("/").map(encodeURIComponent).join("/cid/")}" target="_blank" rel="noopener" title="See it on TCDb"` : "div"} class="cd need-cd${x.tcdb ? " need-tcdb" : ""}${x.th ? " have-cd" : ""}" aria-label="${x.th ? "Have, not scanned yet" : "Need"}: ${esc(x.name)}"><div class="ph"><div class="need-stamp"><b>${x.th ? "Have it" : "Need it"}</b>${x.serial ? `<small>/${x.serial}</small>` : ""}</div></div>
-      <div class="cap"><b>${esc(x.title)}</b>${esc(x.sub)}${x.par ? `<br><span class="par">${esc(x.par)}</span>` : ""}<br><span class="need-link">${x.th ? "Not scanned yet · TCDb ↗" : "On my TCDb want list ↗"}</span></div></${x.tcdb ? "a" : "div"}>`;
+      <div class="cap"><b>${esc(x.title)}</b>${esc(x.sub)}${x.par ? `<br><span class="par">${esc(x.par)}</span>` : ""}<br><span class="need-link">${lk ? (x.th ? "Not scanned yet" : "Still needed") : x.th ? "Not scanned yet · TCDb ↗" : "On my TCDb want list ↗"}</span></div></${x.tcdb ? "a" : "div"}>`;
     setNav("chase-" + slug); setTitle(ch.title);
     // The shard wallpaper goes on the Cracked Ice page (set here too, since the page can render before pageBg runs).
     document.body.classList.toggle("ice-bg", slug === "cracked-ice"); if (slug === "cracked-ice") iceWall();
     $("#app").innerHTML = `<div class="wrap coll c-husker"><div style="grid-column:1/-1;min-width:0">
       <div class="c-head"><div class="kick">Nebraska chase</div><div class="c-title-row"><h1>${esc(ch.title)}</h1><div class="c-logos" id="c-logos"></div></div><p id="ch-sum"></p><div class="prog" id="ch-prog"></div></div>
       <div class="chips ch-chips">${SPORTS.length > 1 ? `<span class="ch-grp" role="group" aria-label="Sport">${[["", "All sports"], ...SPORTS].map(([k, l]) => `<button type="button" class="chip" data-g="sport" data-v="${k}" aria-pressed="${!k}">${l}</button>`).join("")}</span>` : ""}
-        <span class="ch-grp" role="group" aria-label="College or pro">${[["", "College & pro"], ["college", "College"], ["pro", "Pro"]].map(([k, l]) => `<button type="button" class="chip" data-g="level" data-v="${k}" aria-pressed="${!k}">${l}</button>`).join("")}</span>
+        <span class="ch-grp" role="group" aria-label="${lk ? "Set" : "College or pro"}">${(lk ? [["", "All Logo Patches"], ["college", "College Logo"], ["pro", "Pro Logo"], ["optional", "Optional Cards"]] : [["", "College & pro"], ["college", "College"], ["pro", "Pro"]]).map(([k, l]) => `<button type="button" class="chip" data-g="level" data-v="${k}" aria-pressed="${!k}">${l}</button>`).join("")}</span>
         <span class="ch-grp"><button type="button" class="chip" data-g="auto" data-v="1" aria-pressed="false">Autographs</button></span></div>
       <div class="b-row">${binderBtn()}</div><div class="grid" id="grid"></div>
-      <p class="lt-tip">The want list and the cards I haven't scanned come from my TCDb lists. Tap a card for its details.</p><p class="c-logo-cr" id="c-logo-cr"></p></div></div>`;
+      <p class="lt-tip">${lk ? "The cards I haven't scanned or still need come from my own Logo Patches list. Tap a card for its details." : "The want list and the cards I haven't scanned come from my TCDb lists. Tap a card for its details."}</p><p class="c-logo-cr" id="c-logo-cr"></p></div></div>`;
     // Progress, counts and cards for the chosen filters (sport, college or pro, autographs), redrawn on every tap.
     drawLogos("husker-football");
     const f = { sport: "", level: "", auto: "" };
@@ -4136,7 +4144,7 @@ ${scanBox}
       const sc = pick(scans), hv = pick(have), nd = pick(need), all = pick(every);
       const owned = sc.length + hv.length, total = owned + nd.length, pct = total ? (owned / total) * 100 : 0;
       $("#ch-sum").textContent = `${ch.blurb || ""} ${fmt(sc.length)} scanned${hv.length ? `, ${fmt(hv.length)} more I have but haven't scanned yet` : ""}${nd.length ? `, ${fmt(nd.length)} still needed` : ""}, oldest first.`;
-      const label = [sp && (SPORTS.find(([k]) => k === sp) || [, ""])[1], f.level && { college: "College", pro: "Pro" }[f.level], f.auto && "Autographs"].filter(Boolean).join(" · ");
+      const label = [sp && (SPORTS.find(([k]) => k === sp) || [, ""])[1], f.level && { college: lk ? "College Logo" : "College", pro: lk ? "Pro Logo" : "Pro", optional: "Optional Cards" }[f.level], f.auto && "Autographs"].filter(Boolean).join(" · ");
       $("#ch-prog").innerHTML = total ? `<b>${nd.length ? Math.floor(pct) : 100}%</b><div class="bar"><i style="width:${pct}%"></i></div><small>${fmt(owned)} of ${fmt(total)} cards${label ? ` · ${esc(label)}` : ""}</small>` : `<small>No cards match these filters.</small>`;
       $("#grid").innerHTML = all.map((x) => (x.tw || x.th ? tile(x) : cardHTML(x))).join("");
       state.list = sc;

@@ -1,0 +1,450 @@
+{
+"_help": "Ian's Logo Patches list (scripts/logo_patches_from_xlsx.py). group: college | pro | optional. 'have' is his Have column.",
+"cards": [
+{
+"name": "2007 Donruss Elite Extra Edition - Collegiate Patches #CP-TO Tom Osborne AU, MEM, SN249",
+"group": "college",
+"have": true,
+"sport": "baseball"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs Emerald #225 Brandon Jackson AU, SN5",
+"group": "pro",
+"have": false,
+"sport": "football",
+"logo": "Packers"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs Black #225 Brandon Jackson AU, SN1",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs College #225 Brandon Jackson AU, SN15",
+"group": "college",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs Emerald #245 Adam Carriker AU, SN5",
+"group": "pro",
+"have": false,
+"sport": "football",
+"logo": "Rams"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs Black #245 Adam Carriker AU, SN1",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs College #245 Adam Carriker AU, SN15",
+"group": "college",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs Gold #225 Brandon Jackson AU, MANU, SN10",
+"group": "pro",
+"have": true,
+"sport": "football",
+"logo": "Packers"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs College Black #225 Brandon Jackson AU, SN1",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs College Emerald #225 Brandon Jackson AU, SN5",
+"group": "college",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs Gold #245 Adam Carriker AU, MANU, SN10",
+"group": "pro",
+"have": true,
+"sport": "football",
+"logo": "Rams"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs College Black #245 Adam Carriker AU, SN1",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs College Emerald #245 Adam Carriker AU, SN5",
+"group": "college",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars #225 Brandon Jackson AU, RC, SN99",
+"group": "pro",
+"have": true,
+"sport": "football",
+"logo": "Packers"
+},
+{
+"name": "2007 Leaf Rookies & Stars Longevity - Rookie Autographs College Sapphire #225 Brandon Jackson AU, SN1",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs College Gold #225 Brandon Jackson AU, MEM, SN?",
+"group": "college",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars #245 Adam Carriker AU, MANU, RC, SN99",
+"group": "pro",
+"have": true,
+"sport": "football",
+"logo": "Rams"
+},
+{
+"name": "2007 Leaf Rookies & Stars Longevity - Rookie Autographs College Sapphire #245 Adam Carriker AU, SN1",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars - Rookie Autographs College Gold #245 Adam Carriker AU, MEM, SN?",
+"group": "college",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars Longevity - Rookie Autographs #225 Brandon Jackson AU, SN10",
+"group": "pro",
+"have": false,
+"sport": "football",
+"logo": "Packers"
+},
+{
+"name": "2007 Leaf Rookies & Stars Longevity - Rookie Autographs Sapphire #225 Brandon Jackson AU, SN1",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars Longevity - Rookie Autographs College #225 Brandon Jackson AU, SN10",
+"group": "college",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars Longevity - Rookie Autographs #245 Adam Carriker AU, SN10",
+"group": "pro",
+"have": false,
+"sport": "football",
+"logo": "Rams"
+},
+{
+"name": "2007 Leaf Rookies & Stars Longevity - Rookie Autographs Sapphire #245 Adam Carriker AU, SN1",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars Longevity - Rookie Autographs College #245 Adam Carriker #'d to 10",
+"group": "college",
+"have": true,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars Longevity - Rookie Autographs Ruby #225 Brandon Jackson AU, MANU, SN5",
+"group": "pro",
+"have": false,
+"sport": "football",
+"logo": "Packers"
+},
+{
+"name": "2010 Panini Rookies & Stars - Rookie Patch Autographs Platinum #291 Ndamukong Suh AU, SN1",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars Longevity - Rookie Autographs College Ruby #225 Brandon Jackson AU, SN5",
+"group": "college",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars Longevity - Rookie Autographs Ruby #245 Adam Carriker AU, MANU, SN5",
+"group": "pro",
+"have": false,
+"sport": "football",
+"logo": "Rams"
+},
+{
+"name": "2010 Panini Rookies & Stars Longevity - Rookie Patch Autographs Sapphire #291 Ndamukong Suh AU, MEM, SN1",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2007 Leaf Rookies & Stars Longevity - Rookie Autographs College Ruby #245 Adam Carriker AU, SN5",
+"group": "college",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2008 Playoff National Treasures - Signature Patches NFL #66 Roger Craig AU, MEM, SN26",
+"group": "pro",
+"have": false,
+"sport": "football",
+"logo": "49ers"
+},
+{
+"name": "2011 Panini Prestige - NFL Draft Autographed Patch Draft Logo #27 Niles Paul AU, MANU",
+"group": "optional",
+"have": true,
+"sport": "football"
+},
+{
+"name": "2008 Donruss Elite Extra Edition - Collegiate Patches Autographs #CP-10 Joba Chamberlain AU, MANU, SN20",
+"group": "college",
+"have": true,
+"sport": "baseball"
+},
+{
+"name": "2010 Panini Rookies & Stars - Rookie Patch Autographs Blue NFL Logo #291 Ndamukong Suh AU, MANU, SN42",
+"group": "pro",
+"have": true,
+"sport": "football",
+"logo": "NFL Shield"
+},
+{
+"name": "2011 Panini Prestige - NFL Draft Autographed Patch Draft Logo #30 Prince Amukamara AU, MANU",
+"group": "optional",
+"have": true,
+"sport": "football"
+},
+{
+"name": "2008 Donruss Elite Extra Edition - Collegiate Patches Autographs #CP-27 Brian Duensing AU, MANU, SN50",
+"group": "college",
+"have": true,
+"sport": "baseball"
+},
+{
+"name": "2010 Panini Rookies & Stars - Rookie Patch Autographs Blue Team Logo #291 Ndamukong Suh AU, MEM, SN25",
+"group": "pro",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2011 Panini Prestige - NFL Draft Autographed Patch NFL Equipment Logo #27 Niles Paul AU, MANU",
+"group": "optional",
+"have": true,
+"sport": "football"
+},
+{
+"name": "2008 Donruss Elite Extra Edition - Collegiate Patches Autographs #CP-49 Aaron Pribanic AU, MANU, SN250",
+"group": "college",
+"have": true,
+"sport": "baseball"
+},
+{
+"name": "2010 Panini Rookies & Stars - Rookie Patch Autographs Emerald #291 Ndamukong Suh AU, SN5",
+"group": "pro",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2011 Panini Prestige - NFL Draft Autographed Patch NFL Equipment Logo #30 Prince Amukamara AU, MANU",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2008 Playoff National Treasures - Signature Patches College #66 Roger Craig AU, MEM, SN26",
+"group": "college",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2010 Panini Rookies & Stars #291 Ndamukong Suh AU, MANU, RC, SN297",
+"group": "pro",
+"have": true,
+"sport": "football",
+"logo": "Lions"
+},
+{
+"name": "2011 Panini Prestige - NFL Draft Autographed Patch NFL Shield Logo #27 Niles Paul AU, MANU, EXCH",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2010 Donruss Elite Extra Edition - Collegiate Patches Autographs #MN Mike Nesseth AU, SN125",
+"group": "college",
+"have": true,
+"sport": "baseball"
+},
+{
+"name": "2010 Panini Rookies & Stars Longevity - Rookie Patch Autographs Ruby #291 Ndamukong Suh AU, MEM, SN5",
+"group": "pro",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2011 Panini Prestige - NFL Draft Autographed Patch NFL Shield Logo #30 Prince Amukamara AU, MANU, EXCH",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2010 Panini Rookies & Stars Longevity #291 Ndamukong Suh AU, MANU, RC, SN10",
+"group": "pro",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2011 Panini Rookies & Stars - Rookie Patch Autographs Platinum #296 Niles Paul AU, MEM, SN1",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2011 Panini Rookies & Stars - Rookie Patch Autographs Emerald #296 Niles Paul AU, MEM, SN10",
+"group": "pro",
+"have": true,
+"sport": "football"
+},
+{
+"name": "2011 Panini Rookies & Stars - Rookie Patch Autographs Platinum #298 Roy Helu Jr. AU, MEM, SN1",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2011 Panini Rookies & Stars - Rookie Patch Autographs Emerald #298 Roy Helu Jr. #'d to 10",
+"group": "pro",
+"have": true,
+"sport": "football"
+},
+{
+"name": "2011 Panini Rookies & Stars Longevity - Rookie Autographs Sapphire #296 Niles Paul AU, SN1",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2011 Panini Rookies & Stars #296 Niles Paul AU, RC, SN299",
+"group": "pro",
+"have": true,
+"sport": "football"
+},
+{
+"name": "2011 Panini Rookies & Stars Longevity - Rookie Autographs Sapphire #298 Roy Helu Jr. AU, SN1, EXCH",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2011 Panini Rookies & Stars #298 Roy Helu Jr. AU, RC, SN299",
+"group": "pro",
+"have": true,
+"sport": "football"
+},
+{
+"name": "2011 Panini Rookies & Stars Longevity #296 Niles Paul AU, RC",
+"group": "optional",
+"have": false,
+"sport": "football",
+"note": "Can't confirm it exists"
+},
+{
+"name": "2011 Panini Rookies & Stars Longevity - Rookie Autographs Emerald #298 Roy Helu Jr. AU, MANU, SN10, EXCH",
+"group": "pro",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2011 Panini Rookies & Stars Longevity #298 Roy Helu Jr. AU, RC, EXCH",
+"group": "optional",
+"have": false,
+"sport": "football",
+"note": "Can't confirm it exists"
+},
+{
+"name": "2011 Panini Rookies & Stars Longevity - Rookie Autographs Ruby #296 Niles Paul AU, MANU, SN5",
+"group": "pro",
+"have": true,
+"sport": "football"
+},
+{
+"name": "2013 Panini Prominence - Rookie Rated Rookie Patch Autographs #177 Rex Burkhead AU, MANU, SN208",
+"group": "optional",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2011 Panini Rookies & Stars Longevity - Rookie Autographs Ruby #298 Roy Helu Jr. AU, MANU, SN5, EXCH",
+"group": "pro",
+"have": false,
+"sport": "football"
+},
+{
+"name": "2016 Panini Honors - Recollection Collection #1 Ndamukong Suh AU, MANU,SN99",
+"group": "optional",
+"have": false,
+"sport": "football",
+"logo": "2010 Panini Prestige NFL Draft Logo"
+},
+{
+"name": "2012 Panini National Sports Collectors Convention Wrapper Redemption - Rookie Manufactured Patch Autographs Holo #LD Lavonte David",
+"group": "pro",
+"have": true,
+"sport": "football"
+},
+{
+"name": "2016 Panini Honors - Recollection Collection #TBA Ndamukong Suh AU,MANU,SN10",
+"group": "optional",
+"have": false,
+"sport": "football",
+"logo": "NFL Shield"
+},
+{
+"name": "2013 Panini Black Friday - Breast Cancer Awareness Patch Autographs #RB Rex Burkhead",
+"group": "pro",
+"have": true,
+"sport": "football"
+},
+{
+"name": "2016 Panini Honors - Recollection Collection #TBA Ndamukong Suh AU,MANU,SN25",
+"group": "optional",
+"have": false,
+"sport": "football",
+"logo": "2010 Panini Prestige NFL Equipment Logo"
+},
+{
+"name": "2013 Panini Prominence - Rookie Team Logo Patch Signatures #177 Rex Burkhead AU, MANU, SN208",
+"group": "pro",
+"have": true,
+"sport": "football"
+},
+{
+"name": "2016 Panini Honors - Recollection Collection #TBA Ndamukong Suh AU,MANU,SN99",
+"group": "optional",
+"have": false,
+"sport": "football",
+"logo": "NFL Draft Sig"
+},
+{
+"name": "2021 Panini Father's Day - Manufactured Patch Autographs #IR Isaiah Roby AU, MANU, SN10",
+"group": "optional",
+"have": true,
+"sport": "basketball"
+}
+]
+}

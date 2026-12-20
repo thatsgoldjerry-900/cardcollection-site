@@ -7968,6 +7968,13 @@
       "exclude": "\\b(red|blue|green|gold|purple|pink|orange|burgundy|black|navy|silver|bronze|teal|aqua|yellow|white|maroon|emerald|ruby|sapphire|platinum|camo)\\s+cracked ice\\b|\\bcracked ice\\s+(red|blue|green|gold|purple|pink|orange|burgundy|black|navy|silver|bronze|teal|aqua|yellow|white|maroon|emerald|ruby|sapphire|platinum|camo)\\b|\\bgreen crystals\\b"
     },
     {
+      "slug": "logo-patches",
+      "title": "Nebraska Logo Patches",
+      "list": true,
+      "blurb": "Every Husker card with a college or pro logo patch I'm chasing, from my own list: the ones in my collection and the ones I still need.",
+      "_help": "No match pattern: the cards come from data/logo-patches.json (scripts/logo_patches_from_xlsx.py, Ian's workbook). Private like Cracked Ice."
+    },
+    {
       "slug": "precious-metal-gems",
       "title": "Nebraska Precious Metal Gems",
       "match": "precious metal gems|\\bpmg\\b",
