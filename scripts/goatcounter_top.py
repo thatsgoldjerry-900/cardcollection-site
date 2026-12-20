@@ -40,6 +40,17 @@ def visit_stats(hits):
             "pages": {n: ev.get("pages-per-visit/" + str(n), 0) for n in (2, 3, 5, 10)}}
 
 
+def source_stats(hits):
+    """Bounce by traffic source from the site's own events source/<name>/0s (visits) and source/<name>/10s (stayed 10 seconds)."""
+    c = {}
+    for h in hits:
+        parts = h["path"].split("/")
+        if h.get("event") and len(parts) == 3 and parts[0] == "source":
+            c.setdefault(parts[1], {})[parts[2]] = h.get("count", 0)
+    out = [{"source": k, "visits": v.get("0s", 0), "bounce": round(100 * (1 - min(v.get("10s", 0), v["0s"]) / v["0s"]), 1)} for k, v in c.items() if v.get("0s")]
+    return sorted(out, key=lambda r: -r["visits"])
+
+
 def main():
     token = os.environ.get("GOATCOUNTER_TOKEN", "")
     if not (token and CODE):
@@ -62,7 +73,7 @@ def main():
         if vs: day_stats.append(dict(vs, day=a.strftime("%Y-%m-%d")))
     pages = [{"path": h["path"], "title": (h.get("title") or "").strip(), "count": h.get("count", 0)} for h in d.get("hits", []) if not h.get("event")]
     pages.sort(key=lambda p: -p["count"])
-    out = {"generated": end.strftime("%Y-%m-%d"), "days": days, "total": sum(p["count"] for p in pages), "pages": pages[:50], "visitStats": visit_stats(d.get("hits", [])), "visitDays": day_stats}
+    out = {"generated": end.strftime("%Y-%m-%d"), "days": days, "total": sum(p["count"] for p in pages), "pages": pages[:50], "visitStats": visit_stats(d.get("hits", [])), "sources": source_stats(d.get("hits", [])), "visitDays": day_stats}
     with open(os.path.join(ROOT, "data/top-pages.json"), "w", encoding="utf-8") as f: json.dump(out, f, ensure_ascii=False, indent=1); f.write("\n")
     print("goatcounter_top: saved", len(out["pages"]), "pages,", out["total"], "views in", days, "days")
 

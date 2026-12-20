@@ -3699,7 +3699,9 @@ ${scanBox}
       const row = (p, i) => `<li><span class="muted">${i + 1}.</span> <a href="${esc(p.path)}">${esc((p.title || p.path).replace(/\s*·\s*IanBadeer\.com$/i, ""))}</a> <b>${fmt(p.count)}</b></li>`;
       const V = d.visitStats, mm = (n) => (n >= 60 ? Math.floor(n / 60) + " min " + (n % 60) + " sec" : n + " sec");
       const vis = V ? `<p><b>Visits:</b> ${fmt(V.visits)} &middot; <b>Bounce rate:</b> ${V.bounce}% (left before 10 seconds) &middot; <b>Pages per visit:</b> ${V.pagesPerVisit} &middot; <b>Average time on site:</b> about ${mm(V.avgSeconds)} (estimated from the time marks). Stayed 30 sec: ${fmt(V.stay["30s"])}, 1 min: ${fmt(V.stay["1m"])}, 3 min: ${fmt(V.stay["3m"])}, 10 min: ${fmt(V.stay["10m"])}.</p>` : "";
-      el.innerHTML = vis + `<p class="muted">Most visited pages, last ${fmt(d.days)} days (${fmt(d.total)} views in all), as of ${esc(d.generated)}. From GoatCounter; the count excludes visitors who block it.</p><ol class="tk-pl" style="list-style:none;padding:0;margin:0;display:grid;gap:4px">${d.pages.slice(0, 20).map(row).join("")}</ol>`
+      const SN = { direct: "Direct or Unknown", facebook: "Facebook", reddit: "Reddit", instagram: "Instagram", search: "Search", x: "X", other: "Other" };
+      const src = (d.sources || []).length ? `<p><b>Bounce Rate by Source:</b> ${d.sources.map((r) => `${esc(SN[r.source] || r.source)} ${r.bounce}% (${fmt(r.visits)} visits)`).join(" &middot; ")}. Apps like Facebook often hide where a visit came from, so those land under Direct or Unknown.</p>` : "";
+      el.innerHTML = vis + src + `<p class="muted">Most visited pages, last ${fmt(d.days)} days (${fmt(d.total)} views in all), as of ${esc(d.generated)}. From GoatCounter; the count excludes visitors who block it.</p><ol class="tk-pl" style="list-style:none;padding:0;margin:0;display:grid;gap:4px">${d.pages.slice(0, 20).map(row).join("")}</ol>`
         + (d.pages.length > 20 ? `<details class="tk-more"><summary>Show ${fmt(d.pages.length - 20)} More</summary><ol class="tk-pl" style="list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px">${d.pages.slice(20).map((p, i) => row(p, i + 20)).join("")}</ol></details>` : ""); });
     tcdbCoverage().then((res) => { live.tcdb = [res.reduce((n, x) => n + x.got, 0), res.reduce((n, x) => n + x.total, 0)];
       const el = $("#tk-tcdb"); if (el) el.innerHTML = res.map((x) => bar(x.label, x.got, x.total, x.skip ? `${fmt(x.skip)} more can't be matched by number (no set card number).` : "")).join("") + `<p class="muted">Matched by year, set, card number, player and parallel against my scans.</p>`; });
@@ -4327,17 +4329,26 @@ ${scanBox}
   let TIME_ON = false, PAGES_SEEN = 0;
   // Pages per visit (Ian, 2026-12-20): events "pages-per-visit/2" ... fire once per visit when it reaches that many pages.
   function pageDepth() { PAGES_SEEN++; if ([2, 3, 5, 10].includes(PAGES_SEEN) && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "pages-per-visit/" + PAGES_SEEN, title: "Pages per Visit: " + PAGES_SEEN + " or More", event: true }); }
+  // Traffic source (Ian, 2026-12-20): one word from document.referrer, added to the visit-start and 10-second events as "source/<name>/0s" and "/10s" so GoatCounter can show bounce by source. Counts only; the referrer itself is not sent.
+  function trafficSource() {
+    let h = ""; try { h = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch (e) {}
+    if (!h || h === location.hostname) return "direct";
+    return /facebook\.com$|^fb\.com$/.test(h) ? "facebook" : /reddit\.com$/.test(h) ? "reddit" : /instagram\.com$/.test(h) ? "instagram" : /(^|\.)(google|bing|duckduckgo|yahoo)\./.test(h) ? "search" : /^(t\.co|twitter\.com|x\.com)$/.test(h) ? "x" : "other";
+  }
   function timeOnSite() {
     if (TIME_ON) return; TIME_ON = true;
     const marks = [[10, "10s", "10 Seconds"], [30, "30s", "30 Seconds"], [60, "1m", "1 Minute"], [180, "3m", "3 Minutes"], [600, "10m", "10 Minutes"]];
     let active = 0, next = 0;
     const ev = (path, title) => { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); };
     ev("time-on-site/0s", "Time on Site: Visit Started"); // one per visit: the bounce-rate and average-time baseline
+    const SRC = trafficSource(), srcEv = (k, t) => ev("source/" + SRC + "/" + k, "Source " + SRC + ": " + t);
+    srcEv("0s", "Visit Started");
     setInterval(() => {
       if (document.hidden) return;
       active++;
       while (next < marks.length && active >= marks[next][0]) {
         const m = marks[next++];
+        if (m[1] === "10s") srcEv("10s", "10 Seconds or More");
         if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "time-on-site/" + m[1], title: "Time on Site: " + m[2] + " or More", event: true });
       }
     }, 1000);
