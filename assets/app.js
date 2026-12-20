@@ -4087,7 +4087,7 @@ ${scanBox}
      Nebraska collections and Alex Gordon's, plus TCDb collection cards not scanned yet ("Have it") and TCDb want list cards
      ("Need it", never 1/1s) from data/chases.json (scripts/build_chases.py). A TCDb card I have a scan of drops off. */
   let CHASES = null, CHLOAD = null;
-  let LOGOP = null;   // Logo Patches: Ian's hand-fed list (data/logo-patches.json, scripts/logo_patches_from_xlsx.py)
+  let LOGOP = null;   // Logo Patches: Ian's starting list (new cards come in by "logo patch" in the card name, via scans and the TCDb csv) (data/logo-patches.json, scripts/logo_patches_from_xlsx.py)
   const logoData = () => LOGOP || (LOGOP = fetch("data/logo-patches.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => (LOGOP = d.cards || [])));
   const chaseData = () => CHLOAD || (CHLOAD = fetch("data/chases.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => (CHASES = d.chases || {})));
   // Same card whatever the tags: year, set and insert, card number, player's first two words, plus a photo variation
@@ -4103,7 +4103,7 @@ ${scanBox}
     const rx = new RegExp(ch.match || "$^", "i"), ex = ch.exclude ? new RegExp(ch.exclude, "i") : null, d = CHASES[slug] || {};
     // "skip": cards left off this page by name (e.g. someone else's custom card), matched whatever the tags.
     const skip = new Set((ch.skip || []).map(chaseKey));
-    const fits = (n) => (lk ? lk.has(chaseKey(n)) : rx.test(n)) && !(ex && ex.test(n)) && !skip.has(chaseKey(n));
+    const fits = (n) => (lk && lk.has(chaseKey(n)) || rx.test(n)) && !(ex && ex.test(n)) && !skip.has(chaseKey(n));
     // A scan's sport is its Nebraska collection (Alex Gordon: baseball); a TCDb card's comes with it (data/chases.json).
     const sportOf = (c) => (SECTIONS[c.si].slug === "alex-gordon" ? "baseball" : SECTIONS[c.si].slug.replace(/^husker-/, ""));
     const scans = CARDS.filter((c) => fits(c.name) && /^husker-|^alex-gordon$/.test(SECTIONS[c.si].slug)).map((c) => Object.assign(c, { chaseSport: sportOf(c) }));
@@ -4115,13 +4115,13 @@ ${scanBox}
     // Same card number and player with different logos (the Honors Recollection Suh cards) are separate entries here.
     const dupKeys = L ? new Set(L.map((c) => chaseKey(c.name)).filter((k, i, a) => a.indexOf(k) !== i)) : null;
     const keepL = (x) => { const k = chaseKey(x.name); if (!dupKeys.has(k)) return keep(x); const kk = k + "|" + x.par; if (seen.has(kk)) return false; seen.add(kk); return true; };
-    const have = L ? fromList(true).filter(keepL) : (d.have || []).map(mk("th")).filter(keep), need = L ? fromList(false).filter(keepL) : (d.need || []).map(mk("tw")).filter(keep);
+    const have = [...(L ? fromList(true).filter(keepL) : []), ...(d.have || []).map(mk("th")).filter(keep)], need = [...(L ? fromList(false).filter(keepL) : []), ...(d.need || []).map(mk("tw")).filter(keep)];
     // Oldest at the top, newest at the bottom.
     const every = [...scans, ...have, ...need].sort((a, b) => (a.year || 0) - (b.year || 0) || setOrder(a, b) || a.name.localeCompare(b.name));
     // College or pro card, from the set's name (config "chaseCollege": Contenders Draft Picks, Metal Universe Champions...),
     // or listed by name in "chaseCollegeCards" (college cards in mostly pro sets, e.g. Father's Day).
     const colRx = new RegExp(DATA.site.chaseCollege || "draft picks|collegiate|\\bcollege\\b", "i"), colCards = new Set((DATA.site.chaseCollegeCards || []).map(chaseKey));
-    every.forEach((x) => { if (lk) { x.chaseLevel = (lk.get(chaseKey(x.name)) || {}).group || "college"; if (!x.par && lk.get(chaseKey(x.name))) x.par = lk.get(chaseKey(x.name)).logo || ""; return; } x.chaseLevel = colRx.test(x.name.replace(/\s+#.*$/, "")) || colCards.has(chaseKey(x.name)) ? "college" : "pro"; });
+    every.forEach((x) => { const lc = lk && lk.get(chaseKey(x.name)); if (lc) { x.chaseLevel = lc.group; if (!x.par) x.par = lc.logo || ""; return; } x.chaseLevel = colRx.test(x.name.replace(/\s+#.*$/, "")) || colCards.has(chaseKey(x.name)) ? "college" : "pro"; });
     const SPORTS = [["football", "Football"], ["baseball", "Baseball"], ["basketball", "Basketball"], ["other", "Other"]].filter(([k]) => every.some((x) => x.chaseSport === k));
     const tile = (x) => `<${x.tcdb ? `a href="https://www.tcdb.com/ViewCard.cfm/sid/${x.tcdb.split("/").map(encodeURIComponent).join("/cid/")}" target="_blank" rel="noopener" title="See it on TCDb"` : "div"} class="cd need-cd${x.tcdb ? " need-tcdb" : ""}${x.th ? " have-cd" : ""}" aria-label="${x.th ? "Have, not scanned yet" : "Need"}: ${esc(x.name)}"><div class="ph"><div class="need-stamp"><b>${x.th ? "Have it" : "Need it"}</b>${x.serial ? `<small>/${x.serial}</small>` : ""}</div></div>
       <div class="cap"><b>${esc(x.title)}</b>${esc(x.sub)}${x.par ? `<br><span class="par">${esc(x.par)}</span>` : ""}<br><span class="need-link">${lk ? (x.th ? "Not scanned yet" : "Still needed") : x.th ? "Not scanned yet · TCDb ↗" : "On my TCDb want list ↗"}</span></div></${x.tcdb ? "a" : "div"}>`;

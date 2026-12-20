@@ -7971,8 +7971,9 @@
       "slug": "logo-patches",
       "title": "Nebraska Logo Patches",
       "list": true,
+      "match": "logo patch",
       "blurb": "Every Husker card with a college or pro logo patch I'm chasing, from my own list: the ones in my collection and the ones I still need.",
-      "_help": "No match pattern: the cards come from data/logo-patches.json (scripts/logo_patches_from_xlsx.py, Ian's workbook). Private like Cracked Ice."
+      "_help": "Starting list from data/logo-patches.json (Ian workbook, scripts/logo_patches_from_xlsx.py); new cards join when Logo Patch is in the name (scans, and TCDb collection or want via build_chases.py). Private like Cracked Ice."
     },
     {
       "slug": "precious-metal-gems",
