@@ -7950,6 +7950,8 @@
   "dirtRelics": [
     "2022 Topps Triple Threads - Touch 'Em All Three-Player Triple Relics #TEARC-BRM Andrew Benintendi Whit Merrifield Salvador Perez MEM, SN18"
   ],
+  "_tcdbRainbowsHelp": "Test: TCDb-only rainbows. A card in my TCDb collection with no scan normally gets no rainbow page; each entry here (year, card number, player) builds one from the TCDb collection and want list alone (scripts/build_rainbow_wants.py, assets/app.js rainbow). Opens at #/rainbow/t-<year>-<number>-<player-slug> and is linked from search.",
+  "tcdbRainbows": [{"year": "2015", "set": "Topps Platinum", "number": "107", "player": "Kenny Bell"}],
   "_tcdbNamesHelp": "TCDb cards renamed by TCDb card ID (\"set/card\"), for TCDb entries with identical names that are really different cards (e.g. photo variations). Used by scripts/build_chases.py and scripts/build_rainbow_wants.py. Write the variation the way Ian names files (\", VAR - Ball in one hand\") so the site can tell them apart.",
   "tcdbNames": {
     "106066/7357960": "2014 Panini Contenders - Cracked Ice #166 Quincy Enunwa AU, SN22, VAR - Ball in one hand",

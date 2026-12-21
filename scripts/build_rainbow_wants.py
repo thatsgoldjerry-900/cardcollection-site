@@ -37,6 +37,10 @@ def main():
     # A collection card I already have a scan of adds nothing (the scan wins on the page), so it's left out:
     # same year, set and insert, card number and player.
     scanned = {exact(c[2]) for c in cat["cards"] if c[3] not in want} - {None}
+    # Test rainbows built from TCDb alone (config "tcdbRainbows": year, card number, player): their cards count as part of a rainbow.
+    seeds = json.load(open(os.path.join(ROOT, "config", "site.json"))).get("tcdbRainbows", [])
+    seedkeys = {(x["year"], x["number"].lower(), " ".join(re.findall(r"[a-z0-9]+", x["player"].lower())[:2])) for x in seeds}
+    have = have | seedkeys
     keep, owned, mine = [], [], set()
     # TCDb collection: cards I have. Ones without a scan show as "Have it" on their rainbow page (a scan replaces them).
     for f in sorted(glob.glob(os.path.join(ROOT, "data", "tcdb", "*-collection.json"))):
@@ -50,7 +54,7 @@ def main():
     out = os.path.join(ROOT, "data", "rainbow-wants.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"_help": "TCDb want list (cards) and collection (have) cards that may belong to a rainbow I have scans of "
-                   "(scripts/build_rainbow_wants.py).", "cards": keep, "have": owned}, f, ensure_ascii=False, separators=(",", ":"))
+                   "(scripts/build_rainbow_wants.py).", "cards": keep, "have": owned, "seeds": seeds}, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(keep):,} want list cards and {len(owned):,} collection cards may join a rainbow")
 
 

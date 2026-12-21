@@ -941,6 +941,13 @@
     if (slug === "search" && q && !search(base, q).length) { const f = fixQuery(q, cardVocab(), (w) => CARDS.some((c) => c.hay.includes(w))); if (f && search(base, f).length) q = fixed = f; }
     state.hq = q;
     if (fixed) title = `Results for “${esc(fixed)}”`;
+    // A TCDb-only rainbow (config "tcdbRainbows") matching the search (player name, and the card number if one was typed) is linked above the results.
+    if (slug === "search" && q) tcdbWants().then(() => {
+      const box = $("#rbmatch"), ws = norm(q).split(" ").filter(Boolean); if (!box || !TSEEDS.length) return;
+      box.innerHTML = TSEEDS.filter((x) => ws.every((w) => norm(`${x.player} ${x.year} ${x.number} ${x.set || ""}`).split(" ").includes(w) || norm(x.player).includes(w))).map((x) => {
+        const n = TW.filter((t) => t.th && t.seed && norm(t.title) === norm(x.player) && t.sub.startsWith(x.year + " ")).length;
+        return `<p class="fixnote"><a href="#/rainbow/${x.id}">🌈 ${esc(x.player)} · ${esc(x.year)} ${esc(x.set || "")} #${esc(x.number)} Rainbow</a> (${n} versions I have, not scanned yet)</p>`; }).join("");
+    });
     $("#app").innerHTML = `<div class="wrap coll c-${color}">
       <aside class="side">${side}${others}</aside>
       <div style="min-width:0">
@@ -948,7 +955,7 @@
         ${mg}
         ${slug === "search" && parseQuery(q).said.length ? `<p class="fixnote smart">Showing ${parseQuery(q).words.length ? `<b>${esc(parseQuery(q).words.join(" "))}</b> · ` : ""}${parseQuery(q).said.map((x) => `<span class="sq">${esc(x)}</span>`).join(" ")}</p>` : ""}
         ${fixed ? `<p class="fixnote">Nothing matched “${esc(state.q)}”, so these are results for <b>${esc(fixed)}</b>.</p>` : ""}
-        ${slug === "search" ? `${pageShortcut(state.q)}<div id="pmatch"></div>` : ""}
+        ${slug === "search" ? `${pageShortcut(state.q)}<div id="pmatch"></div><div id="rbmatch"></div>` : ""}
         ${slug === "customs" ? withPlayers() : ""}
         <div class="tools">
           <div class="chips" role="group" aria-label="Filters">${[...(slug === "customs" ? CUSTOM_FILTERS : FILTERS), ...(PAGE_FILTERS[slug] || []), ...(BIBLE_OFF.has(slug) ? [] : [BIBLE])].filter(([k]) => !(PAGE_NO_FILTERS[slug] || new Set()).has(k)).filter(([k]) => !RARE_FILTERS.has(k) || state.filters.has(k) || base.some((c) => c.tags.has(k))).map(([k, l]) => `<label class="chip fchip" data-f="${k}"><input type="checkbox" data-f="${k}"${state.filters.has(k) ? " checked" : ""}><span>${l}</span></label>`).join("")}</div>
@@ -3777,7 +3784,12 @@ ${scanBox}
     .then((d) => { const mkT = (flag) => ([name, ids]) => { const n = name.replace(/\s+VAR(?:VAR)?:.*$/, "").trim();
         return { ...parse(n), name: n, [flag]: true, tcdb: ids, i: -1 }; };
       // cards: my TCDb want list; have: my TCDb collection (cards I have; without a scan they show as "Have it").
-      TW = [...(d.cards || []).map(mkT("tw")), ...(d.have || []).map(mkT("th"))]; RAINBOWS = null; return TW; }));
+      TW = [...(d.cards || []).map(mkT("tw")), ...(d.have || []).map(mkT("th"))]; TSEEDS = (d.seeds || []).map((x) => ({ ...x, id: seedId(x) }));
+      TW.forEach((x) => { const num = (x.sub.match(/#([^#]+)$/) || [])[1]; x.seed = TSEEDS.some((s) => x.sub.startsWith(s.year + " ") && String(num).toLowerCase() === s.number.toLowerCase() && norm(x.title) === norm(s.player)); });
+      RAINBOWS = null; return TW; }));
+  // TCDb-only rainbows (config "tcdbRainbows"): a test of rainbow pages for cards with no scan at all.
+  let TSEEDS = [];
+  const seedId = (s) => `t-${s.year}-${s.number}-${norm(s.player).replace(/ /g, "-")}`.toLowerCase();
   function rainbowOf(c, withWants = false) {
     if (!RAINBOWS) {
       RAINBOWS = new Map();
@@ -3786,7 +3798,7 @@ ${scanBox}
         if (seen.has(copyKey(x))) return; seen.add(copyKey(x));
         const k = rainbowKey(x); if (k) RAINBOWS.set(k, [...(RAINBOWS.get(k) || []), x]);
       });
-      (TW || []).forEach((x) => { const k = rainbowKey(x); if (k && RAINBOWS.has(k)) RAINBOWS.get(k).push(x); });
+      (TW || []).forEach((x) => { const k = rainbowKey(x); if (k && (RAINBOWS.has(k) || x.seed)) RAINBOWS.set(k, [...(RAINBOWS.get(k) || []), x]); });
     }
     const k = rainbowKey(c); let all = (k && RAINBOWS.get(k)) || [];
     if (!all.includes(c)) all = all.map((x) => (copyKey(x) === copyKey(c) ? c : x));   // opened the duplicate copy
@@ -4051,11 +4063,13 @@ ${scanBox}
   }
   function rainbow(id) {
     if (!TW) { $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>'; return void tcdbWants().then(() => HASH().startsWith("#/rainbow/") && rainbow(id)); }
-    const c = byCid(id); if (!c) return notFound();
+    const seed = id.startsWith("t-") ? TSEEDS.find((x) => x.id === id) : null;
+    const c = seed ? TW.find((x) => x.th && x.seed && x.sub.startsWith(seed.year + " ") && norm(x.title) === norm(seed.player) && String((x.sub.match(/#([^#]+)$/) || [])[1]).toLowerCase() === seed.number.toLowerCase()) : byCid(id);
+    if (!c) return notFound();
     const all = rainbowOf(c);
     // Want List versions of this rainbow I don't have yet: "Need it" placeholders in their rarity spot.
     const have = rainbowHave(c, all), needs = rainbowNeeds(c, all, have), extra = [...have, ...needs];
-    if (!all.length || all.length + extra.length < 2) return notFound();
+    if ((!all.length && !seed) || all.length + extra.length < 2) return notFound();
     const both = [...all, ...extra].sort((a, b) => (b.one - a.one) || rarity(a) - rarity(b) || a.name.localeCompare(b.name));
     // A TCDb want list card links to its TCDb page (opens in a new tab).
     // "Have it": a TCDb collection card I have but haven't scanned yet.
@@ -4065,7 +4079,7 @@ ${scanBox}
     // Only when every version shares it (no plain base card among them).
     const pars = all.map((x) => (x.par || "").replace(PARALLEL_WORDS, "").trim());
     const common = pars.every(Boolean) ? pars.slice().sort((p, q) => p.length - q.length).find((p) => pars.every((q) => q.toLowerCase().startsWith(p.toLowerCase()))) : "";
-    const sec = SECTIONS[(isWant(c) ? all[0] : c).si], base = c.sub.replace(/\s+#[^#]+$/, "").replace(PARALLEL_WORDS, "") + (common ? ` - ${common}` : "");
+    const sec = seed ? (SECTIONS.find((x) => x.slug === "husker-football") || SECTIONS[0]) : SECTIONS[(isWant(c) ? all[0] : c).si], base = c.sub.replace(/\s+#[^#]+$/, "").replace(seed ? /$^/ : PARALLEL_WORDS, "") + (common ? ` - ${common}` : "");
     // Progress tracker (like the collection pages): versions I have (scanned or not) out of every version I know of.
     // Shown only for rainbows on TCDb (a card on my want list or in my TCDb collection), where the full count is known.
     const owned = all.length + have.length, total = owned + needs.length, rbPct = total ? (owned / total) * 100 : 0;
