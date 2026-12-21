@@ -1960,3 +1960,10 @@ select[hidden]{display:none}
 .lp-h { grid-column: 1 / -1; margin: 22px 0 2px; font: 700 1.35rem/1.2 "Barlow Condensed", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--cream, #f6efe0); border-bottom: 2px solid rgba(214, 40, 57, .55); padding-bottom: 6px; }
 .lp-h small { font-size: .8rem; font-weight: 600; opacity: .7; margin-left: 6px; letter-spacing: .02em; }
 .lp-h:first-child { margin-top: 4px; }
+
+/* Home: scroll cue (chevron) */
+.wrap-tiles{position:relative}
+.scroll-cue{position:fixed;left:50%;bottom:22px;width:14px;height:14px;margin-left:-7px;border-right:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(45deg);z-index:5;pointer-events:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7));animation:cue-bob 1.6s ease-in-out infinite;transition:opacity .3s}
+.scroll-cue.gone{opacity:0}
+@keyframes cue-bob{0%,100%{translate:0 0}50%{translate:0 9px}}
+@media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}

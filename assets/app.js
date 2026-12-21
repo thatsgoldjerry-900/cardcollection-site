@@ -791,7 +791,7 @@
 
   function home() {
     setNav(null); setTitle("");
-    $("#app").innerHTML = `<div class="wrap-tiles">
+    $("#app").innerHTML = `<div class="wrap-tiles"><span class="scroll-cue" aria-hidden="true"></span>
       <a class="tile-full tile-cards" href="#/cards" style="--tile-bg:#0b0d10;--tile-fg:#ffffff">
         <div class="tile-copy"><h1>The Cards</h1>
           <p>Legends remembered through cardboard treasures</p></div>
@@ -809,6 +809,8 @@
         <img class="tile-bg" width="3400" height="2261" src="assets/home-chase.jpg?v=2" alt="">
       </a>
     </div>`;
+    const cue = $(".scroll-cue");
+    if (cue) { const hide = () => { if (window.scrollY > 40) { cue.classList.add("gone"); window.removeEventListener("scroll", hide); } }; window.addEventListener("scroll", hide, { passive: true }); }
   }
 
   // The cards page: the card of the day, the collection stats and the collection tiles.
