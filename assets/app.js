@@ -944,9 +944,12 @@
     // A TCDb-only rainbow (config "tcdbRainbows") matching the search (player name, and the card number if one was typed) is linked above the results.
     if (slug === "search" && q) tcdbWants().then(() => {
       const box = $("#rbmatch"), ws = norm(q).split(" ").filter(Boolean); if (!box || !TSEEDS.length) return;
-      box.innerHTML = TSEEDS.filter((x) => ws.every((w) => norm(`${x.player} ${x.year} ${x.number} ${x.set || ""}`).split(" ").includes(w) || norm(x.player).includes(w))).map((x) => {
+      const rows = TSEEDS.filter((x) => ws.every((w) => norm(`${x.player} ${x.year} ${x.number} ${x.set || ""}`).split(" ").includes(w) || norm(x.player).includes(w))).map((x) => {
         const n = TW.filter((t) => t.th && t.seed && norm(t.title) === norm(x.player) && t.sub.startsWith(x.year + " ")).length;
-        return `<p class="fixnote"><a href="#/rainbow/${x.id}">🌈 ${esc(x.player)} · ${esc(x.year)} ${esc(x.set || "")} #${esc(x.number)} Rainbow</a> (${n} versions I have, not scanned yet)</p>`; }).join("");
+        return `<p class="fixnote"><a href="#/rainbow/${x.id}">🌈 ${esc(x.player)} · ${esc(x.year)} ${esc(x.set || "")} #${esc(x.number)} Rainbow</a> (${n} versions I have, not scanned yet)</p>`; });
+      // Three rainbows at most; a "See More" button shows the rest.
+      box.innerHTML = rows.slice(0, 3).join("") + (rows.length > 3 ? `<div class="rbmore" hidden>${rows.slice(3).join("")}</div><button type="button" class="btn rb-more">See More Rainbows (${rows.length - 3})</button>` : "");
+      const mb = box.querySelector(".rb-more"); if (mb) mb.addEventListener("click", () => { box.querySelector(".rbmore").hidden = false; mb.remove(); });
     });
     $("#app").innerHTML = `<div class="wrap coll c-${color}">
       <aside class="side">${side}${others}</aside>
