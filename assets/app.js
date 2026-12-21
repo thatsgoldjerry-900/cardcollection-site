@@ -819,7 +819,7 @@
   function cardsHome() {
     setNav(null); setTitle("");
     const s = DATA.site;
-    const newest = sortList(CARDS, "new").slice(0, 40);
+    const newest = sortList(CARDS.filter(isOwnedScan), "new").slice(0, 40);
     const ones = CARDS.filter((c) => c.one).length;
     const tiles = siteOrder().map((sec) => {
       if (sec === "customs") return customsTile();
