@@ -943,9 +943,9 @@
     if (fixed) title = `Results for “${esc(fixed)}”`;
     // A TCDb-only rainbow (config "tcdbRainbows") matching the search (player name, and the card number if one was typed) is linked above the results.
     if (slug === "search" && q) tcdbWants().then(() => {
-      const box = $("#rbmatch"), ws = norm(q).split(" ").filter(Boolean); if (!box || !TSEEDS.length) return;
+      const box = $("#rbmatch"), ws = norm(q).split(" ").filter(Boolean); if (!box) return; rainbowOf(CARDS[0]); if (!TSEEDS.length) return;
       const rows = TSEEDS.filter((x) => ws.every((w) => norm(`${x.player} ${x.year} ${x.number} ${x.set || ""}`).split(" ").includes(w) || norm(x.player).includes(w))).map((x) => {
-        const n = TW.filter((t) => t.th && t.seed && norm(t.title) === norm(x.player) && t.sub.startsWith(x.year + " ")).length;
+        const n = x.have;
         return `<p class="fixnote"><a href="#/rainbow/${x.id}">🌈 ${esc(x.player)} · ${esc(x.year)} ${esc(x.set || "")} #${esc(x.number)} Rainbow</a> (${n} versions I have, not scanned yet)</p>`; });
       // Three rainbows at most; a "See More" button shows the rest.
       box.innerHTML = rows.slice(0, 3).join("") + (rows.length > 3 ? `<div class="rbmore" hidden>${rows.slice(3).join("")}</div><button type="button" class="btn rb-more">See More Rainbows (${rows.length - 3})</button>` : "");
@@ -3787,13 +3787,11 @@ ${scanBox}
     .then((d) => { const mkT = (flag) => ([name, ids]) => { const n = name.replace(/\s+VAR(?:VAR)?:.*$/, "").trim();
         return { ...parse(n), name: n, [flag]: true, tcdb: ids, i: -1 }; };
       // cards: my TCDb want list; have: my TCDb collection (cards I have; without a scan they show as "Have it").
-      TW = [...(d.cards || []).map(mkT("tw")), ...(d.have || []).map(mkT("th"))]; TSEEDS = (d.seeds || []).map((x) => ({ ...x, id: seedId(x) }));
-      TW.forEach((x) => { const num = (x.sub.match(/#([^#]+)$/) || [])[1]; x.seed = TSEEDS.some((s) => x.sub.startsWith(s.year + " ") && String(num).toLowerCase() === s.number.toLowerCase() && norm(x.title) === norm(s.player)); });
+      TW = [...(d.cards || []).map(mkT("tw")), ...(d.have || []).map(mkT("th"))];
       RAINBOWS = null; return TW; }));
   // TCDb-only rainbows (config "tcdbRainbows"): a test of rainbow pages for cards with no scan at all.
   let TSEEDS = [];
-  const seedId = (s) => `t-${s.year}-${s.number}-${norm(s.player).replace(/ /g, "-")}`.toLowerCase();
-  function rainbowOf(c, withWants = false) {
+    function rainbowOf(c, withWants = false) {
     if (!RAINBOWS) {
       RAINBOWS = new Map();
       const seen = new Set();   // a card uploaded twice counts once
@@ -3801,7 +3799,17 @@ ${scanBox}
         if (seen.has(copyKey(x))) return; seen.add(copyKey(x));
         const k = rainbowKey(x); if (k) RAINBOWS.set(k, [...(RAINBOWS.get(k) || []), x]);
       });
-      (TW || []).forEach((x) => { const k = rainbowKey(x); if (k && (RAINBOWS.has(k) || x.seed)) RAINBOWS.set(k, [...(RAINBOWS.get(k) || []), x]); });
+      // TCDb cards join a rainbow I have scans of. A group with none scanned but two or more TCDb versions (one of them mine) is a TCDb-only rainbow ("seed").
+      const grp = new Map(); TSEEDS = [];
+      (TW || []).forEach((x) => { const k = rainbowKey(x); if (k) grp.set(k, [...(grp.get(k) || []), x]); });
+      grp.forEach((g, k) => {
+        if (RAINBOWS.has(k)) return void RAINBOWS.set(k, [...RAINBOWS.get(k), ...g]);
+        if (g.length < 2 || !g.some((x) => x.th)) return;
+        g.forEach((x) => { x.seed = true; }); RAINBOWS.set(k, g);
+        const b = g.reduce((m, x) => (x.sub.length < m.sub.length ? x : m)), mm = b.sub.match(/^(\S+)\s+(.*?)\s+#([^#]+)$/);
+        TSEEDS.push({ id: "t-" + k.replace(/[^a-z0-9]+/g, "-"), player: b.title, year: mm[1], set: mm[2], number: mm[3], c: g.find((x) => x.th), have: g.filter((x) => x.th).length });
+      });
+      TSEEDS.sort((a, b) => b.have - a.have || a.id.localeCompare(b.id));
     }
     const k = rainbowKey(c); let all = (k && RAINBOWS.get(k)) || [];
     if (!all.includes(c)) all = all.map((x) => (copyKey(x) === copyKey(c) ? c : x));   // opened the duplicate copy
@@ -4066,8 +4074,9 @@ ${scanBox}
   }
   function rainbow(id) {
     if (!TW) { $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>'; return void tcdbWants().then(() => HASH().startsWith("#/rainbow/") && rainbow(id)); }
+    if (id.startsWith("t-") && !RAINBOWS) rainbowOf(CARDS[0]);
     const seed = id.startsWith("t-") ? TSEEDS.find((x) => x.id === id) : null;
-    const c = seed ? TW.find((x) => x.th && x.seed && x.sub.startsWith(seed.year + " ") && norm(x.title) === norm(seed.player) && String((x.sub.match(/#([^#]+)$/) || [])[1]).toLowerCase() === seed.number.toLowerCase()) : byCid(id);
+    const c = seed ? seed.c : byCid(id);
     if (!c) return notFound();
     const all = rainbowOf(c);
     // Want List versions of this rainbow I don't have yet: "Need it" placeholders in their rarity spot.

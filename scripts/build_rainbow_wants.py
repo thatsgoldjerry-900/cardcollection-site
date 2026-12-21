@@ -41,6 +41,16 @@ def main():
     seeds = json.load(open(os.path.join(ROOT, "config", "site.json"))).get("tcdbRainbows", [])
     seedkeys = {(x["year"], x["number"].lower(), " ".join(re.findall(r"[a-z0-9]+", x["player"].lower())[:2])) for x in seeds}
     have = have | seedkeys
+    # Husker rainbows built from TCDb alone: every TCDb card (collection or want list) of a Husker player whose year, card number
+    # and player have two or more TCDb cards. The site then groups them by set and insert, and shows each group of 2+ with one I have.
+    husk = {" ".join(re.findall(r"[a-z0-9]+", p["name"].lower().replace("'", ""))[:2]) for p in json.load(open(os.path.join(ROOT, "data", "players.json")))["players"] if p.get("name")}
+    count, mine_k = {}, set()
+    for kind in ("collection", "wantlist"):
+        for f in sorted(glob.glob(os.path.join(ROOT, "data", "tcdb", f"*-{kind}.json"))):
+            for r in load(f):
+                k = key(r[0])
+                if k: count[k] = count.get(k, 0) + 1; mine_k |= {k} if kind == "collection" else set()
+    have |= {k for k in count if count[k] >= 2 and k in mine_k and k[2] in husk}
     keep, owned, mine = [], [], set()
     # TCDb collection: cards I have. Ones without a scan show as "Have it" on their rainbow page (a scan replaces them).
     for f in sorted(glob.glob(os.path.join(ROOT, "data", "tcdb", "*-collection.json"))):
