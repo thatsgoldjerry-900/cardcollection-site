@@ -499,7 +499,9 @@
   function search(list, q) {
     const { words, tests } = parseQuery(q);
     if (!words.length && !tests.length) return list;
-    return list.filter((c) => words.every((w) => c.hay.includes(w)) && tests.every((f) => f(c)));
+    // A bare number ("kenny bell 107", "#107") matches that whole number (card #107, SN107, /107), never part of a longer one (1107, 2107).
+    const hit = words.map((w) => { const m = /^#?(\d{1,4})$/.exec(w); return m ? ((re) => (c) => re.test(c.hay))(new RegExp("(?<!\\d)" + m[1] + "(?!\\d)")) : (c) => c.hay.includes(w); });
+    return list.filter((c) => hit.every((f) => f(c)) && tests.every((f) => f(c)));
   }
 
   /* ---------- Views ---------- */
