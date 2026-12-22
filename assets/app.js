@@ -4095,7 +4095,7 @@ ${scanBox}
       <nav class="rbd-crumb" aria-label="Breadcrumb"><a href="#/c/${sec.slug}">${esc(sec.title)}</a><span>›</span>${setOK ? `<a href="#/set/${encodeURIComponent(cid(c))}">${esc(setName)}</a>` : `<em>${esc(setName)}</em>`}<span>›</span><b>#${esc(c.sub.match(/#([^#]+)$/)[1])} ${esc(c.title)}</b></nav>
       <div class="rbd-top"><div class="rbd-box rbd-player"><div class="rbd-name"><h1>${esc(c.title)}</h1><img id="rbd-logo" alt="" hidden></div><p id="rbd-who" hidden></p>${/\bRC\b/.test(c.name) ? '<span class="rbd-rc">Rookie Card</span>' : ""}<small>${esc(c.sub)}</small></div>
         ${tracked ? `<div class="rbd-box rbd-prog prog${complete ? " done" : ""}"><h4>Rainbow Progress</h4><p><b>${pct}%</b><span>${complete ? `Complete: All ${fmt(total)} Versions` : `${fmt(owned)} of ${fmt(total)} Versions`}</span></p><div class="bar"><i style="width:${pct}%"></i></div></div>` : ""}</div>
-      <div class="rbd-tools"><div class="chips" role="group" aria-label="Show">${["All", "Owned", "Need"].map((l, i) => `<button type="button" class="chip" data-show="${l.toLowerCase()}" aria-pressed="${!i}">${l}</button>`).join("")}</div>${complete ? '<button type="button" class="rb-win" id="rb-win">🌈 Rainbow Complete! <span>Tap to Celebrate</span></button>' : ""}${binderBtn().replace("Binder view", "Binder View")}</div>
+      <div class="rbd-tools"><div class="chips" role="group" aria-label="Show">${["All", "Owned", "Need"].map((l, i) => `<button type="button" class="chip" data-show="${l.toLowerCase()}" aria-pressed="${!i}">${l}</button>`).join("")}</div>${complete ? '<button type="button" class="rb-win" id="rb-win">🌈 Rainbow Complete! <span>Tap to Celebrate</span></button>' : ""}<div class="rbd-right"><button type="button" class="btn rbd-reset" id="rbd-reset" disabled>Reset</button><label class="rbd-zoom">Zoom <input type="range" id="rbd-zoom" min="70" max="200" step="5" value="100"><output>100%</output></label>${binderBtn().replace("Binder view", "Binder View")}</div></div>
       <div class="rbd-main"><aside class="rbd-box rbd-list" aria-label="Checklist for this rainbow"><h4>Checklist</h4><ul>${both.map((x) => `<li class="${got(x) ? "got" : "need"}" style="--ink:${ink(x)}"><i aria-hidden="true">${got(x) ? "✓" : ""}</i>${esc(short.get(x) + num(x))}<em class="sr">${got(x) ? "have" : "need"}</em></li>`).join("")}</ul></aside>
         <div class="grid rb-grid rbd-grid" id="grid">${both.map(tile).join("")}</div></div></div></div>`;
     const grid = $("#grid"), chips = [...document.querySelectorAll(".rbd-tools .chip")];
@@ -4109,11 +4109,11 @@ ${scanBox}
     grid.querySelectorAll(".cd[data-i]").forEach((el) => {
       const x = CARDS[+el.dataset.i], mark = el.querySelector(".bd.back"); if (!x.backId) return; if (mark) mark.remove();
       el.querySelector(".ph").insertAdjacentHTML("beforeend", '<button type="button" class="rbd-flip" aria-pressed="false" aria-label="Flip to back" title="Flip to Back">⇆</button>');
-      const btn = el.querySelector(".rbd-flip"), pic = el.querySelector(".ph img");
+      const btn = el.querySelector(".rbd-flip"), pic = el.querySelector(".ph img"), width = () => (el.dataset.big ? 800 : 400);
       let back = false, busy = false;
       btn.addEventListener("click", (e) => {
         e.stopPropagation(); if (busy) return; busy = true;
-        const next = !back, src = next ? img(x.backId, x.backRk, 400) : img(x.id, x.rk, 400), pre = new Image();
+        const next = !back, src = next ? img(x.backId, x.backRk, width()) : img(x.id, x.rk, width()), pre = new Image();
         const turn = (frames) => (pic.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches ? pic.animate(frames, { duration: 160, easing: "ease-in-out", fill: "forwards" }).finished : Promise.resolve());
         pre.onload = () => turn([{ transform: "rotateY(0)" }, { transform: "rotateY(90deg)" }]).then(() => { pic.src = src; return pic.decode().catch(() => {}); })
           .then(() => turn([{ transform: "rotateY(-90deg)" }, { transform: "rotateY(0)" }])).then(() => { back = next; busy = false; btn.setAttribute("aria-pressed", back); btn.title = back ? "Flip to Front" : "Flip to Back"; btn.setAttribute("aria-label", btn.title); });
@@ -4121,6 +4121,33 @@ ${scanBox}
         pre.src = src;
       });
     });
+    // Zoom (Ian, 2026-12-22): a slider on desktop, pinch on phones; 100% is the normal layout. Not remembered.
+    const slider = $("#rbd-zoom"), reset = $("#rbd-reset");
+    let zoom = 1, cardW = 0;
+    const setZoom = (z) => {
+      const phone = matchMedia("(max-width:899px)").matches;
+      z = Math.min(2, Math.max(phone ? 0.62 : 0.7, z)); if (Math.abs(z - 1) < 0.03) z = 1;
+      if (!cardW) { const first = [...grid.children].find((el) => !el.hidden); if (!first) return; cardW = first.offsetWidth; }
+      zoom = z; grid.classList.toggle("rbd-zoomed", z !== 1); grid.classList.toggle("rbd-small", cardW * z < 140);
+      grid.style.setProperty("--cw", Math.min(grid.clientWidth, Math.round(cardW * z)) + "px");
+      slider.value = Math.round(z * 100); slider.nextElementSibling.textContent = slider.value + "%"; reset.disabled = z === 1;
+      // Bigger boxes get the sharper copy of the scan.
+      if (cardW * z * (window.devicePixelRatio || 1) > 480) grid.querySelectorAll(".cd[data-i]:not([data-big])").forEach((el) => {
+        const x = CARDS[+el.dataset.i], pic = el.querySelector(".ph img"), pre = new Image(), side = () => el.querySelector(".rbd-flip[aria-pressed=true]");
+        el.dataset.big = 1; const was = !!side(); pre.onload = () => { if (was === !!side()) pic.src = pre.src; };
+        pre.src = was ? img(x.backId, x.backRk, 800) : img(x.id, x.rk, 800);
+      });
+    };
+    slider.addEventListener("input", () => setZoom(slider.value / 100));
+    reset.addEventListener("click", () => setZoom(1));
+    let pinch = null, wide = window.innerWidth;
+    const gap = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    grid.addEventListener("touchstart", (e) => { if (e.touches.length === 2) pinch = { d: gap(e.touches), z: zoom }; }, { passive: true });
+    grid.addEventListener("touchmove", (e) => { if (!pinch || e.touches.length !== 2) return; e.preventDefault(); setZoom((pinch.z * gap(e.touches)) / pinch.d); }, { passive: false });
+    grid.addEventListener("touchend", (e) => { if (e.touches.length < 2) pinch = null; });
+    grid.addEventListener("gesturestart", (e) => e.preventDefault());   // iPhone Safari would zoom the whole page
+    const resized = () => { if (!grid.isConnected) return window.removeEventListener("resize", resized); if (window.innerWidth === wide) return; wide = window.innerWidth; setZoom(1); cardW = 0; };
+    window.addEventListener("resize", resized);
     // The sheen follows the pointer across a card box; it sits behind the card, never on the scan.
     grid.addEventListener("pointermove", (e) => { const ph = e.target.closest(".cd") && e.target.closest(".cd").querySelector(".ph"); if (!ph) return; const r = ph.getBoundingClientRect(); ph.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%"); ph.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%"); });
     // Position and the team for the card's year, from the player's bio data; a year with no known team shows none.
