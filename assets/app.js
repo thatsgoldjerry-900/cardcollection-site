@@ -3324,6 +3324,9 @@
   // A card's player without a letterman code ("Brandon Jackson 2A" → "Brandon Jackson").
   const plainTitle = (x) => (x.title || "").replace(/\bLetter\s+0?\d{1,2}\s+[A-Z]\b/g, " ").replace(/(?:^|\s)0?\d{1,2}\s?[A-Z](?=\s|$)|(?:^|\s)\d\s\d(?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
   const PARALLEL_WORDS = /(?:\s+(?:gold(?:en)?|silver|black|red|blue|green|orange|purple|pink|platinum|bronze|copper|emerald|sapphire|ruby|white|yellow|aqua|teal|magenta|holo(?:foil)?|refractors?|prizms?|parallel|foil|rainbow|mojo|wave|shimmer|atomic|x-?fractors?|superfractors?|printing plates?|press proofs?|proofs?|framed|vintage stock|independence day|camo|tie-?dye|cracked ice|mirror|spectrum|chrome|prime|limited))+$/i;
+  // Product names that end in one of those words ("Panini Prizm", "Topps Chrome") keep it (Ian, 2026-12-22); only what follows can be a parallel.
+  const PRODUCT = /^.*?(?:\b(?:Topps|Bowman(?: University| Draft)?|Stadium Club|& Ginter) Chrome(?: Platinum(?: Anniversary)?| Black| Sapphire)?|\bPanini (?:Prizm(?: Black)?|Black(?: Gold)?|Limited)|\b(?:Leaf|Donruss|Classic Images) Limited|\b(?:Topps|Bowman|Fleer) Platinum|\bTopps Turkey Red|\b(?:Upper Deck|UD) (?:Spectrum|Black)|\b(?:Topps|Playoff|Rookies Signature) Prime|\bPacific(?: Prism)? Atomic)(?![\w-])/i;
+  const setName = (t) => { const p = (String(t).match(PRODUCT) || [""])[0]; return p + String(t).slice(p.length).replace(PARALLEL_WORDS, ""); };
   // A second or third copy of a card ("... 2nd (Sold to ...)") is the same card for rainbows and sets.
   const copyKey = (x) => x.name.toLowerCase().replace(/\s+(?:2nd|3rd|\d+th)\b(?:\s*\([^)]*\))?\s*$/, "").trim();
   let RAINBOWS = null;
@@ -3670,7 +3673,7 @@ ${scanBox}
       <section class="st-box"><h2>Rainbows</h2>
         ${bar("Versions scanned (of the versions I own)", rbS, rbS + rbU, `${fmt(rbU)} owned version${rbU === 1 ? "" : "s"} still have no scan`)}
         ${bar("Rainbows with every owned version scanned", rbFull, rb.length)}
-        ${rbOpen.length ? `<details class="tk-more"><summary>${fmt(rbOpen.length)} rainbows with unscanned versions</summary><ul>${rbOpen.map((x) => `<li><a href="#/rainbow/${encodeURIComponent(cid(x.c))}">${esc(x.c.title)}</a> <em>${esc(x.c.sub.replace(/\s+#[^#]+$/, "").replace(PARALLEL_WORDS, "").trim())} · ${x.unscanned} to scan</em></li>`).join("")}</ul></details>` : ""}</section>
+        ${rbOpen.length ? `<details class="tk-more"><summary>${fmt(rbOpen.length)} rainbows with unscanned versions</summary><ul>${rbOpen.map((x) => `<li><a href="#/rainbow/${encodeURIComponent(cid(x.c))}">${esc(x.c.title)}</a> <em>${esc(setName(x.c.sub.replace(/\s+#[^#]+$/, "")).trim())} · ${x.unscanned} to scan</em></li>`).join("")}</ul></details>` : ""}</section>
       <section class="st-box"><h2>Bio Pages</h2>${bar("Players with a bio", bios.filter(bioOk).length, bios.length, "Players on the NFL Tier 1–3, MLB and NBA lists, coach-only bios left out.")}${byList(bios, bioOk)}${names(bios.filter((r) => !r.bio))}</section>
       <section class="st-box"><h2>Career Timelines</h2>${bar("Complete timelines", all.filter(tlOk).length, all.length, "Complete = a Nebraska bar and, for players who went pro, every team has its years. College-only players need just the Nebraska bar.")}${byList(all, tlOk)}${names(all.filter((r) => !tlOk(r)), tlWhy)}</section>
       <section class="st-box"><h2>Pro Team Logos on Timelines</h2>${bar("Pro stops with a logo", logoHave, logoAll, "Minor league and non-NBA international teams aren't counted.")}
@@ -3773,7 +3776,7 @@ ${scanBox}
         <section class="st-box"><h2>Most scans of one player <a class="st-more" href="#/stats/players">All ${fmt(players.size)} →</a></h2><ul class="st-bars">${top.map(([n, k]) => bar(n, k, pmax, "#/search/" + encodeURIComponent("=" + n))).join("")}</ul></section>
       </div>
       <section class="st-box best"><h2>🔥 Best of the Best</h2><p class="best-sub">1/1s, bat knobs, laundry tags, nameplates, buttons, SSPs and the best patches, rotating through.</p><div class="grid small best-grid" id="best"></div></section>
-      <section class="st-box"><h2>Biggest Rainbows</h2><ol class="st-rb">${rainbows.map((l) => `<li><a href="#/rainbow/${encodeURIComponent(cid(l[0]))}"><b>${esc(l[0].title)}</b><span>${esc(l[0].sub.replace(/\s+#[^#]+$/, "").replace(PARALLEL_WORDS, "").trim())}</span><em>${l.length} versions scanned</em></a></li>`).join("")}</ol></section>
+      <section class="st-box"><h2>Biggest Rainbows</h2><ol class="st-rb">${rainbows.map((l) => `<li><a href="#/rainbow/${encodeURIComponent(cid(l[0]))}"><b>${esc(l[0].title)}</b><span>${esc(setName(l[0].sub.replace(/\s+#[^#]+$/, "")).trim())}</span><em>${l.length} versions scanned</em></a></li>`).join("")}</ol></section>
     </div>`;
     bestShow(cards);
   }
@@ -3781,7 +3784,7 @@ ${scanBox}
     const m = (c.sub || "").match(/^(\S+)\s+(.*?)\s+#([^#]+)$/); if (!m || !c.title || /\bpolice\b/i.test(m[2])) return null;   // no rainbows for police cards (Ian, 2026-12-22)
     // Autographed and relic versions are their own rainbows (same card number, different card).
     const kind = (c.tags.has("auto") ? "a" : "") + (c.tags.has("relic") ? "r" : "");
-    return [m[1], m[2].replace(PARALLEL_WORDS, "").toLowerCase(), m[3].toLowerCase(), norm(c.title), kind].join("|");
+    return [m[1], setName(m[2]).toLowerCase(), m[3].toLowerCase(), norm(c.title), kind].join("|");
   }
   // A back scan shown as its own card (its front isn't uploaded, or it's a "(back)"/"(inside)" scan): never a player's
   // main picture or a rainbow version. Names end "(back)", "Back" or "Back (note)", like the robot's pairing.
@@ -4197,7 +4200,7 @@ ${scanBox}
     // Only when every version shares it (no plain base card among them).
     const pars = all.map((x) => (x.par || "").replace(PARALLEL_WORDS, "").trim());
     const common = pars.every(Boolean) ? pars.slice().sort((p, q) => p.length - q.length).find((p) => pars.every((q) => q.toLowerCase().startsWith(p.toLowerCase()))) : "";
-    const sec = seed ? (SECTIONS.find((x) => x.slug === "husker-football") || SECTIONS[0]) : SECTIONS[(isWant(c) ? all[0] : c).si], base = c.sub.replace(/\s+#[^#]+$/, "").replace(seed ? /$^/ : PARALLEL_WORDS, "") + (common ? ` - ${common}` : "");
+    const sec = seed ? (SECTIONS.find((x) => x.slug === "husker-football") || SECTIONS[0]) : SECTIONS[(isWant(c) ? all[0] : c).si], base = (seed ? c.sub.replace(/\s+#[^#]+$/, "") : setName(c.sub.replace(/\s+#[^#]+$/, ""))) + (common ? ` - ${common}` : "");
     // Progress tracker (like the collection pages): versions I have (scanned or not) out of every version I know of.
     // Shown only for rainbows on TCDb (a card on my want list or in my TCDb collection), where the full count is known.
     const owned = all.length + have.length, total = owned + needs.length;
