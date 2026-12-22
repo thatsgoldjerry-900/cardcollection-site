@@ -4073,8 +4073,43 @@ ${scanBox}
     document.body.appendChild(el); setTimeout(() => el.remove(), 9400);
     addEventListener("hashchange", () => el.remove(), { once: true });
   }
-  function rainbow(id) {
-    if (!TW) { $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>'; return void tcdbWants().then(() => HASH().startsWith("#/rainbow/") && rainbow(id)); }
+  /* DRAFT redesign (Ian, 2026-12-22), unlinked: #/rainbow-draft/<id>. The live #/rainbow page is unchanged until Ian approves. */
+  function rbDraft({ c, sec, base, both, all, needs, owned, total, complete, tracked, seed }) {
+    // Short version names: the words every version shares (the insert name, then "Mirror" and the like) are dropped.
+    const words = (x) => (x.par || "").trim().split(/\s+/).filter(Boolean);
+    const trim = (lists) => { const full = lists.filter((l) => l.length); let n = 0; while (full.length && full.every((l) => l.length > n + 1 && l[n].toLowerCase() === (full[0][n] || "").toLowerCase())) n++; return n; };
+    const all1 = both.map(words), a = all1.every((l) => l.length) ? (() => { let n = 0; while (all1.every((l) => l.length > n && l[n].toLowerCase() === (all1[0][n] || "").toLowerCase())) n++; return n; })() : 0;
+    const rest = all1.map((l) => l.slice(a)), b = trim(rest);
+    const short = new Map(both.map((x, i) => [x, rest[i].slice(b).join(" ") || "Base"]));
+    const num = (x) => (x.one ? " 1 of 1" : x.serial ? " /" + x.serial : "");
+    const got = (x) => !isWant(x) || x.th;
+    const ink = (x) => { const col = parColor(x); return col && col.startsWith("#") ? col : "#cfd6e2"; };
+    const tile = (x) => (isWant(x) || x.th
+      ? `<div class="cd need-cd${x.th ? " have-cd" : ""}" data-need="${x.th ? "have" : "need"}" style="--ink:${ink(x)}" aria-label="${x.th ? "Have, not scanned yet" : "Need"}: ${esc(x.name)}"><div class="ph"><span class="rbd-pill">${x.th ? "Have" : "Need"}${esc(num(x))}</span></div><div class="cap">${esc(short.get(x) + num(x))}</div></div>`
+      : cardHTML(x).replace("<div class=\"cd\"", `<div class="cd" style="--ink:${ink(x)}"`).replace(/<div class="cap">[\s\S]*<\/div><\/div>$/, `<div class="cap">${esc(short.get(x) + num(x))}</div></div>`));
+    const pct = complete ? 100 : total ? Math.floor((owned / total) * 100) : 0;
+    const setOK = !seed && setOf(c).length, setName = base;
+    const allAuto = both.filter((x) => !isWant(x)).every((x) => x.tags.has("auto"));
+    setNav(sec.slug); setTitle(`${c.title} rainbow (draft)`);
+    $("#app").innerHTML = `<div class="wrap coll solo rb-page rbd${complete ? " rb-done" : ""}${allAuto ? " rbd-auto" : ""} c-${sec.color || "royal"}"><div style="min-width:0">
+      <nav class="rbd-crumb" aria-label="Breadcrumb"><a href="#/c/${sec.slug}">${esc(sec.title)}</a><span>›</span>${setOK ? `<a href="#/set/${encodeURIComponent(cid(c))}">${esc(setName)}</a>` : `<em>${esc(setName)}</em>`}<span>›</span><b>#${esc(c.sub.match(/#([^#]+)$/)[1])} ${esc(c.title)}</b></nav>
+      <div class="rbd-top"><div class="rbd-box rbd-player"><h1>${esc(c.title)}</h1><p id="rbd-who" hidden></p>${/\bRC\b/.test(c.name) ? '<span class="rbd-rc">Rookie Card</span>' : ""}<small>${esc(c.sub)}</small></div>
+        ${tracked ? `<div class="rbd-box rbd-prog prog${complete ? " done" : ""}"><p><b>${pct}%</b><span>${complete ? `Complete: All ${fmt(total)} Versions` : `${fmt(owned)} of ${fmt(total)} Versions`}</span></p><div class="bar"><i style="width:${pct}%"></i></div>${complete ? '<button type="button" class="rb-win" id="rb-win">🌈 Rainbow Complete! <span>Tap to Celebrate</span></button>' : ""}</div>` : ""}</div>
+      <div class="b-row">${binderBtn()}</div>
+      <div class="rbd-main"><aside class="rbd-box rbd-list" aria-label="Checklist for this rainbow"><h4>Checklist</h4><ul>${both.map((x) => `<li class="${got(x) ? "got" : "need"}" style="--ink:${ink(x)}"><i aria-hidden="true">${got(x) ? "✓" : ""}</i>${esc(short.get(x) + num(x))}<em class="sr">${got(x) ? "have" : "need"}</em></li>`).join("")}</ul></aside>
+        <div class="grid rb-grid rbd-grid" id="grid">${both.map(tile).join("")}</div></div></div></div>`;
+    // Position and the team for the card's year, from the player's bio data; a year with no known team shows none.
+    const year = +(c.sub.match(/^\d{4}/) || [0])[0];
+    (PLAYERS ? Promise.resolve(PLAYERS) : fetch("data/players.json").then((r) => r.json()).then((d) => (PLAYERS = PLAYERS || withCardBios(d)))).then((d) => {
+      const el = $("#rbd-who"), p = d.players.find((y) => y.name === c.title && y.wiki); if (!el || !p) return;
+      const sc = Object.values(p.wiki.sections || {}).flat(), pos = sc.find((r) => r[0] === "Position" && r[1]);
+      const team = (((p.wiki.sections || {})["Career information"] || []).find((r) => r[0] === "Career history") || [])[1] || (p.wiki.sections || {})["Career history"] || [];
+      const hit = [team].flat(2).map(String).join("\n").split("\n").find((l) => { const m = l.match(/\((\d{4})(?:[–-](\d{4}|present))?\)\s*$/); return m && year >= +m[1] && year <= (m[2] === "present" ? 9999 : +(m[2] || m[1])); });
+      const txt = [pos && pos[1], hit && hit.replace(/\s*\(.*$/, "")].filter(Boolean).join(" • "); if (txt) { el.textContent = txt; el.hidden = false; }
+    }).catch(() => {});
+  }
+  function rainbow(id, draft) {
+    if (!TW) { $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>'; return void tcdbWants().then(() => /^#\/rainbow(-draft)?\//.test(HASH()) && rainbow(id, draft)); }
     if (id.startsWith("t-") && !RAINBOWS) rainbowOf(CARDS[0]);
     const seed = id.startsWith("t-") ? TSEEDS.find((x) => x.id === id) : null;
     const c = seed ? seed.c : byCid(id);
@@ -4105,12 +4140,13 @@ ${scanBox}
     const sideBox = `<aside class="side rb-side" aria-label="Checklist for this rainbow"><h4>Checklist ·${fmt(owned)} of ${fmt(total)}</h4><ul>${both.map((x) => { const got = !isWant(x) || x.th; return `<li class="${got ? "got" : "need"}"><i aria-hidden="true">${got ? "✓" : ""}</i><span>${esc(verName(x))}</span><em class="sr">${got ? "have" : "need"}</em></li>`; }).join("")}</ul></aside>`;
     // Few cards: bigger; dozens: small (desktop).
     const n = both.length, rbMin = n <= 2 ? 400 : n <= 4 ? 300 : n <= 8 ? 230 : n <= 14 ? 190 : 168;
-    setNav(sec.slug); setTitle(`${c.title} rainbow`);
+    if (draft) rbDraft({ c, sec, base, both, all, needs, owned, total, complete, tracked, seed });
+    else { setNav(sec.slug); setTitle(`${c.title} rainbow`);
     $("#app").innerHTML = `<div class="wrap coll rb-page${complete ? " rb-done" : ""} c-${sec.color || "royal"}">${sideBox}<div style="min-width:0">
       <a class="back" href="#/c/${sec.slug}">← ${esc(sec.title)}</a>
       <div class="c-head"><div class="kick">Rainbow</div><h1>${esc(c.title)}</h1><p>${esc(base)} #${esc(c.sub.match(/#([^#]+)$/)[1])}: ${fmt(all.length)} version${all.length === 1 ? "" : "s"} scanned${have.length ? `, ${fmt(have.length)} more I have but haven't scanned yet` : ""}${needs.length ? `, ${fmt(needs.length)} still needed` : ""}, from the rarest down.</p>${prog}</div><div class="b-row">${binderBtn()}</div>
-      <div class="grid rb-grid" id="grid" style="--rb-min:${rbMin}px">${both.map((x) => (isWant(x) || x.th ? needHTML(x) : cardHTML(x))).join("")}</div></div></div>`;
-    document.querySelectorAll("#grid .cd[data-i], #grid .cd[data-need]").forEach((el) => { const x = el.dataset.i != null ? CARDS[+el.dataset.i] : extra[+el.dataset.need], col = x.tw ? "" : parColor(x);   // "Need it" cards are all light pink (style.css), not the parallel color
+      <div class="grid rb-grid" id="grid" style="--rb-min:${rbMin}px">${both.map((x) => (isWant(x) || x.th ? needHTML(x) : cardHTML(x))).join("")}</div></div></div>`; }
+    if (!draft) document.querySelectorAll("#grid .cd[data-i], #grid .cd[data-need]").forEach((el) => { const x = el.dataset.i != null ? CARDS[+el.dataset.i] : extra[+el.dataset.need], col = x.tw ? "" : parColor(x);   // "Need it" cards are all light pink (style.css), not the parallel color
       if (col) { el.classList.add("par-bg"); el.style.setProperty(col.startsWith("#") ? "--pc" : "--pg", col); if (col === FLAG) el.classList.add("flag"); } });
     if (complete) { const w = $("#rb-win"); if (w) w.addEventListener("click", celebrate); if (!RB_CELEB.has(id)) { RB_CELEB.add(id); setTimeout(celebrate, 400); } }
     state.list = all;
@@ -4295,6 +4331,7 @@ ${scanBox}
     else if (a === "huskers-in-mlb") mlbPage(b);
     else if (a === "stats") (b === "players" ? statsPlayers() : statsPage());
     else if (a === "rainbow") rainbow(b);
+    else if (a === "rainbow-draft") rainbow(b, true);
     else if (a === "chase") chasePage(b);
     else if (a === "set") setPage(b);
     else if (a === "letters") (b ? lettersPage(b) : allLettersPage());
