@@ -1976,8 +1976,8 @@ select[hidden]{display:none}
 .rb-grid .cd.need-cd:not(.have-cd) .need-stamp small{color:#8f2238}
 
 /* DRAFT rainbow redesign (#/rainbow-draft/<id>) */
-.rbd-crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:var(--mu);margin:0 0 14px}
-.rbd-crumb a{color:var(--mu);text-decoration:none}.rbd-crumb a:hover{color:var(--fg)}.rbd-crumb em{font-style:normal}.rbd-crumb b{color:var(--fg)}
+.rbd-back{display:inline-flex;margin:0 0 14px}
+.rbd-player small a{color:inherit;text-decoration:underline;text-underline-offset:3px}.rbd-player small a:hover{color:var(--fg)}
 .rbd-top{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
 .rbd-box{background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .rbd-player{border-left:3px solid var(--husker)}
