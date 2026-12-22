@@ -25,7 +25,7 @@ BUDGETS = [
     ("data/site.json", "gzip", 58, "collections and settings (every visit)"),
     ("data/catalog.json", "gzip", 875, "card list (pages that show cards)"),
     ("data/players.json", "gzip", 438, "player bios (player pages)"),
-    ("data/rainbow-wants.json", "gzip", 275, "TCDb want list (rainbow pages)"),
+    ("data/rainbow-wants.json", "gzip", 640, "TCDb want list and collection, incl. Husker rainbows built from TCDb (loads only on search and rainbow pages)"),
     ("data/tracker.json", "gzip", 150, "completeness tracker"),
     ("assets/home-*.jpg", "raw-total", 3750, "home page tile artwork (full resolution by request)"),
     ("assets/hero.webp", "raw", 250, "hero photo"),
