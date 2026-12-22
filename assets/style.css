@@ -2017,3 +2017,5 @@ select[hidden]{display:none}
 .rbd .rbd-grid .cd .ph .badges,.rbd .rbd-grid .cd .ph .pick{z-index:2}
 .rbd-shim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.34),transparent 45%),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 46%,color-mix(in srgb,var(--ink,#fff) 45%,transparent) 52%,transparent 70%);background-size:100% 100%,250% 100%;background-position:0 0,var(--mx,50%) 0}
 .rbd .rbd-grid .cd:hover .rbd-shim{opacity:1}
+.rbd-flip{position:absolute;top:6px;right:6px;z-index:2;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(8,10,14,.7);color:var(--acc);font:700 16px/1 var(--f-b);cursor:pointer}
+.rbd-flip:hover,.rbd-flip:focus-visible{transform:scale(1.08)}

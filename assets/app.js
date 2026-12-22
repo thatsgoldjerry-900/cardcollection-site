@@ -4105,6 +4105,22 @@ ${scanBox}
       const show = b.dataset.show;   // "Have" (not scanned yet) counts as owned
       [...grid.children].forEach((el) => { el.hidden = show !== "all" && (el.dataset.need === "need") !== (show === "need"); });
     }));
+    // ⇆ turns the card over inside its box (the watermark sits on the box, so it stays on both sides).
+    grid.querySelectorAll(".cd[data-i]").forEach((el) => {
+      const x = CARDS[+el.dataset.i], mark = el.querySelector(".bd.back"); if (!x.backId) return; if (mark) mark.remove();
+      el.querySelector(".ph").insertAdjacentHTML("beforeend", '<button type="button" class="rbd-flip" aria-pressed="false" aria-label="Flip to back" title="Flip to Back">⇆</button>');
+      const btn = el.querySelector(".rbd-flip"), pic = el.querySelector(".ph img");
+      let back = false, busy = false;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation(); if (busy) return; busy = true;
+        const next = !back, src = next ? img(x.backId, x.backRk, 400) : img(x.id, x.rk, 400), pre = new Image();
+        const turn = (frames) => (pic.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches ? pic.animate(frames, { duration: 160, easing: "ease-in-out", fill: "forwards" }).finished : Promise.resolve());
+        pre.onload = () => turn([{ transform: "rotateY(0)" }, { transform: "rotateY(90deg)" }]).then(() => { pic.src = src; return pic.decode().catch(() => {}); })
+          .then(() => turn([{ transform: "rotateY(-90deg)" }, { transform: "rotateY(0)" }])).then(() => { back = next; busy = false; btn.setAttribute("aria-pressed", back); btn.title = back ? "Flip to Front" : "Flip to Back"; btn.setAttribute("aria-label", btn.title); });
+        pre.onerror = () => { busy = false; };
+        pre.src = src;
+      });
+    });
     // The sheen follows the pointer across a card box; it sits behind the card, never on the scan.
     grid.addEventListener("pointermove", (e) => { const ph = e.target.closest(".cd") && e.target.closest(".cd").querySelector(".ph"); if (!ph) return; const r = ph.getBoundingClientRect(); ph.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%"); ph.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%"); });
     // Position and the team for the card's year, from the player's bio data; a year with no known team shows none.
