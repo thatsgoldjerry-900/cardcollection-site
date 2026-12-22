@@ -1967,3 +1967,8 @@ select[hidden]{display:none}
 .scroll-cue.gone{opacity:0}
 @keyframes cue-bob{0%,100%{translate:0 0}50%{translate:0 9px}}
 @media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
+
+/* "Need it" placeholders: light pink, like TCDb's wanted cards (Ian, 2026-12-22) */
+.rb-grid .cd.need-cd:not(.have-cd) .ph{background:#f8d7e2;border-color:rgba(214,90,130,.55)}
+.rb-grid .cd.need-cd:not(.have-cd) .need-stamp{background:#fff;border-color:#c8324f;color:#c8324f}
+.rb-grid .cd.need-cd:not(.have-cd) .need-stamp small{color:#8f2238}
