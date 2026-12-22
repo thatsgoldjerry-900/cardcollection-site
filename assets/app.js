@@ -4001,7 +4001,8 @@ ${scanBox}
     [/\bsapphire\b/i, "#2a5fd6"], [/\b(light|sky) blue\b|\baqua\b|\bteal\b/i, "#3cc8d8"], [/\bblue\b/i, "#3b74e0"], [/\bemerald\b|\bgreen\b/i, "#2ea85a"],
     [/\bpurple\b|\bviolet\b/i, "#9a62e0"], [/\bbronze\b|\bcopper\b/i, "#c07a3c"], [/\bplatinum\b/i, "#dfe3ea"], [/\bblack\b/i, "#5d6470"],
     [/\bwhite\b/i, "#eef1f5"], [/\bsilver\b|\bchrome\b|refractor|prizm|holo|foil/i, "#c3cad4"]];
-  const parColor = (c) => { const t = (c.par || "") + " " + c.name; const hit = PAR_COLORS.find(([re]) => re.test(t)); return hit ? hit[1] : ""; };
+  const parColor = (c) => { const t = (c.par || "") + " " + (c.title ? c.name.split(c.title).join(" ") : c.name);   // the player's name never picks the color (Ahman Green)
+     const hit = PAR_COLORS.find(([re]) => re.test(t)); return hit ? hit[1] : ""; };
   // Want List / TCDb want list versions of a rainbow that I don't have a scan of yet (same parallel and print run).
   // 1/1s (printing plates, Superfractors…) are never listed as needed: Ian doesn't chase them.
   // TCDb collection versions I have but haven't scanned ("Have it"). A scan of the same version always wins.
