@@ -1929,8 +1929,8 @@
       + (F.nowMlb.length ? ` In ${F.otherSeason}: ${andList(F.nowMlb.map(plink))} in MLB` : "") + (F.nowNba.length ? `${F.nowMlb.length ? ";" : ` In ${F.otherSeason}:`} ${andList(F.nowNba.map(plink))} in the NBA` : "") + (F.nowMlb.length || F.nowNba.length ? "." : "")]);
     qa.push(["What Are the NFL Tier 1, Tier 2 and Tier 3 Lists?", CK_PAGES.slice(0, 3).map((p, k) => `<b>Tier ${k + 1}:</b> ${esc(p.blurb.replace(/^One autograph of every Husker who /, "every Husker who ").replace(/^./, (c) => c.toUpperCase()))}`).join("<br>")]);
     const hv = F.have(F.nfl);
-    qa.push(["How Many of These Huskers' Autographs Do I Have?", `<b>${fmt(hv)}</b> of the ${fmt(F.nfl.length)} pro football Huskers (${Math.round((hv / (F.nfl.length || 1)) * 100)}%), including <b>${fmt(F.have(F.t1))}</b> of the ${fmt(F.t1.length)} who played in NFL games.
-      Each list shows who I still need.`]);
+    qa.push(["How Many of These Huskers' Autographs Do I Have?", `<b>${fmt(hv)}</b> of the ${fmt(F.nfl.length)} pro football Huskers (${Math.floor((hv / (F.nfl.length || 1)) * 100)}%), including <b>${fmt(F.have(F.t1))}</b> of the ${fmt(F.t1.length)} who played in NFL games.
+      ${hv < F.nfl.length ? `Each list shows the ${fmt(F.nfl.length - hv)} I still need.` : "I have every one of them."}`]);
     return qa;
   }
   const qaHTML = (qa) => qa.map(([q, a]) => `<section class="faq-q"><h2>${esc(q)}</h2><p>${a}</p></section>`).join("");
@@ -1961,14 +1961,28 @@
     });
   }
   const ii0 = (x) => ((PLAYERS && PLAYERS.players) || []).find((p) => p.slug === x.slug) || {};
+  // The FAQ's card column (Ian, 2026-12-22): one pro-uniform card per Husker in the NFL this season. These picks were checked by eye;
+  // a player not listed gets their first pro autograph or card, leaving out draft and college sets, which often show the Husker uniform.
+  const FAQ_CARDS = { "ty-robinson": "1D8z02cP_q63lu67_CUBPDe8WVr33-LAr", "trey-palmer": "1n95yKVi9TxKPSFBGfitpktVSJ8eRICtf", "cam-jurgens": "15aatX__7wI4bZor40rm8ub9kPIwQAr5K",
+    "adrian-martinez": "1Z5zODNEB3ReKMJTbvYM_3KOjrVBVlhj0", "cam-taylor-britt": "19aSinNey9GOOReiY81KJtkXEVQNBBqX_", "samori-toure": "1NXmxbBzd5CBbBnW5vORrsiv4Xmchvd7q",
+    "luke-mccaffrey": "1B2eY7RLc2_NYfs17GVp2BpvnMqeeDOxS", "maliek-collins": "11w0agUk0f3Cf3t6v7kDyLnCF5WLHICM6", "ameer-abdullah": "1xgAyIP6ZfHczg-ev1ul8z1wpfmO3wsHi" };
+  const proCard = (x) => (FAQ_CARDS[x.slug] && byCid(FAQ_CARDS[x.slug])) || playerCards(x.name)
+    .filter((c) => [2, 3, 9].includes(playerPhotoTier(c, x.name)) && !isPlainBack(c) && !multiPlayer(c, x.name) && !c.grade && !/draft|collegiate|senior bowl|\bsage\b|\bleaf\b|all-america|college|\bback\b/i.test(c.name))
+    .sort((a, b) => playerPhotoTier(a, x.name) - playerPhotoTier(b, x.name) || b.year - a.year)[0];
   function faqPage() {
     setTitle("Husker Pros FAQ");
     prosLoad((F, teams) => mlbLoad((M) => {
-      $("#app").innerHTML = `<div class="wrap pros c-husker"><a class="back" href="#/huskers-in-the-nfl">← Nebraska Huskers in the NFL</a>
+      const picks = F.nowNfl.slice().sort((a, b) => a.name.localeCompare(b.name)).map((x) => ({ x, c: proCard(x) })).filter((e) => e.c);
+      const column = picks.length ? `<aside class="faq-cards" aria-label="${F.season} NFL Huskers cards"><h2 class="more-h">${F.season} NFL Huskers</h2><div class="faq-col">${picks.map((e) => cardHTML(e.c, "", true).replace(/<div class="cap">[\s\S]*<\/div><\/div>$/, `<div class="cap"><b>${esc(e.x.name)}</b></div></div>`)).join("")}</div></aside>` : "";
+      $("#app").innerHTML = `<div class="wrap pros c-husker faq-page"><a class="back" href="#/huskers-in-the-nfl">← Nebraska Huskers in the NFL</a>
         <div class="c-head"><div class="kick">Nebraska Huskers in the NFL</div><div class="c-title"><h1>Husker Pros FAQ</h1><div class="c-logos" id="c-logos"></div></div>
           <p>Common questions about Nebraska Cornhuskers in the NFL and other pro leagues. The answers are counted from this site's lists and player pages, so they update when the lists do.</p></div>
         <h2 class="more-h">Huskers in the NFL</h2><div class="faq">${qaHTML(prosQA(F, teams))}</div>
         <h2 class="more-h" id="mlb-faq">Huskers in MLB</h2><div class="faq">${qaHTML(mlbQA(M))}</div></div>`;
+      // Questions on the left, the card column on the right (below the questions on a phone).
+      const wrap = $(".faq-page"), main = document.createElement("div"); main.className = "faq-main";
+      main.append(...[...wrap.children].filter((el) => el.matches(".more-h, .faq"))); wrap.append(main); main.insertAdjacentHTML("afterend", column);
+      state.list = picks.map((e) => e.c);
       drawLogos("husker-football");
       if (/mlb/.test(location.search + location.hash)) document.getElementById("mlb-faq")?.scrollIntoView();
     }, true));
@@ -2043,7 +2057,7 @@
     if (M.span.length) qa.push(["Which Husker Had the Longest MLB Career?", `${plink(M.span[0].x)}: <b>${M.span[0].n}</b> seasons, ${M.span[0].a}–${M.span[0].b}.`]);
     qa.push(["What About Huskers in the Minor Leagues?", M.minors.length ? `<b>${fmt(M.minors.length)}</b> more Huskers played in the minor leagues without reaching MLB. Pick Minor Leagues on the <a href="#/huskers-in-mlb/minors">Huskers in MLB</a> page to see them.`
       : `A list of the Huskers who played in the minor leagues without reaching MLB is coming. For now, the major leaguers' minor-league years are on their bio pages.`]);
-    qa.push(["How Many of These Huskers' Autographs Do I Have?", `<b>${fmt(M.have(M.mlb))}</b> of the ${fmt(M.mlb.length)} Huskers who played in MLB (${Math.round((M.have(M.mlb) / (M.mlb.length || 1)) * 100)}%). The <a href="#/checklist/mlb">MLB list</a> shows who I still need.`]);
+    qa.push(["How Many of These Huskers' Autographs Do I Have?", `<b>${fmt(M.have(M.mlb))}</b> of the ${fmt(M.mlb.length)} Huskers who played in MLB (${Math.floor((M.have(M.mlb) / (M.mlb.length || 1)) * 100)}%). ${M.have(M.mlb) < M.mlb.length ? `The <a href="#/checklist/mlb">MLB list</a> shows the ${fmt(M.mlb.length - M.have(M.mlb))} I still need.` : `That's every one of them; the <a href="#/checklist/mlb">MLB list</a> names them all.`}`]);
     return qa;
   }
   function mlbPage(level) {

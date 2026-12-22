@@ -2018,3 +2018,9 @@ select[hidden]{display:none}
 .rbd .rbd-grid.rbd-zoomed .cd{max-width:none;width:var(--cw)}
 @media (max-width:899px){.rbd-zoom,.rbd-reset{display:none}}
 .rbd .rbd-grid.rbd-small .rbd-flip,.rbd .rbd-grid.rbd-small .pick{width:24px;height:24px;font-size:12px}.rbd .rbd-grid.rbd-small .pick svg{width:13px;height:13px}
+/* Husker Pros FAQ: roomier questions, a column of cards on the right */
+.faq-page .faq{gap:28px}.faq-page .faq-q{padding:20px 22px}.faq-page .faq-q h2{margin:0 0 10px}.faq-page .faq-q p{line-height:1.7}
+.faq-cards .more-h{margin-top:0}.faq-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.faq-col .cd .cap{text-align:center}
+@media (min-width:900px){.faq-page{display:grid;grid-template-columns:minmax(0,860px) 220px;justify-content:space-between;column-gap:40px;align-items:start}
+.faq-page>.back,.faq-page>.c-head{grid-column:1/-1;justify-self:start}.faq-main .more-h:first-child{margin-top:0}.faq-col{grid-template-columns:1fr;gap:20px}}
