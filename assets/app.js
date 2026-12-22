@@ -4105,7 +4105,7 @@ ${scanBox}
       const sc = Object.values(p.wiki.sections || {}).flat(), pos = sc.find((r) => r[0] === "Position" && r[1]);
       const team = (((p.wiki.sections || {})["Career information"] || []).find((r) => r[0] === "Career history") || [])[1] || (p.wiki.sections || {})["Career history"] || [];
       const hit = [team].flat(2).map(String).join("\n").split("\n").find((l) => { const m = l.match(/\((\d{4})(?:[–-](\d{4}|present))?\)\s*$/); return m && year >= +m[1] && year <= (m[2] === "present" ? 9999 : +(m[2] || m[1])); });
-      const txt = [pos && pos[1], hit && hit.replace(/\s*\(.*$/, "")].filter(Boolean).join(" • "); if (txt) { el.textContent = txt; el.hidden = false; }
+      const txt = [pos && pos[1].replace(/(^|[\s\/-])([a-z])/g, (m, a, l) => a + l.toUpperCase()), hit && hit.replace(/\s*\(.*$/, "")].filter(Boolean).join(" • "); if (txt) { el.textContent = txt; el.hidden = false; }
     }).catch(() => {});
   }
   function rainbow(id, draft) {
@@ -4146,7 +4146,7 @@ ${scanBox}
       <a class="back" href="#/c/${sec.slug}">← ${esc(sec.title)}</a>
       <div class="c-head"><div class="kick">Rainbow</div><h1>${esc(c.title)}</h1><p>${esc(base)} #${esc(c.sub.match(/#([^#]+)$/)[1])}: ${fmt(all.length)} version${all.length === 1 ? "" : "s"} scanned${have.length ? `, ${fmt(have.length)} more I have but haven't scanned yet` : ""}${needs.length ? `, ${fmt(needs.length)} still needed` : ""}, from the rarest down.</p>${prog}</div><div class="b-row">${binderBtn()}</div>
       <div class="grid rb-grid" id="grid" style="--rb-min:${rbMin}px">${both.map((x) => (isWant(x) || x.th ? needHTML(x) : cardHTML(x))).join("")}</div></div></div>`; }
-    if (!draft) document.querySelectorAll("#grid .cd[data-i], #grid .cd[data-need]").forEach((el) => { const x = el.dataset.i != null ? CARDS[+el.dataset.i] : extra[+el.dataset.need], col = x.tw ? "" : parColor(x);   // "Need it" cards are all light pink (style.css), not the parallel color
+    document.querySelectorAll(draft ? "#grid .cd[data-i]" : "#grid .cd[data-i], #grid .cd[data-need]").forEach((el) => { const x = el.dataset.i != null ? CARDS[+el.dataset.i] : extra[+el.dataset.need], col = x.tw ? "" : parColor(x);   // "Need it" cards are all light pink (style.css), not the parallel color
       if (col) { el.classList.add("par-bg"); el.style.setProperty(col.startsWith("#") ? "--pc" : "--pg", col); if (col === FLAG) el.classList.add("flag"); } });
     if (complete) { const w = $("#rb-win"); if (w) w.addEventListener("click", celebrate); if (!RB_CELEB.has(id)) { RB_CELEB.add(id); setTimeout(celebrate, 400); } }
     state.list = all;

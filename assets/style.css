@@ -1997,8 +1997,9 @@ select[hidden]{display:none}
 .rbd-list li.got i{border:0;background:var(--ink);color:#0b1220}
 .rbd-list .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rbd .rbd-grid.rb-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.rbd .rbd-grid .cd{max-width:230px}
-.rbd .rbd-grid .cd .cap{color:var(--ink);font-weight:600;font-size:14px}
+.rbd .rbd-grid .cd{max-width:230px;overflow:visible;content-visibility:visible;contain:none;background:none;border-color:transparent}
+.rbd .rbd-grid .cd .cap{color:var(--ink);font-weight:600;font-size:16px;text-align:center}
+.rbd .rbd-grid.rb-grid .cd.par-bg .ph{box-shadow:0 0 0 1px color-mix(in srgb,var(--pc,#888) 70%,transparent),0 0 20px color-mix(in srgb,var(--pc,#888) 55%,transparent)}
 .rbd .rbd-grid .cd .bd:not(.new):not(.auto):not(.mem):not(.back):not(.pr){display:none}
 .rbd.rbd-auto .rbd-grid .cd .bd.auto{display:none}
 .rbd .rbd-grid.rb-grid .cd.need-cd .ph{aspect-ratio:5/7;border:2px dashed color-mix(in srgb,var(--ink) 65%,transparent);background:color-mix(in srgb,var(--ink) 14%,var(--panel));box-shadow:none}
