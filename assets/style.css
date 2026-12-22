@@ -1517,12 +1517,6 @@ button.c-logo:hover,button.c-logo:focus-visible{transform:translateY(-2px);box-s
 .dd-menu{z-index:70}
 
 /* Rainbow page: version list on the left (desktop), cards sized to the count, celebration when complete */
-.rb-side li{display:flex;align-items:center;gap:9px;padding:5px 10px;font-size:13.5px;color:var(--mu)}
-.rb-side li i{flex:none;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line);display:grid;place-items:center;font:700 13px/1 var(--f-b);font-style:normal}
-.rb-side li.got{color:var(--fg)}.rb-side li.got i{background:#2fa866;border-color:#2fa866;color:#fff}
-.rb-side .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (min-width:900px){.rb-grid{grid-template-columns:repeat(auto-fit,minmax(var(--rb-min,168px),1fr))}}
-@media (max-width:899px){.rb-page .rb-side{display:none}}
 .c-head .prog.done b{background:linear-gradient(90deg,#ff5468,#ffc446,#50c878,#5a96ff,#aa6eff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .prog.done .bar i{background:linear-gradient(90deg,#ff5468,#ffc446,#50c878,#5a96ff,#aa6eff,#ff5468);background-size:200% 100%;animation:rb-flow 3s linear infinite}
 @keyframes rb-flow{to{background-position:-200% 0}}
@@ -1971,11 +1965,8 @@ select[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
 
 /* "Need it" placeholders: light pink, like TCDb's wanted cards (Ian, 2026-12-22) */
-.rb-grid .cd.need-cd:not(.have-cd) .ph{background:#f8d7e2;border-color:rgba(214,90,130,.55)}
-.rb-grid .cd.need-cd:not(.have-cd) .need-stamp{background:#fff;border-color:#c8324f;color:#c8324f}
-.rb-grid .cd.need-cd:not(.have-cd) .need-stamp small{color:#8f2238}
 
-/* DRAFT rainbow redesign (#/rainbow-draft/<id>) */
+/* Rainbow page layout */
 .rbd-back{display:inline-flex;margin:0 0 14px}
 .rbd-player small a{color:inherit;text-decoration:underline;text-underline-offset:3px}.rbd-player small a:hover{color:var(--fg)}
 .rbd-top{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}

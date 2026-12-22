@@ -4073,8 +4073,8 @@ ${scanBox}
     document.body.appendChild(el); setTimeout(() => el.remove(), 9400);
     addEventListener("hashchange", () => el.remove(), { once: true });
   }
-  /* DRAFT redesign (Ian, 2026-12-22), unlinked: #/rainbow-draft/<id>. The live #/rainbow page is unchanged until Ian approves. */
-  function rbDraft({ c, sec, base, both, all, needs, owned, total, complete, tracked, seed }) {
+  /* The rainbow page layout (Ian, 2026-12-22). */
+  function rbPage({ c, sec, base, both, all, needs, owned, total, complete, tracked, seed }) {
     // Short version names: the words every version shares (the insert name, then "Mirror" and the like) are dropped.
     const words = (x) => (x.par || "").trim().split(/\s+/).filter(Boolean);
     const trim = (lists) => { const full = lists.filter((l) => l.length); let n = 0; while (full.length && full.every((l) => l.length > n + 1 && l[n].toLowerCase() === (full[0][n] || "").toLowerCase())) n++; return n; };
@@ -4090,7 +4090,7 @@ ${scanBox}
     const pct = complete ? 100 : total ? Math.floor((owned / total) * 100) : 0;
     const setOK = !seed && setOf(c).length, setName = base;
     const allAuto = both.filter((x) => !isWant(x)).every((x) => x.tags.has("auto"));
-    setNav(sec.slug); setTitle(`${c.title} rainbow (draft)`);
+    setNav(sec.slug); setTitle(`${c.title} rainbow`);
     $("#app").innerHTML = `<div class="wrap coll solo rb-page rbd${complete ? " rb-done" : ""}${allAuto ? " rbd-auto" : ""} c-${sec.color || "royal"}"><div style="min-width:0">
       <button type="button" class="btn rbd-back" id="rbd-back">← Back</button>
       <div class="rbd-top"><div class="rbd-box rbd-player"><div class="rbd-name"><h1>${esc(c.title)}</h1><img id="rbd-logo" alt="" hidden></div><p id="rbd-who" hidden></p>${/\bRC\b/.test(c.name) ? '<span class="rbd-rc">Rookie Card</span>' : ""}<small>${setOK ? `<a href="#/set/${encodeURIComponent(cid(c))}" title="View Set">` : ""}${esc(setName)} #${esc(c.sub.match(/#([^#]+)$/)[1])}${setOK ? "</a>" : ""}</small></div>
@@ -4168,8 +4168,8 @@ ${scanBox}
       });
     }).catch(() => {});
   }
-  function rainbow(id, draft) {
-    if (!TW) { $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>'; return void tcdbWants().then(() => /^#\/rainbow(-draft)?\//.test(HASH()) && rainbow(id, draft)); }
+  function rainbow(id) {
+    if (!TW) { $("#app").innerHTML = '<div class="wrap"><p class="muted">Loading…</p></div>'; return void tcdbWants().then(() => HASH().startsWith("#/rainbow/") && rainbow(id)); }
     if (id.startsWith("t-") && !RAINBOWS) rainbowOf(CARDS[0]);
     const seed = id.startsWith("t-") ? TSEEDS.find((x) => x.id === id) : null;
     const c = seed ? seed.c : byCid(id);
@@ -4179,10 +4179,6 @@ ${scanBox}
     const have = rainbowHave(c, all), needs = rainbowNeeds(c, all, have), extra = [...have, ...needs];
     if ((!all.length && !seed) || all.length + extra.length < 2) return notFound();
     const both = [...all, ...extra].sort((a, b) => (b.one - a.one) || rarity(a) - rarity(b) || a.name.localeCompare(b.name));
-    // A TCDb want list card links to its TCDb page (opens in a new tab).
-    // "Have it": a TCDb collection card I have but haven't scanned yet.
-    const needHTML = (x) => `<div class="cd need-cd${x.th ? " have-cd" : ""}" data-need="${extra.indexOf(x)}" aria-label="${x.th ? "Have, not scanned yet" : "Need"}: ${esc(x.name)}"><div class="ph"><div class="need-stamp"><b>${x.th ? "Have it" : "Need it"}</b>${x.one ? "<small>1 of 1</small>" : x.serial ? `<small>/${x.serial}</small>` : ""}</div></div>
-      <div class="cap"><b>${esc(x.title)}</b>${esc(x.sub)}${x.par ? `<br><span class="par">${esc(x.par)}</span>` : ""}</div></div>`;
     // The rainbow's name: the set, plus its insert name with the colors taken off ("Five Star - Golden Graphs").
     // Only when every version shares it (no plain base card among them).
     const pars = all.map((x) => (x.par || "").replace(PARALLEL_WORDS, "").trim());
@@ -4190,23 +4186,12 @@ ${scanBox}
     const sec = seed ? (SECTIONS.find((x) => x.slug === "husker-football") || SECTIONS[0]) : SECTIONS[(isWant(c) ? all[0] : c).si], base = c.sub.replace(/\s+#[^#]+$/, "").replace(seed ? /$^/ : PARALLEL_WORDS, "") + (common ? ` - ${common}` : "");
     // Progress tracker (like the collection pages): versions I have (scanned or not) out of every version I know of.
     // Shown only for rainbows on TCDb (a card on my want list or in my TCDb collection), where the full count is known.
-    const owned = all.length + have.length, total = owned + needs.length, rbPct = total ? (owned / total) * 100 : 0;
+    const owned = all.length + have.length, total = owned + needs.length;
     // Complete: nothing on my want list is missing (a version I still need always shows as a "Need it" card).
     const complete = !needs.length && owned >= 2;
     const tracked = complete || rainbowOf(c, true).some((x) => x.th || isWant(x));
-    const prog = tracked ? `<div class="prog${complete ? " done" : ""}"><b>${complete ? 100 : Math.floor(rbPct)}%</b><div class="bar"><i style="width:${complete ? 100 : rbPct}%"></i></div><small>${complete ? `Complete: all ${fmt(total)} versions` : `${fmt(owned)} of ${fmt(total)} versions`}${have.length ? ` (${fmt(all.length)} scanned)` : ""}</small></div>${complete ? '<button type="button" class="rb-win" id="rb-win">🌈 Rainbow complete! <span>Tap to celebrate</span></button>' : ""}` : "";
-    // Left box (desktop): every version by name, checked off when I have it.
-    const verName = (x) => `${(x.par || "").trim() || "Base"}${x.one ? " 1/1" : x.serial ? " /" + x.serial : ""}`;
-    const sideBox = `<aside class="side rb-side" aria-label="Checklist for this rainbow"><h4>Checklist ·${fmt(owned)} of ${fmt(total)}</h4><ul>${both.map((x) => { const got = !isWant(x) || x.th; return `<li class="${got ? "got" : "need"}"><i aria-hidden="true">${got ? "✓" : ""}</i><span>${esc(verName(x))}</span><em class="sr">${got ? "have" : "need"}</em></li>`; }).join("")}</ul></aside>`;
-    // Few cards: bigger; dozens: small (desktop).
-    const n = both.length, rbMin = n <= 2 ? 400 : n <= 4 ? 300 : n <= 8 ? 230 : n <= 14 ? 190 : 168;
-    if (draft) rbDraft({ c, sec, base, both, all, needs, owned, total, complete, tracked, seed });
-    else { setNav(sec.slug); setTitle(`${c.title} rainbow`);
-    $("#app").innerHTML = `<div class="wrap coll rb-page${complete ? " rb-done" : ""} c-${sec.color || "royal"}">${sideBox}<div style="min-width:0">
-      <a class="back" href="#/c/${sec.slug}">← ${esc(sec.title)}</a>
-      <div class="c-head"><div class="kick">Rainbow</div><h1>${esc(c.title)}</h1><p>${esc(base)} #${esc(c.sub.match(/#([^#]+)$/)[1])}: ${fmt(all.length)} version${all.length === 1 ? "" : "s"} scanned${have.length ? `, ${fmt(have.length)} more I have but haven't scanned yet` : ""}${needs.length ? `, ${fmt(needs.length)} still needed` : ""}, from the rarest down.</p>${prog}</div><div class="b-row">${binderBtn()}</div>
-      <div class="grid rb-grid" id="grid" style="--rb-min:${rbMin}px">${both.map((x) => (isWant(x) || x.th ? needHTML(x) : cardHTML(x))).join("")}</div></div></div>`; }
-    document.querySelectorAll(draft ? "#grid .cd[data-i]" : "#grid .cd[data-i], #grid .cd[data-need]").forEach((el) => { const x = el.dataset.i != null ? CARDS[+el.dataset.i] : extra[+el.dataset.need], col = x.tw ? "" : parColor(x);   // "Need it" cards are all light pink (style.css), not the parallel color
+    rbPage({ c, sec, base, both, all, needs, owned, total, complete, tracked, seed });
+    document.querySelectorAll("#grid .cd[data-i]").forEach((el) => { const x = CARDS[+el.dataset.i], col = parColor(x);   // Need and Have boxes take their color from --ink (rbPage)
       if (col) { el.classList.add("par-bg"); el.style.setProperty(col.startsWith("#") ? "--pc" : "--pg", col); if (col === FLAG) el.classList.add("flag"); } });
     if (complete) { const w = $("#rb-win"); if (w) w.addEventListener("click", celebrate); if (!RB_CELEB.has(id)) { RB_CELEB.add(id); setTimeout(celebrate, 400); } }
     state.list = all;
@@ -4391,7 +4376,7 @@ ${scanBox}
     else if (a === "huskers-in-mlb") mlbPage(b);
     else if (a === "stats") (b === "players" ? statsPlayers() : statsPage());
     else if (a === "rainbow") rainbow(b);
-    else if (a === "rainbow-draft") rainbow(b, true);
+    else if (a === "rainbow-draft") go("#/rainbow/" + b, true);   // the preview address
     else if (a === "chase") chasePage(b);
     else if (a === "set") setPage(b);
     else if (a === "letters") (b ? lettersPage(b) : allLettersPage());
