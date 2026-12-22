@@ -3764,7 +3764,7 @@ ${scanBox}
     bestShow(cards);
   }
   function rainbowKey(c) {
-    const m = (c.sub || "").match(/^(\S+)\s+(.*?)\s+#([^#]+)$/); if (!m || !c.title) return null;
+    const m = (c.sub || "").match(/^(\S+)\s+(.*?)\s+#([^#]+)$/); if (!m || !c.title || /\bpolice\b/i.test(m[2])) return null;   // no rainbows for police cards (Ian, 2026-12-22)
     // Autographed and relic versions are their own rainbows (same card number, different card).
     const kind = (c.tags.has("auto") ? "a" : "") + (c.tags.has("relic") ? "r" : "");
     return [m[1], m[2].replace(PARALLEL_WORDS, "").toLowerCase(), m[3].toLowerCase(), norm(c.title), kind].join("|");
