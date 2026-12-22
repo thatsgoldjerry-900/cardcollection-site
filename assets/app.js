@@ -4093,11 +4093,20 @@ ${scanBox}
     setNav(sec.slug); setTitle(`${c.title} rainbow (draft)`);
     $("#app").innerHTML = `<div class="wrap coll solo rb-page rbd${complete ? " rb-done" : ""}${allAuto ? " rbd-auto" : ""} c-${sec.color || "royal"}"><div style="min-width:0">
       <nav class="rbd-crumb" aria-label="Breadcrumb"><a href="#/c/${sec.slug}">${esc(sec.title)}</a><span>›</span>${setOK ? `<a href="#/set/${encodeURIComponent(cid(c))}">${esc(setName)}</a>` : `<em>${esc(setName)}</em>`}<span>›</span><b>#${esc(c.sub.match(/#([^#]+)$/)[1])} ${esc(c.title)}</b></nav>
-      <div class="rbd-top"><div class="rbd-box rbd-player"><h1>${esc(c.title)}</h1><p id="rbd-who" hidden></p>${/\bRC\b/.test(c.name) ? '<span class="rbd-rc">Rookie Card</span>' : ""}<small>${esc(c.sub)}</small></div>
-        ${tracked ? `<div class="rbd-box rbd-prog prog${complete ? " done" : ""}"><p><b>${pct}%</b><span>${complete ? `Complete: All ${fmt(total)} Versions` : `${fmt(owned)} of ${fmt(total)} Versions`}</span></p><div class="bar"><i style="width:${pct}%"></i></div>${complete ? '<button type="button" class="rb-win" id="rb-win">🌈 Rainbow Complete! <span>Tap to Celebrate</span></button>' : ""}</div>` : ""}</div>
-      <div class="b-row">${binderBtn()}</div>
+      <div class="rbd-top"><div class="rbd-box rbd-player"><div class="rbd-name"><h1>${esc(c.title)}</h1><img id="rbd-logo" alt="" hidden></div><p id="rbd-who" hidden></p>${/\bRC\b/.test(c.name) ? '<span class="rbd-rc">Rookie Card</span>' : ""}<small>${esc(c.sub)}</small></div>
+        ${tracked ? `<div class="rbd-box rbd-prog prog${complete ? " done" : ""}"><h4>Rainbow Progress</h4><p><b>${pct}%</b><span>${complete ? `Complete: All ${fmt(total)} Versions` : `${fmt(owned)} of ${fmt(total)} Versions`}</span></p><div class="bar"><i style="width:${pct}%"></i></div></div>` : ""}</div>
+      <div class="rbd-tools"><div class="chips" role="group" aria-label="Show">${["All", "Owned", "Need"].map((l, i) => `<button type="button" class="chip" data-show="${l.toLowerCase()}" aria-pressed="${!i}">${l}</button>`).join("")}</div>${complete ? '<button type="button" class="rb-win" id="rb-win">🌈 Rainbow Complete! <span>Tap to Celebrate</span></button>' : ""}${binderBtn().replace("Binder view", "Binder View")}</div>
       <div class="rbd-main"><aside class="rbd-box rbd-list" aria-label="Checklist for this rainbow"><h4>Checklist</h4><ul>${both.map((x) => `<li class="${got(x) ? "got" : "need"}" style="--ink:${ink(x)}"><i aria-hidden="true">${got(x) ? "✓" : ""}</i>${esc(short.get(x) + num(x))}<em class="sr">${got(x) ? "have" : "need"}</em></li>`).join("")}</ul></aside>
         <div class="grid rb-grid rbd-grid" id="grid">${both.map(tile).join("")}</div></div></div></div>`;
+    const grid = $("#grid"), chips = [...document.querySelectorAll(".rbd-tools .chip")];
+    grid.querySelectorAll(".ph").forEach((ph) => ph.insertAdjacentHTML("afterbegin", '<i class="rbd-shim" aria-hidden="true"></i>'));
+    chips.forEach((b) => b.addEventListener("click", () => {
+      chips.forEach((x) => x.setAttribute("aria-pressed", x === b));
+      const show = b.dataset.show;   // "Have" (not scanned yet) counts as owned
+      [...grid.children].forEach((el) => { el.hidden = show !== "all" && (el.dataset.need === "need") !== (show === "need"); });
+    }));
+    // The sheen follows the pointer across a card box; it sits behind the card, never on the scan.
+    grid.addEventListener("pointermove", (e) => { const ph = e.target.closest(".cd") && e.target.closest(".cd").querySelector(".ph"); if (!ph) return; const r = ph.getBoundingClientRect(); ph.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%"); ph.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%"); });
     // Position and the team for the card's year, from the player's bio data; a year with no known team shows none.
     const year = +(c.sub.match(/^\d{4}/) || [0])[0];
     (PLAYERS ? Promise.resolve(PLAYERS) : fetch("data/players.json").then((r) => r.json()).then((d) => (PLAYERS = PLAYERS || withCardBios(d)))).then((d) => {
@@ -4106,6 +4115,12 @@ ${scanBox}
       const team = (((p.wiki.sections || {})["Career information"] || []).find((r) => r[0] === "Career history") || [])[1] || (p.wiki.sections || {})["Career history"] || [];
       const hit = [team].flat(2).map(String).join("\n").split("\n").find((l) => { const m = l.match(/\((\d{4})(?:[–-](\d{4}|present))?\)\s*$/); return m && year >= +m[1] && year <= (m[2] === "present" ? 9999 : +(m[2] || m[1])); });
       const txt = [pos && pos[1].replace(/(^|[\s\/-])([a-z])/g, (m, a, l) => a + l.toUpperCase()), hit && hit.replace(/\s*\(.*$/, "")].filter(Boolean).join(" • "); if (txt) { el.textContent = txt; el.hidden = false; }
+      // The team's logo beside the name: today's franchise logo, or the logo of an older team name.
+      const name = hit && hit.replace(/\s*\(.*$/, "").replace(/\*$/, "").trim(); if (!name) return;
+      Promise.all([fetch("data/nfl-teams.json").then((r) => r.json()), logosFile()]).then(([n, l]) => {
+        const f = (n.teams || []).find((t) => t.name === name), src = (f && f.logo) || ((l.era || {}).byName || {})[name] || (((l.clubs || {}).teams || {})[name] || {}).logo, img = $("#rbd-logo");
+        if (src && img) { img.onerror = () => { img.hidden = true; }; img.src = src; img.alt = name + " logo"; img.hidden = false; }
+      });
     }).catch(() => {});
   }
   function rainbow(id, draft) {
