@@ -4370,7 +4370,7 @@ ${scanBox}
     if (qs || key !== state.where) { state.filters = new Set(fs); state.sort = so || defaultSort(key); state.decade = /^\d{4}$/.test(prm.get("y") || "") ? prm.get("y") : ""; state.team = prm.get("t") || ""; state.pos = prm.get("p") || ""; }
     state.where = key;
     if (a !== "search") { state.q = ""; $("#q").value = ""; }
-    state.pq = ""; pageApply = null; setScope("page"); scopeUI();   // each page starts with the box on "This page"
+    state.pq = ""; pageApply = null; setScope("site"); scopeUI();   // each page starts with the box on "Whole site" (Ian, 2026-12-23)
     NAV_NOW = null;   // each page sets its own (the background below goes by it)
     if (!a) home();
     else if (a === "cards") cardsHome();
@@ -4510,7 +4510,7 @@ ${scanBox}
 
   /* ---------- Search box ---------- */
   // On a collection page the box can search just that page ("This page") or every card ("Whole site").
-  const scopeVal = () => (document.querySelector('#scope input:checked') || {}).value || "page";
+  const scopeVal = () => (document.querySelector('#scope input:checked') || {}).value || "site";
   function setScope(v) { const r = document.querySelector(`#scope input[value="${v}"]`); if (r) r.checked = true; }
   function scopeUI() {
     const on = !!pageApply;
