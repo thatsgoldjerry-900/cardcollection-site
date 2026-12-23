@@ -1996,6 +1996,9 @@ select[hidden]{display:none}
 .rbd .rbd-grid.rb-grid .cd.need-cd .ph{aspect-ratio:5/7;border:2px dashed color-mix(in srgb,var(--ink) 65%,transparent);background:color-mix(in srgb,var(--ink) 14%,var(--panel));box-shadow:none}
 .rbd .rbd-grid.rb-grid .cd.need-cd.have-cd .ph{border-style:solid}
 .rbd-pill{border:1px solid var(--ink);color:var(--fg);border-radius:99px;padding:3px 12px;font:700 13px var(--f-b);background:color-mix(in srgb,var(--ink) 30%,var(--panel))}
+.rbd .rbd-grid .cd.need-cd .rbd-pill{border:2px solid #ff5a5f;color:#ff7b7f;background:color-mix(in srgb,#e5202e 24%,#0d1017);font-size:20px;font-weight:800;padding:6px 20px;white-space:nowrap}
+.rbd .rbd-grid .cd.need-cd.have-cd .rbd-pill{border-color:#2fd174;color:#4be38c;background:color-mix(in srgb,#17a355 24%,#0d1017)}
+.rbd .rbd-grid.rbd-small .cd.need-cd .rbd-pill{font-size:15px;padding:4px 10px}
 @media (max-width:899px){.rbd-top,.rbd-main{grid-template-columns:1fr}.rbd-list{display:none}.rbd .rbd-grid.rb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rbd .rbd-grid .cd{max-width:none}}
 .rbd-name{display:flex;align-items:center;gap:10px;margin:0 0 4px}.rbd-name h1{margin:0}
 .rbd-name img{height:34px;width:auto;max-width:56px;object-fit:contain}.rbd-name img[hidden]{display:none}
