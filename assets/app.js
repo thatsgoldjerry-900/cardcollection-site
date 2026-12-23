@@ -4538,6 +4538,7 @@ ${scanBox}
     clearTimeout(t);
     t = setTimeout(() => {
       const q = e.target.value.trim();
+      if (!$("#viewer").hidden) return;   // a card is open over the page: the search waits for Enter
       if (pageApply && scopeVal() === "page") { state.pq = q; pageApply(); return; }
       if (q) history.replaceState(null, "", toURL("#/search/" + encodeURIComponent(q))), (state.q = q), collection("search");
       else go("#/");
@@ -4545,13 +4546,22 @@ ${scanBox}
   });
   $("#search-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    // Binder view covers the page: Enter closes it so the results show (Ian, 2026-12-10).
-    const bd = $("#binder"); if (!bd || bd.hidden) return;
-    const q = $("#q").value.trim();
-    BINDER.shared = false; hideBinder();
-    if (pageApply && scopeVal() === "page") { history.replaceState(null, "", toURL(withBinder(HASH(), 0))); state.pq = q; pageApply(); }
-    else siteSearch(q);
+    // Binder view and the card viewer cover the page: Enter closes them so the results show (Ian, 2026-12-10, 2026-12-23).
+    const bd = $("#binder"), binder = bd && !bd.hidden, viewer = !$("#viewer").hidden; if (!binder && !viewer) return;
+    const q = $("#q").value.trim(); if (viewer && !q) return;
+    clearTimeout(t);
+    const show = () => {
+      if (binder) { BINDER.shared = false; hideBinder(); }
+      $("#q").value = q;
+      if (pageApply && scopeVal() === "page") { history.replaceState(null, "", toURL(withBinder(HASH(), 0))); state.pq = q; pageApply(); }
+      else siteSearch(q);
+    };
     $("#q").blur();
+    if (!viewer) return show();
+    // The open card added a history step: step back off it first, then search on the page underneath.
+    const step = history.state && history.state.v;
+    if (step) addEventListener("popstate", () => setTimeout(show, 0), { once: true });
+    closeViewer(); if (!step) show();
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== $("#q") && $("#viewer").hidden) { e.preventDefault(); $("#q").focus(); }
@@ -4877,6 +4887,7 @@ ${scanBox}
   };
   document.addEventListener("keydown", (e) => {
     if ($("#viewer").hidden) return;
+    if (e.key !== "Escape" && e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;   // typing in the search box: arrows and F are text
     if (e.key === "Escape") closeViewer(); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1);
     else if (e.key.toLowerCase() === "f" && !$("#v-flip").hidden) $("#v-flip").click();
   });
