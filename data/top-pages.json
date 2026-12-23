@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "days": 30,
- "total": 1017,
+ "total": 1027,
  "pages": [
   {
    "path": "/",
    "title": "IanBadeer.com",
-   "count": 299
+   "count": 303
   },
   {
    "path": "/c/royals",
@@ -16,12 +16,12 @@
   {
    "path": "/c/husker-football",
    "title": "Nebraska Football Cards & Autos · IanBadeer.com",
-   "count": 64
+   "count": 65
   },
   {
    "path": "/checklist",
    "title": "NFL Tier 1 Huskers Autograph List · IanBadeer.com",
-   "count": 54
+   "count": 55
   },
   {
    "path": "/c/alex-gordon",
@@ -29,13 +29,13 @@
    "count": 49
   },
   {
-   "path": "/c/want-list",
-   "title": "Want List · IanBadeer.com",
-   "count": 47
-  },
-  {
    "path": "/cards",
    "title": "IanBadeer.com",
+   "count": 48
+  },
+  {
+   "path": "/c/want-list",
+   "title": "Want List · IanBadeer.com",
    "count": 47
   },
   {
@@ -66,7 +66,7 @@
   {
    "path": "/checklist/tier-2",
    "title": "NFL Tier 2 Huskers Autograph List · IanBadeer.com",
-   "count": 15
+   "count": 16
   },
   {
    "path": "/nfl-teams",
@@ -76,7 +76,7 @@
   {
    "path": "/checklist/tier-3",
    "title": "NFL Tier 3 Huskers Autograph List · IanBadeer.com",
-   "count": 13
+   "count": 14
   },
   {
    "path": "/theater",
@@ -96,7 +96,7 @@
   {
    "path": "/c/husker-other",
    "title": "Nebraska Other Sports Cards & Autos · IanBadeer.com",
-   "count": 10
+   "count": 11
   },
   {
    "path": "/media",
@@ -129,6 +129,11 @@
    "count": 4
   },
   {
+   "path": "/player/jeff-lee",
+   "title": "Jeff Lee · IanBadeer.com",
+   "count": 4
+  },
+  {
    "path": "/rarest",
    "title": "Rarest Cards · IanBadeer.com",
    "count": 4
@@ -144,6 +149,11 @@
    "count": 3
   },
   {
+   "path": "/player/travis-vokolek",
+   "title": "Travis Vokolek · IanBadeer.com",
+   "count": 3
+  },
+  {
    "path": "/player/zach-miller",
    "title": "Zach Miller · IanBadeer.com",
    "count": 3
@@ -151,11 +161,6 @@
   {
    "path": "/player/don-purcell",
    "title": "Don Purcell · IanBadeer.com",
-   "count": 3
-  },
-  {
-   "path": "/player/jeff-lee",
-   "title": "Jeff Lee · IanBadeer.com",
    "count": 3
   },
   {
@@ -204,6 +209,11 @@
    "count": 2
   },
   {
+   "path": "/player/jon-hesse",
+   "title": "Jon Hesse · IanBadeer.com",
+   "count": 2
+  },
+  {
    "path": "/player/jay-foreman",
    "title": "Jay Foreman · IanBadeer.com",
    "count": 2
@@ -219,8 +229,8 @@
    "count": 2
   },
   {
-   "path": "/player/travis-vokolek",
-   "title": "Travis Vokolek · IanBadeer.com",
+   "path": "/player/carlos-davis",
+   "title": "Carlos Davis · IanBadeer.com",
    "count": 2
   },
   {
@@ -242,60 +252,55 @@
    "path": "/player/willie-amos",
    "title": "Willie Amos · IanBadeer.com",
    "count": 2
-  },
-  {
-   "path": "/player/pat-ricketts",
-   "title": "Pat Ricketts · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/deangelo-evans",
-   "title": "DeAngelo Evans · IanBadeer.com",
-   "count": 2
   }
  ],
  "visitStats": {
-  "visits": 23,
-  "pageviews": 1017,
-  "pagesPerVisit": 44.22,
+  "visits": 28,
+  "pageviews": 1027,
+  "pagesPerVisit": 36.68,
   "bounce": 0.0,
-  "avgSeconds": 656,
+  "avgSeconds": 627,
   "stay": {
-   "0s": 23,
-   "10s": 23,
-   "30s": 23,
-   "1m": 23,
-   "3m": 23,
-   "10m": 12
+   "0s": 28,
+   "10s": 28,
+   "30s": 28,
+   "1m": 28,
+   "3m": 28,
+   "10m": 13
   },
   "pages": {
-   "2": 12,
-   "3": 12,
-   "5": 7,
-   "10": 2
+   "2": 14,
+   "3": 14,
+   "5": 8,
+   "10": 3
   }
  },
  "sources": [
   {
    "source": "direct",
-   "visits": 13,
-   "bounce": 15.4
+   "visits": 16,
+   "bounce": 18.8
   },
   {
    "source": "facebook",
-   "visits": 9,
-   "bounce": 22.2
+   "visits": 10,
+   "bounce": 20.0
+  },
+  {
+   "source": "instagram",
+   "visits": 2,
+   "bounce": 100.0
   }
  ],
  "devices": [
   {
    "source": "phone",
-   "visits": 20,
-   "bounce": 30.0
+   "visits": 24,
+   "bounce": 33.3
   },
   {
    "source": "computer",
-   "visits": 2,
+   "visits": 3,
    "bounce": 0.0
   }
  ],
@@ -343,6 +348,28 @@
     "10": 2
    },
    "day": "2026-12-21"
+  },
+  {
+   "visits": 6,
+   "pageviews": 38,
+   "pagesPerVisit": 6.33,
+   "bounce": 50.0,
+   "avgSeconds": 368,
+   "stay": {
+    "0s": 6,
+    "10s": 3,
+    "30s": 3,
+    "1m": 3,
+    "3m": 3,
+    "10m": 2
+   },
+   "pages": {
+    "2": 3,
+    "3": 4,
+    "5": 2,
+    "10": 1
+   },
+   "day": "2026-12-22"
   }
  ]
 }
