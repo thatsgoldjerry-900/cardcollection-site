@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "days": 30,
- "total": 1027,
+ "total": 1040,
  "pages": [
   {
    "path": "/",
    "title": "IanBadeer.com",
-   "count": 303
+   "count": 306
   },
   {
    "path": "/c/royals",
@@ -16,12 +16,12 @@
   {
    "path": "/c/husker-football",
    "title": "Nebraska Football Cards & Autos · IanBadeer.com",
-   "count": 65
+   "count": 66
   },
   {
    "path": "/checklist",
    "title": "NFL Tier 1 Huskers Autograph List · IanBadeer.com",
-   "count": 55
+   "count": 58
   },
   {
    "path": "/c/alex-gordon",
@@ -29,14 +29,14 @@
    "count": 49
   },
   {
-   "path": "/cards",
-   "title": "IanBadeer.com",
+   "path": "/c/want-list",
+   "title": "Want List · IanBadeer.com",
    "count": 48
   },
   {
-   "path": "/c/want-list",
-   "title": "Want List · IanBadeer.com",
-   "count": 47
+   "path": "/cards",
+   "title": "IanBadeer.com",
+   "count": 48
   },
   {
    "path": "/duplicates",
@@ -66,17 +66,17 @@
   {
    "path": "/checklist/tier-2",
    "title": "NFL Tier 2 Huskers Autograph List · IanBadeer.com",
-   "count": 16
+   "count": 17
+  },
+  {
+   "path": "/checklist/tier-3",
+   "title": "NFL Tier 3 Huskers Autograph List · IanBadeer.com",
+   "count": 17
   },
   {
    "path": "/nfl-teams",
    "title": "Custom Cards · IanBadeer.com",
    "count": 15
-  },
-  {
-   "path": "/checklist/tier-3",
-   "title": "NFL Tier 3 Huskers Autograph List · IanBadeer.com",
-   "count": 14
   },
   {
    "path": "/theater",
@@ -134,6 +134,11 @@
    "count": 4
   },
   {
+   "path": "/player/dane-key",
+   "title": "Dane Key · IanBadeer.com",
+   "count": 4
+  },
+  {
    "path": "/rarest",
    "title": "Rarest Cards · IanBadeer.com",
    "count": 4
@@ -171,11 +176,6 @@
   {
    "path": "/player/tamon-lynum",
    "title": "Tamon Lynum · IanBadeer.com",
-   "count": 3
-  },
-  {
-   "path": "/player/dane-key",
-   "title": "Dane Key · IanBadeer.com",
    "count": 3
   },
   {
@@ -229,6 +229,16 @@
    "count": 2
   },
   {
+   "path": "/player/scott-shanle",
+   "title": "Scott Shanle · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/doug-glaser",
+   "title": "Doug Glaser · IanBadeer.com",
+   "count": 2
+  },
+  {
    "path": "/player/carlos-davis",
    "title": "Carlos Davis · IanBadeer.com",
    "count": 2
@@ -242,44 +252,34 @@
    "path": "/player/josh-bullocks",
    "title": "Josh Bullocks · IanBadeer.com",
    "count": 2
-  },
-  {
-   "path": "/player/christian-peter",
-   "title": "Christian Peter · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/willie-amos",
-   "title": "Willie Amos · IanBadeer.com",
-   "count": 2
   }
  ],
  "visitStats": {
-  "visits": 28,
-  "pageviews": 1027,
-  "pagesPerVisit": 36.68,
+  "visits": 34,
+  "pageviews": 1040,
+  "pagesPerVisit": 30.59,
   "bounce": 0.0,
-  "avgSeconds": 627,
+  "avgSeconds": 600,
   "stay": {
-   "0s": 28,
-   "10s": 28,
-   "30s": 28,
-   "1m": 28,
-   "3m": 28,
-   "10m": 13
+   "0s": 34,
+   "10s": 34,
+   "30s": 34,
+   "1m": 34,
+   "3m": 34,
+   "10m": 14
   },
   "pages": {
-   "2": 14,
-   "3": 14,
-   "5": 8,
-   "10": 3
+   "2": 18,
+   "3": 18,
+   "5": 10,
+   "10": 4
   }
  },
  "sources": [
   {
    "source": "direct",
-   "visits": 16,
-   "bounce": 18.8
+   "visits": 22,
+   "bounce": 18.2
   },
   {
    "source": "facebook",
@@ -295,8 +295,8 @@
  "devices": [
   {
    "source": "phone",
-   "visits": 24,
-   "bounce": 33.3
+   "visits": 30,
+   "bounce": 30.0
   },
   {
    "source": "computer",
@@ -370,6 +370,28 @@
     "10": 1
    },
    "day": "2026-12-22"
+  },
+  {
+   "visits": 7,
+   "pageviews": 28,
+   "pagesPerVisit": 4.0,
+   "bounce": 14.3,
+   "avgSeconds": 68,
+   "stay": {
+    "0s": 7,
+    "10s": 6,
+    "30s": 5,
+    "1m": 3,
+    "3m": 0,
+    "10m": 0
+   },
+   "pages": {
+    "2": 5,
+    "3": 5,
+    "5": 2,
+    "10": 0
+   },
+   "day": "2026-12-23"
   }
  ]
 }
