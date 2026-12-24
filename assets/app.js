@@ -3386,7 +3386,7 @@
   function openSharedBinder(page) {
     let tries = 0;
     const go = () => { const items = state.binderItems && state.binderItems.length ? state.binderItems : state.list;
-      if (items && items.length && $("#app h1")) { BINDER.shared = true; openBinder(items, $("#app h1").textContent, page, true); }
+      if (items && items.length && !$("#sk") && $("#app h1")) { BINDER.shared = true; openBinder(items, $("#app h1").textContent, page, true); }
       else if (tries++ < 50) setTimeout(go, 100); };
     setTimeout(go, 50);
   }
@@ -4346,7 +4346,7 @@ ${scanBox}
     LAST_HASH = HASH(); $("#app").classList.remove("from-card");
     requestAnimationFrame(() => requestAnimationFrame(readyMarquees));
     const bpage = +(new URLSearchParams(HASH().split("?")[1] || "").get("binder") || 0), base = withBinder(HASH(), 0);
-    if (base === LAST_BASE && $("#app h1")) {   // only the binder part changed (e.g. Back out of the binder): keep the page as it is
+    if (base === LAST_BASE && !$("#sk") && $("#app h1")) {   // only the binder part changed (e.g. Back out of the binder): keep the page as it is
       closeViewer(true);
       if (!bpage) hideBinder(); else if (!$("#binder") || $("#binder").hidden) openSharedBinder(bpage);
       return;
