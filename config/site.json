@@ -4924,6 +4924,7 @@
     "jake-long": {"id": "1Qi0sPP8yHTEUSmgAFohn3liKPcK6nJkC", "src": "assets/signatures/jake-long.webp", "box": [0, 0, 1, 1], "ar": 1.0931, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "wil-richards": {"id": "1eiFRhz_Va-FjtLidT3AiZwwaSm33GI5M", "src": "assets/signatures/wil-richards.webp", "box": [0, 0, 1, 1], "ar": 0.8849, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "joseph-carter": {"id": "1k7abTl7DEl9YVLyz3Z3daNd9PWmv7D-3", "src": "assets/signatures/joseph-carter.webp", "box": [0, 0, 1, 1], "ar": 0.5673, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "graham-stoddard": {"id": "1zdckv5gLShfnwRy079_1eCc981PJeO5V", "src": "assets/signatures/graham-stoddard.webp", "box": [0, 0, 1, 1], "ar": 1.0068, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
