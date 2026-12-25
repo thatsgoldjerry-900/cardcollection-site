@@ -4905,6 +4905,7 @@
     "ralph-brown": {"id": "1Qfh8Hx0pWHSjx9f-ulTMqUh_WzgsjNvX", "src": "assets/signatures/ralph-brown.webp", "box": [0, 0, 1, 1], "ar": 1.2831, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "danny-fulton": {"id": "1L2qLDlOivHBjtQc7TNis1cDcvigaC8p_", "src": "assets/signatures/danny-fulton.webp", "box": [0, 0, 1, 1], "ar": 2.5536, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "daryl-white": {"id": "1ojKLPrWYj4OiOoZOEZ1A6AT7F5ZhvHkv", "src": "assets/signatures/daryl-white.webp", "box": [0, 0, 1, 1], "ar": 1.429, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "daryl-white": {"id": "1ojKLPrWYj4OiOoZOEZ1A6AT7F5ZhvHkv", "src": "assets/signatures/daryl-white.webp", "box": [0, 0, 1, 1], "ar": 1.4264, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
