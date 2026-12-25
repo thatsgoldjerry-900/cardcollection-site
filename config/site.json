@@ -4854,6 +4854,7 @@
     "ed-mitchell": {"id": "1k0NPySYFr253lVbSSxnRYhk85Dp6W3IC", "src": "assets/signatures/ed-mitchell.webp", "box": [0, 0, 1, 1], "ar": 2.2462, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "ed-mitchell": {"id": "1k0NPySYFr253lVbSSxnRYhk85Dp6W3IC", "src": "assets/signatures/ed-mitchell.webp", "box": [0, 0, 1, 1], "ar": 2.2414, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "warren-alfson": {"id": "1oT5tj94WE-xoKn9yZglumtVNkR3_5UyJ", "src": "assets/signatures/warren-alfson.webp", "box": [0, 0, 1, 1], "ar": 0.9421, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "warren-alfson": {"id": "1oT5tj94WE-xoKn9yZglumtVNkR3_5UyJ", "src": "assets/signatures/warren-alfson.webp", "box": [0, 0, 1, 1], "ar": 0.9423, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
