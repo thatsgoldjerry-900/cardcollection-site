@@ -4755,6 +4755,9 @@
     "fred-shirey": {"id": "1Um_iP83cADU-a_QCRCFWEZDQ6MYuAdkI", "src": "assets/signatures/fred-shirey.webp", "box": [0, 0, 1, 1], "ar": 2.9298, "ink": "black", "t": 120, "minArea": 0.0002},
     "dan-schneiss": {"id": "1llZmoyUSgbss_3s1JMC_nWhIZexdpIA-", "src": "assets/signatures/dan-schneiss.webp", "box": [0, 0, 1, 1], "ar": 2.5909, "ink": "black", "t": 120, "minArea": 0.0002},
     "royal-kahler": {"id": "1nbdNfjEC-G0U9p1l87WIp64ubXjR0rNI", "src": "assets/signatures/royal-kahler.webp", "box": [0, 0, 1, 1], "ar": 4.2642, "ink": "black", "t": 120, "minArea": 0.0002},
+    "doug-dumler": {"id": "1JQsEbTLQRxWEyOzAeQ-X67H_b0nZwm-U", "src": "assets/signatures/doug-dumler.webp", "box": [0, 0, 1, 1], "ar": 2.5656, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "grant-simmons": {"id": "1znsYbXhv_F02XAwCFKW3dt32MjX5u7Gk", "src": "assets/signatures/grant-simmons.webp", "box": [0, 0, 1, 1], "ar": 3.093, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "anthony-west": {"id": "13X4_9bH8dB3Ao-4BxRPnOoe9uj4csGVT", "src": "assets/signatures/anthony-west.webp", "box": [0, 0, 1, 1], "ar": 1.2148, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
