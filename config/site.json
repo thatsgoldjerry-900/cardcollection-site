@@ -4894,6 +4894,7 @@
     "brandon-kinnie": {"id": "1i4l0Rw4c5ROedjWS3Ab-3sTKatc6ZQbP", "src": "assets/signatures/brandon-kinnie.webp", "box": [0, 0, 1, 1], "ar": 0.9106, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "jon-clanton": {"id": "1Msfm00qAvgQYau0h8PcXAcRMP1BBt925", "src": "assets/signatures/jon-clanton.webp", "box": [0, 0, 1, 1], "ar": 0.5689, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "nate-swift": {"id": "1H_AzM8QjGKw2Dvs-67ZAYtZjPDcjy-OG", "src": "assets/signatures/nate-swift.webp", "box": [0, 0, 1, 1], "ar": 0.461, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "ty-steinkuhler": {"id": "1Phx8QmBThI5CROmm_Dv4UmQx-XiGPzyk", "src": "assets/signatures/ty-steinkuhler.webp", "box": [0, 0, 1, 1], "ar": 0.9135, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
