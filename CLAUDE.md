@@ -20,6 +20,7 @@ at the start of any data or site task. Per-field detail (source file, writer scr
   values live in their own files (data/letter-years.json, college-notes.json, baseball-stats.json, college-fills.json, team-years.json, hall-of-fame.json);
   players.json holds derived copies that scripts/build_players.py rebuilds, so a new field needs a source file, a merge step and a
   check in scripts/data_drift_check.py (see docs/SITE-MAP.md, "Player data"). Never print spreadsheet data or private notes.
+- **Compiled Husker football stats (Ian, 2026-12-25):** `data/husker-research-stats.json` (media guides, newspapers, box scores) is the first source for Nebraska football season stats; `scripts/build_research_stats.py` merges it into players.json after every rebuild, so new players with a matching slug get theirs. When Ian sends a newer file, replace it whole.
 - **Private spreadsheets:** the robot account is read-only. Publish only the approved lists and ranges
   (`config/private-lists.json`). Never print spreadsheet data in public logs, never commit .xlsx files or
   `data/lists/`.

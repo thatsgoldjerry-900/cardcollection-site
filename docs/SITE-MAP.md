@@ -68,6 +68,7 @@ Rule for all of them: **never rewrite researched data automatically.** Edit hand
 | `college-notes.json` | Ian's hand-written Nebraska years and "also played at" lines | nobody (hand) | yes |
 | `college-fills.json` | College stats filled from box scores or the record book | the two `college_from_*.py` scripts | no |
 | `college-stats.json` | The University's season-by-season college tables for baseball (huskers.com all-time player statistics PDF, 1976-2024 rosters) and basketball (Individual Career History, Apr 2025): the files' counts with every rate and the Total row recalculated by us (corrections listed under `checks`); batting tables run G AB R H 2B 3B HR RBI SB CS BB K AVG SLG then fielding, columns any season lacks dropped, OBP and OPS only where the hand-checked card-back College table in `baseball-stats.json` supplies OBP (the file has no HBP/SF), and that duplicate card-back table is then hidden (Ian, 2026-12-04); shown on the bio instead of Wikipedia's college table (2026-12-04) | `college_stats_from_files.py` (manual: needs the PDF and HTM) | fixes yes (`FIXES` in the script) |
+| `husker-research-stats.json` | Ian's compiled Husker football season stats (media guides, newspapers, box scores; 1952, 1958, 1962-2026; bowls included), by slug, including players with no page yet, so a new player picks them up at the next build. Its values win over CollegeFootballData, box-score and record-book ones | `build_research_stats.py` (merge only; the file comes from Ian, replace it whole when he sends a new one) | no |
 | `baseball-stats.json` | Stat tables read from card backs (`hold: true` keeps one out until Ian checks it) | nobody (hand) | yes |
 | `team-years.json` | NFL team years from Pro Football Archives where Ian's notes give none (`players`), the NFL draft line for players with no Wikipedia article (`drafts`), and whole NFL careers for players Wikipedia has none for (`careers`, hand-checked from PFA pages; 2026-12-04 sweep). Note: `pfa_team_years.py` rewrites only `players`, so it would drop `careers`; merge by hand | `pfa_team_years.py` (manual) | `careers` yes |
 | `nebraska-seasons.json` | Nebraska team seasons for the player pages' "Huskers in his seasons" box: football (CollegeFootballData records, bowl scores and final AP rank; bowl names and conference finish from Wikipedia's seasons list), men's basketball (CollegeBasketballData, keyed by the year a season ends), baseball (Wikipedia's seasons list) | `build_nebraska_seasons.py` (manual; `--wiki-only` skips the APIs, which have a monthly call quota) | no |
@@ -97,7 +98,7 @@ Three layers, always in this order:
 1. **Sources** (`data/*.json` satellites above, Ian's checklist, Wikipedia, CollegeFootballData). Researched and hand-checked values live here.
 2. **Build:** `build_players.py` rebuilds `data/players.json` from scratch (Wikipedia, CollegeFootballData, Ian's list). It then re-runs the merges.
 3. **Merges** copy each satellite back into `players.json`: `build_letter_years.py` (`letters`, `collegeNote`), `build_roster_years.py --merge` (`rosterYears`),
-   `build_college_fills.py --merge` (`college`, `collegeSource`), `build_baseball_stats.py --merge` (`baseballStats`), `build_college_stats.py --merge` (`collegeStats`), `pro_seasons.py` (`proLast`).
+   `build_college_fills.py --merge` (`college`, `collegeSource`), `build_research_stats.py` (`college`, `collegeSource`; after the fills), `build_baseball_stats.py --merge` (`baseballStats`), `build_college_stats.py --merge` (`collegeStats`), `pro_seasons.py` (`proLast`).
    Exception (2026-12-04): the checklist's `Nebraska Years` and `Other Schools` columns are not copied into `players.json`; the player page reads them live from the published list (`data/lists/husker-pros.json`, rebuilt every run) and they rank first, so they can't drift. The sheet's `Last Neb Year` heading is renamed to `Last Year` by `columnAliases` in `config/private-lists.json`.
    The site reads **only the `players.json` copy** (plus `team-years.json` and `logos.json`, which are separate files).
 
@@ -116,7 +117,7 @@ Where each fact on a player page comes from: the table "What a player's bio page
 |---|---|
 | Card list | `build_catalog.py`, `split_catalog.py`, `catalog_gate.py` |
 | Private lists | `build_lists.py` |
-| Player data | `build_players.py`, `build_letter_years.py`, `build_roster_years.py`, `build_college_fills.py`, `college_from_games.py`, `college_from_recordbook.py`, `build_baseball_stats.py`, `college_stats_from_files.py`, `build_college_stats.py`, `pfa_team_years.py`, `pro_seasons.py` |
+| Player data | `build_players.py`, `build_letter_years.py`, `build_roster_years.py`, `build_college_fills.py`, `build_research_stats.py`, `college_from_games.py`, `college_from_recordbook.py`, `build_baseball_stats.py`, `college_stats_from_files.py`, `build_college_stats.py`, `pfa_team_years.py`, `pro_seasons.py` |
 | Logos | `build_team_logos.py`, `build_sports_team_logos.py`, `logos_file.py` (shared reader/writer for `data/logos.json`) |
 | TCDb, chases, rainbow | `tcdb_import.py`, `build_rainbow_wants.py`, `build_chases.py` |
 | Highlight Theater | `build_theater.py` |

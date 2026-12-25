@@ -67,10 +67,19 @@ for s, f in F.items():
     p = slugs.get(s)
     if not p: bad("college fills: no player record", s); continue
     col = p.get("college") or {}
-    if any(c not in col.get(y, {}) for y, cats in f["college"].items() for c in cats) or p.get("collegeSource") != f["collegeSource"]:
+    if any(c not in col.get(y, {}) for y, cats in f["college"].items() for c in cats) or p.get("collegeSource") not in (f["collegeSource"], "husker-research"):
         bad("college fills missing from players.json", s)
 for p in players:
     if p.get("collegeSource") in ("games", "recordbook") and p["slug"] not in F: bad("college fills: not saved", p["slug"])
+
+# compiled Husker football stats (data/husker-research-stats.json): every value in the file is what players.json holds
+from build_research_stats import load_research, match
+R = load_research()
+for p in load("data", "players.json")["players"]:
+    r = match(p, R)
+    if r and (p.get("collegeSource") != "husker-research" or any(p["college"].get(y, {}).get(c, {}).get(k) != v
+              for y, cats in r["college"].items() for c, st in cats.items() for k, v in st.items())):
+        bad("compiled stats differ", p["slug"])
 
 # collegeStats (baseball and basketball tables from the University's stat files)
 CS = load("data", "college-stats.json")["players"]
