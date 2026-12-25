@@ -4826,6 +4826,10 @@
     "pat-fischer": {"id": "1cK-3epO4I8TL5Yk1zXNo0J2gznxUm00g", "src": "assets/signatures/pat-fischer.webp", "box": [0, 0, 1, 1], "ar": 1.5343, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "mike-croel": {"id": "19LDSRDhTDrFKa8COzClh9TjV_7ub-x6X", "src": "assets/signatures/mike-croel.webp", "box": [0, 0, 1, 1], "ar": 1.178, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "scott-frost": {"id": "1mmOcfkqwdgrfA30xFHz1zYPM3ATJIx7j", "src": "assets/signatures/scott-frost.webp", "box": [0, 0, 1, 1], "ar": 0.6427, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "ken-clark": {"id": "1Bj7lozPEGYDfYk2_o44XFwhVngMqogoG", "src": "assets/signatures/ken-clark.webp", "box": [0, 0, 1, 1], "ar": 1.5801, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "kenny-wilhite": {"id": "1BhjnZGmjobt65Vpy4JuKO-Fg3XU_E3l9", "src": "assets/signatures/kenny-wilhite.webp", "box": [0, 0, 1, 1], "ar": 1.644, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "aaron-graham": {"id": "1I4Ni_tGPXPFAve0w7bf26-CjcbiN7tS8", "src": "assets/signatures/aaron-graham.webp", "box": [0, 0, 1, 1], "ar": 0.8743, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "jared-tomich": {"id": "1CHyWZMFdORtzb-BcYUVicXDMs5voBL9X", "src": "assets/signatures/jared-tomich.webp", "box": [0, 0, 1, 1], "ar": 0.563, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
