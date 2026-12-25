@@ -4933,6 +4933,7 @@
     "michael-booker": {"id": "1UjWNXwpIa19mR3SYu7yK_lzp54yOMofM", "src": "assets/signatures/michael-booker.webp", "box": [0, 0, 1, 1], "ar": 2.6343, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "eric-johnson": {"id": "1acZnT0kq_05cfs4nahiaaDykOTnFhMcB", "src": "assets/signatures/eric-johnson.webp", "box": [0, 0, 1, 1], "ar": 0.7443, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "stanley-jean-baptiste": {"id": "10d-PO20dKs7a10kyRufOZd4Q3IDRRbNn", "src": "assets/signatures/stanley-jean-baptiste.webp", "box": [0, 0, 1, 1], "ar": 1.4157, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "vincent-valentine": {"id": "1UlAptUMtfn8hNIsNu8cP4zBxfS7K55C4", "src": "assets/signatures/vincent-valentine.webp", "box": [0, 0, 1, 1], "ar": 0.7022, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
