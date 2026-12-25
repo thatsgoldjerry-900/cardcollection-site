@@ -4886,6 +4886,7 @@
     "mohammed-seisay": {"id": "1x7k_cTOjy5iFPBsn0lA8cmwTP4FvoYQr", "src": "assets/signatures/mohammed-seisay.webp", "box": [0, 0, 1, 1], "ar": 1.7354, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "spencer-long": {"id": "16CpZuV1L9n_7Q-qh6BbZDDwWr3DuudQ4", "src": "assets/signatures/spencer-long.webp", "box": [0, 0, 1, 1], "ar": 1.0982, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "zach-potter": {"id": "1nHhBtrQMNW3w-Ikcwwk7ZQQorUCuVcic", "src": "assets/signatures/zach-potter.webp", "box": [0, 0, 1, 1], "ar": 1.0832, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "brent-qvale": {"id": "1BPcWFIU7N6PaenrbWX6yVOCpk_oVLcDG", "src": "assets/signatures/brent-qvale.webp", "box": [0, 0, 1, 1], "ar": 0.8328, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
