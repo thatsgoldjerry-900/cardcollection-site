@@ -4908,6 +4908,7 @@
     "daryl-white": {"id": "1ojKLPrWYj4OiOoZOEZ1A6AT7F5ZhvHkv", "src": "assets/signatures/daryl-white.webp", "box": [0, 0, 1, 1], "ar": 1.4264, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "ciante-evans": {"id": "1sE5HwJxYRvQIOLWL32xYTM8cbfiBknqV", "src": "assets/signatures/ciante-evans.webp", "box": [0, 0, 1, 1], "ar": 0.4751, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "andrew-green": {"id": "1jtmNAlPYzxqm5XfIkWt0iOm3jE_bv06O", "src": "assets/signatures/andrew-green.webp", "box": [0, 0, 1, 1], "ar": 1.0178, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "baker-steinkuhler": {"id": "1qkkH6H05hLad2jnKlUCu3BWkwa0Ivb7v", "src": "assets/signatures/baker-steinkuhler.webp", "box": [0, 0, 1, 1], "ar": 1.5109, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
