@@ -4842,6 +4842,7 @@
     "jason-wiltz": {"id": "1MyWB_6hLHlaDbvDfdlW7gHg3U6qSqLG1", "src": "assets/signatures/jason-wiltz.webp", "box": [0, 0, 1, 1], "ar": 0.5203, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "scott-shanle": {"id": "1haPZlX6McOzgQMnpdDlp756fp8hn1woL", "src": "assets/signatures/scott-shanle.webp", "box": [0, 0, 1, 1], "ar": 1.1423, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "bret-clark": {"id": "1p5JgRG_WOKqojCF-d9l7-YcAm50VIwMI", "src": "assets/signatures/bret-clark.webp", "box": [0, 0, 1, 1], "ar": 1.5852, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "sheldon-jackson": {"id": "1oagcZgMlgtzUHlLOU9x0912MAiWgLlph", "src": "assets/signatures/sheldon-jackson.webp", "box": [0, 0, 1, 1], "ar": 0.9643, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
