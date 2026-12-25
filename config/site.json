@@ -4790,6 +4790,8 @@
     "jay-moore": {"id": "1ru4zdw5K49gMBfWE4_sOaSr6mPiIXF6V", "src": "assets/signatures/jay-moore.webp", "box": [0, 0, 1, 1], "ar": 1.4792, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "john-o-leary": {"id": "1QNInbJojniyXyvngKPYQf_gZ4uyoNIHa", "src": "assets/signatures/john-o-leary.webp", "box": [0, 0, 1, 1], "ar": 1.5948, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "david-clark": {"id": "1JeNEVzQbZo_gyJ3IRbwSb6hiA0csmGnQ", "src": "assets/signatures/david-clark.webp", "box": [0, 0, 1, 1], "ar": 1.5226, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "aaron-taylor": {"id": "1Fmg55TZtY3DjAnjVVPjlx8EexOkFjIwQ", "src": "assets/signatures/aaron-taylor.webp", "box": [0, 0, 1, 1], "ar": 1.8819, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "shane-komine": {"id": "15yq6fkxRMFASy7TwAPW1rVOPaajLG1M6", "src": "assets/signatures/shane-komine.webp", "box": [0, 0, 1, 1], "ar": 2.0256, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
