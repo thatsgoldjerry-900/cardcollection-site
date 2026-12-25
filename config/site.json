@@ -4837,6 +4837,7 @@
     "dan-jennings": {"id": "16MbMmQRfQYuUlRkiSbVjpoCFHkzrAklp", "src": "assets/signatures/dan-jennings.webp", "box": [0, 0, 1, 1], "ar": 2.1501, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "dave-hoppen": {"id": "1SXHdxOBXABV6RlGteciPciiX_V1plUHR", "src": "assets/signatures/dave-hoppen.webp", "box": [0, 0, 1, 1], "ar": 1.2302, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "thad-weber": {"id": "1dfKVJ-6xYklETmRVAQHgHF1uNFyd8mhY", "src": "assets/signatures/thad-weber.webp", "box": [0, 0, 1, 1], "ar": 1.5727, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "richie-incognito": {"id": "1_Hcilg5b0gd5V_ZTUKTsg2yYAPUwYwUI", "src": "assets/signatures/richie-incognito.webp", "box": [0, 0, 1, 1], "ar": 1.0358, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
