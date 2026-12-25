@@ -4880,6 +4880,7 @@
     "sam-cotton": {"id": "1e5ZwdrVjaxn3r370qIRgTOofxHn00Uf3", "src": "assets/signatures/sam-cotton.webp", "box": [0, 0, 1, 1], "ar": 1.5189, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "brandon-reilly": {"id": "14QOHSIXOzheIVL7qmCkI3WRAHOAeaA7C", "src": "assets/signatures/brandon-reilly.webp", "box": [0, 0, 1, 1], "ar": 1.3687, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "jack-gangwish": {"id": "11MZrq10hJRdUnxMG1H_F4l02oH5mhDvd", "src": "assets/signatures/jack-gangwish.webp", "box": [0, 0, 1, 1], "ar": 1.7391, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "richard-bell": {"id": "13fvMchi5kjMqNb70JPhvzz1-tIjnXu-G", "src": "assets/signatures/richard-bell.webp", "box": [0, 0, 1, 1], "ar": 1.7325, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
