@@ -4860,6 +4860,7 @@
     "jerry-patton": {"id": "1_2_UxFCOwaOycHqFGkcVGHUJEVJ8_Fly", "src": "assets/signatures/jerry-patton.webp", "box": [0, 0, 1, 1], "ar": 1.9034, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "jerry-patton": {"id": "1_2_UxFCOwaOycHqFGkcVGHUJEVJ8_Fly", "src": "assets/signatures/jerry-patton.webp", "box": [0, 0, 1, 1], "ar": 1.9002, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "ray-richards": {"id": "1e2BQLlE9upnpdaQn8RShCO4kL4jIs0lx", "src": "assets/signatures/ray-richards.webp", "box": [0, 0, 1, 1], "ar": 3.2475, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "charles-toogood": {"id": "1ukiS7v5TaiPrxKRkn-Gsz6_KIrCXJlDf", "src": "assets/signatures/charles-toogood.webp", "box": [0, 0, 1, 1], "ar": 1.0643, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
