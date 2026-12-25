@@ -4955,6 +4955,7 @@
     "kenny-walker": {"id": "172zRSOgS8TS82ZUB3MUbv4C90V65xKcD", "src": "assets/signatures/kenny-walker.webp", "box": [0, 0, 1, 1], "ar": 1.1844, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "bill-lewis": {"id": "1bL3w3d_AeY_7527DIuLzGk2CZN0yxBVQ", "src": "assets/signatures/bill-lewis.webp", "box": [0, 0, 1, 1], "ar": 1.2925, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "harry-wilson": {"id": "1AqAyTRiEufHuj1My62wU1_3-Sre8_Ih1", "src": "assets/signatures/harry-wilson.webp", "box": [0, 0, 1, 1], "ar": 2.176, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "wonder-monds": {"id": "1K9bWQG6OzgiQGacQIlx0Vo468yBvGRSN", "src": "assets/signatures/wonder-monds.webp", "box": [0, 0, 1, 1], "ar": 3.6085, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
