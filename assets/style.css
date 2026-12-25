@@ -304,6 +304,11 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .ct tr.tot td{font-weight:700;color:var(--fg);border-top:1px solid var(--mu)}
 .ct tr.alt td{background:var(--panel-2)}
 .ct td.best{font-weight:700;color:#e0362c}
+.ct-all th,.ct-all td{padding-left:7px;padding-right:7px}
+.ct-all .gs{border-left:1px solid var(--line)}
+.ct-all thead tr:first-child th.gs{text-align:left}
+.ct-all td:first-child,.ct-all thead tr:first-child th:first-child{position:sticky;left:0;background:var(--panel)}
+.ct-all tr.alt td:first-child{background:var(--panel-2)}
 .hub-name.nobio{color:var(--fg)}
 .hub-row.need .hub-name.nobio{color:#c3cad6;font-weight:500}
 /* Newest additions: a slowly scrolling strip that pauses under the mouse or keyboard */

@@ -2840,14 +2840,18 @@
         if (t.YPR !== undefined) t.YPR = div("YDS", "REC", 1);
         if (t.YPP !== undefined) t.YPP = div("YDS", "NO", 1);
         if (t.AVG !== undefined) t.AVG = div("YDS", key === "interceptions" ? "INT" : key === "totalOffense" ? "PLAYS" : "NO", 1);
-        return `<tr class="tot"><td>Career</td>${cols.map((k) => `<td>${esc(Number.isInteger(t[k]) || typeof t[k] === "string" ? t[k] : Math.round(t[k] * 10) / 10)}</td>`).join("")}</tr>`;
+        return cols.map((k, i) => `<td${i ? "" : ' class="gs"'}>${esc(Number.isInteger(t[k]) || typeof t[k] === "string" ? t[k] : Math.round(t[k] * 10) / 10)}</td>`).join("");
       };
-      const collegeHTML = college ? CATS.map(([key, title, order]) => {
-        const yrs = Object.keys(college).filter((y) => college[y][key]); if (!yrs.length) return "";
-        const cols = order.filter((k) => yrs.some((y) => college[y][key][k] !== undefined));
-        return `<div class="ct-wrap"><table class="ct"><thead><tr><th rowspan="2">Season</th><th colspan="${cols.length}">${title}</th></tr><tr>${cols.map((k) => `<th>${esc(LABEL[k] || k)}</th>`).join("")}</tr></thead>
-          <tbody>${yrs.map((y, i) => `<tr class="${yrs.length > 3 && i % 2 ? "alt" : ""}"><td>${y}</td>${cols.map((k) => `<td>${esc(college[y][key][k] ?? "–")}</td>`).join("")}</tr>`).join("")}${yrs.length > 1 ? careerRow(key, cols, yrs.map((y) => college[y][key])) : ""}</tbody></table></div>`;
-      }).join("") : "";
+      // One table for the whole college career: a row per season, the categories side by side under their own headings.
+      const cYears = Object.keys(college || {}).sort();
+      const groups = CATS.map(([key, title, order]) => {
+        const yrs = cYears.filter((y) => college[y][key]);
+        return { key, title, yrs, cols: order.filter((k) => yrs.some((y) => college[y][key][k] !== undefined)) };
+      }).filter((g) => g.cols.length);
+      const gs = (i) => (i ? "" : ' class="gs"');
+      const collegeHTML = groups.length ? `<div class="ct-wrap"><table class="ct ct-all"><thead><tr><th rowspan="2">Season</th>${groups.map((g) => `<th class="gs" colspan="${g.cols.length}">${g.title}</th>`).join("")}</tr>
+          <tr>${groups.map((g) => g.cols.map((k, i) => `<th${gs(i)}>${esc(LABEL[k] || k)}</th>`).join("")).join("")}</tr></thead>
+          <tbody>${cYears.map((y, n) => `<tr class="${cYears.length > 3 && n % 2 ? "alt" : ""}"><td>${y}</td>${groups.map((g) => g.cols.map((k, i) => `<td${gs(i)}>${esc(((college[y][g.key]) || {})[k] ?? "–")}</td>`).join("")).join("")}</tr>`).join("")}${cYears.length > 1 ? `<tr class="tot"><td>Career</td>${groups.map((g) => careerRow(g.key, g.cols, g.yrs.map((y) => college[y][g.key]))).join("")}</tr>` : ""}</tbody></table></div>` : "";
       const isData = (r) => /^(\d{4}|career|total)/i.test((r[0] || [""])[0]);
       // Wikipedia tables with no career/total line get one: counts are added up, long is the best season's, rates and records are left blank.
       const SUMCOL = /^(g|gp|gs|solo|ast|tot|tkl|tfl|int|pd|ff|fr|td|att|cmp|comp|rec|car|yds|sacks|sck|xpm|xpa|fgm|fga|pts|no|ints|fum|fumbles|tackles|punts|ret|kr|pr)$/i;
