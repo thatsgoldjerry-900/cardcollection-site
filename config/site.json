@@ -4762,6 +4762,9 @@
     "bill-kosch": {"id": "14Zn8awWDguAZOMX57OaWSEP74vtIFunQ", "src": "assets/signatures/bill-kosch.webp", "box": [0, 0, 1, 1], "ar": 3.3727, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "p-j-smith": {"id": "14veg_AohN051b6ok9wx555k7A4V__mxY", "src": "assets/signatures/p-j-smith.webp", "box": [0, 0, 1, 1], "ar": 1.2081, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "courtney-osborne": {"id": "1zUofMfH-y83AV43fWxZD71EbHvgzSFFn", "src": "assets/signatures/courtney-osborne.webp", "box": [0, 0, 1, 1], "ar": 1.8775, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "joe-orduna": {"id": "1Koe4nxX67AS2L4_nrjWGhavGtfIlvU7O", "src": "assets/signatures/joe-orduna.webp", "box": [0, 0, 1, 1], "ar": 2.2102, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "jeff-quinn": {"id": "1VpgyUjwdhLGWcBQxnrQTmfNMMs_fYYUz", "src": "assets/signatures/jeff-quinn.webp", "box": [0, 0, 1, 1], "ar": 1.5234, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "herschell-turner": {"id": "1Q9AwAm2xc8F5JA_mGbrx3fSn4Qn6i4Fc", "src": "assets/signatures/herschell-turner.webp", "box": [0, 0, 1, 1], "ar": 4.4618, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
