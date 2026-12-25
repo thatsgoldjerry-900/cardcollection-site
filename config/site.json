@@ -4899,6 +4899,7 @@
     "josh-banderas": {"id": "1upyk0fPTdPeKS3TqPxQu5igMjsVfAMer", "src": "assets/signatures/josh-banderas.webp", "box": [0, 0, 1, 1], "ar": 1.3406, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "dylan-utter": {"id": "1byfMBdlgJwpJVniRWwnbXXd-W5lO-q0l", "src": "assets/signatures/dylan-utter.webp", "box": [0, 0, 1, 1], "ar": 1.0183, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "loran-kaiser": {"id": "1Y2m9jYExLgUM_1qL15ewstPP8DAI5O4X", "src": "assets/signatures/loran-kaiser.webp", "box": [0, 0, 1, 1], "ar": 0.8973, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "jake-cotton": {"id": "14bOLUFJStvAdgKkylVBoIr2xEFHa6Upw", "src": "assets/signatures/jake-cotton.webp", "box": [0, 0, 1, 1], "ar": 0.5684, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
