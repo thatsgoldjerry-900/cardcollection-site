@@ -4856,6 +4856,7 @@
     "warren-alfson": {"id": "1oT5tj94WE-xoKn9yZglumtVNkR3_5UyJ", "src": "assets/signatures/warren-alfson.webp", "box": [0, 0, 1, 1], "ar": 0.9421, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "warren-alfson": {"id": "1oT5tj94WE-xoKn9yZglumtVNkR3_5UyJ", "src": "assets/signatures/warren-alfson.webp", "box": [0, 0, 1, 1], "ar": 0.9423, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "steve-hokuf": {"id": "1fE61dqBxwG5Tw5h1dR83vLmcCyRGVG8m", "src": "assets/signatures/steve-hokuf.webp", "box": [0, 0, 1, 1], "ar": 3.2264, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "dana-brinson": {"id": "1hWwtWGVDeDDqAyGn3GktufXk6hA_JWNX", "src": "assets/signatures/dana-brinson.webp", "box": [0, 0, 1, 1], "ar": 1.3656, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
