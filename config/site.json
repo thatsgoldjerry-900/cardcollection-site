@@ -4848,6 +4848,7 @@
     "jerrell-pippens": {"id": "1Uk5OppP3IGP0zo_XViLOZ-Q-kDhNTiYS", "src": "assets/signatures/jerrell-pippens.webp", "box": [0, 0, 1, 1], "ar": 0.9139, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "titus-adams": {"id": "1Wusvj1jUKFQ7I7Gs4Xm9DyiFRbUD8uoT", "src": "assets/signatures/titus-adams.webp", "box": [0, 0, 1, 1], "ar": 0.8106, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "john-parrella": {"id": "11cP3fuucj-irlruKw3ImhlRPlks73Mn4", "src": "assets/signatures/john-parrella.webp", "box": [0, 0, 1, 1], "ar": 1.024, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "russell-gary": {"id": "1isypdXvKqTgJq_51r4i57nb-bD9Pam8K", "src": "assets/signatures/russell-gary.webp", "box": [0, 0, 1, 1], "ar": 0.9634, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
