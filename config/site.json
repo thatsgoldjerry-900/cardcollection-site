@@ -4929,6 +4929,7 @@
     "mike-minter": {"id": "1lhZJ4fzhU_Due94AwdVEGFiHSa8WI__-", "src": "assets/signatures/mike-minter.webp", "box": [0, 0, 1, 1], "ar": 1.1958, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "grant-wistrom": {"id": "127OrBaN5rpI4WD5KIh6mkt5lJ76eQVrs", "src": "assets/signatures/grant-wistrom.webp", "box": [0, 0, 1, 1], "ar": 2.9176, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "kyle-vanden-bosch": {"id": "1m92cM1h5BupBRh49mzK69Z_Ji9vfRYLf", "src": "assets/signatures/kyle-vanden-bosch.webp", "box": [0, 0, 1, 1], "ar": 1.4695, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "nate-gerry": {"id": "1FXS4eGhjYvhFcQkF1MtbYyFidY44ucAc", "src": "assets/signatures/nate-gerry.webp", "box": [0, 0, 1, 1], "ar": 1.1026, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
