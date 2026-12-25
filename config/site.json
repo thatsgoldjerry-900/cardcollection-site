@@ -4797,6 +4797,8 @@
     "bob-liggett": {"id": "1tvqcEfgaSYZUMjEjScqCrdYlnD56SE9D", "src": "assets/signatures/bob-liggett.webp", "box": [0, 0, 1, 1], "ar": 2.8202, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "paul-potadle": {"id": "13SIHgS4_kksr3D1sBefhcWfbo_yC-D4L", "src": "assets/signatures/paul-potadle.webp", "box": [0, 0, 1, 1], "ar": 0.6783, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "joel-makovicka": {"id": "1njJUEVYrJZQ2y_3uZ5GnwpR1B5sgjGyr", "src": "assets/signatures/joel-makovicka.webp", "box": [0, 0, 1, 1], "ar": 2.7547, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "keith-jones": {"id": "1-kRsOVaOh-qByMf-2vm8DyEIhUpdaiCY", "src": "assets/signatures/keith-jones.webp", "box": [0, 0, 1, 1], "ar": 0.6845, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "rich-king": {"id": "1nXGw8VPDORr_Ci0GvYciadCB8Xvmn2oQ", "src": "assets/signatures/rich-king.webp", "box": [0, 0, 1, 1], "ar": 0.8717, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
