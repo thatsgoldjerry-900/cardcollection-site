@@ -4872,6 +4872,7 @@
     "jeremiah-sirles": {"id": "1d8e1S4RrH-iCMd8ylFeM6n8x74s1--tw", "src": "assets/signatures/jeremiah-sirles.webp", "box": [0, 0, 1, 1], "ar": 0.5678, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "jason-ankrah": {"id": "1x1DpBsoUjJ-rbeTbUDtiJIPbo0-p-iz2", "src": "assets/signatures/jason-ankrah.webp", "box": [0, 0, 1, 1], "ar": 0.564, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "ryon-bingham": {"id": "10i-agcFhF2fi47ycNc3Xz44A5r9Oaaas", "src": "assets/signatures/ryon-bingham.webp", "box": [0, 0, 1, 1], "ar": 3.2563, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "joe-walker": {"id": "1irBRx7rwW0oQZKZhAgfc_n2TtniAWhQO", "src": "assets/signatures/joe-walker.webp", "box": [0, 0, 1, 1], "ar": 1.3923, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
