@@ -4865,6 +4865,7 @@
     "jaylen-lloyd": {"id": "1P8gdyueJpP3h0MbnHcPnUhBS-AecA3e6", "src": "assets/signatures/jaylen-lloyd.webp", "box": [0, 0, 1, 1], "ar": 1.7467, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "joe-armstrong": {"id": "1O164Occm8EH9RcHXhAHdTSpmwG33thUh", "src": "assets/signatures/joe-armstrong.webp", "box": [0, 0, 1, 1], "ar": 1.5289, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "matt-davison": {"id": "14TlexDaIKLnEilm9DEzVouai5PmSVYDZ", "src": "assets/signatures/matt-davison.webp", "box": [0, 0, 1, 1], "ar": 0.7381, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "bruce-mathison": {"id": "1vFHZwEcOUnfdlKUeYS4qcc5gasrCCTsl", "src": "assets/signatures/bruce-mathison.webp", "box": [0, 0, 1, 1], "ar": 1.4864, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
