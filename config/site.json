@@ -4831,6 +4831,7 @@
     "aaron-graham": {"id": "1I4Ni_tGPXPFAve0w7bf26-CjcbiN7tS8", "src": "assets/signatures/aaron-graham.webp", "box": [0, 0, 1, 1], "ar": 0.8743, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "jared-tomich": {"id": "1CHyWZMFdORtzb-BcYUVicXDMs5voBL9X", "src": "assets/signatures/jared-tomich.webp", "box": [0, 0, 1, 1], "ar": 0.563, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "rick-berns": {"id": "1YaD9VrdZ_Ec4YEB0Floy2_usTjyNm5sC", "src": "assets/signatures/rick-berns.webp", "box": [0, 0, 1, 1], "ar": 1.3518, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "brian-washington": {"id": "1Yl3h8o0q2Bx1Gp01r3W9K0fANUJfGKFt", "src": "assets/signatures/brian-washington.webp", "box": [0, 0, 1, 1], "ar": 1.1339, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
