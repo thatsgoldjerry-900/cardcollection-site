@@ -4806,6 +4806,12 @@
     "john-kirby": {"id": "1_gJ36t2knr10kpnbjlUvriACrgsJIBSf", "src": "assets/signatures/john-kirby.webp", "box": [0, 0, 1, 1], "ar": 1.7013, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "t-j-hollowell": {"id": "1l7ObyNLKwkVGRVW3BrKjLsJ3rJCxpVuw", "src": "assets/signatures/t-j-hollowell.webp", "box": [0, 0, 1, 1], "ar": 0.5577, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "bill-olds": {"id": "1PLAavi3N_eUH0n0MDVqSa9_ZMbEfGZ-w", "src": "assets/signatures/bill-olds.webp", "box": [0, 0, 1, 1], "ar": 1.5405, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "dwight-siebler": {"id": "1B0GdPK3iTWyn-GyQrZOZKmavop8plIwE", "src": "assets/signatures/dwight-siebler.webp", "box": [0, 0, 1, 1], "ar": 1.1832, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "tracey-wistrom": {"id": "14Nc4SZGgKfpALTomK2DRTff1ztS9olfF", "src": "assets/signatures/tracey-wistrom.webp", "box": [0, 0, 1, 1], "ar": 1.0411, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "tyrone-hughes": {"id": "1muntMyBIFHNiRHJuQTsUZ9rHDnXIzQhI", "src": "assets/signatures/tyrone-hughes.webp", "box": [0, 0, 1, 1], "ar": 1.3811, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "jason-peter": {"id": "1i_gijJDTmwMrhb7wmbS7R4b6dSVb412T", "src": "assets/signatures/jason-peter.webp", "box": [0, 0, 1, 1], "ar": 1.2524, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "cory-schlesinger": {"id": "1d6umXA_HxWKsNuJxxC60B1NWJOZmi8uo", "src": "assets/signatures/cory-schlesinger.webp", "box": [0, 0, 1, 1], "ar": 2.5142, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "mike-rucker": {"id": "1nH5w0AebbWHwAWq0lURRm_lBzJabpFnO", "src": "assets/signatures/mike-rucker.webp", "box": [0, 0, 1, 1], "ar": 1.5646, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
