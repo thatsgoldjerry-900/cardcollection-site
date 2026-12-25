@@ -4950,6 +4950,7 @@
     "eric-helfand": {"id": "14cVW9wrwPN2J2qO9NPa1H8zfAsd4n4Wm", "src": "assets/signatures/eric-helfand.webp", "box": [0, 0, 1, 1], "ar": 0.8709, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "john-reece": {"id": "11mIye7-ws8g1bWsDvPgYWu5QX2nOoI5i", "src": "assets/signatures/john-reece.webp", "box": [0, 0, 1, 1], "ar": 2.2454, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "toby-wright": {"id": "1khVf933uHI9qGOC5s0ULoBf_DbEyo5Kc", "src": "assets/signatures/toby-wright.webp", "box": [0, 0, 1, 1], "ar": 0.9373, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "john-reece": {"id": "11mIye7-ws8g1bWsDvPgYWu5QX2nOoI5i", "src": "assets/signatures/john-reece.webp", "box": [0, 0, 1, 1], "ar": 2.2364, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
