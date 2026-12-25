@@ -4941,6 +4941,7 @@
     "christian-peter": {"id": "10cwZnGZufxutEvNHdLTG_TK_b-rYe0sR", "src": "assets/signatures/christian-peter.webp", "box": [0, 0, 1, 1], "ar": 1.9893, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "matt-slauson": {"id": "13EpQcn6lkzBGVmMIRhxTKn2tn62S6igN", "src": "assets/signatures/matt-slauson.webp", "box": [0, 0, 1, 1], "ar": 0.8297, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "nate-turner": {"id": "1aScNc_RlFkjcCor7x6L-7slLEUmqRHHI", "src": "assets/signatures/nate-turner.webp", "box": [0, 0, 1, 1], "ar": 1.0194, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "tony-watson": {"id": "1joF6_zP_wH7Le8UkYw3XMcX6pthfKPfw", "src": "assets/signatures/tony-watson.webp", "box": [0, 0, 1, 1], "ar": 0.8721, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
