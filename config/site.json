@@ -4821,6 +4821,9 @@
     "john-dutton": {"id": "1pyrxsrLCPDPbP3jlj5HaJXx5tbU6lat1", "src": "assets/signatures/john-dutton.webp", "box": [0, 0, 1, 1], "ar": 1.1397, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "dan-pensick": {"id": "1tuZuJoWmEAf4O8XOCn4qAqgmB0wqWOBv", "src": "assets/signatures/dan-pensick.webp", "box": [0, 0, 1, 1], "ar": 0.8925, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "jamie-williams": {"id": "1mzu9tsGYFr8KdiKt_j7Bw8jY5sbh4neL", "src": "assets/signatures/jamie-williams.webp", "box": [0, 0, 1, 1], "ar": 2.7091, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "hugo-otopalik": {"id": "18dRZGLmBLTTTng7XuQXO8iuTzdd0FiZs", "src": "assets/signatures/hugo-otopalik.webp", "box": [0, 0, 1, 1], "ar": 5.905, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "broderick-thomas": {"id": "1f_0TzL0aWtX8sqkUAxumxgwZKVomvCji", "src": "assets/signatures/broderick-thomas.webp", "box": [0, 0, 1, 1], "ar": 1.0491, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "pat-fischer": {"id": "1cK-3epO4I8TL5Yk1zXNo0J2gznxUm00g", "src": "assets/signatures/pat-fischer.webp", "box": [0, 0, 1, 1], "ar": 1.5343, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
