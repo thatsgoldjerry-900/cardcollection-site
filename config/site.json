@@ -4824,6 +4824,8 @@
     "hugo-otopalik": {"id": "18dRZGLmBLTTTng7XuQXO8iuTzdd0FiZs", "src": "assets/signatures/hugo-otopalik.webp", "box": [0, 0, 1, 1], "ar": 5.905, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "broderick-thomas": {"id": "1f_0TzL0aWtX8sqkUAxumxgwZKVomvCji", "src": "assets/signatures/broderick-thomas.webp", "box": [0, 0, 1, 1], "ar": 1.0491, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "pat-fischer": {"id": "1cK-3epO4I8TL5Yk1zXNo0J2gznxUm00g", "src": "assets/signatures/pat-fischer.webp", "box": [0, 0, 1, 1], "ar": 1.5343, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "mike-croel": {"id": "19LDSRDhTDrFKa8COzClh9TjV_7ub-x6X", "src": "assets/signatures/mike-croel.webp", "box": [0, 0, 1, 1], "ar": 1.178, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "scott-frost": {"id": "1mmOcfkqwdgrfA30xFHz1zYPM3ATJIx7j", "src": "assets/signatures/scott-frost.webp", "box": [0, 0, 1, 1], "ar": 0.6427, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
