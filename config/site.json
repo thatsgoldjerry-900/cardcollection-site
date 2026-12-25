@@ -4863,6 +4863,7 @@
     "charles-toogood": {"id": "1ukiS7v5TaiPrxKRkn-Gsz6_KIrCXJlDf", "src": "assets/signatures/charles-toogood.webp", "box": [0, 0, 1, 1], "ar": 1.0643, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "malachi-coleman": {"id": "1P8gdyueJpP3h0MbnHcPnUhBS-AecA3e6", "src": "assets/signatures/malachi-coleman.webp", "box": [0, 0, 1, 1], "ar": 3.1368, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "jaylen-lloyd": {"id": "1P8gdyueJpP3h0MbnHcPnUhBS-AecA3e6", "src": "assets/signatures/jaylen-lloyd.webp", "box": [0, 0, 1, 1], "ar": 1.7467, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "joe-armstrong": {"id": "1O164Occm8EH9RcHXhAHdTSpmwG33thUh", "src": "assets/signatures/joe-armstrong.webp", "box": [0, 0, 1, 1], "ar": 1.5289, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
