@@ -4852,6 +4852,7 @@
     "dana-x-bible": {"id": "1KoSplJ0HhYjudsTVGKKL6I3i78GGwkzS", "src": "assets/signatures/dana-x-bible.webp", "box": [0, 0, 1, 1], "ar": 2.2405, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "vic-schleich": {"id": "1AKeavgnYOdhAD-Bd1-p2xvHtAPTAfjgl", "src": "assets/signatures/vic-schleich.webp", "box": [0, 0, 1, 1], "ar": 5.2361, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "ed-mitchell": {"id": "1k0NPySYFr253lVbSSxnRYhk85Dp6W3IC", "src": "assets/signatures/ed-mitchell.webp", "box": [0, 0, 1, 1], "ar": 2.2462, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "ed-mitchell": {"id": "1k0NPySYFr253lVbSSxnRYhk85Dp6W3IC", "src": "assets/signatures/ed-mitchell.webp", "box": [0, 0, 1, 1], "ar": 2.2414, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
