@@ -4787,6 +4787,7 @@
     "rod-horn": {"id": "1r1tz5iXSzp7ITyHRln8b4uhtAKHr2brs", "src": "assets/signatures/rod-horn.webp", "box": [0, 0, 1, 1], "ar": 0.7124, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "bob-sebra": {"id": "1KPr5T73wXQd_NCtZJxUkswd3HuxOXwgl", "src": "assets/signatures/bob-sebra.webp", "box": [0, 0, 1, 1], "ar": 1.6206, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "bob-sebra": {"id": "1KPr5T73wXQd_NCtZJxUkswd3HuxOXwgl", "src": "assets/signatures/bob-sebra.webp", "box": [0, 0, 1, 1], "ar": 1.7783, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "jay-moore": {"id": "1ru4zdw5K49gMBfWE4_sOaSr6mPiIXF6V", "src": "assets/signatures/jay-moore.webp", "box": [0, 0, 1, 1], "ar": 1.4792, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
