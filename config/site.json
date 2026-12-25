@@ -4920,6 +4920,7 @@
     "joe-keels": {"id": "1FswwCcEfBB6erJ0AyguOsIi2ZiPYLbcI", "src": "assets/signatures/joe-keels.webp", "box": [0, 0, 1, 1], "ar": 1.5342, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "patrick-kabongo": {"id": "1CHePX7Qu2EXeV-yYpOPGAwS_dw5O_GV8", "src": "assets/signatures/patrick-kabongo.webp", "box": [0, 0, 1, 1], "ar": 1.3099, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "demoine-adams": {"id": "1gRWwqOtInKH6kwKAM62FkihKb6NGIVf9", "src": "assets/signatures/demoine-adams.webp", "box": [0, 0, 1, 1], "ar": 0.9934, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
+    "larry-frost": {"id": "1ZAYoTx_B4sguhG8RQzDOaFxrpxsLBHHD", "src": "assets/signatures/larry-frost.webp", "box": [0, 0, 1, 1], "ar": 2.8795, "ink": "black", "t": 120, "grow": 0, "minArea": 0.0002},
     "guy-ingles": {"id": "1gP6vbtzD9AySIoane5ElraOrQGJLaDf7", "src": "assets/signatures/guy-ingles.webp", "box": [0, 0, 1, 1], "ar": 3.0447, "ink": "black", "t": 120, "minArea": 0.0002}
   },
   "fanDay": {
