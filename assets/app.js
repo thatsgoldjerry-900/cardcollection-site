@@ -3046,6 +3046,10 @@
       }
       const tableSchools = otherSchools ? [...new Set(cLines.map((x) => x.school))] : [];
       const groups = CATS.map(([key, title, order]) => ({ key, title, cols: order.filter((k) => cLines.some((x) => x.data[key] && x.data[key][k] !== undefined)) })).filter((g) => g.cols.length);
+      // Receivers and tight ends read Receiving before Rushing (Ian, 2026-12-26): by position, else by more receiving than rushing yards.
+      const yds = (c) => cLines.reduce((a, x) => a + (parseFloat(String((x.data[c] || {}).YDS ?? "").replace(/,/g, "")) || 0), 0);
+      const ru = groups.findIndex((g) => g.key === "rushing"), rc = groups.findIndex((g) => g.key === "receiving");
+      if (ru >= 0 && rc > ru && (/^(wide receiver|receiver|tight end|split end)/i.test((p && p.position) || "") || yds("receiving") > yds("rushing"))) groups.splice(ru, 0, ...groups.splice(rc, 1));
       const gs = (i) => (i ? "" : ' class="gs"');
       const totals = (label, rows) => `<tr class="tot"><td>${label}</td>${otherSchools ? "<td></td>" : ""}${groups.map((g) => {
         const have = rows.filter((x) => x.data[g.key]);
