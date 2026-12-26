@@ -175,6 +175,7 @@ def extract_side_by_side(xlsx_bytes, spec):
         skipg = set(spec.get("skipGroups", []))
         groups = [g for g in groups if g["title"] not in skipg]
         kept = {r[0] for g in groups for r in g["rows"]}
+        notes.update({n: t for n, t in (spec.get("noteOverrides") or {}).items() if n in kept})
         lists.append({"slug": slug, "title": title, "subtitle": sub,
                       "columns": [headers[i] for i in cols], "groups": groups,
                       "links": {n: u for n, u in links.items() if n in kept},

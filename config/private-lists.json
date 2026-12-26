@@ -29,6 +29,10 @@
       "columnAliases": {
         "Last Neb Year": "Last Year"
       },
+      "_noteOverrides": "Ian, 2026-12-26: newer wording for a player note, given in chat; used in place of the sheet's cell note (the robot account can't edit the sheet).",
+      "noteOverrides": {
+        "Lynn Senkbeil": "Drafted by the Kansas City Chiefs of the AFL and the Chicago Bears of the NFL in 1965 as a future claim in the Redshirt Draft, he would go on to play his senior season at Nebraska in 1966.\n\nReleased by the Pittsburgh Steelers on 7/22/1967, before the preseason. Played for the Omaha Mustangs (COFL) from 1968-1969, and the Omaha Mustangs (TFL) in 1970."
+      },
       "hideNotes": [
         "Thunder Collins",
         "Jordon Riley",

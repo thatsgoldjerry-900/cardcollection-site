@@ -2413,7 +2413,10 @@
         const hit = E.find((e) => x.a >= e[0] && x.a <= e[1]) || E.slice().sort((p, q) => Math.min(Math.abs(x.a - p[0]), Math.abs(x.a - p[1])) - Math.min(Math.abs(x.a - q[0]), Math.abs(x.a - q[1])))[0]; x.eraLogo = { logo: hit[2] }; }
       else if (TEAMLOGOS[nm]) x.eraLogo = { logo: TEAMLOGOS[nm] }; });
     // Teams from my research notes (as on Huskers by NFL Team): a bar when the note gives a year, otherwise listed below.
+    // A Redshirt Draft future claim ("Drafted by the Chiefs and the Bears in 1965 as a future claim...") is a draft mark naming both, not a stop with either (Ian, 2026-12-26, Lynn Senkbeil).
+    const claim = (String(note || "").match(/\bdrafted by\b[^.!?\n]*?\b(?:redshirt draft|future claim)\b/i) || [""])[0];
     noteTeams.forEach(({ t, yrs: ys, pfa, tier }) => {
+      if (claim && (t.nick || []).some((n) => claim.includes(n))) return;
       if (spans.some((x) => x.lane === "p" && x.team === t)) return;
       const v = yrs(ys);
       if (v.length) spans.push({ lane: "p", a: Math.min(...v), b: Math.max(...v), label: (((t.eras || []).find((e) => Math.min(...v) >= e[1] && Math.min(...v) <= e[2]) || [])[0]) || t.name, team: t, soft: /offseason|practice/i.test(ys) || tier === 3, fromNote: !pfa, pfa });
@@ -2526,7 +2529,8 @@
         if (hadDraft && w[1] === "Drafted") { return; }
         // Ian, 2026-12-10 (Randy Poeschl): a sentence that only rules the preseason out or guesses at it is not a Preseason event.
         if (w[1] === "Preseason" && /(?:before|prior to|until|after) [^.,]{0,30}?pre-?season|n.t\b|cannot|unknown|would be|\bretired\b/i.test(sent)) return;
-        const team = (sent.match(TEAMIDX_NICK) || [])[0] || "";
+        let team = (sent.match(TEAMIDX_NICK) || [])[0] || "";
+        if (w[1] === "Drafted" && claim && sent.includes(claim)) team = [...new Set(sent.match(new RegExp(TEAMIDX_NICK.source, "g")) || [])].join(" & ");
         marks.push({ y, label: w[1], sub: team, full: sent.trim(), kind: "n" });
       });
     }
