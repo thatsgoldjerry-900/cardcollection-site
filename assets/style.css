@@ -2032,3 +2032,4 @@ select[hidden]{display:none}
 .faq-col .cd .cap{text-align:center}
 @media (min-width:900px){.faq-page{display:grid;grid-template-columns:minmax(0,860px) 220px;justify-content:space-between;column-gap:40px;align-items:start}
 .faq-page>.back,.faq-page>.c-head{grid-column:1/-1;justify-self:start}.faq-main .more-h:first-child{margin-top:0}.faq-col{grid-template-columns:1fr;gap:20px}}
+.ct-all td.ct-note{text-align:left}

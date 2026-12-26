@@ -2818,20 +2818,20 @@
          w && w.statsLink ? w.statsLink.url : "";
       const college = p && p.college;
       const DEF = /defensive|linebacker|cornerback|safety|end\b|tackle/i;
-      const CATS = [["games", "Games", ["G", "GS"]], ["passing", "Passing", ["COMPLETIONS", "ATT", "PCT", "YDS", "YPA", "TD", "INT", "LONG", "RTG"]],
+      const CATS = [["games", "Games", ["G", "GS", "RECORD"]], ["passing", "Passing", ["COMPLETIONS", "ATT", "PCT", "YDS", "YPA", "TD", "INT", "LONG", "RTG"]],
         ["rushing", "Rushing", ["CAR", "YDS", "YPC", "LONG", "TD", "GAIN", "LOSS"]], ["receiving", "Receiving", ["REC", "YDS", "YPR", "LONG", "TD"]],
         ["totalOffense", "Total offense", ["PLAYS", "YDS", "AVG"]], ["allPurpose", "All-purpose yards", ["RUSH", "REC", "PR", "KR", "INT", "YDS"]],
-        ["defensive", "Defense", ["TOT", "SOLO", "AST", "TFL", "TFL YDS", "SACKS", "SACK YDS", "QB HUR", "PD", "FF", "FR", "FR YDS", "BLK", "SAF", "TD"]],
+        ["defensive", "Defense", ["TOT", "SOLO", "AST", "TFL", "TFL YDS", "SACKS", "SACK YDS", "QB HUR", "PD", "PDEF", "FF", "FR", "FR YDS", "BLK", "SAF", "TD"]],
         ["interceptions", "Interceptions", ["INT", "YDS", "AVG", "TD"]], ["kickReturns", "Kick returns", ["NO", "YDS", "AVG", "LONG", "TD"]],
         ["puntReturns", "Punt returns", ["NO", "YDS", "AVG", "LONG", "TD"]], ["kicking", "Kicking", ["FGM", "FGA", "PCT", "LONG", "XPM", "XPA", "PTS", "1-19", "20-29", "30-39", "40-49", "50+"]],
         ["punting", "Punting", ["NO", "YDS", "YPP", "LONG", "IN 20", "TB", "FC", "BLK"]], ["scoring", "Scoring", ["TD", "XP1", "XP2", "FG", "SAF", "TP"]]];
-      const LABEL = { TOT: "TCKL", COMPLETIONS: "CMP", "QB HUR": "QBH", XP1: "XP", XP2: "2PT", TP: "PTS" };
+      const LABEL = { TOT: "TCKL", COMPLETIONS: "CMP", "QB HUR": "QBH", XP1: "XP", XP2: "2PT", TP: "PTS", RECORD: "W-L" };
       // Career row: the sources give season lines, so counts are added up ("made-tried" pairs on each side), LONG is the best season's, and
       // rates are worked out from the seasons that recorded both numbers.
       const careerRow = (key, cols, rows) => {
         const has = (r, k) => r[k] !== undefined && r[k] !== "", n = (r, k) => parseFloat(String(r[k] ?? "").replace(/,/g, "")) || 0, sum = (k, rs = rows) => rs.reduce((a, r) => a + n(r, k), 0);
         const t = {}; cols.forEach((k) => { const v = rows.filter((r) => has(r, k)).map((r) => String(r[k]));
-          t[k] = k === "LONG" ? Math.max(...rows.map((r) => n(r, k))) : v.length && v.every((x) => /^\d+-\d+$/.test(x)) ? v.reduce((a, x) => x.split("-").map((y, i) => a[i] + +y), [0, 0]).join("-") : sum(k); });
+          t[k] = k === "RECORD" ? v.reduce((a, x) => { const b = x.split("-"); return Array.from({ length: Math.max(a.length, b.length) }, (_, i) => (a[i] || 0) + (+b[i] || 0)); }, []).join("-") : k === "LONG" ? Math.max(...rows.map((r) => n(r, k))) : v.length && v.every((x) => /^\d+-\d+$/.test(x)) ? v.reduce((a, x) => x.split("-").map((y, i) => a[i] + +y), [0, 0]).join("-") : sum(k); });
         const div = (top, bot, d, mult = 1) => { const rs = rows.filter((r) => has(r, top) && has(r, bot)), b = sum(bot, rs); return (b ? (sum(top, rs) * mult) / b : 0).toFixed(d); };
         if (t.PCT !== undefined) t.PCT = key === "passing" ? div("COMPLETIONS", "ATT", 3) : div("FGM", "FGA", 3);
         if (t.YPA !== undefined) t.YPA = div("YDS", "ATT", 1);
@@ -2842,16 +2842,86 @@
         if (t.AVG !== undefined) t.AVG = div("YDS", key === "interceptions" ? "INT" : key === "totalOffense" ? "PLAYS" : "NO", 1);
         return cols.map((k, i) => `<td${i ? "" : ' class="gs"'}>${esc(Number.isInteger(t[k]) || typeof t[k] === "string" ? t[k] : Math.round(t[k] * 10) / 10)}</td>`).join("");
       };
+      // Seasons Wikipedia has that the compiled stats don't (other schools, mostly) go into the same table (Ian, 2026-12-26: one
+      // table per player, nothing unique dropped). wikiSeasons turns a Wikipedia college table into { y, school, note, data } cLines.
+      const wikiSeasons = (t) => {
+        const out = []; let head = null, sub = null, school = "";
+        for (const r of t.rows) {
+          const first = String((r[0] || [""])[0]).trim();
+          if (r.length === 1) { if (!/statistics/i.test(first)) school = first.replace(/ (Cardinal|Cornhuskers)$/, ""); continue; }
+          if (/^(season|year)$/i.test(first)) { head = r; continue; }
+          if (!/^\d{4}/.test(first)) { if (head && !out.length && !/career|total/i.test(first)) sub = r; continue; }
+          if (!head) continue;
+          // Column names with the heading above each: games columns are recognized by name, the rest fill the groups in order.
+          const subs = (sub || []).map((c) => c[0]), cols = [];
+          const spare = subs.length - head.reduce((a, [, n]) => a + (n > 1 ? n : 0), 0);
+          let k = 0;
+          const isGames = (v) => /^(g|gp|gs|starts|record|games)$/i.test(v);
+          head.forEach(([v, n]) => {
+            if (n === 1) { cols.push(["", /^games$/i.test(v) && spare > 0 && /^gp$/i.test(subs[k]) ? subs[k++] : v]); return; }
+            for (let i = 0; i < n; i++) { while (isGames(subs[k] || "") && !/^games$/i.test(v)) cols.push(["", subs[k++]]); cols.push([v, subs[k++] || ""]); }
+          });
+          const line = { y: first.slice(0, 4), school, note: "", data: {} };
+          let j = 0;
+          for (const [v, n] of r) {
+            const [group, label] = cols[j] || ["", ""], g = group.toLowerCase(), l = label.toLowerCase(), val = String(v).replace(/,/g, "").replace(/[−–]/g, "-").trim();
+            j += n;
+            if (/^(season|year)$/.test(l)) continue;
+            if (/^(team|school)$/.test(l)) { line.school = v; continue; }
+            if (/redshirt|did not play|^dnp$/i.test(val)) { line.note = v; continue; }
+            if (!val || /^[—–-]+$/.test(val)) continue;
+            const put = (cat, key, x = val) => { (line.data[cat] = line.data[cat] || {})[key] = x; };
+            if (l === "g" || l === "gp" || l === "games") put("games", "G");
+            else if (l === "gs" || l === "starts") put("games", "GS");
+            else if (l === "record") put("games", "RECORD");
+            else if (/^passing/.test(g)) { const key = { cmp: "COMPLETIONS", comp: "COMPLETIONS", att: "ATT", pct: "PCT", yds: "YDS", yards: "YDS", avg: "YPA", "y/a": "YPA", td: "TD", int: "INT", rtg: "RTG", rate: "RTG", rating: "RTG" }[l];
+              if (key) put("passing", key, key === "PCT" ? (parseFloat(val) / 100).toFixed(3) : val); }
+            else if (/^(rushing|receiving)/.test(g)) { const rush = /^rush/.test(g), key = { att: "CAR", rec: "REC", yds: "YDS", yards: "YDS", avg: rush ? "YPC" : "YPR", lng: "LONG", td: "TD" }[l];
+              if (key) put(rush ? "rushing" : "receiving", key); }
+            else if (l === "int") put("interceptions", "INT");
+            else if (l === "sacks-yards") { const m = val.match(/-(\d+)$/); if (m && +m[1]) put("defensive", "SACK YDS", m[1]); }
+            else { const key = { solo: "SOLO", ast: "AST", tot: "TOT", tfl: "TFL", sacks: "SACKS", pd: "PD", pbu: "PD", pdef: "PDEF", ff: "FF", fr: "FR" }[l]; if (key) put("defensive", key); }
+          }
+          out.push(line);
+        }
+        return out;
+      };
       // One table for the whole college career: a row per season, the categories side by side under their own headings.
-      const cYears = Object.keys(college || {}).sort();
-      const groups = CATS.map(([key, title, order]) => {
-        const yrs = cYears.filter((y) => college[y][key]);
-        return { key, title, yrs, cols: order.filter((k) => yrs.some((y) => college[y][key][k] !== undefined)) };
-      }).filter((g) => g.cols.length);
+      const cLines = Object.keys(college || {}).sort().map((y) => ({ y, school: "Nebraska", note: "", data: college[y] }));
+      const wikiLines = college && p.collegeSource === "husker-research" ? (p.collegeTables || []).flatMap(wikiSeasons) : [];
+      const played = (x) => x.school !== "Nebraska" || !college[x.y];
+      const otherSchools = wikiLines.some((x) => played(x) && Object.values(x.data).some((c) => Object.values(c).some((v) => /^[1-9]/.test(v))));
+      if (otherSchools) {
+        const compiled = [...cLines];
+        wikiLines.forEach((w2) => {
+          // Also the same season when the yardage matches exactly: Wikipedia sometimes names the old school on the Nebraska year.
+          const mine = compiled.find((x) => x.y === w2.y && (w2.school === "Nebraska" || ["passing", "rushing", "receiving"].some((c) => +((w2.data[c] || {}).YDS) > 0 && +((w2.data[c] || {}).YDS) === +((x.data[c] || {}).YDS))));
+          if (!mine) { cLines.push(w2); return; }
+          // Same season: the compiled number wins, Wikipedia only fills what it doesn't have (win-loss record, an extra column).
+          const data = { ...mine.data };
+          Object.entries(w2.data).forEach(([cat, vals]) => { data[cat] = { ...vals, ...data[cat] }; });
+          mine.data = data;
+        });
+        cLines.sort((a, b) => a.y - b.y);
+      }
+      const tableSchools = otherSchools ? [...new Set(cLines.map((x) => x.school))] : [];
+      const groups = CATS.map(([key, title, order]) => ({ key, title, cols: order.filter((k) => cLines.some((x) => x.data[key] && x.data[key][k] !== undefined)) })).filter((g) => g.cols.length);
       const gs = (i) => (i ? "" : ' class="gs"');
-      const collegeHTML = groups.length ? `<div class="ct-wrap"><table class="ct ct-all"><thead><tr><th rowspan="2">Season</th>${groups.map((g) => `<th class="gs" colspan="${g.cols.length}">${g.title}</th>`).join("")}</tr>
+      const totals = (label, rows) => `<tr class="tot"><td>${label}</td>${otherSchools ? "<td></td>" : ""}${groups.map((g) => {
+        const have = rows.filter((x) => x.data[g.key]);
+        // A total that would leave out another school's seasons (categories only the compiled stats have) is left blank.
+        const partial = !have.length || (/^(totalOffense|allPurpose|scoring)$/.test(g.key) && have.length < rows.filter((x) => Object.keys(x.data).some((c) => c !== "games")).length && new Set(rows.map((x) => x.school)).size > 1);
+        if (partial) return g.cols.map((k, i) => `<td${gs(i)}>–</td>`).join("");
+        // Same for a single column Wikipedia doesn't list for another school (long, yards lost...).
+        const cells = careerRow(g.key, g.cols, have.map((x) => x.data[g.key])).match(/<td.*?<\/td>/g);
+        return cells.map((c, i) => (!/^(PCT|YPA|RTG|YPC|YPR|AVG)$/.test(g.cols[i]) && have.some((x) => x.school !== "Nebraska" && !x.note && x.data[g.key][g.cols[i]] === undefined) ? `<td${gs(i)}>–</td>` : c)).join("");
+      }).join("")}</tr>`;
+      const nebLines = cLines.filter((x) => x.school === "Nebraska");
+      const collegeHTML = groups.length ? `<div class="ct-wrap"><table class="ct ct-all"><thead><tr><th rowspan="2">Season</th>${otherSchools ? '<th rowspan="2">School</th>' : ""}${groups.map((g) => `<th class="gs" colspan="${g.cols.length}">${g.title}</th>`).join("")}</tr>
           <tr>${groups.map((g) => g.cols.map((k, i) => `<th${gs(i)}>${esc(LABEL[k] || k)}</th>`).join("")).join("")}</tr></thead>
-          <tbody>${cYears.map((y, n) => `<tr class="${cYears.length > 3 && n % 2 ? "alt" : ""}"><td>${y}</td>${groups.map((g) => g.cols.map((k, i) => `<td${gs(i)}>${esc(((college[y][g.key]) || {})[k] ?? "–")}</td>`).join("")).join("")}</tr>`).join("")}${cYears.length > 1 ? `<tr class="tot"><td>Career</td>${groups.map((g) => careerRow(g.key, g.cols, g.yrs.map((y) => college[y][g.key]))).join("")}</tr>` : ""}</tbody></table></div>` : "";
+          <tbody>${cLines.map((x, n) => `<tr class="${cLines.length > 3 && n % 2 ? "alt" : ""}"><td>${x.y}</td>${otherSchools ? `<td>${esc(x.school)}</td>` : ""}${x.note && !Object.keys(x.data).some((c) => c !== "games")
+            ? `<td class="gs ct-note" colspan="${groups.reduce((a, g) => a + g.cols.length, 0)}">${esc(x.note)}</td>`
+            : groups.map((g) => g.cols.map((k, i) => `<td${gs(i)}>${esc(((x.data[g.key]) || {})[k] ?? "–")}</td>`).join("")).join("")}</tr>`).join("")}${tableSchools.length > 1 && nebLines.length > 1 ? totals("Nebraska", nebLines) : ""}${cLines.length > 1 ? totals("Career", cLines) : ""}</tbody></table></div>` : "";
       const isData = (r) => /^(\d{4}|career|total)/i.test((r[0] || [""])[0]);
       // Wikipedia tables with no career/total line get one: counts are added up, long is the best season's, rates and records are left blank.
       const SUMCOL = /^(g|gp|gs|solo|ast|tot|tkl|tfl|int|pd|ff|fr|td|att|cmp|comp|rec|car|yds|sacks|sck|xpm|xpa|fgm|fga|pts|no|ints|fum|fumbles|tackles|punts|ret|kr|pr)$/i;
@@ -2933,11 +3003,9 @@
       // Stats are one view with buttons: College, Minor league and Pro. Opens on College if there is any, else Pro, else Minor league.
       // Offensive linemen and long snappers have no college stat lines, so the box is left out (unless some stats exist); a player who also lists another position is not exempt.
       const oLine = football && (() => { const ps = String(info.position || (p && p.position) || (pick("Position") || [])[1] || "").replace(/\(.*?\)/g, "").split(/[,/;\n]/).filter((x) => x.trim()); return ps.length > 0 && ps.every((x) => /\b(center|guard|g|offensive (?:tackle|lineman|guard)|tackle|long snapper|snapper|lineman)\b/i.test(x) && !/defensive|nose/i.test(x)); })();
-      // Ian's compiled stats cover Nebraska seasons only: Wikipedia's table stays under them when it has played seasons the compiled ones don't (other schools).
       const research = !!(p && p.collegeSource === "husker-research" && collegeHTML);
-      const otherSchools = research && ((p.collegeTables || []).some((t) => t.rows.some((r) => { const y = /^\d{4}/.exec((r[0] || [""])[0]); return y && !college[y[0]] && r.slice(1).some((c) => /^[1-9]/.test(c[0])); })));
       const wiki = wtables ? `${wtables}<p class="note">From <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0.</p>` : "";
-      const collegeBody = research ? `${collegeHTML}<p class="note">Nebraska seasons, bowl games included; compiled from media guides, newspapers and box scores.</p>${otherSchools ? wiki : ""}`
+      const collegeBody = research ? `${collegeHTML}<p class="note">Nebraska seasons, bowl games included; compiled from media guides, newspapers and box scores.${otherSchools && w && w.url ? ` Other seasons from <a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0.` : ""}</p>`
         : wiki || (collegeHTML ? `${collegeHTML}<p class="note">${p.collegeSource === "recordbook"
               ? `Seasons he led Nebraska in a category, from the <a href="https://huskers.com/football-history-and-records" target="_blank" rel="noopener">Nebraska Football Record Book</a> (huskers.com). Full stats for this era aren't in my data source yet.`
               : p.collegeSource === "games" ? "From CollegeFootballData.com (season totals added up from game box scores)." : "From CollegeFootballData.com."}</p>`
