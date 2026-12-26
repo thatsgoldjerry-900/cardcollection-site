@@ -1,12 +1,12 @@
 {
  "generated": "2026-12-26",
  "days": 30,
- "total": 1047,
+ "total": 1052,
  "pages": [
   {
    "path": "/",
    "title": "IanBadeer.com",
-   "count": 307
+   "count": 308
   },
   {
    "path": "/c/royals",
@@ -26,16 +26,16 @@
   {
    "path": "/c/alex-gordon",
    "title": "Alex Gordon · IanBadeer.com",
-   "count": 53
-  },
-  {
-   "path": "/c/want-list",
-   "title": "Want List · IanBadeer.com",
-   "count": 48
+   "count": 55
   },
   {
    "path": "/cards",
    "title": "IanBadeer.com",
+   "count": 49
+  },
+  {
+   "path": "/c/want-list",
+   "title": "Want List · IanBadeer.com",
    "count": 48
   },
   {
@@ -79,13 +79,13 @@
    "count": 15
   },
   {
-   "path": "/theater",
-   "title": "Highlight Theater · IanBadeer.com",
-   "count": 13
-  },
-  {
    "path": "/recent",
    "title": "Recent Additions · IanBadeer.com",
+   "count": 14
+  },
+  {
+   "path": "/theater",
+   "title": "Highlight Theater · IanBadeer.com",
    "count": 13
   },
   {
@@ -255,22 +255,22 @@
   }
  ],
  "visitStats": {
-  "visits": 41,
-  "pageviews": 1047,
-  "pagesPerVisit": 25.54,
+  "visits": 44,
+  "pageviews": 1052,
+  "pagesPerVisit": 23.91,
   "bounce": 0.0,
-  "avgSeconds": 564,
+  "avgSeconds": 534,
   "stay": {
-   "0s": 41,
-   "10s": 41,
-   "30s": 41,
-   "1m": 41,
+   "0s": 44,
+   "10s": 44,
+   "30s": 44,
+   "1m": 44,
    "3m": 41,
    "10m": 14
   },
   "pages": {
-   "2": 20,
-   "3": 18,
+   "2": 21,
+   "3": 19,
    "5": 10,
    "10": 4
   }
@@ -278,8 +278,8 @@
  "sources": [
   {
    "source": "direct",
-   "visits": 26,
-   "bounce": 26.9
+   "visits": 29,
+   "bounce": 31.0
   },
   {
    "source": "facebook",
@@ -295,8 +295,8 @@
  "devices": [
   {
    "source": "phone",
-   "visits": 37,
-   "bounce": 35.1
+   "visits": 40,
+   "bounce": 37.5
   },
   {
    "source": "computer",
