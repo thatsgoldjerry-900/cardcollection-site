@@ -2005,8 +2005,10 @@
   const hsData = () => (HS_P = HS_P || Promise.all([fetch("data/husker-research-stats.json").then((r) => { if (!r.ok) throw 0; return r.json(); }),
     fetch("data/players.json").then((r) => r.json()), new Promise((ok) => loadPositions(ok))]).then(([R, D]) => {
     const onSite = new Map((D.players || []).filter((p) => p.sport === "football").map((p) => [p.slug, p]));
-    const rows = Object.entries(R.players).map(([slug, p]) => ({ slug, name: p.name, college: p.college }));
-    onSite.forEach((p, slug) => { if (!R.players[slug] && p.college && p.collegeSource === "recordbook") rows.push({ slug, name: p.name, college: p.college }); });
+    // A player the file lists under another name shows under the site's one ("playerAliases": James Sims is Jay Sims).
+    const other = new Map(Object.entries((DATA && DATA.site.playerAliases) || {}).flatMap(([name, l]) => [].concat(l).map((o) => [norm(o), name])));
+    const rows = Object.entries(R.players).map(([slug, p]) => { const n = other.get(norm(p.name)); return { slug: n ? pslug(n) : slug, name: n || p.name, college: p.college }; });
+    onSite.forEach((p, slug) => { if (!rows.some((x) => x.slug === slug) && p.college && p.collegeSource === "recordbook") rows.push({ slug, name: p.name, college: p.college }); });
     rows.forEach((x) => { x.page = onSite.has(x.slug); x.pos = posOf(x.name, "football").filter((g) => g !== "CO"); });
     return { rows, columns: R.columns, years: [...new Set(rows.flatMap((x) => Object.keys(x.college)))].map(Number).sort((a, b) => a - b) };
   }).catch((e) => { HS_P = null; throw e; }));

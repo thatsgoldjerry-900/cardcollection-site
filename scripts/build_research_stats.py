@@ -8,7 +8,7 @@ build_college_fills.py --merge (build_players.py and refresh-players.yml do).
 Merge rule: a value the file has wins; a season, category or stat only players.json has is kept (a stat missing from
 the file was not recorded, it is not a zero).
 """
-import json, os
+import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAYERS = os.path.join(ROOT, "data", "players.json")
@@ -16,7 +16,15 @@ RESEARCH = os.path.join(ROOT, "data", "husker-research-stats.json")
 
 
 def load_research():
-    return json.load(open(RESEARCH, encoding="utf-8"))["players"]
+    research = json.load(open(RESEARCH, encoding="utf-8"))["players"]
+    # A player the file lists under another name (config/site.json "playerAliases": "Jay Sims" is its "James Sims").
+    slug = lambda n: re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
+    aliases = json.load(open(os.path.join(ROOT, "config", "site.json"), encoding="utf-8")).get("playerAliases", {})
+    for name, others in aliases.items():
+        for other in (others if isinstance(others, list) else []):
+            if slug(other) in research and slug(name) not in research:
+                research[slug(name)] = dict(research.pop(slug(other)), name=name)
+    return research
 
 
 def match(p, research):
