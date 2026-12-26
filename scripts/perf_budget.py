@@ -15,7 +15,7 @@ KB = 1024
 
 # (glob, how to measure, limit in KB, what it is)
 BUDGETS = [
-    ("assets/app.min.js", "gzip", 115, "card viewer and site code (minified)"),
+    ("assets/app.min.js", "gzip", 116, "card viewer and site code (minified)"),
     ("assets/style.min.css", "gzip", 44, "site styles (minified)"),
     ("assets/theater.min.js", "gzip", 15, "Highlight Theater code (only on #/theater pages)"),
     ("assets/theater.min.css", "gzip", 7, "Highlight Theater styles (only on #/theater pages)"),

@@ -2838,7 +2838,7 @@
   }
   function player(slug) {
     setNav("nfl-huskers");
-    loadHub(() => Promise.all([backText(), nflTeamData().then((t) => (NFLTEAMS_LIST = t)), sportLogosData()]).then(([CB]) => {
+    loadHub(() => Promise.all([backText(), nflTeamData().then((t) => (NFLTEAMS_LIST = t)), sportLogosData(), new Promise((ok) => loadPositions(ok))]).then(([CB]) => {
       const p = (PLAYERS.players || []).find((x) => x.slug === slug);
       const row = allPlayers().find((x) => x.slug === slug);
       if (!p && !row) return notFound();
@@ -3046,10 +3046,14 @@
       }
       const tableSchools = otherSchools ? [...new Set(cLines.map((x) => x.school))] : [];
       const groups = CATS.map(([key, title, order]) => ({ key, title, cols: order.filter((k) => cLines.some((x) => x.data[key] && x.data[key][k] !== undefined)) })).filter((g) => g.cols.length);
-      // Receivers and tight ends read Receiving before Rushing (Ian, 2026-12-26): by position, else by more receiving than rushing yards.
-      const yds = (c) => cLines.reduce((a, x) => a + (parseFloat(String((x.data[c] || {}).YDS ?? "").replace(/,/g, "")) || 0), 0);
-      const ru = groups.findIndex((g) => g.key === "rushing"), rc = groups.findIndex((g) => g.key === "receiving");
-      if (ru >= 0 && rc > ru && (/^(wide receiver|receiver|tight end|split end)/i.test((p && p.position) || "") || yds("receiving") > yds("rushing"))) groups.splice(ru, 0, ...groups.splice(rc, 1));
+      // The stats of his position come first, after Games (Ian, 2026-12-26): the first position his record names, else his first group in data/positions.json.
+      // Backs and receivers: whichever he gained more yards at leads.
+      const [g1] = posOf(info.name, "football");
+      const yds = (c) => cLines.reduce((t, x) => t + (+String(x.data[c]?.YDS).replace(/,/g, "") || 0), 0);
+      const first = g1 === "QB" ? "passing rushing" : /WR|RB/.test(g1) ? (yds("receiving") > yds("rushing") ? "receiving rushing" : "rushing receiving")
+        : /DL|LB|DB/.test(g1) ? "defensive interceptions" : /K/.test(g1) ? "kicking punting" : "";
+      const rank = (g) => `games ${first}`.indexOf(g.key) + 1 || 99;
+      groups.sort((a, b) => rank(a) - rank(b));
       const gs = (i) => (i ? "" : ' class="gs"');
       const totals = (label, rows) => `<tr class="tot"><td>${label}</td>${otherSchools ? "<td></td>" : ""}${groups.map((g) => {
         const have = rows.filter((x) => x.data[g.key]);
