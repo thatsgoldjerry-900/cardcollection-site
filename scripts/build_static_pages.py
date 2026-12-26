@@ -47,11 +47,11 @@ LISTS_INFO = {
 SCAN_SECTION = {"football": "husker-football", "baseball": "husker-baseball", "basketball": "husker-basketball"}
 CATS = [("games", "Games", ["G", "GS"]), ("passing", "Passing", ["COMPLETIONS", "ATT", "PCT", "YDS", "YPA", "TD", "INT", "LONG", "RTG"]),
         ("rushing", "Rushing", ["CAR", "YDS", "YPC", "LONG", "TD", "GAIN", "LOSS"]), ("receiving", "Receiving", ["REC", "YDS", "YPR", "LONG", "TD"]),
-        ("totalOffense", "Total offense", ["PLAYS", "YDS", "AVG"]), ("allPurpose", "All-purpose yards", ["RUSH", "REC", "PR", "KR", "INT", "YDS"]),
+        ("totalOffense", "Total offense", ["PLAYS", "YDS", "AVG"]),
         ("defensive", "Defense", ["TOT", "SOLO", "AST", "TFL", "TFL YDS", "SACKS", "SACK YDS", "QB HUR", "PD", "FF", "FR", "FR YDS", "BLK", "SAF", "TD"]),
         ("interceptions", "Interceptions", ["INT", "YDS", "AVG", "TD"]), ("kickReturns", "Kick returns", ["NO", "YDS", "AVG", "LONG", "TD"]),
         ("puntReturns", "Punt returns", ["NO", "YDS", "AVG", "LONG", "TD"]), ("kicking", "Kicking", ["FGM", "FGA", "PCT", "LONG", "XPM", "XPA", "PTS", "1-19", "20-29", "30-39", "40-49", "50+"]),
-        ("punting", "Punting", ["NO", "YDS", "YPP", "LONG", "IN 20", "TB", "FC", "BLK"]), ("scoring", "Scoring", ["TD", "XP1", "XP2", "FG", "SAF", "TP"])]
+        ("punting", "Punting", ["NO", "YDS", "YPP", "LONG", "IN 20", "TB", "FC", "BLK"]), ("scoring", "Scoring", ["TD", "XP1", "XP2", "FG", "SAF", "TP"]), ("allPurpose", "All-purpose yards", ["RUSH", "REC", "PR", "KR", "INT", "YDS"])]
 LABEL = {"TOT": "TCKL", "COMPLETIONS": "CMP", "QB HUR": "QBH", "XP1": "XP", "XP2": "2PT", "TP": "PTS"}
 
 CSS = """
