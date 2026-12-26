@@ -52,7 +52,7 @@ CATS = [("games", "Games", ["G", "GS"]), ("passing", "Passing", ["COMPLETIONS", 
         ("interceptions", "Interceptions", ["INT", "YDS", "AVG", "TD"]), ("kickReturns", "Kick returns", ["NO", "YDS", "AVG", "LONG", "TD"]),
         ("puntReturns", "Punt returns", ["NO", "YDS", "AVG", "LONG", "TD"]), ("kicking", "Kicking", ["FGM", "FGA", "PCT", "LONG", "XPM", "XPA", "PTS", "1-19", "20-29", "30-39", "40-49", "50+"]),
         ("punting", "Punting", ["NO", "YDS", "YPP", "LONG", "IN 20", "TB", "FC", "BLK"]), ("scoring", "Scoring", ["TD", "XP1", "XP2", "FG", "SAF", "TP"])]
-LABEL = {"COMPLETIONS": "CMP", "QB HUR": "QBH", "XP1": "XP", "XP2": "2PT", "TP": "PTS"}
+LABEL = {"TOT": "TCKL", "COMPLETIONS": "CMP", "QB HUR": "QBH", "XP1": "XP", "XP2": "2PT", "TP": "PTS"}
 
 CSS = """
 :root{color-scheme:light dark;--bg:#fff;--fg:#151a22;--mu:#5a6474;--line:#dde2ea;--acc:#c8102e;--head:#f4f6f9}

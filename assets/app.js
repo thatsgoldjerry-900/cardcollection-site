@@ -2825,7 +2825,7 @@
         ["interceptions", "Interceptions", ["INT", "YDS", "AVG", "TD"]], ["kickReturns", "Kick returns", ["NO", "YDS", "AVG", "LONG", "TD"]],
         ["puntReturns", "Punt returns", ["NO", "YDS", "AVG", "LONG", "TD"]], ["kicking", "Kicking", ["FGM", "FGA", "PCT", "LONG", "XPM", "XPA", "PTS", "1-19", "20-29", "30-39", "40-49", "50+"]],
         ["punting", "Punting", ["NO", "YDS", "YPP", "LONG", "IN 20", "TB", "FC", "BLK"]], ["scoring", "Scoring", ["TD", "XP1", "XP2", "FG", "SAF", "TP"]]];
-      const LABEL = { COMPLETIONS: "CMP", "QB HUR": "QBH", XP1: "XP", XP2: "2PT", TP: "PTS" };
+      const LABEL = { TOT: "TCKL", COMPLETIONS: "CMP", "QB HUR": "QBH", XP1: "XP", XP2: "2PT", TP: "PTS" };
       // Career row: the sources give season lines, so counts are added up ("made-tried" pairs on each side), LONG is the best season's, and
       // rates are worked out from the seasons that recorded both numbers.
       const careerRow = (key, cols, rows) => {
@@ -2873,8 +2873,11 @@
         const first = t.rows.findIndex(isData), head = first > 0 ? t.rows.slice(0, first) : t.rows.slice(0, 1), body = t.rows.slice(first > 0 ? first : 1);
         const tot = totalRow(head, body); if (tot) body.push(tot);
         const cell = (tag, rs) => ([v, n]) => `<${tag}${n > 1 ? ` colspan="${n}"` : ""}${rs && n === 1 ? ` rowspan="${rs}"` : ""}>${esc(v)}</${tag}>`;
+        // Defense tables: the tackle total reads "Tckl", not "Tot" (Ian, 2026-12-26).
+        const solo = head.some((r) => r.some(([v]) => /^solo$/i.test(v)));
+        const hv = ([v, n]) => [solo && /^tot$/i.test(v) ? "Tckl" : v, n];
         // With two heading rows, single-column headings in the first row (Season, Team) span both rows.
-        return `<div class="ct-wrap"><table class="ct"><thead>${head.map((r, i) => `<tr>${r.map(cell("th", head.length === 2 && i === 0 ? 2 : 0)).join("")}</tr>`).join("")}</thead><tbody>${body.map((r, i) => `<tr class="${/^(career|total)/i.test(r[0][0]) ? "tot" : body.length > 3 && i % 2 ? "alt" : ""}">${r.map(cell("td")).join("")}</tr>`).join("")}</tbody></table></div>`;
+        return `<div class="ct-wrap"><table class="ct"><thead>${head.map((r, i) => `<tr>${r.map(hv).map(cell("th", head.length === 2 && i === 0 ? 2 : 0)).join("")}</tr>`).join("")}</thead><tbody>${body.map((r, i) => `<tr class="${/^(career|total)/i.test(r[0][0]) ? "tot" : body.length > 3 && i % 2 ? "alt" : ""}">${r.map(cell("td")).join("")}</tr>`).join("")}</tbody></table></div>`;
       }).join("");
       // Baseball stat tables read from the backs of my cards (scripts/build_baseball_stats.py): minors, MLB, and any college table.
       const BB_GROUP = { College: "college", Minors: "minor", Independent: "minor", Majors: "pro", NFL: "pro", NBA: "pro", WNBA: "pro" };
