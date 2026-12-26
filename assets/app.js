@@ -12,7 +12,7 @@
   // Private pages (Ian, 2026-12-10): Cracked Ice, Precious Metal Gems and Site Completeness stay out of menus and answer "not found" until
   // the Data saver button is tapped 5 times quickly on this device (tap 5 times again to lock). Hides them from visitors; it is not security.
   let PRIV = false; try { PRIV = localStorage.getItem("priv") === "1"; } catch (e) {}
-  const PRIV_PAGES = new Set(["chase/cracked-ice", "chase/logo-patches", "chase/precious-metal-gems", "tracker", "huskers-in-mlb"]);   // the NFL Huskers main page and FAQ: private until Ian says they are done (2026-12-18)
+  const PRIV_PAGES = new Set(["chase/cracked-ice", "chase/logo-patches", "chase/precious-metal-gems", "tracker", "huskers-in-mlb", "husker-stats"]);   // the NFL Huskers main page and FAQ: private until Ian says they are done (2026-12-18)
   const img = (id, rk, w) => imgSrc(id, rk, SAVER ? Math.round(w * 0.6) : w);
 
   let DATA, SECTIONS, NEW_CUTOFF, CARDS = [];
@@ -541,7 +541,7 @@
       if (!r.ok || $('#dd-menu a[data-s="checklist"]')) return;
       $("#dd-menu").insertAdjacentHTML("beforeend", `${CK_PAGES.map((x, k) => `<a href="#/checklist${x.path}" data-s="checklist${x.path}"${k === 0 ? ' class="sep"' : ""}>${x.label}</a>`).join("")}
         <a href="#/nfl-huskers" data-s="nfl-huskers" class="sep">Husker Bios</a>
-        <a href="#/nfl-teams" data-s="nfl-teams">Huskers by NFL Team</a><a href="#/huskers-in-the-nfl" data-s="huskers-in-the-nfl">Nebraska Huskers in the NFL</a>${PRIV ? `<a href="#/huskers-in-mlb" data-s="huskers-in-mlb">Nebraska Huskers in MLB</a>` : ""}<a href="#/husker-faq" data-s="husker-faq">Husker Pros FAQ</a>`);
+        <a href="#/nfl-teams" data-s="nfl-teams">Huskers by NFL Team</a><a href="#/huskers-in-the-nfl" data-s="huskers-in-the-nfl">Nebraska Huskers in the NFL</a>${PRIV ? `<a href="#/huskers-in-mlb" data-s="huskers-in-mlb">Nebraska Huskers in MLB</a><a href="#/husker-stats" data-s="husker-stats">Husker Career Stats</a>` : ""}<a href="#/husker-faq" data-s="husker-faq">Husker Pros FAQ</a>`);
       setNav(NAV_NOW);
     }).catch(() => {});
   }
@@ -619,7 +619,7 @@
     const now = Date.now(); saverTaps = saverTaps.filter((x) => now - x < 2500); saverTaps.push(now);
     if (saverTaps.length >= 5) {   // the 4 earlier taps toggled Data saver back to where it started, so this one only flips the private pages
       saverTaps = []; PRIV = !PRIV; try { localStorage.setItem("priv", PRIV ? "1" : "0"); } catch (e) {}
-      toast(PRIV ? "Private Pages On" : "Private Pages Off"); setTimeout(() => { if (!PRIV && /^#\/(chase\/(cracked-ice|logo-patches|precious-metal-gems)|tracker|huskers-in-mlb)/.test(location.hash)) location.hash = "#/"; location.reload(); }, 700);
+      toast(PRIV ? "Private Pages On" : "Private Pages Off"); setTimeout(() => { if (!PRIV && /^#\/(chase\/(cracked-ice|logo-patches|precious-metal-gems)|tracker|huskers-in-mlb|husker-stats)/.test(location.hash)) location.hash = "#/"; location.reload(); }, 700);
       return;
     }
     setSaver(!SAVER);
@@ -1986,6 +1986,116 @@
       drawLogos("husker-football");
       if (/mlb/.test(location.search + location.hash)) document.getElementById("mlb-faq")?.scrollIntoView();
     }, true));
+  }
+  /* Husker Career Stats (#/husker-stats, Ian 2026-12-26; private until Ian says it is done, PRIV_PAGES): Nebraska-only totals for every player,
+     added up in the browser from data/husker-research-stats.json (1952, 1958, 1962 on; bowls included), plus the record-book seasons
+     in players.json for players the file lacks. A stat missing from a season was not recorded, so rates use only seasons with both parts. */
+  const HS_CATS = [["rushing", "Rushing", "YDS"], ["passing", "Passing", "YDS"], ["receiving", "Receiving", "YDS"], ["totalOffense", "Total Offense", "YDS"],
+    ["allPurpose", "All-Purpose", "YDS"], ["scoring", "Scoring", "TP"], ["defensive", "Defense", "TOT"], ["interceptions", "Interceptions", "INT"],
+    ["kicking", "Kicking", "PTS"], ["punting", "Punting", "YDS"], ["puntReturns", "Punt Returns", "YDS"], ["kickReturns", "Kick Returns", "YDS"]];
+  const HS_HEAD = { TOT: "TCKL", COMPLETIONS: "COMP" };
+  const HS_MAX = new Set(["LONG"]);
+  // Rate columns: [top, bottom, multiplier]; passing rating is the NCAA formula.
+  const HS_RATE = { passing: { PCT: ["COMPLETIONS", "ATT", 100], YPA: ["YDS", "ATT"], RTG: null }, rushing: { YPC: ["YDS", "CAR"] }, receiving: { YPR: ["YDS", "REC"] },
+    totalOffense: { AVG: ["YDS", "PLAYS"] }, interceptions: { AVG: ["YDS", "INT"] }, kickReturns: { AVG: ["YDS", "NO"] }, puntReturns: { AVG: ["YDS", "NO"] },
+    punting: { YPP: ["YDS", "NO"] }, kicking: { PCT: ["FGM", "FGA", 100] } };
+  let HS_P = null;
+  const hsData = () => (HS_P = HS_P || Promise.all([fetch("data/husker-research-stats.json").then((r) => { if (!r.ok) throw 0; return r.json(); }),
+    fetch("data/players.json").then((r) => r.json()), new Promise((ok) => loadPositions(ok))]).then(([R, D]) => {
+    const onSite = new Map((D.players || []).filter((p) => p.sport === "football").map((p) => [p.slug, p]));
+    const rows = Object.entries(R.players).map(([slug, p]) => ({ slug, name: p.name, college: p.college }));
+    onSite.forEach((p, slug) => { if (!R.players[slug] && p.college && p.collegeSource === "recordbook") rows.push({ slug, name: p.name, college: p.college }); });
+    rows.forEach((x) => { x.page = onSite.has(x.slug); x.pos = posOf(x.name, "football").filter((g) => g !== "CO"); });
+    return { rows, columns: R.columns, years: [...new Set(rows.flatMap((x) => Object.keys(x.college)))].map(Number).sort((a, b) => a - b) };
+  }).catch((e) => { HS_P = null; throw e; }));
+  function hsTotals(D, cat, from, to) {
+    const rate = HS_RATE[cat] || {}, stats = (D.columns[cat] || {}).stats || [], out = [];
+    const n = (v) => { const q = parseFloat(String(v).replace(/,/g, "")); return isNaN(q) ? null : q; };
+    for (const x of D.rows) {
+      const t = {}, seasons = [], part = {}; let G = 0;
+      for (const [y, c] of Object.entries(x.college)) {
+        if (+y < from || +y > to || !c[cat]) continue;
+        const s = c[cat]; seasons.push(+y); G += n((c.games || {}).G) || 0;
+        stats.forEach((k) => { if (k in rate) return; const v = n(s[k]); if (v === null) return; t[k] = k in t ? (HS_MAX.has(k) ? Math.max(t[k], v) : t[k] + v) : v; });
+        Object.entries(rate).forEach(([k, d]) => {
+          const need = d ? d.slice(0, 2) : ["ATT", "COMPLETIONS", "YDS", "TD", "INT"];
+          if (need.every((q) => n(s[q]) !== null)) { const p = (part[k] = part[k] || {}); need.forEach((q) => (p[q] = (p[q] || 0) + n(s[q]))); }
+        });
+      }
+      if (!seasons.length) continue;
+      Object.entries(rate).forEach(([k, d]) => { const p = part[k]; if (!p) return;
+        if (d) { if (p[d[1]]) t[k] = (p[d[0]] / p[d[1]]) * (d[2] || 1); }
+        else if (p.ATT) t[k] = (8.4 * p.YDS + 330 * p.TD + 100 * p.COMPLETIONS - 200 * p.INT) / p.ATT; });
+      if (!Object.values(t).some((v) => v)) continue;
+      if (G) t.G = G;
+      out.push({ x, t, a: Math.min(...seasons), b: Math.max(...seasons) });
+    }
+    return out;
+  }
+  const hsState = { cat: "rushing", pos: "", from: 0, to: 0, q: "", sort: "", asc: false, min: 0, n: 100 };
+  function statsHubPage() {
+    setTitle("Husker Career Stats"); setNav("husker-stats");
+    if (!$("#hs")) $("#app").innerHTML = `<p class="loading">Loading…</p>`;
+    hsData().then(hsDraw).catch(() => ($("#app").innerHTML = `<p class="empty">This page isn't available yet.</p>`));
+  }
+  function hsDraw(D) {
+    if (!/^#\/husker-stats/.test(location.hash) && !/husker-stats/.test(location.pathname)) return;
+    const S = hsState, lo = D.years[0], hi = D.years[D.years.length - 1];
+    S.from = S.from || lo; S.to = S.to || hi;
+    const opt = (v, t, cur) => `<option value="${v}"${String(v) === String(cur) ? " selected" : ""}>${t}</option>`;
+    const POSL = { QB: "Quarterback", "WR/TE": "Receiver / Tight End", "RB/FB": "Running Back", OL: "Offensive Line", DL: "Defensive Line", LB: "Linebacker", DB: "Defensive Back", "K/P/LS": "Kicker / Punter / Snapper" };
+    $("#app").innerHTML = `<div class="wrap hs c-husker" id="hs">
+      <div class="c-head"><div class="kick">Nebraska Cornhuskers</div><div class="c-title"><h1>Husker Career Stats</h1></div>
+        <p>Career totals at Nebraska only, bowl games included. Covers 1952, 1958 and 1962–${hi}, plus a few earlier seasons from the record book, so it is not a complete all-time record.</p></div>
+      <div class="chips" role="group" aria-label="Category">${HS_CATS.map(([k, t]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${k === S.cat}">${t}</button>`).join("")}</div>
+      <div class="hs-f">
+        <label>Position<select id="hs-pos">${opt("", "All Positions", S.pos)}${Object.entries(POSL).map(([k, t]) => opt(k, t, S.pos)).join("")}</select></label>
+        <label>From<select id="hs-from">${D.years.map((y) => opt(y, y, S.from)).join("")}</select></label>
+        <label>To<select id="hs-to">${D.years.map((y) => opt(y, y, S.to)).join("")}</select></label>
+        <label><span id="hs-minl">Minimum</span><input id="hs-min" type="number" min="0" inputmode="numeric" value="${S.min || ""}" placeholder="0"></label>
+        <label>Player<input id="hs-q" type="search" value="${esc(S.q)}" placeholder="Search name"></label>
+      </div>
+      <p class="hs-n" id="hs-n"></p>
+      <div class="hs-wrap"><table class="hs-t" id="hs-t"></table></div>
+      <p class="pros-more"><button type="button" class="btn" id="hs-more">Show More</button></p></div>`;
+    const table = () => {
+      const [, , main] = HS_CATS.find((c) => c[0] === S.cat), rate = HS_RATE[S.cat] || {};
+      const cols = ["G", ...((D.columns[S.cat] || {}).stats || [])], key = S.sort || main;
+      // The minimum applies to the sorted column; a rate column uses its attempts instead, so one carry can't lead.
+      const minKey = key in rate ? (rate[key] ? rate[key][1] : "ATT") : key;
+      let rows = hsTotals(D, S.cat, Math.min(S.from, S.to), Math.max(S.from, S.to));
+      rows = rows.filter((r) => (!S.pos || r.x.pos.includes(S.pos)) && (!S.min || (r.t[minKey] || 0) >= S.min));
+      const val = (r) => (key === "name" ? r.x.name : key === "years" ? r.a : r.t[key]);
+      rows.sort((p, q) => { const a = val(p), b = val(q); if (a === undefined || b === undefined) return (a === undefined) - (b === undefined);
+        const d = typeof a === "string" ? a.localeCompare(b) : a - b; return (S.asc ? d : -d) || p.x.name.localeCompare(q.x.name); });
+      rows.forEach((r, i) => (r.rank = i + 1));   // rank within the filters; the name search only narrows what is shown
+      const shown = S.q ? rows.filter((r) => norm(r.x.name).includes(norm(S.q))) : rows;
+      const fmtv = (k, v) => (v === undefined ? "–" : k in rate ? v.toFixed(1) + (k === "PCT" ? "%" : "") : (Math.round(v * 10) / 10).toLocaleString("en-US"));
+      const th = (k, t) => `<th scope="col" aria-sort="${key === k ? (S.asc ? "ascending" : "descending") : "none"}"><button type="button" data-sort="${k}">${t}${key === k ? (S.asc ? " ▲" : " ▼") : ""}</button></th>`;
+      // On a phone the sorted column comes right after the name, so it shows without sliding the table.
+      const all = ["years", ...cols], order = matchMedia("(max-width:600px)").matches && cols.includes(key) ? [key, ...all.filter((k) => k !== key)] : all;
+      const head = (k) => th(k, k === "years" ? "Years" : HS_HEAD[k] || k);
+      const cell = (r, k) => (k === "years" ? `<td>${r.a}${r.b > r.a ? "–" + String(r.b).slice(2) : ""}</td>` : `<td${k === key ? ' class="on"' : ""}>${fmtv(k, r.t[k])}</td>`);
+      $("#hs-t").innerHTML = `<thead><tr><th scope="col">#</th>${th("name", "Player")}${order.map(head).join("")}</tr></thead>
+        <tbody>${shown.slice(0, S.n).map((r) => `<tr><td>${r.rank}</td><th scope="row">${r.x.page ? `<a href="#/player/${esc(r.x.slug)}">${esc(r.x.name)}</a>` : esc(r.x.name)}</th>
+          ${order.map((k) => cell(r, k)).join("")}</tr>`).join("")}</tbody>`;
+      $("#hs-n").textContent = `${shown.length.toLocaleString("en-US")} players` + (S.pos ? ". Positions are known only for players with a page here." : "");
+      $("#hs-minl").textContent = "Minimum " + (HS_HEAD[minKey] || minKey);
+      $("#hs-more").hidden = shown.length <= S.n;
+    };
+    const reset = () => { S.n = 100; table(); };
+    $("#hs").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-cat]"), s = e.target.closest("[data-sort]");
+      if (c) { Object.assign(S, { cat: c.dataset.cat, sort: "", asc: false, min: 0 }); $("#hs-min").value = ""; document.querySelectorAll("#hs [data-cat]").forEach((b) => b.setAttribute("aria-pressed", b === c)); reset(); }
+      else if (s) { const k = s.dataset.sort, cur = S.sort || HS_CATS.find((q) => q[0] === S.cat)[2]; S.asc = k === cur ? !S.asc : k === "name" || k === "years"; S.sort = k; reset(); }
+      else if (e.target.id === "hs-more") { S.n += 200; table(); }
+    });
+    $("#hs-pos").addEventListener("change", (e) => { S.pos = e.target.value; reset(); });
+    $("#hs-from").addEventListener("change", (e) => { S.from = +e.target.value; reset(); });
+    $("#hs-to").addEventListener("change", (e) => { S.to = +e.target.value; reset(); });
+    $("#hs-min").addEventListener("input", (e) => { S.min = +e.target.value || 0; reset(); });
+    $("#hs-q").addEventListener("input", (e) => { S.q = e.target.value; reset(); });
+    table();
   }
   /* Nebraska Huskers in MLB (#/huskers-in-mlb, Ian 2026-12-18): the baseball twin of the NFL page, private until Ian says it is done (PRIV_PAGES).
      Everything is counted at runtime from the MLB list and players.json (Wikipedia's MLB debut, statistics, teams and awards lines).
@@ -4503,6 +4613,7 @@ ${scanBox}
     else if (a === "huskers-in-the-nfl") prosPage();
     else if (a === "husker-faq") faqPage();
     else if (a === "huskers-in-mlb") mlbPage(b);
+    else if (a === "husker-stats") statsHubPage();
     else if (a === "stats") (b === "players" ? statsPlayers() : statsPage());
     else if (a === "rainbow") rainbow(b);
     else if (a === "rainbow-draft") go("#/rainbow/" + b, true);   // the preview address

@@ -2033,3 +2033,18 @@ select[hidden]{display:none}
 @media (min-width:900px){.faq-page{display:grid;grid-template-columns:minmax(0,860px) 220px;justify-content:space-between;column-gap:40px;align-items:start}
 .faq-page>.back,.faq-page>.c-head{grid-column:1/-1;justify-self:start}.faq-main .more-h:first-child{margin-top:0}.faq-col{grid-template-columns:1fr;gap:20px}}
 .ct-all td.ct-note{text-align:left}
+/* Husker Career Stats */
+.hs-f{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.hs-f label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu)}
+.hs-f select,.hs-f input{font:14px var(--f-b,inherit);background:var(--bg,#10141a);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0;width:auto}
+.hs-f input[type=number]{width:110px}
+.hs-n{color:var(--mu);font-size:13px;margin:0 0 8px}
+.hs-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg,#10141a)}
+.hs-t{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+.hs-t th,.hs-t td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right}
+.hs-t thead th button{background:none;border:0;padding:0;color:var(--mu);font:600 12px var(--f-m);cursor:pointer}
+.hs-t tbody th{text-align:left;font-weight:600}
+.hs-t thead th:nth-child(2){text-align:left}
+.hs-t th:nth-child(2){position:sticky;left:0;background:var(--bg,#10141a);max-width:44vw;overflow:hidden;text-overflow:ellipsis}
+.hs-t a{color:var(--acc);text-decoration:none}
+.hs-t td.on{font-weight:700;color:var(--fg)}
