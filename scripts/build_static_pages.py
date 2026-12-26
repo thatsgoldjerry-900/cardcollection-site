@@ -185,6 +185,35 @@ def img_url(card, w=600):
     return f"https://lh3.googleusercontent.com/d/{card[0]}=w{w}" + (f"?resourcekey={card[1]}" if card[1] else "")
 
 
+def pct_text(v):
+    """Passing completion percentage as "57.1%" (stored as a fraction in compiled stats, as a percent in Wikipedia tables)."""
+    s = str(v)
+    if not re.match(r"^\d*\.?\d+$", s): return v
+    return f"{float(s) * (100 if re.match(r'^(0?\.|0$|1(\.0+)?$)', s) else 1):.1f}%"
+
+
+def pct_column(rows):
+    """Format the completion percentage column of a Wikipedia table's passing group."""
+    g = next((i for i, r in enumerate(rows) if any(str(v).lower() == "passing" for v, _ in r)), None)
+    if g is None or g + 1 >= len(rows): return rows
+    start = 0
+    for v, n in rows[g]:
+        if str(v).lower() == "passing": break
+        start += n
+    sub = [str(v).lower() for v, _ in rows[g + 1]]
+    cmp = next((i for i, v in enumerate(sub) if v in ("cmp", "comp")), None)
+    pct = next((i for i, v in enumerate(sub) if v in ("pct", "cmp%", "comp%")), None)
+    if cmp is None or pct is None: return rows
+    out = rows[:g + 2]
+    for r in rows[g + 2:]:
+        j, line = 0, []
+        for v, n in r:
+            line.append([pct_text(v) if j == start + pct - cmp and n == 1 else v, n])
+            j += n
+        out.append(line)
+    return out
+
+
 def college_html(p):
     cs = p.get("collegeStats")   # the University's baseball and basketball tables (with a Total row), instead of Wikipedia's
     if cs:
@@ -203,7 +232,7 @@ def college_html(p):
             if not yrs: continue
             cols = [k for k in order if any(k in col[y][key] for y in yrs)]
             out.append(f'<div class="scroll"><table><thead><tr><th>Season</th>{"".join(f"<th>{esc(LABEL.get(k, k))}</th>" for k in cols)}</tr></thead><tbody>'
-                       + "".join(f'<tr><td>{esc(y)}</td>{"".join(f"<td class=n>{esc(col[y][key].get(k, chr(8211)))}</td>" for k in cols)}</tr>' for y in yrs)
+                       + "".join(f'<tr><td>{esc(y)}</td>{"".join(f"<td class=n>{esc(pct_text(col[y][key].get(k, chr(8211))) if key == "passing" and k == "PCT" else col[y][key].get(k, chr(8211)))}</td>" for k in cols)}</tr>' for y in yrs)
                        + f"</tbody></table></div><h3 class=mu style='font-weight:400;font-size:13px;margin:4px 0 14px'>{esc(title)}</h3>")
         src = {"recordbook": 'Seasons he led Nebraska in a category, from the <a href="https://huskers.com/football-history-and-records">Nebraska Football Record Book</a>.',
                "games": "From CollegeFootballData.com (season totals added up from game box scores).",
@@ -213,7 +242,7 @@ def college_html(p):
     if tables:
         out = []
         for t in tables:
-            rows = t.get("rows") or []
+            rows = pct_column(t.get("rows") or [])
             out.append('<div class="scroll"><table>' + "".join(
                 "<tr>" + "".join(f'<{"th" if i < 2 and not re.match(r"^(\\d{4}|career|total)", str(r[0][0]), re.I) else "td"}{f" colspan={n}" if n > 1 else ""}>{esc(v)}</{"th" if i < 2 and not re.match(r"^(\\d{4}|career|total)", str(r[0][0]), re.I) else "td"}>' for v, n in r) + "</tr>"
                 for i, r in enumerate(rows)) + "</table></div>")

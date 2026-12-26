@@ -2828,12 +2828,24 @@
       const LABEL = { TOT: "TCKL", COMPLETIONS: "CMP", "QB HUR": "QBH", XP1: "XP", XP2: "2PT", TP: "PTS", RECORD: "W-L" };
       // Career row: the sources give season lines, so counts are added up ("made-tried" pairs on each side), LONG is the best season's, and
       // rates are worked out from the seasons that recorded both numbers.
+      // Passing completion percentage reads "57.1%" everywhere (Ian, 2026-12-26).
+      const pctText1 = (v) => { const n = parseFloat(v); return isNaN(n) ? v : ((/^(0?\.|0$|1(\.0+)?$)/.test(String(v)) ? n * 100 : n)).toFixed(1) + "%"; };
+      // The same in a Wikipedia table: find the passing group's completion percentage column and format its numbers.
+      const pctColumn = (rows) => {
+        const g = rows.findIndex((r) => r.some(([v]) => /^passing$/i.test(v))), sub = rows[g + 1];
+        if (g < 0 || !sub) return rows;
+        const at = rows[g].findIndex(([v]) => /^passing$/i.test(v)), start = rows[g].slice(0, at).reduce((a, [, n]) => a + n, 0);
+        const cmp = sub.findIndex(([v]) => /^(cmp|comp)$/i.test(v)), pct = sub.findIndex(([v]) => /^(pct|cmp%|comp%)$/i.test(v));
+        if (cmp < 0 || pct < 0) return rows;
+        const col = start + pct - cmp;
+        return rows.map((r, i) => { if (i <= g + 1) return r; let j = 0; return r.map(([v, n]) => { const here = j === col && n === 1; j += n; return [here && /^\d*\.?\d+$/.test(v) ? pctText1(v) : v, n]; }); });
+      };
       const careerRow = (key, cols, rows) => {
         const has = (r, k) => r[k] !== undefined && r[k] !== "", n = (r, k) => parseFloat(String(r[k] ?? "").replace(/,/g, "")) || 0, sum = (k, rs = rows) => rs.reduce((a, r) => a + n(r, k), 0);
         const t = {}; cols.forEach((k) => { const v = rows.filter((r) => has(r, k)).map((r) => String(r[k]));
           t[k] = k === "RECORD" ? v.reduce((a, x) => { const b = x.split("-"); return Array.from({ length: Math.max(a.length, b.length) }, (_, i) => (a[i] || 0) + (+b[i] || 0)); }, []).join("-") : k === "LONG" ? Math.max(...rows.map((r) => n(r, k))) : v.length && v.every((x) => /^\d+-\d+$/.test(x)) ? v.reduce((a, x) => x.split("-").map((y, i) => a[i] + +y), [0, 0]).join("-") : sum(k); });
         const div = (top, bot, d, mult = 1) => { const rs = rows.filter((r) => has(r, top) && has(r, bot)), b = sum(bot, rs); return (b ? (sum(top, rs) * mult) / b : 0).toFixed(d); };
-        if (t.PCT !== undefined) t.PCT = key === "passing" ? div("COMPLETIONS", "ATT", 3) : div("FGM", "FGA", 3);
+        if (t.PCT !== undefined) t.PCT = key === "passing" ? pctText1(div("COMPLETIONS", "ATT", 3)) : div("FGM", "FGA", 3);
         if (t.YPA !== undefined) t.YPA = div("YDS", "ATT", 1);
         if (t.RTG !== undefined) t.RTG = (t.ATT ? (8.4 * t.YDS + 330 * t.TD - 200 * t.INT + 100 * t.COMPLETIONS) / t.ATT : 0).toFixed(1);
         if (t.YPC !== undefined) t.YPC = div("YDS", "CAR", 1);
@@ -2921,7 +2933,7 @@
           <tr>${groups.map((g) => g.cols.map((k, i) => `<th${gs(i)}>${esc(LABEL[k] || k)}</th>`).join("")).join("")}</tr></thead>
           <tbody>${cLines.map((x, n) => `<tr class="${cLines.length > 3 && n % 2 ? "alt" : ""}"><td>${x.y}</td>${otherSchools ? `<td>${esc(x.school)}</td>` : ""}${x.note && !Object.keys(x.data).some((c) => c !== "games")
             ? `<td class="gs ct-note" colspan="${groups.reduce((a, g) => a + g.cols.length, 0)}">${esc(x.note)}</td>`
-            : groups.map((g) => g.cols.map((k, i) => `<td${gs(i)}>${esc(((x.data[g.key]) || {})[k] ?? "–")}</td>`).join("")).join("")}</tr>`).join("")}${tableSchools.length > 1 && nebLines.length > 1 ? totals("Nebraska", nebLines) : ""}${cLines.length > 1 ? totals("Career", cLines) : ""}</tbody></table></div>` : "";
+            : groups.map((g) => g.cols.map((k, i) => `<td${gs(i)}>${esc(g.key === "passing" && k === "PCT" ? pctText1((x.data[g.key] || {})[k] ?? "–") : (x.data[g.key] || {})[k] ?? "–")}</td>`).join("")).join("")}</tr>`).join("")}${tableSchools.length > 1 && nebLines.length > 1 ? totals("Nebraska", nebLines) : ""}${cLines.length > 1 ? totals("Career", cLines) : ""}</tbody></table></div>` : "";
       const isData = (r) => /^(\d{4}|career|total)/i.test((r[0] || [""])[0]);
       // Wikipedia tables with no career/total line get one: counts are added up, long is the best season's, rates and records are left blank.
       const SUMCOL = /^(g|gp|gs|solo|ast|tot|tkl|tfl|int|pd|ff|fr|td|att|cmp|comp|rec|car|yds|sacks|sck|xpm|xpa|fgm|fga|pts|no|ints|fum|fumbles|tackles|punts|ret|kr|pr)$/i;
@@ -2940,7 +2952,7 @@
         return cells.map((v) => [v, 1]);
       };
       const wtables = ((p && p.collegeTables) || []).map((t) => {
-        const first = t.rows.findIndex(isData), head = first > 0 ? t.rows.slice(0, first) : t.rows.slice(0, 1), body = t.rows.slice(first > 0 ? first : 1);
+        const rows = pctColumn(t.rows), first = rows.findIndex(isData), head = first > 0 ? rows.slice(0, first) : rows.slice(0, 1), body = rows.slice(first > 0 ? first : 1);
         const tot = totalRow(head, body); if (tot) body.push(tot);
         const cell = (tag, rs) => ([v, n]) => `<${tag}${n > 1 ? ` colspan="${n}"` : ""}${rs && n === 1 ? ` rowspan="${rs}"` : ""}>${esc(v)}</${tag}>`;
         // Defense tables: the tackle total reads "Tckl", not "Tot" (Ian, 2026-12-26).
