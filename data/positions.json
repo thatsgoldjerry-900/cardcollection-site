@@ -3697,6 +3697,22 @@
    ],
    "src": "players"
   },
+  "grant-simmons": {
+   "n": "Grant Simmons",
+   "s": "basketball",
+   "g": [
+    "G"
+   ],
+   "src": "players"
+  },
+  "herschell-turner": {
+   "n": "Herschell Turner",
+   "s": "basketball",
+   "g": [
+    "G"
+   ],
+   "src": "players"
+  },
   "dane-key": {
    "n": "Dane Key",
    "s": "football",
@@ -4972,6 +4988,14 @@
    ],
    "src": "pfa"
   },
+  "dan-schneiss": {
+   "n": "Dan Schneiss",
+   "s": "football",
+   "g": [
+    "WR/TE"
+   ],
+   "src": "pfa"
+  },
   "mike-green": {
    "n": "Mike Green",
    "s": "football",
@@ -5915,9 +5939,9 @@
    "n": "McCathorn Clayton",
    "s": "football",
    "g": [
-    "DB"
+    "QB"
    ],
-   "src": "huskers.com"
+   "src": "override"
   },
   "jon-kelley": {
    "n": "Jon Kelley",
@@ -6183,14 +6207,6 @@
     "DL"
    ],
    "src": "huskermax"
-  },
-  "dan-schneiss": {
-   "n": "Dan Schneiss",
-   "s": "football",
-   "g": [
-    "WR/TE"
-   ],
-   "src": "pfa"
   },
   "frank-vactor": {
    "n": "Frank Vactor",

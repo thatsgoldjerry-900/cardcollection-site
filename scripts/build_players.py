@@ -366,7 +366,7 @@ def main():
                     else:
                         print(f"  ! {name} ({sport['sport']}): no Wikipedia article found", file=sys.stderr)
                     pos = next((v for sec in [(p.get("wiki") or {}).get("facts", [])] + list((p.get("wiki") or {}).get("sections", {}).values())
-                                for row in sec if len(row) == 2 and row[0] in ("Position", "Positions") for v in [row[1]]), "")
+                                for row in sec if len(row) == 2 and row[0] in ("Position", "Positions") for v in [row[1]]), "") or old.get(slug, {}).get("position", "")  # keep a hand-set position
                     p["position"] = pos
                     if sport["sport"] == "football": p["college"] = college_stats(name, p["finalYear"], pos)
                 except Exception as e:  # keep the last good data rather than losing a page

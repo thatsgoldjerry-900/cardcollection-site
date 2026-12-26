@@ -2858,10 +2858,18 @@
       // table per player, nothing unique dropped). wikiSeasons turns a Wikipedia college table into { y, school, note, data } cLines.
       const wikiSeasons = (t) => {
         const out = []; let head = null, sub = null, school = "";
+        let prev = null;
         for (const r of t.rows) {
-          const first = String((r[0] || [""])[0]).trim();
+          const first = String((r[0] || [""])[0]).trim(), above = prev;
+          prev = r;
           if (r.length === 1) { if (!/statistics/i.test(first)) school = first.replace(/ (Cardinal|Cornhuskers)$/, ""); continue; }
-          if (/^(season|year)$/i.test(first)) { head = r; continue; }
+          if (/^(season|year)$/i.test(first)) {
+            // Some tables put the group headings ("Passing", "Rushing") on their own row above the column names.
+            const span = (x) => x.reduce((a, [, n]) => a + n, 0);
+            if (above && !String(above[0][0]).trim() && above[0][1] === 1 && above.some(([, n]) => n > 1) && span(above) === span(r)) { head = [r[0], ...above.slice(1)]; sub = r.slice(1); }
+            else head = r;
+            continue;
+          }
           if (!/^\d{4}/.test(first)) { if (head && !out.length && !/career|total/i.test(first)) sub = r; continue; }
           if (!head) continue;
           // Column names with the heading above each: games columns are recognized by name, the rest fill the groups in order.
@@ -2901,6 +2909,8 @@
       // One table for the whole college career: a row per season, the categories side by side under their own headings.
       const cLines = Object.keys(college || {}).sort().map((y) => ({ y, school: "Nebraska", note: "", data: college[y] }));
       const wikiLines = college && p.collegeSource === "husker-research" ? (p.collegeTables || []).flatMap(wikiSeasons) : [];
+      // A table that names no school is the Nebraska one for any year the compiled stats have.
+      wikiLines.forEach((x) => { if (!x.school && college[x.y]) x.school = "Nebraska"; });
       const played = (x) => x.school !== "Nebraska" || !college[x.y];
       const otherSchools = wikiLines.some((x) => played(x) && Object.values(x.data).some((c) => Object.values(c).some((v) => /^[1-9]/.test(v))));
       if (otherSchools) {
