@@ -554,6 +554,8 @@
     const w = m.offsetWidth, z = pageZoom();
     m.style.top = b.bottom / z + 6 + "px";
     m.style.left = Math.max(12, Math.min(b.left / z, innerWidth / z - w - 12)) + "px";
+    m.style.maxHeight = innerHeight / z - b.bottom / z - 18 + "px";   // a long menu scrolls inside itself; scrolling the page would close it
+    m.scrollTop = 0;
     if (btn.classList.contains("dd-btn")) btn.setAttribute("aria-expanded", "true");
   }
   function closeDD() {
