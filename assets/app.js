@@ -3449,7 +3449,7 @@
           <div class="st-main">
             <div class="kick">${kickText}</div>
             <h1 class="st-name">${esc(info.name)}</h1>
-            <a class="th-pill" data-th="${esc(slug)}" href="#/theater/${esc(slug)}" hidden>▶ Highlight Theater<span> · Watch the Highlights With the Cards</span></a>
+            <a class="th-pill" data-th="${esc(slug)}" href="#/theater/${esc(slug)}" hidden>▶ View His Highlight Theater</a>
             <div class="st-sig">${signatureHTML(slug, info.name)}</div>
           </div>
           <aside class="st-rail" aria-label="${esc(bdg.head)}">
