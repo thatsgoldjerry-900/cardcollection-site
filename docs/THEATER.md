@@ -20,7 +20,7 @@ load only when the theater opens; hovering a play button warms the connection fi
 
 1. Add an object to `players` in `data/theater.json` (copy an existing one). Required: `slug`, `name`, `sport`, at least one era.
    - `bio`: `"wikipedia"` uses the sports-only intro from the player's page in `data/players.json` (its `playerPage` slug, else `slug`),
-     credited. `"dyeStory"` uses Ian's own words from config `dyeStory`. Leave it out for no bio. No custom-written bios (CLAUDE.md).
+     credited. `"dyeStory"` uses Ian's own words from config `dyeStory`. Leave it out for no bio. Custom-written text must rest on facts on file (CLAUDE.md).
    - `bg`: `royals`, `red` or `lions` (the page and accent colors).
    - Cards are named by their **Drive file id** (the first field of each card in `data/catalog.json`, also the end of the site's
      `#/card/<id>` address), so renaming a file in Drive doesn't break the exhibit. Front/back, grade, print run, AUTO and relic are read from

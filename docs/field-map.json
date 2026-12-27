@@ -145,8 +145,8 @@
     2934,
     3161,
     3207,
-    4642,
-    4975
+    4644,
+    4977
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -190,8 +190,8 @@
    "readByOtherScripts": [],
    "appJsLines": [
     992,
-    3942,
-    4749
+    3944,
+    4751
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -366,10 +366,10 @@
     3163,
     3417,
     3425,
-    3869,
-    4489,
-    4499,
-    4518
+    3871,
+    4491,
+    4501,
+    4520
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -569,9 +569,9 @@
    "appJsLines": [
     3145,
     3325,
-    3864,
-    3889,
-    3917
+    3866,
+    3891,
+    3919
    ],
    "appJsAmbiguous": false,
    "ownedBy": "(Ian chooses)"
@@ -798,18 +798,18 @@
     2856,
     3219,
     3396,
-    3871,
-    4041,
-    4063,
-    4171,
+    3873,
+    4043,
+    4065,
     4173,
-    4266,
-    4339,
-    4350,
-    4430,
-    4479,
-    4483,
-    4485
+    4175,
+    4268,
+    4341,
+    4352,
+    4432,
+    4481,
+    4485,
+    4487
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -887,7 +887,7 @@
     2901,
     3356,
     3380,
-    4634
+    4636
    ],
    "appJsAmbiguous": false,
    "ownedBy": "(Ian chooses)"
@@ -1045,47 +1045,47 @@
     3241,
     3340,
     3479,
-    3622,
-    3735,
-    3768,
-    3848,
-    3861,
-    3876,
-    3929,
-    4111,
-    4225,
-    4239,
-    4448,
-    4466,
-    4467,
-    4523,
-    4647,
-    4648,
-    4821,
-    4835,
-    4840,
-    4849,
-    4953,
-    4965,
-    4970,
-    4983,
-    4995,
-    5029,
-    5041,
-    5070,
-    5078,
-    5083,
-    5084,
+    3624,
+    3737,
+    3770,
+    3850,
+    3863,
+    3878,
+    3931,
+    4113,
+    4227,
+    4241,
+    4450,
+    4468,
+    4469,
+    4525,
+    4649,
+    4650,
+    4823,
+    4837,
+    4842,
+    4851,
+    4955,
+    4967,
+    4972,
+    4985,
+    4997,
+    5031,
+    5043,
+    5072,
+    5080,
+    5085,
     5086,
-    5090,
-    5095,
-    5101,
-    5109,
-    5114,
-    5118,
-    5316,
-    5324,
-    5340
+    5088,
+    5092,
+    5097,
+    5103,
+    5111,
+    5116,
+    5120,
+    5318,
+    5326,
+    5342
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -1547,59 +1547,59 @@
     3453,
     3466,
     3480,
-    3484,
     3486,
     3488,
-    3565,
-    3606,
-    3679,
+    3490,
+    3567,
+    3608,
     3681,
-    3744,
-    3754,
-    3850,
-    3851,
-    3867,
-    3876,
-    3897,
-    3903,
-    3923,
-    3924,
+    3683,
+    3746,
+    3756,
+    3852,
+    3853,
+    3869,
+    3878,
+    3899,
+    3905,
+    3925,
     3926,
-    3957,
-    4074,
-    4099,
-    4117,
-    4123,
-    4124,
-    4138,
-    4255,
-    4339,
-    4347,
-    4409,
-    4417,
-    4432,
-    4467,
-    4474,
-    4475,
+    3928,
+    3959,
+    4076,
+    4101,
+    4119,
+    4125,
+    4126,
+    4140,
+    4257,
+    4341,
+    4349,
+    4411,
+    4419,
+    4434,
+    4469,
+    4476,
     4477,
     4479,
     4481,
-    4482,
-    4485,
-    4489,
+    4483,
+    4484,
+    4487,
     4491,
-    4975,
-    5006,
+    4493,
+    4977,
     5008,
-    5018,
-    5019,
-    5041,
-    5089,
-    5092,
-    5176,
-    5177,
-    5184,
-    5301
+    5010,
+    5020,
+    5021,
+    5043,
+    5091,
+    5094,
+    5178,
+    5179,
+    5186,
+    5303
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -1767,7 +1767,7 @@
     3153,
     3220,
     3312,
-    3490
+    3492
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -2236,30 +2236,30 @@
     3222,
     3237,
     3476,
-    3851,
-    3868,
-    3872,
-    3876,
-    3903,
-    3923,
-    3924,
+    3853,
+    3870,
+    3874,
+    3878,
+    3905,
+    3925,
     3926,
-    4009,
-    4106,
+    3928,
+    4011,
     4108,
-    4146,
-    4200,
-    4232,
-    4235,
-    4344,
-    4353,
-    4437,
-    4465,
-    4473,
-    4474,
-    4644,
-    5092,
-    5176
+    4110,
+    4148,
+    4202,
+    4234,
+    4237,
+    4346,
+    4355,
+    4439,
+    4467,
+    4475,
+    4476,
+    4646,
+    5094,
+    5178
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -2495,13 +2495,13 @@
     2851,
     2898,
     3220,
-    3865,
-    3917,
-    3957,
-    3958,
-    4479,
-    4498,
-    4507
+    3867,
+    3919,
+    3959,
+    3960,
+    4481,
+    4500,
+    4509
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -2672,9 +2672,9 @@
     2218,
     2347,
     2845,
-    4409,
-    4410,
-    4411
+    4411,
+    4412,
+    4413
    ],
    "appJsAmbiguous": true,
    "ownedBy": "(Ian chooses)"
@@ -2719,7 +2719,7 @@
     "scripts/build_static_pages.py"
    ],
    "readByAppJs": [
-    5047
+    5049
    ]
   },
   "data/catalog.json": {
@@ -2749,7 +2749,7 @@
    ],
    "readByScripts": [],
    "readByAppJs": [
-    4457
+    4459
    ]
   },
   "data/college-fills.json": {
@@ -2787,13 +2787,14 @@
    ],
    "readByAppJs": [
     1523,
-    3869
+    3871
    ]
   },
   "data/husker-research-stats.json": {
    "writtenBy": [],
    "readByScripts": [
     "scripts/build_research_stats.py",
+    "scripts/build_stat_bios.py",
     "scripts/data_drift_check.py"
    ],
    "readByAppJs": [
@@ -2925,14 +2926,14 @@
    "writtenBy": [],
    "readByScripts": [],
    "readByAppJs": [
-    5352
+    5354
    ]
   },
   "data/lists/inventory-stats.json": {
    "writtenBy": [],
    "readByScripts": [],
    "readByAppJs": [
-    5350
+    5352
    ]
   },
   "data/logo-patches.json": {
@@ -2941,7 +2942,7 @@
    ],
    "readByScripts": [],
    "readByAppJs": [
-    4456
+    4458
    ]
   },
   "data/logos.json": {
@@ -2983,7 +2984,7 @@
    ],
    "readByAppJs": [
     1697,
-    4416
+    4418
    ]
   },
   "data/pfa-bio.json": {
@@ -3046,7 +3047,7 @@
     1524,
     2006,
     2265,
-    4408
+    4410
    ]
   },
   "data/position-overrides.json": {
@@ -3062,6 +3063,7 @@
     "scripts/build_positions.py"
    ],
    "readByScripts": [
+    "scripts/build_stat_bios.py",
     "scripts/build_tracker.py",
     "scripts/data_drift_check.py"
    ],
@@ -3077,7 +3079,7 @@
     "scripts/perf_budget.py"
    ],
    "readByAppJs": [
-    4037
+    4039
    ]
   },
   "data/roster-years.json": {
@@ -3105,7 +3107,7 @@
     "scripts/perf_budget.py"
    ],
    "readByAppJs": [
-    5354
+    5356
    ]
   },
   "data/sports-team-logos.json": {
@@ -3114,6 +3116,15 @@
     "scripts/logos_file.py"
    ],
    "readByAppJs": []
+  },
+  "data/stat-bios.json": {
+   "writtenBy": [
+    "scripts/build_stat_bios.py"
+   ],
+   "readByScripts": [],
+   "readByAppJs": [
+    3484
+   ]
   },
   "data/tcdb": {
    "writtenBy": [],
@@ -3128,7 +3139,7 @@
    "writtenBy": [],
    "readByScripts": [],
    "readByAppJs": [
-    3833
+    3835
    ]
   },
   "data/team-logos.json": {
@@ -3165,7 +3176,7 @@
     "scripts/data_drift_check.py"
    ],
    "readByAppJs": [
-    3539
+    3541
    ]
   },
   "data/theater.json": {
@@ -3178,7 +3189,7 @@
     414,
     723,
     3475,
-    3538
+    3540
    ]
   },
   "data/top-pages.json": {
@@ -3187,7 +3198,7 @@
    ],
    "readByScripts": [],
    "readByAppJs": [
-    3959
+    3961
    ]
   },
   "data/tracker-history.json": {
@@ -3212,7 +3223,7 @@
     "scripts/perf_budget.py"
    ],
    "readByAppJs": [
-    3845
+    3847
    ]
   }
  },
