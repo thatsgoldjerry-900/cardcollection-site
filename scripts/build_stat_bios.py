@@ -1,5 +1,6 @@
 """data/stat-bios.json: a short "By the Numbers" paragraph per Husker football player, written only from the
-compiled stats (data/husker-research-stats.json). Shown on bio pages with Private Pages on, while Ian reviews it.
+compiled stats (data/husker-research-stats.json). The biggest names are written by hand in
+data/stat-bios-written.json. Shown on bio pages with Private Pages on, while Ian reviews it.
 Ranks and team leads are among the players in that file, so they are never called school records.
     python3 scripts/build_stat_bios.py
 """
@@ -107,7 +108,12 @@ def build():
         _, _, year, keys = best
         s = p["college"][year]
         line = [count(val(s, k), *STATS[k][:2]) for k in keys if val(s, k) > 0]
-        text = [f"{last}{'\u2019' if last.endswith('s') else '\u2019s'} biggest season at Nebraska came in {year}, with {join(line)}."]
+        poss = last + ("\u2019" if last.endswith("s") else "\u2019s")
+        pick = sum(map(ord, slug)) % 4   # varies the wording from player to player, the same on every run
+        text = [[f"{year} was the season {last} made his mark in Lincoln, with {join(line)}.",
+                 f"{poss} finest work at Nebraska came in {year}: {join(line)}.",
+                 f"Husker fans got the best of {last} in {year}, when he delivered {join(line)}.",
+                 f"In {year}, {last} gave Nebraska {join(line)}, the high point of his time as a Husker."][pick]]
         # Team leads that season: only where enough teammates have the stat recorded for "led" to mean something.
         led, shared = [], []
         for k in keys:
@@ -116,7 +122,8 @@ def build():
                 (shared if team.count(v) > 1 else led).append(STATS[k][1] or STATS[k][0] + "s")
         if led or shared:
             bits = ([f"led Nebraska in {join(led)}"] if led else []) + ([f"shared the team lead in {join(shared)}"] if shared else [])
-            text.append(f"That season {last} {' and '.join(bits)}.")
+            opener = ["Nobody on the roster did more: he", "He set the pace for the Huskers: he", "That put him out front, as he", "When the season was over, he had"][pick]
+            text.append(f"{opener} {' and '.join(bits)}.")
         # Best season mark among every season in the file.
         marks = []
         for k in keys:
@@ -148,6 +155,7 @@ def build():
 
 if __name__ == "__main__":
     bios = build()
+    bios.update(load("data/stat-bios-written.json")["bios"])   # hand-written ones win
     with open(os.path.join(ROOT, "data", "stat-bios.json"), "w", encoding="utf-8") as f:
         json.dump(bios, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     print(len(bios), "bios")

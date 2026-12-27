@@ -3117,6 +3117,13 @@
    ],
    "readByAppJs": []
   },
+  "data/stat-bios-written.json": {
+   "writtenBy": [],
+   "readByScripts": [
+    "scripts/build_stat_bios.py"
+   ],
+   "readByAppJs": []
+  },
   "data/stat-bios.json": {
    "writtenBy": [
     "scripts/build_stat_bios.py"

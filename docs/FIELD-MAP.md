@@ -99,6 +99,7 @@ Scripts that write players.json: `scripts/build_baseball_stats.py`, `scripts/bui
 | `data/site-team-logos.json` | (committed by hand or not found) | `logos_file.py` |  |
 | `data/site.json` | `split_catalog.py` | `perf_budget.py` | 5356 |
 | `data/sports-team-logos.json` | (committed by hand or not found) | `logos_file.py` |  |
+| `data/stat-bios-written.json` | (committed by hand or not found) | `build_stat_bios.py` |  |
 | `data/stat-bios.json` | `build_stat_bios.py` |  | 3484 |
 | `data/tcdb` | (committed by hand or not found) | `build_chases.py`, `build_rainbow_wants.py`, `tcdb_import.py` |  |
 | `data/tcdb/${f}-collection.json` | (committed by hand or not found) |  | 3835 |
