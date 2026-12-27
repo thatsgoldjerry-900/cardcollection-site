@@ -23,7 +23,7 @@ Allow: /nfl-huskers/
 Disallow: /
 
 User-agent: *
-Disallow: /data/
+# /data/ must stay crawlable: the pages draw themselves from it, so blocking it leaves Google an empty "soft 404" page.
 Disallow: /scripts/
 Disallow: /config/
 
