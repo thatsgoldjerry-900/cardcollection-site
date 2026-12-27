@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "days": 30,
- "total": 1052,
+ "total": 1053,
  "pages": [
   {
    "path": "/",
@@ -26,7 +26,7 @@
   {
    "path": "/c/alex-gordon",
    "title": "Alex Gordon · IanBadeer.com",
-   "count": 55
+   "count": 56
   },
   {
    "path": "/cards",
@@ -255,16 +255,16 @@
   }
  ],
  "visitStats": {
-  "visits": 44,
-  "pageviews": 1052,
-  "pagesPerVisit": 23.91,
+  "visits": 45,
+  "pageviews": 1053,
+  "pagesPerVisit": 23.4,
   "bounce": 0.0,
-  "avgSeconds": 534,
+  "avgSeconds": 525,
   "stay": {
-   "0s": 44,
-   "10s": 44,
-   "30s": 44,
-   "1m": 44,
+   "0s": 45,
+   "10s": 45,
+   "30s": 45,
+   "1m": 45,
    "3m": 41,
    "10m": 14
   },
@@ -278,8 +278,8 @@
  "sources": [
   {
    "source": "direct",
-   "visits": 29,
-   "bounce": 31.0
+   "visits": 30,
+   "bounce": 26.7
   },
   {
    "source": "facebook",
@@ -295,8 +295,8 @@
  "devices": [
   {
    "source": "phone",
-   "visits": 40,
-   "bounce": 37.5
+   "visits": 41,
+   "bounce": 34.1
   },
   {
    "source": "computer",
@@ -436,6 +436,28 @@
     "10": 0
    },
    "day": "2026-12-25"
+  },
+  {
+   "visits": 5,
+   "pageviews": 7,
+   "pagesPerVisit": 1.4,
+   "bounce": 40.0,
+   "avgSeconds": 34,
+   "stay": {
+    "0s": 5,
+    "10s": 3,
+    "30s": 1,
+    "1m": 1,
+    "3m": 0,
+    "10m": 0
+   },
+   "pages": {
+    "2": 1,
+    "3": 1,
+    "5": 0,
+    "10": 0
+   },
+   "day": "2026-12-26"
   }
  ]
 }
