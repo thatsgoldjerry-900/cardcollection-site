@@ -3481,7 +3481,7 @@
       // Players who went on to coach show "/ Coach" after the position (Ian, 2026-12-12; the CO tag in data/positions.json).
       // A player whose sources give no position text still has a Position Filter group: the top line names it instead of the generic "Nebraska Cornhusker" (Ian, 2026-12-14).
       // Stat write-up, private while Ian reviews it (scripts/build_stat_bios.py).
-      if (PRIV && football) fetch("data/stat-bios.json").then((r) => r.json()).then((d) => { const el = $("#app .st-nums"); if (el && d[slug]) el.innerHTML = `<h3>By the Numbers</h3><p>${esc(d[slug])}</p>`; });
+      if (PRIV && football) fetch("data/stat-bios.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { const el = $("#app .st-nums"); if (el && d[slug]) el.innerHTML = `<h3>By the Numbers</h3><p>${esc(d[slug])}</p>`; });
       loadPositions(() => { const k = $("#app .st-main .kick"), G = { QB: "Quarterback", "WR/TE": "Wide Receiver / Tight End", "RB/FB": "Running Back / Fullback", OL: "Offensive Lineman", DL: "Defensive Lineman", LB: "Linebacker", DB: "Defensive Back", "K/P/LS": "Kicker / Punter", P: "Pitcher", C: "Catcher", "1B": "First Baseman", "2B": "Second Baseman", "3B": "Third Baseman", SS: "Shortstop", OF: "Outfielder", G: "Guard", F: "Forward" };
         if (k && /^Nebraska Cornhuskers?\b/i.test(k.textContent)) { const gs = posOf(info.name, sport).filter((g) => G[g]); const co = posOf(info.name, sport).includes("CO"); if (gs.length) k.textContent = gs.slice(0, 2).map((g) => G[g]).join(" / "); else if (co) k.textContent = "Coach"; }
       });

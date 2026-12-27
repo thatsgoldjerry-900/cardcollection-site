@@ -16,6 +16,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin) return;   // Google images and other hosts: browser cache only
   const path = url.pathname;
+  if (req.cache === "no-cache") return;   // files the page wants current: the network (revalidated), never the saved copy
 
   // Data files: show the saved copy at once, refresh it behind the scenes.
   if (/\/data\/[^/]+\.json$/.test(path)) {
