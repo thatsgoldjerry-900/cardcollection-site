@@ -17,7 +17,9 @@
   "onlyAutos": false,
   "excludeWords": [
     "Want",
-    "Custom"
+    "Custom",
+    "Fan Day",
+    "Fanday"
   ],
   "_repeatHelp": "A card is not posted again until every card in the pool has been posted once; then the cycle starts over.",
   "caption": {
