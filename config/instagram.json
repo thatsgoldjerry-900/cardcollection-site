@@ -30,7 +30,10 @@
     "Posters",
     "8x10",
     "11x14",
-    "4x6"
+    "4x6",
+    "Index Card",
+    "Index Cards",
+    "3x5"
   ],
   "_repeatHelp": "A card is not posted again until every card in the pool has been posted once; then the cycle starts over.",
   "caption": {
