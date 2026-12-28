@@ -141,8 +141,21 @@ def team_line(year, r, pick):
     finish, conf = r.get("finish", ""), r.get("conf", "")
     crown = (f" and won the {conf}" if finish == "1st" else f" and shared the {conf} title" if finish == "T–1st" else "")
     if year in TITLES:
-        return pick([f"And what a team to do it for: the {year} Huskers went {record} and won the national championship.",
-                     f"It was part of a national championship season, a {record} run that Nebraska fans still talk about."], "team")
+        perfect = "" if l or t else ", without a loss or a tie"
+        lines = [f"And what a team to do it for: the {year} Huskers went {record} and won the national championship.",
+                 f"It was part of a national championship season, a {record} run that Nebraska fans still talk about.",
+                 f"The timing was perfect, because the {year} Huskers finished {record} as national champions.",
+                 f"That was a title year in Lincoln, with a {record} record{end}.",
+                 f"He did it on a national championship team, one that went {record}{perfect}.",
+                 f"By season's end the Huskers were {record} and on top of college football.",
+                 f"Few players get to be part of a season like {year}: {record} and a national title.",
+                 f"The {year} team needs no introduction in Nebraska: {record}, national champions.",
+                 f"All of it fed into a {record} season that brought a national championship home to Lincoln.",
+                 f"Those Huskers went {record}{crown} on the way to the national title."]
+        if bowl:
+            lines += [f"The season ended with a {bowl['name']} win over {bowl['opp']} and a national championship.",
+                      f"Nebraska closed that {record} season by beating {bowl['opp']} in the {bowl['name']} and claiming the national title."]
+        return pick(lines, "title")
     if w >= 9:
         return pick([f"It helped power a {record} season{end}.", f"The Huskers went {record} that year{crown}{end}.",
                      f"That team won {w} games, finishing {record}{end}."], "team")
