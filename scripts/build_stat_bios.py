@@ -124,8 +124,8 @@ MARK = ["That is big-time company: {c} {v} the {m} in any season in the compiled
         "Put it in perspective: {c} {v} the {m} in any season in the compiled Husker stats."]
 MARK_TOP = ["Nobody in the compiled Husker stats has done better: {c} {v} the {m} in any season.",
             "That is the standard, too: {c} {v} the {m} in any season in the compiled Husker stats."]
-CAREER = ["Across {k} seasons on record, {n} stacked up {t}.", "The full body of work runs {k} seasons and {t}.",
-          "Add up his {k} seasons on record and you get {t}.", "He kept at it over {k} seasons on record, finishing with {t}."]
+CAREER = ["Across {k} seasons on record, {n} totaled {t}.", "Over {k} seasons on record, {n} finished with {t}.",
+          "{p} totals over {k} seasons on record: {t}."]
 CAREER_RANK = ["That career places him {r} among Huskers in the compiled stats.",
                "In the long line of Huskers in the compiled stats, he sits {r}.",
                "His name holds up over time: {r} among Huskers in the compiled stats."]
