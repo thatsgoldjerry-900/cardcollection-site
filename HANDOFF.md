@@ -1,22 +1,25 @@
-# Handoff (2026-12-22)
+# Handoff (2026-12-28)
 
 ## State
-- Logo Patches page (private), NFL Huskers page public, GoatCounter metrics + nightly stats, Search Console fixes (canonical, sitemap, soft 404, player-page text) all live.
-- Home: scroll chevron; Newest Additions strip now skips Want List cards. Recent Additions page already did.
-- Search: card numbers work ("Kenny Bell 107").
-- Rainbows from TCDb alone: ~3,900 Husker groups (2+ versions, one mine) built by scripts/build_rainbow_wants.py; the app groups them in `rainbowOf` (TSEEDS). Search shows max 3 with "See More Rainbows".
-- Rainbow pages: Need It cards all light pink; player name no longer picks card color; cards sized to fit window height on desktop.
-- perf budget for data/rainbow-wants.json raised to 640 KB gzip (it is 581 KB).
+- Compiled Husker stats merged into bios; private Husker Career Stats page built (Ian to review).
+- "By the Numbers" write-ups for 780 players, below the Wikipedia bio, Private Pages only; live.
+  50 hand-written (data/stat-bios-written.json), the rest generated (scripts/build_stat_bios.py).
+- Google "soft 404": robots.txt no longer blocks /data/; live.
+- Bio pill reads "View His Highlight Theater".
+- Ian asked about llms.txt: not needed, none added.
 
 ## Open items
-- Rainbow layout checked on Ahman Green only; not the 2-card Brad Eldred / Alex Gordon page, nor phone width.
-- Have It cards still use the parallel color (Ian may want one neutral color).
-- Search Console: recheck "Crawled - not indexed" URLs around Jan 3; Soft 404 validation pending.
+- Ian to decide whether By the Numbers goes public.
+- Search Console: press Validate Fix again for Failed pages; recheck "Crawled - not indexed" around Jan 3.
+- The Tommie Frazier theater 404 in Google's report is expected (private).
+- A push can skip publishing if the Instagram log commit lands on main first; start update-catalog.yml by hand.
+- Rainbow layout not checked on a 2-card page or phone width; Ian may want one neutral Have It color.
 - No CFBD/CBBD API calls until Jan 2027.
 
 ## Next step
-- Look at a 2-card rainbow at desktop and phone width; ask Ian about Have It color.
+- Get Ian's call on publishing By the Numbers.
 
 ## Files
-- assets/app.js, assets/style.css (+ .min), index.html (?v=20261222c)
-- scripts/build_rainbow_wants.py, scripts/perf_budget.py, data/rainbow-wants.json, config/site.json (tcdbRainbows now unneeded)
+- scripts/build_stat_bios.py, data/stat-bios.json, data/stat-bios-written.json
+- data/husker-research-stats.json, scripts/build_research_stats.py
+- assets/app.js (+ .min), sw.js, robots.txt, index.html (?v=20261227d)
