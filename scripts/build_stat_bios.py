@@ -153,7 +153,7 @@ def team_line(year, r, pick):
                  f"All of it fed into a {record} season that brought a national championship home to Lincoln.",
                  f"Those Huskers went {record}{crown} on the way to the national title."]
         if bowl:
-            lines += [f"The season ended with a {bowl['name']} win over {bowl['opp']} and a national championship.",
+            lines += [f"The season ended with {'an' if bowl['name'][0] in 'AEIOU' else 'a'} {bowl['name']} win over {bowl['opp']} and a national championship.",
                       f"Nebraska closed that {record} season by beating {bowl['opp']} in the {bowl['name']} and claiming the national title."]
         return pick(lines, "title")
     if w >= 9:
