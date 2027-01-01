@@ -1996,6 +1996,10 @@
     ["allPurpose", "All-Purpose", "YDS"], ["scoring", "Scoring", "TP"], ["defensive", "Defense", "TOT"], ["interceptions", "Interceptions", "INT"],
     ["kicking", "Kicking", "PTS"], ["punting", "Punting", "YDS"], ["puntReturns", "Punt Returns", "YDS"], ["kickReturns", "Kick Returns", "YDS"]];
   const HS_HEAD = { TOT: "TCKL", COMPLETIONS: "COMP" };
+  // Spelled-out names for the leader cards, the minimum box and the column tooltips.
+  const HS_LONG = { G: "Games", YDS: "Yards", CAR: "Carries", YPC: "Yards per Carry", TD: "Touchdowns", LONG: "Longest", GAIN: "Yards Gained", LOSS: "Yards Lost",
+    ATT: "Attempts", COMPLETIONS: "Completions", INT: "Interceptions", PCT: "Percentage", YPA: "Yards per Attempt", RTG: "Passer Rating", REC: "Receptions",
+    YPR: "Yards per Catch", PLAYS: "Plays", AVG: "Average", TP: "Points", PTS: "Points", TOT: "Tackles", NO: "Returns", FGM: "Field Goals", FGA: "Field Goal Tries", YPP: "Yards per Punt" };
   const HS_MAX = new Set(["LONG"]);
   // Rate columns: [top, bottom, multiplier]; passing rating is the NCAA formula.
   const HS_RATE = { passing: { PCT: ["COMPLETIONS", "ATT", 100], YPA: ["YDS", "ATT"], RTG: null }, rushing: { YPC: ["YDS", "CAR"] }, receiving: { YPR: ["YDS", "REC"] },
@@ -2050,8 +2054,9 @@
     const POSL = { QB: "Quarterback", "WR/TE": "Receiver / Tight End", "RB/FB": "Running Back", OL: "Offensive Line", DL: "Defensive Line", LB: "Linebacker", DB: "Defensive Back", "K/P/LS": "Kicker / Punter / Snapper" };
     $("#app").innerHTML = `<div class="wrap hs c-husker" id="hs">
       <div class="c-head"><div class="kick">Nebraska Cornhuskers</div><div class="c-title"><h1>Husker Career Stats</h1></div>
-        <p>Career totals at Nebraska only, bowl games included. Covers 1952, 1958 and 1962–${hi}, plus a few earlier seasons from the record book, so it is not a complete all-time record.</p></div>
-      <div class="chips" role="group" aria-label="Category">${HS_CATS.map(([k, t]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${k === S.cat}">${t}</button>`).join("")}</div>
+        <p>Career totals at Nebraska, bowl games included.</p>
+        <p class="hs-src">Covers 1952, 1958 and 1962–${hi}, plus a few earlier record-book seasons. Not a complete all-time record.</p></div>
+      <div class="chips hs-cats" role="group" aria-label="Category">${HS_CATS.map(([k, t]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${k === S.cat}">${t}</button>`).join("")}</div>
       <div class="hs-f">
         <label>Position<select id="hs-pos">${opt("", "All Positions", S.pos)}${Object.entries(POSL).map(([k, t]) => opt(k, t, S.pos)).join("")}</select></label>
         <label>From<select id="hs-from">${D.years.map((y) => opt(y, y, S.from)).join("")}</select></label>
@@ -2059,6 +2064,7 @@
         <label><span id="hs-minl">Minimum</span><input id="hs-min" type="number" min="0" inputmode="numeric" value="${S.min || ""}" placeholder="0"></label>
         <label>Player<input id="hs-q" type="search" value="${esc(S.q)}" placeholder="Search name"></label>
       </div>
+      <ol class="hs-top" id="hs-top"></ol>
       <p class="hs-n" id="hs-n"></p>
       <div class="hs-wrap"><table class="hs-t" id="hs-t"></table></div>
       <p class="pros-more"><button type="button" class="btn" id="hs-more">Show More</button></p></div>`;
@@ -2075,16 +2081,23 @@
       rows.forEach((r, i) => (r.rank = i + 1));   // rank within the filters; the name search only narrows what is shown
       const shown = S.q ? rows.filter((r) => norm(r.x.name).includes(norm(S.q))) : rows;
       const fmtv = (k, v) => (v === undefined ? "–" : k in rate ? v.toFixed(1) + (k === "PCT" ? "%" : "") : (Math.round(v * 10) / 10).toLocaleString("en-US"));
-      const th = (k, t) => `<th scope="col" aria-sort="${key === k ? (S.asc ? "ascending" : "descending") : "none"}"><button type="button" data-sort="${k}">${t}${key === k ? (S.asc ? " ▲" : " ▼") : ""}</button></th>`;
+      const th = (k, t) => `<th scope="col"${key === k ? ' class="on"' : ""} aria-sort="${key === k ? (S.asc ? "ascending" : "descending") : "none"}"><button type="button" data-sort="${k}"${HS_LONG[k] ? ` title="${HS_LONG[k]}"` : ""}>${t}${key === k ? (S.asc ? " ▲" : " ▼") : ""}</button></th>`;
       // On a phone the sorted column comes right after the name, so it shows without sliding the table.
       const all = ["years", ...cols], order = matchMedia("(max-width:600px)").matches && cols.includes(key) ? [key, ...all.filter((k) => k !== key)] : all;
       const head = (k) => th(k, k === "years" ? "Years" : HS_HEAD[k] || k);
-      const cell = (r, k) => (k === "years" ? `<td>${r.a}${r.b > r.a ? "–" + String(r.b).slice(2) : ""}</td>` : `<td${k === key ? ' class="on"' : ""}>${fmtv(k, r.t[k])}</td>`);
+      const cell = (r, k) => (k === "years" ? `<td${k === key ? ' class="on"' : ""}>${r.a}${r.b > r.a ? "–" + String(r.b).slice(2) : ""}</td>` : `<td${k === key ? ' class="on"' : ""}>${fmtv(k, r.t[k])}</td>`);
       $("#hs-t").innerHTML = `<thead><tr><th scope="col">#</th>${th("name", "Player")}${order.map(head).join("")}</tr></thead>
         <tbody>${shown.slice(0, S.n).map((r) => `<tr><td>${r.rank}</td><th scope="row">${r.x.page ? `<a href="#/player/${esc(r.x.slug)}">${esc(r.x.name)}</a>` : esc(r.x.name)}</th>
           ${order.map((k) => cell(r, k)).join("")}</tr>`).join("")}</tbody>`;
+      // Leader cards: the top three of the sorted stat, only when it runs from most to least.
+      const name = (r) => (r.x.page ? `<a href="#/player/${esc(r.x.slug)}">${esc(r.x.name)}</a>` : esc(r.x.name));
+      const yrs = (r) => r.a + (r.b > r.a ? "–" + String(r.b).slice(2) : "");
+      const top = !S.asc && !S.q && key !== "name" && key !== "years" ? rows.filter((r) => r.t[key] !== undefined).slice(0, 3) : [];
+      $("#hs-top").hidden = top.length < 3;
+      $("#hs-top").innerHTML = top.map((r) => `<li><span class="hs-rk">${r.rank}</span><span class="hs-who"><strong>${name(r)}</strong><small>${yrs(r)}</small></span>
+        <span class="hs-big"><b>${fmtv(key, r.t[key])}</b><small>${HS_LONG[key] || HS_HEAD[key] || key}</small></span></li>`).join("");
       $("#hs-n").textContent = `${shown.length.toLocaleString("en-US")} players` + (S.pos ? ". Positions are known only for players with a page here." : "");
-      $("#hs-minl").textContent = "Minimum " + (HS_HEAD[minKey] || minKey);
+      $("#hs-minl").textContent = "Minimum " + (HS_LONG[minKey] || minKey);
       $("#hs-more").hidden = shown.length <= S.n;
     };
     const reset = () => { S.n = 100; table(); };
