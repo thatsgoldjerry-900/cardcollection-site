@@ -1,42 +1,42 @@
 {
- "generated": "2026-12-30",
+ "generated": "2027-01-02",
  "days": 30,
- "total": 1091,
+ "total": 1115,
  "pages": [
   {
    "path": "/",
    "title": "IanBadeer.com",
-   "count": 321
+   "count": 327
   },
   {
    "path": "/c/royals",
    "title": "Kansas City Royals · IanBadeer.com",
-   "count": 72
+   "count": 74
   },
   {
    "path": "/c/husker-football",
    "title": "Nebraska Football Cards & Autos · IanBadeer.com",
-   "count": 70
+   "count": 73
   },
   {
    "path": "/checklist",
    "title": "NFL Tier 1 Huskers Autograph List · IanBadeer.com",
-   "count": 67
+   "count": 69
   },
   {
    "path": "/c/alex-gordon",
    "title": "Alex Gordon · IanBadeer.com",
-   "count": 58
-  },
-  {
-   "path": "/c/want-list",
-   "title": "Want List · IanBadeer.com",
-   "count": 50
+   "count": 60
   },
   {
    "path": "/cards",
    "title": "IanBadeer.com",
-   "count": 50
+   "count": 52
+  },
+  {
+   "path": "/c/want-list",
+   "title": "Want List · IanBadeer.com",
+   "count": 51
   },
   {
    "path": "/duplicates",
@@ -56,22 +56,22 @@
   {
    "path": "/c/jermaine-dye",
    "title": "Jermaine Dye · IanBadeer.com",
-   "count": 25
+   "count": 26
   },
   {
    "path": "/customs",
    "title": "Custom Cards · IanBadeer.com",
-   "count": 22
+   "count": 23
   },
   {
    "path": "/checklist/tier-3",
    "title": "NFL Tier 3 Huskers Autograph List · IanBadeer.com",
-   "count": 19
+   "count": 21
   },
   {
    "path": "/checklist/tier-2",
    "title": "NFL Tier 2 Huskers Autograph List · IanBadeer.com",
-   "count": 17
+   "count": 19
   },
   {
    "path": "/nfl-teams",
@@ -229,62 +229,62 @@
    "count": 3
   },
   {
+   "path": "/c/alex-gordon/2015",
+   "title": "Alex Gordon (2015) · IanBadeer.com",
+   "count": 2
+  },
+  {
    "path": "/player/ameer-abdullah",
    "title": "Ameer Abdullah · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/mark-dufresne",
+   "title": "Mark Dufresne · IanBadeer.com",
+   "count": 2
+  },
+  {
+   "path": "/player/omar-soto",
+   "title": "Omar Soto · IanBadeer.com",
    "count": 2
   },
   {
    "path": "/player/chris-hale",
    "title": "Chris Hale · IanBadeer.com",
    "count": 2
-  },
-  {
-   "path": "/player/jared-tomich",
-   "title": "Jared Tomich · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/jon-hesse",
-   "title": "Jon Hesse · IanBadeer.com",
-   "count": 2
-  },
-  {
-   "path": "/player/jay-foreman",
-   "title": "Jay Foreman · IanBadeer.com",
-   "count": 2
   }
  ],
  "visitStats": {
-  "visits": 68,
-  "pageviews": 1091,
-  "pagesPerVisit": 16.04,
+  "visits": 80,
+  "pageviews": 1115,
+  "pagesPerVisit": 13.94,
   "bounce": 0.0,
-  "avgSeconds": 408,
+  "avgSeconds": 365,
   "stay": {
-   "0s": 68,
-   "10s": 68,
-   "30s": 68,
-   "1m": 68,
-   "3m": 46,
+   "0s": 80,
+   "10s": 80,
+   "30s": 80,
+   "1m": 77,
+   "3m": 47,
    "10m": 14
   },
   "pages": {
-   "2": 36,
-   "3": 29,
-   "5": 16,
-   "10": 6
+   "2": 46,
+   "3": 36,
+   "5": 17,
+   "10": 7
   }
  },
  "sources": [
   {
    "source": "direct",
-   "visits": 46,
-   "bounce": 26.1
+   "visits": 55,
+   "bounce": 25.5
   },
   {
    "source": "facebook",
-   "visits": 16,
-   "bounce": 25.0
+   "visits": 19,
+   "bounce": 31.6
   },
   {
    "source": "instagram",
@@ -300,13 +300,13 @@
  "devices": [
   {
    "source": "phone",
-   "visits": 61,
-   "bounce": 31.1
+   "visits": 70,
+   "bounce": 31.4
   },
   {
    "source": "computer",
-   "visits": 4,
-   "bounce": 0.0
+   "visits": 7,
+   "bounce": 14.3
   },
   {
    "source": "tablet",
@@ -315,72 +315,6 @@
   }
  ],
  "visitDays": [
-  {
-   "visits": 7,
-   "pageviews": 28,
-   "pagesPerVisit": 4.0,
-   "bounce": 14.3,
-   "avgSeconds": 68,
-   "stay": {
-    "0s": 7,
-    "10s": 6,
-    "30s": 5,
-    "1m": 3,
-    "3m": 0,
-    "10m": 0
-   },
-   "pages": {
-    "2": 5,
-    "3": 5,
-    "5": 2,
-    "10": 0
-   },
-   "day": "2026-12-23"
-  },
-  {
-   "visits": 3,
-   "pageviews": 8,
-   "pagesPerVisit": 2.67,
-   "bounce": 33.3,
-   "avgSeconds": 317,
-   "stay": {
-    "0s": 3,
-    "10s": 2,
-    "30s": 2,
-    "1m": 1,
-    "3m": 1,
-    "10m": 1
-   },
-   "pages": {
-    "2": 1,
-    "3": 1,
-    "5": 1,
-    "10": 1
-   },
-   "day": "2026-12-24"
-  },
-  {
-   "visits": 6,
-   "pageviews": 8,
-   "pagesPerVisit": 1.33,
-   "bounce": 50.0,
-   "avgSeconds": 29,
-   "stay": {
-    "0s": 6,
-    "10s": 3,
-    "30s": 1,
-    "1m": 1,
-    "3m": 0,
-    "10m": 0
-   },
-   "pages": {
-    "2": 2,
-    "3": 0,
-    "5": 0,
-    "10": 0
-   },
-   "day": "2026-12-25"
-  },
   {
    "visits": 5,
    "pageviews": 7,
@@ -468,6 +402,72 @@
     "10": 0
    },
    "day": "2026-12-29"
+  },
+  {
+   "visits": 7,
+   "pageviews": 13,
+   "pagesPerVisit": 1.86,
+   "bounce": 28.6,
+   "avgSeconds": 101,
+   "stay": {
+    "0s": 7,
+    "10s": 5,
+    "30s": 4,
+    "1m": 3,
+    "3m": 1,
+    "10m": 0
+   },
+   "pages": {
+    "2": 4,
+    "3": 2,
+    "5": 1,
+    "10": 0
+   },
+   "day": "2026-12-30"
+  },
+  {
+   "visits": 5,
+   "pageviews": 31,
+   "pagesPerVisit": 6.2,
+   "bounce": 20.0,
+   "avgSeconds": 67,
+   "stay": {
+    "0s": 5,
+    "10s": 4,
+    "30s": 4,
+    "1m": 2,
+    "3m": 0,
+    "10m": 0
+   },
+   "pages": {
+    "2": 5,
+    "3": 4,
+    "5": 1,
+    "10": 1
+   },
+   "day": "2026-12-31"
+  },
+  {
+   "visits": 4,
+   "pageviews": 9,
+   "pagesPerVisit": 2.25,
+   "bounce": 25.0,
+   "avgSeconds": 134,
+   "stay": {
+    "0s": 4,
+    "10s": 3,
+    "30s": 2,
+    "1m": 2,
+    "3m": 1,
+    "10m": 0
+   },
+   "pages": {
+    "2": 3,
+    "3": 2,
+    "5": 0,
+    "10": 0
+   },
+   "day": "2027-01-01"
   }
  ]
 }
